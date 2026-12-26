@@ -187,7 +187,12 @@ function App() {
 
   async function signOut() {
     if (!supabase) return
-    const { error: signoutError } = await s  if (dashboardOpen && session) {
+    const { error: signoutError } = await supabase.auth.signOut()
+    if (signoutError) setError(signoutError.message)
+    else setNotice('You have signed out.')
+  }
+
+  if (dashboardOpen && session) {
     const adminTabs = [
       { id: 'overview', label: 'Overview', icon: LayoutDashboard },
       { id: 'courses', label: 'Courses', icon: LibraryBig },
@@ -271,11 +276,7 @@ function App() {
         </nav>
       </div>
     )
-  }s text-slate-400">Your account data is protected by database row-level security.</p>
-        </main>
-      </div>
-    )
-  }
+  }s 
 
   return (
     <div className="min-h-screen bg-[#fbfaf7] text-[#172033]">

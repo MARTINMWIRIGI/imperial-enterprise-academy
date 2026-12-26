@@ -4,6 +4,7 @@ import { ArrowRight, BookOpen, CheckCircle2, Clock3, GraduationCap, LogIn, LogOu
 import { supabase } from './lib/supabase'
 import { LearningManager } from './components/LearningManager'
 import { StudentLearning } from './components/StudentLearning'
+import { EnrollmentManager } from './components/EnrollmentManager'
 
 type Course = {
   category: string
@@ -251,6 +252,7 @@ function App() {
                     </div>
                   </div>
                   <LearningManager courses={managedCourses} />
+                  <EnrollmentManager courses={managedCourses} learners={learners} />
                   <div>
                     <h3 className="font-extrabold text-[#101a32]">Learner directory</h3>
                     <div className="mt-3 space-y-2">

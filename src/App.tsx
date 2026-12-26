@@ -157,7 +157,7 @@ function App() {
             ['Learn with purpose', 'Focused lessons built around real tasks.'],
             ['Apply immediately', 'Exercises and resources you can use.'],
             ['Grow at your pace', 'Join live sessions or learn independently.'],
-          ].map(([title, copy], index) => (
+          ].map(([title, copy]) => (
             <div key={title} className="flex gap-4 rounded-2xl border border-slate-200 bg-white p-5">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#f7f0df] text-[#9b742b]"><CheckCircle2 size={20} /></div>
               <div><h3 className="font-bold text-[#101a32]">{title}</h3><p className="mt-1 text-sm leading-6 text-slate-500">{copy}</p></div>

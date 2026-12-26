@@ -4,7 +4,7 @@ import { supabase } from '../lib/supabase'
 
 type Course = { id: string; title: string }
 type Module = { id: string; course_id: string; title: string; description: string; position: number }
-type Lesson = { id: string; module_id: string; title: string; content: string; video_url: string | null; position: number; duration_minutes: number; is_preview: boolean }
+type Lesson = { id: string; module_id: string; title: string; content: string; video_url: string | null; resource_path: string | null; position: number; duration_minutes: number; is_preview: boolean }
 
 export function LearningManager({ courses }: { courses: Course[] }) {
   const [courseId, setCourseId] = useState('')

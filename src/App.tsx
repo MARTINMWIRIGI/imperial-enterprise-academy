@@ -219,16 +219,8 @@ function App() {
       <div className="academy-dashboard min-h-screen bg-sky-50 text-slate-950">
         <header className="sticky top-0 z-40 border-b border-sky-200/70 bg-slate-950 text-white shadow-xl shadow-slate-950/10">
           <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
-            <div className="flex min-w-0 items-center gap-3">
-              {role === 'admin' && <button onClick={() => setAdminMenuOpen(true)} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/15 text-sky-200 transition hover:border-sky-300/60 hover:bg-white/10 active:scale-95 lg:hidden" aria-label="Open admin navigation" aria-expanded={adminMenuOpen}><Menu size={20}/></button>}<button onClick={() => setSidebarCollapsed(value => !value)} className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/15 text-sky-200 transition hover:bg-white/10 lg:flex" aria-label="Collapse or expand navigation"><Menu size={19}/></button>
-              <button onClick={() => setDashboardOpen(false)} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-400 text-slate-950" aria-label="Back to Academy home"><GraduationCap size={23}/></button>
-              <div className="min-w-0"><p className="truncate text-sm font-black tracking-[0.12em]">IMPERIAL <span className="text-yellow-400">ACADEMY</span></p><p className="text-[10px] tracking-[0.18em] text-sky-100/60">LEARN. BUILD. GROW.</p></div>
-            </div>
-            <div className="flex items-center gap-2 sm:gap-4">
-              <span className="hidden max-w-[190px] truncate text-xs text-sky-100/70 sm:block">{session.user.email}</span>
-              <span className="rounded-full border border-sky-300/30 bg-sky-300/10 px-3 py-1.5 text-[10px] font-extrabold tracking-wider text-sky-200">{role === 'admin' ? 'ADMIN' : 'LEARNER'}</span>
-              <button onClick={signOut} className="flex min-h-10 items-center gap-2 rounded-full border border-white/15 px-3 text-xs font-bold transition hover:bg-white/10"><LogOut size={15}/><span className="hidden sm:inline">Sign out</span></button>
-            </div>
+            <p className="truncate text-sm font-black tracking-[0.12em]">IMPERIAL <span className="text-yellow-400">ENTERPRISE ACADEMY</span></p>
+            {role === 'admin' && <button onClick={() => setAdminMenuOpen(true)} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/15 text-sky-200 transition hover:border-sky-300/60 hover:bg-white/10 active:scale-95 lg:hidden" aria-label="Open admin navigation" aria-expanded={adminMenuOpen}><Menu size={20}/></button>}
           </div>
         </header>
         {role === 'admin' && adminMenuOpen && <div className="fixed inset-0 z-[60] lg:hidden" role="dialog" aria-modal="true" aria-label="Admin navigation">
@@ -318,11 +310,7 @@ function App() {
             <p className="mt-8 hidden text-[10px] text-slate-400 sm:block">Your account data is protected by database row-level security.</p>
           </main>
         </div>
-        <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-sky-200 bg-white/95 px-2 pb-[max(env(safe-area-inset-bottom),8px)] pt-2 shadow-[0_-8px_30px_rgba(2,132,199,0.08)] backdrop-blur lg:hidden">
-          <div className="mx-auto flex max-w-3xl items-stretch gap-1 overflow-x-auto">
-            {(role === 'admin' ? adminTabs.filter(t => t.id !== 'settings') : [{id:'overview',label:'Learning',icon:BookOpenCheck},{id:'settings',label:'Profile',icon:Settings}]).map(item => { const Icon = item.icon; return <button key={item.id} onClick={() => setDashboardTab(item.id)} className={`flex min-w-[62px] flex-1 flex-col items-center justify-center gap-1 rounded-xl py-2 text-[9px] font-bold ${dashboardTab === item.id ? 'text-sky-700' : 'text-slate-400'}`}><Icon size={19}/><span className="truncate">{item.label}</span></button> })}
-          </div>
-        </nav>
+
       </div>
     )
   }

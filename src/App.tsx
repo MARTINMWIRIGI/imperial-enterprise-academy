@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react'
 import type { Session } from '@supabase/supabase-js'
 import { ArrowRight, BookOpen, CheckCircle2, Clock3, GraduationCap, LogIn, LogOut, Menu, PlayCircle, ShieldCheck, Sparkles, Star, UserRound, X } from 'lucide-react'
 import { supabase } from './lib/supabase'
+import { LearningManager } from './components/LearningManager'
 
 type Course = {
   category: string
@@ -248,6 +249,7 @@ function App() {
                       </div>)}
                     </div>
                   </div>
+                  <LearningManager courses={managedCourses} />
                   <div>
                     <h3 className="font-extrabold text-[#101a32]">Learner directory</h3>
                     <div className="mt-3 space-y-2">

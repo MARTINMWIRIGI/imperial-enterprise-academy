@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import type { Session } from '@supabase/supabase-js'
-import { ArrowRight, BookOpen, CheckCircle2, Clock3, GraduationCap, LayoutDashboard, LibraryBig, LogIn, LogOut, Menu, PlayCircle, ShieldCheck, Sparkles, Star, UserRound, Users, Settings, BookOpenCheck, X } from 'lucide-react'
+import { ArrowRight, BookOpen, CheckCircle2, ChevronRight, Clock3, GraduationCap, LayoutDashboard, LibraryBig, LogIn, LogOut, Menu, PlayCircle, ShieldCheck, Sparkles, Star, UserRound, Users, Settings, BookOpenCheck, X } from 'lucide-react'
 import { supabase } from './lib/supabase'
 import { LearningManager } from './components/LearningManager'
 import { StudentLearning } from './components/StudentLearning'

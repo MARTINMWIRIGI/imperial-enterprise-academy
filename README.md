@@ -7,39 +7,32 @@ A mobile-first learning and digital-products platform by Imperial Enterprise Ken
 ## Stack
 - React + TypeScript + Vite
 - Tailwind CSS v4
-- Supabase (planned backend, authentication, database and private storage)
-- Vercel (planned hosting)
-- GitHub (source control)
+- Supabase Auth + Postgres with Row Level Security
+- Vercel hosting
+- GitHub source control
 
 ## Current stage
-Stage 1 foundation: responsive public landing page, programme catalogue, course detail modal and initial brand styling.
-
-The catalogue currently contains proposed launch offers and indicative prices. Checkout, student accounts, payment verification, course delivery and admin tools are not yet active.
+Stage 2 foundation: public programme catalogue, Supabase email/password authentication, student profile, role-aware dashboard shell and protected profile/role records.
 
 ## Local development
-```bash
-npm install
-npm run dev
-```
+1. Copy `.env.example` to `.env.local`.
+2. Add the Academy Supabase URL and publishable key.
+3. Run `npm install`, then `npm run dev`.
 
-## Production build
-```bash
-npm run build
-```
-
-## Environment variables
-Copy `.env.example` to `.env.local` when Supabase integration is introduced. Never commit secrets.
+## Security
+- `profiles` and `user_roles` have Row Level Security enabled.
+- Students can read and update only their own profile.
+- Users can read only their own role; clients cannot grant or change roles.
+- New accounts receive the `student` role through a database trigger.
+- Never expose a Supabase service-role key or payment credentials in browser code.
+- Admin access must be granted from a trusted database/admin workflow, never from user-editable metadata.
 
 ## Planned milestones
 1. Public website and catalogue
-2. Supabase authentication, student dashboard and admin roles
+2. Supabase authentication, student dashboard and admin roles (current)
 3. Orders, manual M-Pesa verification and protected digital downloads
 4. Courses, lessons, progress and certificates
 5. Live training schedule, registrations and attendance
 6. Daraja automation, notifications and reporting
 
-## Security principles
-- Enforce student/admin permissions with Supabase Row Level Security and server-side checks.
-- Never expose Supabase service-role keys or payment credentials in browser code.
-- Keep paid digital files private and issue short-lived signed download links.
-- Grant access only after payment is verified by a trusted backend/admin workflow.
+Course prices are indicative until the Academy formally opens enrolment.

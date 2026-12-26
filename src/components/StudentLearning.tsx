@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { ArrowLeft, ArrowRight, Award, BookOpen, CalendarDays, CheckCircle2, ChevronDown, Clock3, Download, FileText, GraduationCap, LibraryBig, PlayCircle, Search, Sparkles, Video } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Award, BookOpen, CalendarDays, CheckCircle2, ChevronDown, Clock3, Download, FileText, LibraryBig, PlayCircle, Search, Sparkles, Video } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 
 type Enrollment = { course_id: string; status: string; courses: { id: string; title: string; description: string; price_kes?: number } | null }

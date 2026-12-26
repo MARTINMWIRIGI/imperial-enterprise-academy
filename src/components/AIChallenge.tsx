@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Award, BookOpen, CheckCircle2, ChevronRight, Circle, Clock3, LockKeyhole, RotateCcw, Sparkles, Target } from 'lucide-react'
+import { Award, CheckCircle2, ChevronRight, Circle, Clock3, LockKeyhole, Sparkles, Target } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 
 type ChallengeDay = {

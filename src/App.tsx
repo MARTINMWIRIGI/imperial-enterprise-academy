@@ -220,7 +220,7 @@ function App() {
         <header className="sticky top-0 z-40 border-b border-sky-200/70 bg-slate-950 text-white shadow-xl shadow-slate-950/10">
           <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
             <div className="flex min-w-0 items-center gap-3">
-              <button onClick={() => setAdminMenuOpen(true)} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/15 text-sky-200 transition hover:border-sky-300/60 hover:bg-white/10 active:scale-95 lg:hidden" aria-label="Open admin navigation" aria-expanded={adminMenuOpen}><Menu size={20}/></button><button onClick={() => setSidebarCollapsed(value => !value)} className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/15 text-sky-200 transition hover:bg-white/10 lg:flex" aria-label="Collapse or expand navigation"><Menu size={19}/></button>
+              {role === 'admin' && <button onClick={() => setAdminMenuOpen(true)} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/15 text-sky-200 transition hover:border-sky-300/60 hover:bg-white/10 active:scale-95 lg:hidden" aria-label="Open admin navigation" aria-expanded={adminMenuOpen}><Menu size={20}/></button>}<button onClick={() => setSidebarCollapsed(value => !value)} className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/15 text-sky-200 transition hover:bg-white/10 lg:flex" aria-label="Collapse or expand navigation"><Menu size={19}/></button>
               <button onClick={() => setDashboardOpen(false)} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-400 text-slate-950" aria-label="Back to Academy home"><GraduationCap size={23}/></button>
               <div className="min-w-0"><p className="truncate text-sm font-black tracking-[0.12em]">IMPERIAL <span className="text-yellow-400">ACADEMY</span></p><p className="text-[10px] tracking-[0.18em] text-sky-100/60">LEARN. BUILD. GROW.</p></div>
             </div>
@@ -233,7 +233,7 @@ function App() {
         </header>
         {role === 'admin' && adminMenuOpen && <div className="fixed inset-0 z-[60] lg:hidden" role="dialog" aria-modal="true" aria-label="Admin navigation">
           <button className="absolute inset-0 bg-slate-950/65 backdrop-blur-sm" onClick={() => setAdminMenuOpen(false)} aria-label="Close navigation menu"/>
-          <aside className="absolute inset-y-0 left-0 flex w-[min(88vw,360px)] flex-col overflow-y-auto border-r border-sky-300/20 bg-slate-950 text-white shadow-2xl shadow-slate-950/40 animate-[slideIn_.24s_ease-out]">
+          <aside className="absolute inset-y-0 left-0 flex w-[min(88vw,360px)] flex-col overflow-y-auto border-r border-sky-300/20 bg-slate-950 text-white shadow-2xl shadow-slate-950/40 animate-[academy-drawer-in_.24s_ease-out]">
             <div className="relative overflow-hidden border-b border-white/10 px-5 pb-6 pt-6">
               <div className="pointer-events-none absolute -right-10 -top-12 h-40 w-40 rounded-full border-[18px] border-sky-400/10"/>
               <div className="relative flex items-start justify-between gap-3">

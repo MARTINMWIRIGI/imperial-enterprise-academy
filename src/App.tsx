@@ -7,6 +7,7 @@ import { StudentLearning } from './components/StudentLearning'
 import { EnrollmentManager } from './components/EnrollmentManager'
 import { AdminWorkspace } from './components/AdminWorkspace'
 import { LearningPathFinder } from './components/LearningPathFinder'
+import { AIChallenge } from './components/AIChallenge'
 
 type Course = {
   category: string
@@ -206,6 +207,7 @@ function App() {
       { id: 'enrolments', label: 'Enrolments', icon: ShieldCheck },
       { id: 'payments', label: 'Payments', icon: CreditCard },
       { id: 'reports', label: 'Reports', icon: BarChart3 },
+      { id: 'challenge', label: 'AI Challenge', icon: Sparkles },
       { id: 'settings', label: 'My profile', icon: Settings },
     ]
     const visibleCourses = managedCourses.filter(course =>
@@ -274,6 +276,7 @@ function App() {
               {dashboardTab === 'enrolments' && <div className="space-y-4"><div className="rounded-3xl bg-slate-950 p-5 text-white"><h2 className="font-black">Enrolment management</h2><p className="mt-1 text-xs leading-5 text-sky-100/70">Grant complimentary access or manage learner access. Verified M-Pesa submissions also activate enrolment.</p></div><EnrollmentManager courses={managedCourses} learners={learners}/></div>}
               {dashboardTab === 'payments' && <AdminWorkspace section="payments" courses={managedCourses} learners={learners}/>}
               {dashboardTab === 'reports' && <AdminWorkspace section="reports" courses={managedCourses} learners={learners}/>}
+              {dashboardTab === 'challenge' && <AIChallenge/>}
               {dashboardTab === 'settings' && <section className="max-w-2xl rounded-3xl border border-sky-100 bg-white p-5 sm:p-7"><h2 className="text-lg font-black text-slate-950">Your profile</h2><p className="mt-1 text-xs text-slate-500">Signed in as {session.user.email}</p><form onSubmit={saveProfile} className="mt-6 space-y-4"><label className="block text-xs font-bold text-slate-600">Full name<input value={profile.full_name} onChange={e => setProfile(p => ({ ...p, full_name: e.target.value }))} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm" placeholder="Your full name"/></label><label className="block text-xs font-bold text-slate-600">Phone number<input value={profile.phone ?? ''} onChange={e => setProfile(p => ({ ...p, phone: e.target.value }))} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm" placeholder="e.g. 07xx xxx xxx"/></label><button disabled={profileBusy} className="min-h-11 rounded-full bg-slate-950 px-6 text-sm font-bold text-white">{profileBusy?'Saving…':'Save profile'}</button></form></section>}
             </> : dashboardTab === 'settings' ? <section className="max-w-2xl rounded-3xl border border-sky-100 bg-white p-5 sm:p-7"><h2 className="text-lg font-black text-slate-950">Your profile</h2><p className="mt-1 text-xs text-slate-500">Signed in as {session.user.email}</p><form onSubmit={saveProfile} className="mt-6 space-y-4"><label className="block text-xs font-bold text-slate-600">Full name<input value={profile.full_name} onChange={e => setProfile(p => ({ ...p, full_name: e.target.value }))} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm" placeholder="Your full name"/></label><label className="block text-xs font-bold text-slate-600">Phone number<input value={profile.phone ?? ''} onChange={e => setProfile(p => ({ ...p, phone: e.target.value }))} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm" placeholder="e.g. 07xx xxx xxx"/></label><button disabled={profileBusy} className="min-h-11 rounded-full bg-slate-950 px-6 text-sm font-bold text-white">{profileBusy?'Saving…':'Save profile'}</button></form></section> : <StudentLearning/>}
             <p className="mt-8 hidden text-[10px] text-slate-400 sm:block">Your account data is protected by database row-level security.</p>
@@ -343,7 +346,7 @@ function App() {
             <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full border-[32px] border-sky-400/10"/>
             <div className="relative grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
               <div><span className="inline-flex items-center gap-2 rounded-full bg-yellow-300 px-3 py-1.5 text-[10px] font-black tracking-wider text-slate-950"><Sparkles size={13}/> 28-DAY AI CHALLENGE</span><h2 className="mt-4 max-w-2xl text-2xl font-black leading-tight sm:text-3xl">Build a practical AI habit in 28 days.</h2><p className="mt-3 max-w-2xl text-sm leading-7 text-sky-100/75">Daily bite-sized lessons, hands-on activities and knowledge checks — from AI basics to business workflows and responsible use. Your progress is saved as you go.</p></div>
-              <button onClick={() => { if (!session) setAuthMode('signup'); else setDashboardOpen(true) }} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-sky-400 px-6 text-xs font-black text-slate-950 transition hover:bg-yellow-300">{session ? 'Open my challenge' : 'Join the free challenge'} <ArrowRight size={15}/></button>
+              <button onClick={() => { if (!session) setAuthMode('signup'); else { setDashboardTab('challenge'); setDashboardOpen(true) } }} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-sky-400 px-6 text-xs font-black text-slate-950 transition hover:bg-yellow-300">{session ? 'Open my challenge' : 'Join the free challenge'} <ArrowRight size={15}/></button>
             </div>
           </div>
         </section>

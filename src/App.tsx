@@ -338,6 +338,16 @@ function App() {
 
         <LearningPathFinder onJoin={() => { if (!session) setAuthMode('signup'); else setDashboardOpen(true) }} />
 
+        <section id="challenge-intro" className="mx-auto max-w-7xl px-5 py-12 lg:px-8">
+          <div className="relative overflow-hidden rounded-[28px] bg-slate-950 p-6 text-white sm:p-9">
+            <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full border-[32px] border-sky-400/10"/>
+            <div className="relative grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
+              <div><span className="inline-flex items-center gap-2 rounded-full bg-yellow-300 px-3 py-1.5 text-[10px] font-black tracking-wider text-slate-950"><Sparkles size={13}/> 28-DAY AI CHALLENGE</span><h2 className="mt-4 max-w-2xl text-2xl font-black leading-tight sm:text-3xl">Build a practical AI habit in 28 days.</h2><p className="mt-3 max-w-2xl text-sm leading-7 text-sky-100/75">Daily bite-sized lessons, hands-on activities and knowledge checks — from AI basics to business workflows and responsible use. Your progress is saved as you go.</p></div>
+              <button onClick={() => { if (!session) setAuthMode('signup'); else setDashboardOpen(true) }} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-sky-400 px-6 text-xs font-black text-slate-950 transition hover:bg-yellow-300">{session ? 'Open my challenge' : 'Join the free challenge'} <ArrowRight size={15}/></button>
+            </div>
+          </div>
+        </section>
+
         <section id="programmes" className="mx-auto max-w-7xl scroll-mt-24 px-5 py-16 lg:px-8 lg:py-24">
           <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end"><div><p className="text-xs font-extrabold tracking-[0.2em] text-[#0284c7]">START LEARNING</p><h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#071827] sm:text-4xl">Explore our programmes</h2><p className="mt-3 max-w-2xl text-sm leading-7 text-slate-500 sm:text-base">Practical learning experiences designed to help you take your next step.</p></div><span className="text-sm font-semibold text-slate-400">Initial learning collection</span></div>
           <div className="mt-10 flex snap-x gap-6 overflow-x-auto pb-4">{courses.map((course,index) => <article key={course.title} className="group flex w-[min(86vw,370px)] shrink-0 snap-start flex-col overflow-hidden rounded-3xl border border-sky-100 bg-white transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-sky-900/10">

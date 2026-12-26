@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ArrowLeft, ArrowRight, Award, BookOpen, CalendarDays, CheckCircle2, ChevronDown, Clock3, Download, FileText, LibraryBig, PlayCircle, Search, Sparkles, Video } from 'lucide-react'
 import { supabase } from '../lib/supabase'
+import { AIChallenge } from './AIChallenge'
 
 type Enrollment = { course_id: string; status: string; courses: { id: string; title: string; description: string; price_kes?: number } | null }
 type Module = { id: string; title: string; description: string; position: number }
@@ -167,6 +168,7 @@ export function StudentLearning() {
   </div>
 
   return <div className="mt-4 space-y-7">
+    <AIChallenge />
     <section className="relative min-h-[210px] overflow-hidden rounded-[28px] bg-slate-950 text-white"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1400&q=85" alt="Students learning together" className="absolute inset-0 h-full w-full object-cover opacity-35"/><div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/80 to-transparent"/><div className="relative max-w-xl p-5 sm:p-8"><span className="inline-flex items-center gap-2 rounded-full border border-sky-300/30 bg-sky-300/10 px-3 py-1 text-[10px] font-black tracking-wider text-sky-200"><Sparkles size={12}/> YOUR NEXT CHAPTER STARTS HERE</span><h2 className="mt-3 text-2xl font-black leading-tight sm:text-3xl">Learn something today. Change something tomorrow.</h2><p className="mt-2 text-xs text-sky-100/75 sm:text-sm">{learnerName}, your learning space is ready when you are.</p></div></section>
     {notice&&<p className="rounded-xl bg-emerald-50 p-3 text-xs text-emerald-800">{notice}</p>}{error&&<p className="rounded-xl bg-rose-50 p-3 text-xs text-rose-700">{error}</p>}
     <section className="grid gap-4 lg:grid-cols-[1.2fr_0.8fr]">

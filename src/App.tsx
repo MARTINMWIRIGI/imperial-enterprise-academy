@@ -46,6 +46,7 @@ function App() {
   const [dashboardOpen, setDashboardOpen] = useState(false)
   const [dashboardTab, setDashboardTab] = useState('overview')
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
+  const [adminMenuOpen, setAdminMenuOpen] = useState(false)
   const [courseSearch, setCourseSearch] = useState('')
   const [courseStatus, setCourseStatus] = useState('all')
   const [fullName, setFullName] = useState('')
@@ -219,7 +220,7 @@ function App() {
         <header className="sticky top-0 z-40 border-b border-sky-200/70 bg-slate-950 text-white shadow-xl shadow-slate-950/10">
           <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
             <div className="flex min-w-0 items-center gap-3">
-              <button onClick={() => setSidebarCollapsed(value => !value)} className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/15 text-sky-200 transition hover:bg-white/10 lg:flex" aria-label="Collapse or expand navigation"><Menu size={19}/></button>
+              <button onClick={() => setAdminMenuOpen(true)} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/15 text-sky-200 transition hover:border-sky-300/60 hover:bg-white/10 active:scale-95 lg:hidden" aria-label="Open admin navigation" aria-expanded={adminMenuOpen}><Menu size={20}/></button><button onClick={() => setSidebarCollapsed(value => !value)} className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/15 text-sky-200 transition hover:bg-white/10 lg:flex" aria-label="Collapse or expand navigation"><Menu size={19}/></button>
               <button onClick={() => setDashboardOpen(false)} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-400 text-slate-950" aria-label="Back to Academy home"><GraduationCap size={23}/></button>
               <div className="min-w-0"><p className="truncate text-sm font-black tracking-[0.12em]">IMPERIAL <span className="text-yellow-400">ACADEMY</span></p><p className="text-[10px] tracking-[0.18em] text-sky-100/60">LEARN. BUILD. GROW.</p></div>
             </div>
@@ -230,6 +231,41 @@ function App() {
             </div>
           </div>
         </header>
+        {role === 'admin' && adminMenuOpen && <div className="fixed inset-0 z-[60] lg:hidden" role="dialog" aria-modal="true" aria-label="Admin navigation">
+          <button className="absolute inset-0 bg-slate-950/65 backdrop-blur-sm" onClick={() => setAdminMenuOpen(false)} aria-label="Close navigation menu"/>
+          <aside className="absolute inset-y-0 left-0 flex w-[min(88vw,360px)] flex-col overflow-y-auto border-r border-sky-300/20 bg-slate-950 text-white shadow-2xl shadow-slate-950/40 animate-[slideIn_.24s_ease-out]">
+            <div className="relative overflow-hidden border-b border-white/10 px-5 pb-6 pt-6">
+              <div className="pointer-events-none absolute -right-10 -top-12 h-40 w-40 rounded-full border-[18px] border-sky-400/10"/>
+              <div className="relative flex items-start justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-sky-400 text-slate-950 shadow-lg shadow-sky-400/20"><GraduationCap size={27}/></div>
+                  <div><p className="text-xs font-black tracking-[0.14em]">IMPERIAL <span className="text-yellow-400">ACADEMY</span></p><p className="mt-1 text-[10px] tracking-[0.2em] text-sky-100/55">ADMIN CONTROL ROOM</p></div>
+                </div>
+                <button onClick={() => setAdminMenuOpen(false)} className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 text-sky-100 transition hover:bg-white/10" aria-label="Close admin navigation"><X size={18}/></button>
+              </div>
+              <div className="mt-5 flex items-center gap-2 rounded-xl border border-emerald-300/20 bg-emerald-300/10 px-3 py-2"><span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,.8)]"/><span className="text-[10px] font-bold tracking-[0.15em] text-emerald-200">WORKSPACE ONLINE</span><span className="ml-auto text-[10px] text-sky-100/50">ADMIN</span></div>
+            </div>
+            <div className="px-4 pt-5">
+              <p className="px-3 text-[9px] font-black tracking-[0.22em] text-sky-200/45">MANAGE YOUR ACADEMY</p>
+              <nav className="mt-3 space-y-1.5">
+                {adminTabs.map((item, index) => { const Icon = item.icon; return <button key={item.id} onClick={() => { setDashboardTab(item.id); setAdminMenuOpen(false) }} className={`group flex min-h-[52px] w-full items-center gap-3 rounded-2xl px-3 text-left transition duration-200 ${dashboardTab === item.id ? 'bg-sky-400 text-slate-950 shadow-lg shadow-sky-400/15' : 'text-sky-50/75 hover:bg-white/[0.07] hover:text-white'}`}>
+                  <span className={`flex h-9 w-9 items-center justify-center rounded-xl ${dashboardTab === item.id ? 'bg-slate-950/10' : 'bg-white/[0.07] text-sky-300 group-hover:bg-sky-400/15'}`}><Icon size={17}/></span>
+                  <span className="flex-1 text-[13px] font-bold">{item.label}</span>
+                  {dashboardTab === item.id ? <span className="h-2 w-2 rounded-full bg-yellow-400"/> : <span className="text-[9px] font-bold text-white/20">0{index + 1}</span>}
+                </button> })}
+              </nav>
+            </div>
+            <div className="mt-auto p-4">
+              <div className="relative overflow-hidden rounded-2xl border border-sky-300/15 bg-gradient-to-br from-sky-400/15 via-slate-900 to-slate-900 p-4">
+                <div className="absolute -right-5 -top-6 h-20 w-20 rounded-full border-[12px] border-yellow-300/10"/>
+                <div className="relative flex items-center gap-2 text-yellow-300"><Sparkles size={16}/><span className="text-[9px] font-black tracking-[0.18em]">THE IMPERIAL EDGE</span></div>
+                <p className="relative mt-3 text-sm font-extrabold">Build something that moves people forward.</p>
+                <p className="relative mt-1 text-[11px] leading-5 text-sky-100/55">Learn. Build. Grow.</p>
+              </div>
+              <button onClick={signOut} className="mt-3 flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-xs font-bold text-sky-100/65 transition hover:bg-red-400/10 hover:text-red-200"><LogOut size={16}/> Sign out of Academy</button>
+            </div>
+          </aside>
+        </div>}
         <div className={sidebarCollapsed ? "mx-auto grid max-w-[1600px] lg:grid-cols-[84px_minmax(0,1fr)]" : "mx-auto grid max-w-[1600px] lg:grid-cols-[252px_minmax(0,1fr)]"}>
           <aside className="sticky top-[65px] hidden h-[calc(100vh-65px)] overflow-y-auto border-r border-sky-100 bg-white px-4 py-7 lg:block">
             <p className="px-3 text-[10px] font-black tracking-[0.2em] text-slate-400">{role === 'admin' ? 'ACADEMY WORKSPACE' : 'YOUR LEARNING SPACE'}</p>

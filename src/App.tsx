@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import type { Session } from '@supabase/supabase-js'
-import { ArrowRight, BookOpen, CheckCircle2, Clock3, GraduationCap, LogIn, LogOut, Menu, PlayCircle, ShieldCheck, Sparkles, Star, UserRound, X } from 'lucide-react'
+import { ArrowRight, BookOpen, CheckCircle2, Clock3, GraduationCap, LayoutDashboard, LibraryBig, LogIn, LogOut, Menu, PlayCircle, ShieldCheck, Sparkles, Star, UserRound, Users, Settings, BookOpenCheck, X } from 'lucide-react'
 import { supabase } from './lib/supabase'
 import { LearningManager } from './components/LearningManager'
 import { StudentLearning } from './components/StudentLearning'
@@ -41,6 +41,7 @@ function App() {
   const [profile, setProfile] = useState<Profile>({ full_name: '', phone: '' })
   const [role, setRole] = useState<Role>('student')
   const [dashboardOpen, setDashboardOpen] = useState(false)
+  const [dashboardTab, setDashboardTab] = useState('overview')
   const [fullName, setFullName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -186,87 +187,91 @@ function App() {
 
   async function signOut() {
     if (!supabase) return
-    const { error: signoutError } = await supabase.auth.signOut()
-    if (signoutError) setError(signoutError.message)
-    else setNotice('You have signed out.')
-  }
-
-  if (dashboardOpen && session) {
+    const { error: signoutError } = await s  if (dashboardOpen && session) {
+    const adminTabs = [
+      { id: 'overview', label: 'Overview', icon: LayoutDashboard },
+      { id: 'courses', label: 'Courses', icon: LibraryBig },
+      { id: 'content', label: 'Content studio', icon: BookOpenCheck },
+      { id: 'learners', label: 'Learners', icon: Users },
+      { id: 'enrolments', label: 'Access & enrolments', icon: ShieldCheck },
+      { id: 'settings', label: 'My profile', icon: Settings },
+    ]
     return (
-      <div className="min-h-screen bg-[#f6f4ef] text-[#172033]">
-        <header className="bg-[#101a32] px-5 py-5 text-white">
-          <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
-            <button onClick={() => setDashboardOpen(false)} className="flex items-center gap-3 text-left">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#d2ad60] text-[#101a32]"><GraduationCap size={23} /></span>
-              <span><strong className="block text-sm">IMPERIAL ACADEMY</strong><small className="text-xs text-slate-300">Learner portal</small></span>
-            </button>
-            <button onClick={signOut} className="flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-xs font-bold hover:bg-white/10"><LogOut size={15} /> Sign out</button>
+      <div className="academy-dashboard min-h-screen bg-[#f5f3ee] text-[#172033]">
+        <header className="sticky top-0 z-40 border-b border-white/10 bg-[#101a32] text-white shadow-lg shadow-slate-950/10">
+          <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+            <div className="flex min-w-0 items-center gap-3">
+              <button onClick={() => setDashboardOpen(false)} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#d2ad60] text-[#101a32]" aria-label="Back to Academy home"><GraduationCap size={23}/></button>
+              <div className="min-w-0"><p className="truncate text-sm font-black tracking-[0.12em]">IMPERIAL <span className="text-[#e4c47c]">ACADEMY</span></p><p className="text-[10px] tracking-[0.18em] text-slate-400">LEARN. BUILD. GROW.</p></div>
+            </div>
+            <div className="flex items-center gap-2 sm:gap-4">
+              <span className="hidden max-w-[190px] truncate text-xs text-slate-300 sm:block">{session.user.email}</span>
+              <span className="rounded-full border border-[#d2ad60]/40 bg-[#d2ad60]/10 px-3 py-1.5 text-[10px] font-extrabold tracking-wider text-[#f2d58d]">{role === 'admin' ? 'ADMIN' : 'LEARNER'}</span>
+              <button onClick={signOut} className="flex min-h-10 items-center gap-2 rounded-full border border-white/15 px-3 text-xs font-bold transition hover:bg-white/10"><LogOut size={15}/><span className="hidden sm:inline">Sign out</span></button>
+            </div>
           </div>
         </header>
-        <main className="mx-auto max-w-6xl px-5 py-10">
-          <p className="text-xs font-extrabold tracking-[0.2em] text-[#a77925]">{role === 'admin' ? 'ADMINISTRATION' : 'STUDENT SPACE'}</p>
-          <h1 className="mt-2 text-3xl font-extrabold text-[#101a32] sm:text-4xl">{role === 'admin' ? 'Academy admin dashboard' : `Welcome${profile.full_name ? `, ${profile.full_name.split(' ')[0]}` : ''}.`}</h1>
-          <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-600">{role === 'admin' ? 'Your administrator access is active. Course management, learner records and payment verification will be added in their respective build stages.' : 'Your learning journey starts here. Manage your account and explore the programmes currently being prepared for enrolment.'}</p>
-          {notice && <p className="mt-5 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800">{notice}</p>}
-          {error && <p className="mt-5 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">{error}</p>}
-          <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_1fr]">
-            <section className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8">
-              <div className="flex items-center gap-3"><UserRound className="text-[#a77925]" /><h2 className="text-xl font-extrabold text-[#101a32]">Your profile</h2></div>
-              <p className="mt-2 text-sm text-slate-500">Signed in as {session.user.email}</p>
-              <form onSubmit={saveProfile} className="mt-6 space-y-4">
-                <label className="block text-xs font-bold text-slate-600">Full name<input value={profile.full_name} onChange={e => setProfile(p => ({ ...p, full_name: e.target.value }))} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none focus:border-[#c59a45]" placeholder="Your full name" /></label>
-                <label className="block text-xs font-bold text-slate-600">Phone number<input value={profile.phone ?? ''} onChange={e => setProfile(p => ({ ...p, phone: e.target.value }))} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none focus:border-[#c59a45]" placeholder="e.g. 07xx xxx xxx" /></label>
-                <button disabled={profileBusy} className="rounded-full bg-[#101a32] px-6 py-3 text-sm font-bold text-white disabled:opacity-50">{profileBusy ? 'Saving…' : 'Save profile'}</button>
-              </form>
-            </section>
-            <section className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8">
-              <div className="flex items-center gap-3"><BookOpen className="text-[#a77925]" /><h2 className="text-xl font-extrabold text-[#101a32]">{role === 'admin' ? 'Platform overview' : 'My learning'}</h2></div>
-              {role === 'admin' ? (
-
-                <div className="mt-5 space-y-5 text-sm text-slate-600">
-                  <div className="grid grid-cols-2 gap-3">
-                    <div className="rounded-xl bg-[#f7f5ef] p-4"><p className="text-2xl font-extrabold text-[#101a32]">{learners.length}</p><p className="mt-1 text-xs">Registered learners</p></div>
-                    <div className="rounded-xl bg-[#f7f5ef] p-4"><p className="text-2xl font-extrabold text-[#101a32]">{managedCourses.length}</p><p className="mt-1 text-xs">Courses created</p></div>
-                  </div>
-                  <div>
-                    <h3 className="font-extrabold text-[#101a32]">Create a course</h3>
-                    <form onSubmit={createCourse} className="mt-3 grid gap-3">
-                      <input required value={courseDraft.title} onChange={e=>setCourseDraft(v=>({...v,title:e.target.value}))} placeholder="Course title" className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm"/>
-                      <textarea required value={courseDraft.description} onChange={e=>setCourseDraft(v=>({...v,description:e.target.value}))} placeholder="Short course description" rows={3} className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm"/>
-                      <div className="grid grid-cols-2 gap-3">
-                        <input required value={courseDraft.category} onChange={e=>setCourseDraft(v=>({...v,category:e.target.value}))} placeholder="Category" className="min-w-0 rounded-xl border border-slate-200 px-3 py-3 text-sm"/>
-                        <input required type="number" min="0" value={courseDraft.price_kes} onChange={e=>setCourseDraft(v=>({...v,price_kes:e.target.value}))} placeholder="Price (KES)" className="min-w-0 rounded-xl border border-slate-200 px-3 py-3 text-sm"/>
-                      </div>
-                      <select value={courseDraft.delivery_type} onChange={e=>setCourseDraft(v=>({...v,delivery_type:e.target.value}))} className="rounded-xl border border-slate-200 px-4 py-3 text-sm"><option value="live">Live training</option><option value="self_paced">Self-paced course</option><option value="digital_product">Digital product</option><option value="workshop">Workshop</option></select>
-                      <button disabled={courseBusy} className="rounded-full bg-[#101a32] px-5 py-3 font-bold text-white disabled:opacity-50">{courseBusy?'Saving…':'Save course draft'}</button>
-                    </form>
-                  </div>
-                  <div>
-                    <h3 className="font-extrabold text-[#101a32]">Course library</h3>
-                    <div className="mt-3 space-y-2">
-                      {managedCourses.length===0 && <p className="rounded-xl bg-[#f7f5ef] p-4 text-xs">No courses created yet. Add your first course above.</p>}
-                      {managedCourses.map(course=><div key={course.id} className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 p-3">
-                        <div className="min-w-0"><p className="truncate font-bold text-[#101a32]">{course.title}</p><p className="mt-1 text-xs text-slate-500">KSh {course.price_kes.toLocaleString('en-KE')} · {course.status}</p></div>
-                        <button onClick={()=>changeCourseStatus(course)} className="shrink-0 rounded-full border border-[#101a32]/20 px-3 py-2 text-xs font-bold">{course.status==='published'?'Unpublish':'Publish'}</button>
-                      </div>)}
-                    </div>
-                  </div>
-                  <LearningManager courses={managedCourses} />
-                  <EnrollmentManager courses={managedCourses} learners={learners} />
-                  <div>
-                    <h3 className="font-extrabold text-[#101a32]">Learner directory</h3>
-                    <div className="mt-3 space-y-2">
-                      {learners.map((learner,i)=><div key={learner.id} className="flex items-center justify-between gap-3 rounded-xl bg-[#f7f5ef] p-3"><div className="min-w-0"><p className="truncate font-bold text-[#101a32]">{learner.full_name||'Learner '+(i+1)}</p><p className="text-xs text-slate-500">{learner.phone||'No phone added'}</p></div><span className="text-[10px] text-slate-400">REGISTERED</span></div>)}
-                    </div>
-                  </div>
-                  <p className="text-xs text-slate-400">Payment review and enrolment controls will be added with the secure checkout stage.</p>
+        <div className="mx-auto grid max-w-[1600px] lg:grid-cols-[248px_minmax(0,1fr)]">
+          <aside className="hidden min-h-[calc(100vh-65px)] border-r border-slate-200/80 bg-white/75 px-4 py-7 lg:block">
+            <p className="px-3 text-[10px] font-black tracking-[0.2em] text-slate-400">{role === 'admin' ? 'WORKSPACE' : 'YOUR SPACE'}</p>
+            <nav className="mt-4 space-y-1">
+              {(role === 'admin' ? adminTabs : [{id:'overview',label:'My learning',icon:BookOpenCheck},{id:'settings',label:'My profile',icon:Settings}]).map(item => {
+                const Icon = item.icon
+                return <button key={item.id} onClick={() => setDashboardTab(item.id)} className={`flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-left text-sm font-semibold transition ${dashboardTab === item.id ? 'bg-[#101a32] text-white shadow-md shadow-slate-900/10' : 'text-slate-600 hover:bg-[#f5f3ee] hover:text-[#101a32]'}`}><Icon size={17}/>{item.label}{dashboardTab === item.id && <span className="ml-auto h-1.5 w-1.5 rounded-full bg-[#e3bf70]"/>}</button>
+              })}
+            </nav>
+            <div className="mt-10 rounded-2xl bg-[#101a32] p-4 text-white">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#d2ad60] text-[#101a32]"><Sparkles size={18}/></div>
+              <p className="mt-4 text-sm font-extrabold">Learn. Build. Grow.</p>
+              <p className="mt-1 text-xs leading-5 text-slate-300">Practical skills for a changing world.</p>
+              <div className="mt-4 h-px bg-white/10"/><p className="mt-3 text-[10px] tracking-wider text-[#e4c47c]">IMPERIAL ENTERPRISE KENYA</p>
+            </div>
+          </aside>
+          <main className="min-w-0 px-4 pb-28 pt-6 sm:px-6 sm:pt-8 lg:px-9 lg:pb-10">
+            <div className="mb-6 flex items-end justify-between gap-4">
+              <div className="min-w-0">
+                <p className="text-[10px] font-black tracking-[0.22em] text-[#a77925]">{role === 'admin' ? 'ACADEMY CONTROL CENTRE' : 'YOUR LEARNING SPACE'}</p>
+                <h1 className="mt-2 text-2xl font-black tracking-tight text-[#101a32] sm:text-3xl">{role === 'admin' ? (adminTabs.find(t => t.id === dashboardTab)?.label || 'Overview') : (dashboardTab === 'settings' ? 'Your profile' : `Welcome${profile.full_name ? ', ' + profile.full_name.split(' ')[0] : ''}`)}</h1>
+                <p className="mt-2 max-w-2xl text-xs leading-6 text-slate-500 sm:text-sm">{role === 'admin' ? 'A clear view of your academy, courses and learners.' : 'Pick up where you left off and keep building your skills.'}</p>
+              </div>
+              {role === 'admin' && <div className="hidden rounded-xl border border-[#d2ad60]/30 bg-white px-4 py-2 text-right sm:block"><p className="text-[10px] font-bold tracking-wider text-slate-400">ACADEMY STATUS</p><p className="mt-1 flex items-center gap-2 text-xs font-bold text-emerald-700"><span className="h-2 w-2 rounded-full bg-emerald-500"/> Workspace active</p></div>}
+            </div>
+            {notice && <div className="mb-5 flex items-start gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800"><CheckCircle2 size={18} className="mt-0.5 shrink-0"/><p>{notice}</p></div>}
+            {error && <div className="mb-5 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">{error}</div>}
+            {role === 'admin' ? <>
+              {dashboardTab === 'overview' && <div className="space-y-6">
+                <section className="relative overflow-hidden rounded-[28px] bg-[#101a32] p-6 text-white sm:p-8">
+                  <div className="pointer-events-none absolute -right-10 -top-16 h-64 w-64 rounded-full border-[28px] border-[#d2ad60]/10"/><div className="pointer-events-none absolute -bottom-24 right-28 h-56 w-56 rounded-full bg-[#d2ad60]/10 blur-2xl"/>
+                  <div className="relative max-w-2xl"><p className="text-[10px] font-black tracking-[0.22em] text-[#e4c47c]">YOUR ACADEMY AT A GLANCE</p><h2 className="mt-3 text-2xl font-black leading-tight sm:text-3xl">Build a learning experience that moves people forward.</h2><p className="mt-3 max-w-xl text-xs leading-6 text-slate-300 sm:text-sm">Manage your learning catalogue, shape course content and give learners access from one workspace.</p><button onClick={() => setDashboardTab('courses')} className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#d2ad60] px-5 text-xs font-extrabold text-[#101a32] transition hover:bg-[#e4c47c]">Manage courses <ArrowRight size={15}/></button></div>
+                </section>
+                <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+                  <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5"><p className="text-[10px] font-bold tracking-wider text-slate-400">LEARNERS</p><p className="mt-2 text-3xl font-black text-[#101a32]">{learners.length}</p><p className="mt-1 text-[11px] text-slate-500">Registered accounts</p></div>
+                  <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5"><p className="text-[10px] font-bold tracking-wider text-slate-400">COURSES</p><p className="mt-2 text-3xl font-black text-[#101a32]">{managedCourses.length}</p><p className="mt-1 text-[11px] text-slate-500">In your catalogue</p></div>
+                  <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5"><p className="text-[10px] font-bold tracking-wider text-slate-400">PUBLISHED</p><p className="mt-2 text-3xl font-black text-[#101a32]">{managedCourses.filter(c => c.status === 'published').length}</p><p className="mt-1 text-[11px] text-slate-500">Visible programmes</p></div>
+                  <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5"><p className="text-[10px] font-bold tracking-wider text-slate-400">DRAFTS</p><p className="mt-2 text-3xl font-black text-[#101a32]">{managedCourses.filter(c => c.status === 'draft').length}</p><p className="mt-1 text-[11px] text-slate-500">Still in preparation</p></div>
                 </div>
-              ) : (
-                <StudentLearning />
-              )}
-            </section>
+                <section className="grid gap-4 xl:grid-cols-[1.2fr_0.8fr]">
+                  <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6"><div className="flex items-center justify-between gap-3"><div><h3 className="font-extrabold text-[#101a32]">Recent courses</h3><p className="mt-1 text-xs text-slate-500">Your latest catalogue items</p></div><button onClick={() => setDashboardTab('courses')} className="text-xs font-bold text-[#9b742b]">View all <ArrowRight className="ml-1 inline" size={13}/></button></div><div className="mt-4 space-y-3">{managedCourses.slice(0,4).map(course => <div key={course.id} className="flex min-w-0 items-center gap-3 rounded-xl bg-[#f7f5ef] p-3"><div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#101a32] text-[#e4c47c]"><BookOpen size={18}/></div><div className="min-w-0 flex-1"><p className="truncate text-sm font-bold text-[#101a32]">{course.title}</p><p className="mt-1 text-[10px] text-slate-500">KSh {course.price_kes.toLocaleString('en-KE')} · {course.delivery_type.replace('_',' ')}</p></div><span className={`rounded-full px-2 py-1 text-[9px] font-extrabold uppercase ${course.status === 'published' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'}`}>{course.status}</span></div>)}{managedCourses.length === 0 && <p className="rounded-xl bg-[#f7f5ef] p-4 text-xs text-slate-500">Your courses will appear here when created.</p>}</div></div>
+                  <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6"><h3 className="font-extrabold text-[#101a32]">Quick actions</h3><p className="mt-1 text-xs text-slate-500">Jump straight into your workflow.</p><div className="mt-4 grid gap-2"><button onClick={() => setDashboardTab('courses')} className="flex min-h-12 items-center gap-3 rounded-xl border border-slate-200 px-3 text-left text-xs font-bold text-[#101a32] hover:border-[#d2ad60]"><LibraryBig size={17} className="text-[#a77925]"/> Create or publish a course <ChevronRight/></button><button onClick={() => setDashboardTab('content')} className="flex min-h-12 items-center gap-3 rounded-xl border border-slate-200 px-3 text-left text-xs font-bold text-[#101a32] hover:border-[#d2ad60]"><BookOpenCheck size={17} className="text-[#a77925]"/> Build course lessons <ChevronRight/></button><button onClick={() => setDashboardTab('enrolments')} className="flex min-h-12 items-center gap-3 rounded-xl border border-slate-200 px-3 text-left text-xs font-bold text-[#101a32] hover:border-[#d2ad60]"><ShieldCheck size={17} className="text-[#a77925]"/> Grant learner access <ChevronRight/></button></div></div>
+                </section>
+              </div>}
+              {dashboardTab === 'courses' && <div className="grid gap-5 xl:grid-cols-[0.9fr_1.1fr]"><section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6"><h2 className="text-lg font-extrabold text-[#101a32]">Create a course</h2><p className="mt-1 text-xs leading-5 text-slate-500">Start with a clear title, promise and price. New courses are saved as drafts.</p><form onSubmit={createCourse} className="mt-5 grid gap-3"><input required value={courseDraft.title} onChange={e=>setCourseDraft(v=>({...v,title:e.target.value}))} placeholder="Course title" className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm"/><textarea required value={courseDraft.description} onChange={e=>setCourseDraft(v=>({...v,description:e.target.value}))} placeholder="Short course description" rows={4} className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm"/><div className="grid grid-cols-1 gap-3 sm:grid-cols-2"><input required value={courseDraft.category} onChange={e=>setCourseDraft(v=>({...v,category:e.target.value}))} placeholder="Category" className="min-w-0 w-full rounded-xl border border-slate-200 px-3 py-3 text-sm"/><input required type="number" min="0" value={courseDraft.price_kes} onChange={e=>setCourseDraft(v=>({...v,price_kes:e.target.value}))} placeholder="Price (KES)" className="min-w-0 w-full rounded-xl border border-slate-200 px-3 py-3 text-sm"/></div><select value={courseDraft.delivery_type} onChange={e=>setCourseDraft(v=>({...v,delivery_type:e.target.value}))} className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm"><option value="live">Live training</option><option value="self_paced">Self-paced course</option><option value="digital_product">Digital product</option><option value="workshop">Workshop</option></select><button disabled={courseBusy} className="min-h-12 rounded-full bg-[#101a32] px-5 text-sm font-bold text-white disabled:opacity-50">{courseBusy?'Saving…':'Save course draft'}</button></form></section><section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6"><h2 className="text-lg font-extrabold text-[#101a32]">Course catalogue</h2><p className="mt-1 text-xs text-slate-500">Control what learners can discover.</p><div className="mt-5 space-y-3">{managedCourses.map(course=><div key={course.id} className="flex min-w-0 flex-col gap-3 rounded-xl border border-slate-200 p-4 sm:flex-row sm:items-center sm:justify-between"><div className="min-w-0"><p className="font-bold text-[#101a32]">{course.title}</p><p className="mt-1 text-xs text-slate-500">KSh {course.price_kes.toLocaleString('en-KE')} · {course.category}</p><span className="mt-2 inline-flex rounded-full bg-[#f7f5ef] px-2 py-1 text-[9px] font-bold uppercase tracking-wider text-slate-500">{course.status}</span></div><button onClick={()=>changeCourseStatus(course)} className="min-h-10 shrink-0 rounded-full border border-[#101a32]/20 px-4 text-xs font-bold hover:border-[#c59a45]">{course.status==='published'?'Unpublish course':'Publish course'}</button></div>)}{managedCourses.length===0&&<p className="rounded-xl bg-[#f7f5ef] p-4 text-xs text-slate-500">No courses yet. Create your first course.</p>}</div></section></div>}
+              {dashboardTab === 'content' && <section className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6"><div className="mb-4"><h2 className="text-lg font-extrabold text-[#101a32]">Content studio</h2><p className="mt-1 text-xs text-slate-500">Organise your curriculum into modules and lessons.</p></div><LearningManager courses={managedCourses}/></section>}
+              {dashboardTab === 'learners' && <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6"><div className="flex items-center justify-between gap-3"><div><h2 className="text-lg font-extrabold text-[#101a32]">Learner directory</h2><p className="mt-1 text-xs text-slate-500">{learners.length} registered accounts</p></div><Users className="text-[#a77925]"/></div><div className="mt-5 space-y-2">{learners.map((learner,i)=><div key={learner.id} className="flex min-w-0 items-center gap-3 rounded-xl bg-[#f7f5ef] p-3"><div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#101a32] text-xs font-black text-[#e4c47c]">{(learner.full_name || 'L').slice(0,1).toUpperCase()}</div><div className="min-w-0 flex-1"><p className="truncate text-sm font-bold text-[#101a32]">{learner.full_name||'Learner '+(i+1)}</p><p className="truncate text-xs text-slate-500">{learner.phone||'No phone added'}</p></div><span className="text-[9px] font-bold tracking-wider text-emerald-700">REGISTERED</span></div>)}</div></section>}
+              {dashboardTab === 'enrolments' && <div className="space-y-4"><div className="rounded-2xl bg-[#101a32] p-5 text-white"><h2 className="font-extrabold">Learner access desk</h2><p className="mt-1 text-xs leading-5 text-slate-300">Grant or restore course access manually. Payment verification is not connected yet.</p></div><EnrollmentManager courses={managedCourses} learners={learners}/></div>}
+              {dashboardTab === 'settings' && <section className="max-w-2xl rounded-2xl border border-slate-200 bg-white p-5 sm:p-7"><h2 className="text-lg font-extrabold text-[#101a32]">Your profile</h2><p className="mt-1 text-xs text-slate-500">Signed in as {session.user.email}</p><form onSubmit={saveProfile} className="mt-6 space-y-4"><label className="block text-xs font-bold text-slate-600">Full name<input value={profile.full_name} onChange={e => setProfile(p => ({ ...p, full_name: e.target.value }))} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none focus:border-[#c59a45]" placeholder="Your full name"/></label><label className="block text-xs font-bold text-slate-600">Phone number<input value={profile.phone ?? ''} onChange={e => setProfile(p => ({ ...p, phone: e.target.value }))} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none focus:border-[#c59a45]" placeholder="e.g. 07xx xxx xxx"/></label><button disabled={profileBusy} className="min-h-11 rounded-full bg-[#101a32] px-6 text-sm font-bold text-white disabled:opacity-50">{profileBusy?'Saving…':'Save profile'}</button></form></section>}
+            </> : dashboardTab === 'settings' ? <section className="max-w-2xl rounded-2xl border border-slate-200 bg-white p-5 sm:p-7"><h2 className="text-lg font-extrabold text-[#101a32]">Your profile</h2><p className="mt-1 text-xs text-slate-500">Signed in as {session.user.email}</p><form onSubmit={saveProfile} className="mt-6 space-y-4"><label className="block text-xs font-bold text-slate-600">Full name<input value={profile.full_name} onChange={e => setProfile(p => ({ ...p, full_name: e.target.value }))} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm" placeholder="Your full name"/></label><label className="block text-xs font-bold text-slate-600">Phone number<input value={profile.phone ?? ''} onChange={e => setProfile(p => ({ ...p, phone: e.target.value }))} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm" placeholder="e.g. 07xx xxx xxx"/></label><button disabled={profileBusy} className="min-h-11 rounded-full bg-[#101a32] px-6 text-sm font-bold text-white">{profileBusy?'Saving…':'Save profile'}</button></form></section> : <div className="space-y-5"><section className="relative overflow-hidden rounded-[28px] bg-[#101a32] p-6 text-white sm:p-8"><div className="absolute -right-10 -top-10 h-48 w-48 rounded-full border-[22px] border-[#d2ad60]/10"/><p className="relative text-[10px] font-black tracking-[0.2em] text-[#e4c47c]">WELCOME TO YOUR NEXT CHAPTER</p><h2 className="relative mt-3 max-w-xl text-2xl font-black leading-tight sm:text-3xl">Small steps today. Bigger possibilities tomorrow.</h2><p className="relative mt-3 max-w-xl text-xs leading-6 text-slate-300 sm:text-sm">Your learning space brings your enrolled courses and lessons together. Keep showing up, keep practising.</p></section><section className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6"><div className="mb-4 flex items-center gap-3"><div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#f7f0df] text-[#9b742b]"><BookOpenCheck size={19}/></div><div><h2 className="font-extrabold text-[#101a32]">My learning library</h2><p className="mt-1 text-xs text-slate-500">Your active courses and learning materials</p></div></div><StudentLearning/></section></div>}
+            <p className="mt-8 hidden text-[10px] text-slate-400 sm:block">Your account data is protected by database row-level security.</p>
+          </main>
+        </div>
+        <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 px-2 pb-[max(env(safe-area-inset-bottom),8px)] pt-2 shadow-[0_-8px_30px_rgba(16,26,50,0.08)] backdrop-blur lg:hidden">
+          <div className="mx-auto flex max-w-lg items-stretch justify-around gap-1">
+            {(role === 'admin' ? adminTabs.filter(t => ['overview','courses','content','learners','enrolments'].includes(t.id)) : [{id:'overview',label:'Learning',icon:BookOpenCheck},{id:'settings',label:'Profile',icon:Settings}]).map(item => { const Icon = item.icon; return <button key={item.id} onClick={() => setDashboardTab(item.id)} className={`flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-xl py-2 text-[9px] font-bold ${dashboardTab === item.id ? 'text-[#9b742b]' : 'text-slate-400'}`}><Icon size={19}/><span className="truncate">{item.label}</span></button> })}
           </div>
-          <p className="mt-8 text-xs text-slate-400">Your account data is protected by database row-level security.</p>
+        </nav>
+      </div>
+    )
+  }s text-slate-400">Your account data is protected by database row-level security.</p>
         </main>
       </div>
     )

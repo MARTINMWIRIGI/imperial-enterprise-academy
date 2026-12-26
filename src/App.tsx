@@ -276,7 +276,7 @@ function App() {
         </nav>
       </div>
     )
-  }s 
+  }
 
   return (
     <div className="min-h-screen bg-[#fbfaf7] text-[#172033]">

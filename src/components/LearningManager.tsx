@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react'
-import { Download, FileUp, CheckCircle2 } from 'lucide-react'
+import { FileUp, CheckCircle2 } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 
 type Course = { id: string; title: string }

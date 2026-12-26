@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react'
-import { CalendarDays, CheckCircle2, Clock3, CreditCard, Download, FileBadge, Filter, Plus, Search, Users, XCircle } from 'lucide-react'
+import { CalendarDays, FileBadge, Plus, Search } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 
 type Course = { id: string; title: string; price_kes: number; status?: string }

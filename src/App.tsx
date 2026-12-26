@@ -6,6 +6,7 @@ import { LearningManager } from './components/LearningManager'
 import { StudentLearning } from './components/StudentLearning'
 import { EnrollmentManager } from './components/EnrollmentManager'
 import { AdminWorkspace } from './components/AdminWorkspace'
+import { LearningPathFinder } from './components/LearningPathFinder'
 
 type Course = {
   category: string
@@ -334,6 +335,8 @@ function App() {
         </section>
 
         <section className="mx-auto grid max-w-7xl gap-4 px-5 py-8 sm:grid-cols-3 lg:px-8">{[['Learn with purpose','Focused lessons built around real tasks.'],['Apply immediately','Exercises and resources you can use.'],['Grow at your pace','Join live sessions or learn independently.']].map(([title, copy]) => <div key={title} className="flex gap-4 rounded-2xl border border-slate-200 bg-white p-5"><div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#fef9c3] text-[#eab308]"><CheckCircle2 size={20} /></div><div><h3 className="font-bold text-[#071827]">{title}</h3><p className="mt-1 text-sm leading-6 text-slate-500">{copy}</p></div></div>)}</section>
+
+        <LearningPathFinder onJoin={() => { if (!session) setAuthMode('signup'); else setDashboardOpen(true) }} />
 
         <section id="programmes" className="mx-auto max-w-7xl scroll-mt-24 px-5 py-16 lg:px-8 lg:py-24">
           <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end"><div><p className="text-xs font-extrabold tracking-[0.2em] text-[#0284c7]">START LEARNING</p><h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#071827] sm:text-4xl">Explore our programmes</h2><p className="mt-3 max-w-2xl text-sm leading-7 text-slate-500 sm:text-base">Practical learning experiences designed to help you take your next step.</p></div><span className="text-sm font-semibold text-slate-400">Initial learning collection</span></div>

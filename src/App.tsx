@@ -3,6 +3,7 @@ import type { Session } from '@supabase/supabase-js'
 import { ArrowRight, BookOpen, CheckCircle2, Clock3, GraduationCap, LogIn, LogOut, Menu, PlayCircle, ShieldCheck, Sparkles, Star, UserRound, X } from 'lucide-react'
 import { supabase } from './lib/supabase'
 import { LearningManager } from './components/LearningManager'
+import { StudentLearning } from './components/StudentLearning'
 
 type Course = {
   category: string
@@ -259,11 +260,7 @@ function App() {
                   <p className="text-xs text-slate-400">Payment review and enrolment controls will be added with the secure checkout stage.</p>
                 </div>
               ) : (
-                <div className="mt-5 rounded-2xl bg-[#f7f5ef] p-5">
-                  <p className="font-bold text-[#101a32]">No active enrolments yet</p>
-                  <p className="mt-2 text-sm leading-6 text-slate-500">When enrolment opens, your purchased courses, lessons and progress will appear here.</p>
-                  <button onClick={() => setDashboardOpen(false)} className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#9b742b]">Explore programmes <ArrowRight size={15} /></button>
-                </div>
+                <StudentLearning />
               )}
             </section>
           </div>

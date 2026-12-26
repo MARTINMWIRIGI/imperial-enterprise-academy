@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react'
+import { Download, FileUp, CheckCircle2 } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 
 type Course = { id: string; title: string }
@@ -17,6 +18,8 @@ export function LearningManager({ courses }: { courses: Course[] }) {
   const [videoUrl, setVideoUrl] = useState('')
   const [duration, setDuration] = useState('10')
   const [preview, setPreview] = useState(false)
+  const [selectedLessonId, setSelectedLessonId] = useState('')
+  const [resourceBusy, setResourceBusy] = useState(false)
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('')
 
@@ -48,6 +51,20 @@ export function LearningManager({ courses }: { courses: Course[] }) {
     setBusy(false)
   }
 
+  async function uploadResource(file: File | undefined) {
+    if (!supabase || !file || !selectedLessonId) return
+    setResourceBusy(true); setMessage('')
+    const path = selectedLessonId + '/' + Date.now() + '-' + file.name.replace(/[^a-zA-Z0-9._-]/g, '-')
+    const { error: uploadError } = await supabase.storage.from('academy-private').upload(path, file, { upsert: false })
+    if (uploadError) setMessage(uploadError.message)
+    else {
+      const { error: updateError } = await supabase.from('course_lessons').update({ resource_path: path, updated_at: new Date().toISOString() }).eq('id', selectedLessonId)
+      if (updateError) setMessage('File uploaded but lesson link failed: ' + updateError.message)
+      else { setLessons(items => items.map(item => item.id === selectedLessonId ? { ...item, resource_path: path } : item)); setMessage('Resource uploaded and attached to the lesson.') }
+    }
+    setResourceBusy(false)
+  }
+
   async function addLesson(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (!supabase || !moduleId) return
@@ -75,6 +92,7 @@ export function LearningManager({ courses }: { courses: Course[] }) {
         <button disabled={busy} className="rounded-full border border-[#101a32]/20 px-4 py-2 text-xs font-bold">Add module</button>
       </form>
       <div className="mt-3 space-y-2">{modules.map(module => <div key={module.id} className="rounded-xl bg-[#f7f5ef] p-3"><p className="text-sm font-bold text-[#101a32]">{module.position}. {module.title}</p><p className="text-xs text-slate-500">{lessons.filter(item => item.module_id === module.id).length} lessons</p></div>)}</div>
+      <div className="mt-5 rounded-2xl border border-sky-100 bg-sky-50/60 p-4"><p className="text-xs font-black text-slate-950">Attach a downloadable resource</p><p className="mt-1 text-[11px] leading-5 text-slate-500">Upload a PDF, workbook or other handout to the private Academy library. Only enrolled learners can download it.</p><select value={selectedLessonId} onChange={e=>setSelectedLessonId(e.target.value)} className="mt-3 w-full rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm"><option value="">Choose lesson</option>{lessons.map(lesson=><option key={lesson.id} value={lesson.id}>{lesson.title}{lesson.resource_path?' · resource attached':''}</option>)}</select><label className="mt-3 flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl bg-slate-950 px-4 text-xs font-bold text-white"><FileUp size={16}/>{resourceBusy?'Uploading…':'Choose and upload file'}<input type="file" className="hidden" disabled={!selectedLessonId||resourceBusy} onChange={e=>{uploadResource(e.target.files?.[0]);e.currentTarget.value=''}}/></label></div>
       <form onSubmit={addLesson} className="mt-4 space-y-2 border-t border-slate-100 pt-4">
         <p className="text-xs font-bold text-[#101a32]">Add lesson</p>
         <select required value={moduleId} onChange={e => setModuleId(e.target.value)} className="w-full rounded-xl border border-slate-200 px-3 py-3 text-sm"><option value="">Choose module</option>{modules.map(module => <option key={module.id} value={module.id}>{module.title}</option>)}</select>
@@ -85,6 +103,6 @@ export function LearningManager({ courses }: { courses: Course[] }) {
         <button disabled={busy || !moduleId} className="rounded-full bg-[#101a32] px-4 py-3 text-xs font-bold text-white">Save lesson</button>
       </form>
     </>}
-    {message && <p className="mt-3 text-xs text-slate-600">{message}</p>}
+    {message && <p className="mt-3 flex items-center gap-2 text-xs text-slate-600"><CheckCircle2 size={14} className="text-sky-600"/>{message}</p>}
   </section>
 }

@@ -43,6 +43,7 @@ function App() {
   const [role, setRole] = useState<Role>('student')
   const [dashboardOpen, setDashboardOpen] = useState(false)
   const [dashboardTab, setDashboardTab] = useState('overview')
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
   const [courseSearch, setCourseSearch] = useState('')
   const [courseStatus, setCourseStatus] = useState('all')
   const [fullName, setFullName] = useState('')
@@ -215,6 +216,7 @@ function App() {
         <header className="sticky top-0 z-40 border-b border-sky-200/70 bg-slate-950 text-white shadow-xl shadow-slate-950/10">
           <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
             <div className="flex min-w-0 items-center gap-3">
+              <button onClick={() => setSidebarCollapsed(value => !value)} className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/15 text-sky-200 transition hover:bg-white/10 lg:flex" aria-label="Collapse or expand navigation"><Menu size={19}/></button>
               <button onClick={() => setDashboardOpen(false)} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-400 text-slate-950" aria-label="Back to Academy home"><GraduationCap size={23}/></button>
               <div className="min-w-0"><p className="truncate text-sm font-black tracking-[0.12em]">IMPERIAL <span className="text-yellow-400">ACADEMY</span></p><p className="text-[10px] tracking-[0.18em] text-sky-100/60">LEARN. BUILD. GROW.</p></div>
             </div>
@@ -225,20 +227,20 @@ function App() {
             </div>
           </div>
         </header>
-        <div className="mx-auto grid max-w-[1600px] lg:grid-cols-[252px_minmax(0,1fr)]">
+        <div className={sidebarCollapsed ? "mx-auto grid max-w-[1600px] lg:grid-cols-[84px_minmax(0,1fr)]" : "mx-auto grid max-w-[1600px] lg:grid-cols-[252px_minmax(0,1fr)]"}>
           <aside className="sticky top-[65px] hidden h-[calc(100vh-65px)] overflow-y-auto border-r border-sky-100 bg-white px-4 py-7 lg:block">
             <p className="px-3 text-[10px] font-black tracking-[0.2em] text-slate-400">{role === 'admin' ? 'ACADEMY WORKSPACE' : 'YOUR LEARNING SPACE'}</p>
             <nav className="mt-4 space-y-1">
               {(role === 'admin' ? adminTabs : [{id:'overview',label:'My learning',icon:BookOpenCheck},{id:'settings',label:'My profile',icon:Settings}]).map(item => {
                 const Icon = item.icon
-                return <button key={item.id} onClick={() => setDashboardTab(item.id)} className={`flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-left text-sm font-semibold transition ${dashboardTab === item.id ? 'bg-sky-400 text-slate-950 shadow-md shadow-sky-500/20' : 'text-slate-600 hover:bg-sky-50 hover:text-slate-950'}`}><Icon size={17}/>{item.label}{dashboardTab === item.id && <span className="ml-auto h-1.5 w-1.5 rounded-full bg-yellow-400"/>}</button>
+                return <button key={item.id} onClick={() => setDashboardTab(item.id)} className={`flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-left text-sm font-semibold transition ${dashboardTab === item.id ? 'bg-sky-400 text-slate-950 shadow-md shadow-sky-500/20' : 'text-slate-600 hover:bg-sky-50 hover:text-slate-950'}`}><Icon size={17}/>{!sidebarCollapsed && item.label}{dashboardTab === item.id && <span className="ml-auto h-1.5 w-1.5 rounded-full bg-yellow-400"/>}</button>
               })}
             </nav>
-            <div className="mt-10 overflow-hidden rounded-2xl bg-slate-950 p-4 text-white">
+            <div className={sidebarCollapsed ? "mt-8 flex justify-center" : "mt-10 overflow-hidden rounded-2xl bg-slate-950 p-4 text-white"}>
               <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-yellow-400 text-slate-950"><Sparkles size={18}/></div>
-              <p className="mt-4 text-sm font-extrabold">Make your next move count.</p>
-              <p className="mt-1 text-xs leading-5 text-sky-100/70">Practical digital skills for a changing world.</p>
-              <div className="mt-4 h-px bg-white/10"/><p className="mt-3 text-[10px] tracking-wider text-sky-300">IMPERIAL ENTERPRISE KENYA</p>
+              {!sidebarCollapsed && <p className="mt-4 text-sm font-extrabold">Make your next move count.</p>}
+              {!sidebarCollapsed && <p className="mt-1 text-xs leading-5 text-sky-100/70">Practical digital skills for a changing world.</p>}
+              {!sidebarCollapsed && <><div className="mt-4 h-px bg-white/10"/><p className="mt-3 text-[10px] tracking-wider text-sky-300">IMPERIAL ENTERPRISE KENYA</p></>}
             </div>
           </aside>
           <main className="min-w-0 px-4 pb-28 pt-6 sm:px-6 sm:pt-8 lg:px-9 lg:pb-10">

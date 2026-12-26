@@ -1,36 +1,68 @@
 import { useEffect, useMemo, useState } from 'react'
-import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, Clock3, PlayCircle, Sparkles } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Award, BookOpen, CalendarDays, CheckCircle2, ChevronDown, Clock3, Download, FileText, GraduationCap, LibraryBig, PlayCircle, Search, Sparkles, Video } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 
-type Enrollment = { course_id: string; status: string; courses: { id: string; title: string; description: string } | null }
+type Enrollment = { course_id: string; status: string; courses: { id: string; title: string; description: string; price_kes?: number } | null }
 type Module = { id: string; title: string; description: string; position: number }
-type Lesson = { id: string; module_id: string; title: string; content: string; video_url: string | null; position: number; duration_minutes: number }
+type Lesson = { id: string; module_id: string; title: string; content: string; video_url: string | null; resource_path: string | null; position: number; duration_minutes: number; is_preview?: boolean }
+type Progress = { lesson_id: string; completed_at: string }
+type LiveSession = { id: string; course_id: string; title: string; description: string; starts_at: string; meeting_url: string | null; status: string }
+type Certificate = { id: string; course_id: string; certificate_code: string; issued_at: string }
 
 export function StudentLearning() {
   const [enrollments, setEnrollments] = useState<Enrollment[]>([])
+  const [availableCourses, setAvailableCourses] = useState<{id:string;title:string;description:string;price_kes:number;category:string}[]>([])
   const [modules, setModules] = useState<Module[]>([])
   const [lessons, setLessons] = useState<Lesson[]>([])
+  const [progress, setProgress] = useState<Progress[]>([])
+  const [sessions, setSessions] = useState<LiveSession[]>([])
+  const [certificates, setCertificates] = useState<Certificate[]>([])
+  const [payments, setPayments] = useState<{id:string;course_id:string;amount_kes:number;mpesa_reference:string|null;status:string;submitted_at:string}[]>([])
   const [activeCourse, setActiveCourse] = useState<string | null>(null)
   const [activeLesson, setActiveLesson] = useState<string | null>(null)
+  const [openModules, setOpenModules] = useState<string[]>([])
+  const [paymentCourse, setPaymentCourse] = useState<string | null>(null)
+  const [mpesaCode, setMpesaCode] = useState('')
+  const [paymentNote, setPaymentNote] = useState('')
+  const [search, setSearch] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  const [notice, setNotice] = useState('')
+  const [userId, setUserId] = useState<string | null>(null)
 
   useEffect(() => {
     if (!supabase) return
     let active = true
-    supabase.from('course_enrollments').select('course_id,status,courses(id,title,description)')
-      .in('status', ['active','completed']).then(({data,error: loadError}) => {
-        if (!active) return
-        if (loadError) setError(loadError.message)
-        else setEnrollments((data ?? []) as unknown as Enrollment[])
-      })
+    async function load() {
+      const user = (await supabase!.auth.getUser()).data.user
+      if (!active || !user) return
+      setUserId(user.id)
+      const [e,c,p,s,cert,pay] = await Promise.all([
+        supabase!.from('course_enrollments').select('course_id,status,courses(id,title,description,price_kes)').in('status',['active','completed']),
+        supabase!.from('courses').select('id,title,description,price_kes,category').eq('status','published').order('created_at',{ascending:false}),
+        supabase!.from('lesson_progress').select('lesson_id,completed_at').eq('user_id',user.id),
+        supabase!.from('live_sessions').select('*').eq('status','scheduled').order('starts_at'),
+        supabase!.from('certificates').select('*').order('issued_at',{ascending:false}),
+        supabase!.from('payments').select('id,course_id,amount_kes,mpesa_reference,status,submitted_at').order('submitted_at',{ascending:false}),
+      ])
+      if (!active) return
+      if (e.error) setError(e.error.message)
+      setEnrollments((e.data ?? []) as unknown as Enrollment[])
+      setAvailableCourses((c.data ?? []) as typeof availableCourses)
+      setProgress((p.data ?? []) as Progress[])
+      setSessions((s.data ?? []) as LiveSession[])
+      setCertificates((cert.data ?? []) as Certificate[])
+      setPayments((pay.data ?? []) as typeof payments)
+    }
+    load()
     return () => { active = false }
   }, [])
 
-  async function openCourse(courseId: string) {
+  async function openCourse(courseId: string, resume = false) {
     if (!supabase) return
-    setBusy(true); setError(''); setActiveCourse(courseId); setActiveLesson(null)
-    const { data, error: loadError } = await supabase.from('course_modules').select('id,title,description,position,course_lessons(id,module_id,title,content,video_url,position,duration_minutes)')
+    setBusy(true); setError(''); setNotice(''); setActiveCourse(courseId); setActiveLesson(null)
+    const { data, error: loadError } = await supabase.from('course_modules')
+      .select('id,title,description,position,course_lessons(id,module_id,title,content,video_url,resource_path,position,duration_minutes,is_preview)')
       .eq('course_id', courseId).order('position')
     if (loadError) setError(loadError.message)
     else {
@@ -39,7 +71,10 @@ export function StudentLearning() {
       const orderedLessons = orderedModules.flatMap(row => row.course_lessons ?? []).sort((a,b) => a.position-b.position)
       setModules(orderedModules.map(({course_lessons:_lessons,...module}) => module))
       setLessons(orderedLessons)
-      setActiveLesson(orderedLessons[0]?.id ?? null)
+      const completed = new Set(progress.map(item=>item.lesson_id))
+      const nextLesson = resume ? orderedLessons.find(item=>!completed.has(item.id)) : orderedLessons[0]
+      setActiveLesson((nextLesson ?? orderedLessons[0])?.id ?? null)
+      setOpenModules(orderedModules.map(item=>item.id))
     }
     setBusy(false)
   }
@@ -47,29 +82,95 @@ export function StudentLearning() {
   const currentLesson = useMemo(() => lessons.find(item => item.id === activeLesson) ?? null, [lessons, activeLesson])
   const currentIndex = lessons.findIndex(item => item.id === activeLesson)
   const activeCourseInfo = enrollments.find(item => item.course_id === activeCourse)?.courses
+  const completedSet = new Set(progress.map(item=>item.lesson_id))
+  const totalLessons = lessons.length
+  const completedLessons = lessons.filter(item=>completedSet.has(item.id)).length
+  const resourceLessons = lessons.filter(item=>item.resource_path)
+  const upcoming = sessions.filter(item=>new Date(item.starts_at).getTime()>=Date.now())
+  const filteredAvailable = availableCourses.filter(course=>!enrollments.some(e=>e.course_id===course.id) && (search==='' || course.title.toLowerCase().includes(search.toLowerCase()) || course.category.toLowerCase().includes(search.toLowerCase())))
+
+  async function markComplete() {
+    if (!supabase || !activeLesson || !userId) return
+    setBusy(true); setError('')
+    const { error: saveError } = await supabase.from('lesson_progress').upsert({user_id:userId,lesson_id:activeLesson,completed_at:new Date().toISOString()},{onConflict:'user_id,lesson_id'})
+    if (saveError) setError(saveError.message)
+    else {
+      setProgress(items=>[...items.filter(p=>p.lesson_id!==activeLesson),{lesson_id:activeLesson,completed_at:new Date().toISOString()}])
+      setNotice('Lesson marked complete. Great progress!')
+    }
+    setBusy(false)
+  }
+
+  async function downloadResource(lesson: Lesson) {
+    if (!supabase || !lesson.resource_path) return
+    const { data, error: fileError } = await supabase.storage.from('academy-private').createSignedUrl(lesson.resource_path,300)
+    if (fileError) setError(fileError.message)
+    else if (data?.signedUrl) window.open(data.signedUrl,'_blank','noopener,noreferrer')
+  }
+
+  async function submitPayment(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (!supabase || !userId || !paymentCourse) return
+    const course = availableCourses.find(item=>item.id===paymentCourse)
+    if (!course) return
+    setBusy(true); setError(''); setNotice('')
+    const { error: paymentError } = await supabase.from('payments').insert({user_id:userId,course_id:paymentCourse,amount_kes:course.price_kes,mpesa_reference:mpesaCode.trim().toUpperCase()||null,learner_note:paymentNote.trim(),status:'pending'})
+    if (paymentError) setError(paymentError.message)
+    else {
+      setNotice('Payment details submitted. The Academy team will verify your M-Pesa payment before activating access.')
+      setPaymentCourse(null); setMpesaCode(''); setPaymentNote('')
+      const {data} = await supabase.from('payments').select('id,course_id,amount_kes,mpesa_reference,status,submitted_at').order('submitted_at',{ascending:false})
+      setPayments((data??[]) as typeof payments)
+    }
+    setBusy(false)
+  }
+
+  function printCertificate(cert: Certificate) {
+    const course = [...enrollments.map(e=>e.courses).filter(Boolean),...availableCourses].find(c=>c?.id===cert.course_id)
+    const name = document.title
+    const w = window.open('','_blank','width=900,height=700')
+    if (!w) { setError('Allow pop-ups to open your certificate for printing.'); return }
+    w.document.write(`<!doctype html><html><head><title>Imperial Enterprise Academy Certificate</title><style>body{font-family:Georgia,serif;background:#eff9ff;margin:0;padding:40px;color:#071827}.paper{background:white;border:12px solid #071827;outline:4px solid #facc15;outline-offset:-24px;min-height:520px;padding:70px 45px;text-align:center}.brand{font:900 13px Arial;letter-spacing:5px;color:#0284c7}.title{font-size:42px;margin:35px 0 12px}.name{font-size:34px;border-bottom:2px solid #facc15;display:inline-block;padding:10px 35px}.course{font-size:22px;margin:22px}.code{font:12px Arial;color:#64748b;margin-top:40px}@media print{button{display:none}}</style></head><body><main class="paper"><p class="brand">IMPERIAL ENTERPRISE ACADEMY</p><h1 class="title">Certificate of Achievement</h1><p>This certificate is proudly presented to</p><p class="name">${(document.querySelector('[data-learner-name]')?.textContent||'Learner')}</p><p>for successfully completing</p><p class="course">${course?.title||'Academy Programme'}</p><p>Issued on ${new Date(cert.issued_at).toLocaleDateString()}</p><p class="code">Certificate ID: ${cert.certificate_code} · ${name}</p><button onclick="window.print()">Print / Save as PDF</button></main></body></html>`)
+    w.document.close()
+  }
 
   if (activeCourse) return <div className="mt-4 space-y-4">
-    <button onClick={() => {setActiveCourse(null);setActiveLesson(null)}} className="inline-flex min-h-10 items-center gap-2 text-xs font-bold text-[#9b742b]"><ArrowLeft size={15}/> Back to my library</button>
-    <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_300px]">
-      <section className="min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-white">
-        <div className="bg-[#101a32] p-5 text-white sm:p-7"><p className="text-[10px] font-black tracking-[0.2em] text-[#e4c47c]">YOUR CLASSROOM</p><h2 className="mt-2 text-xl font-black sm:text-2xl">{activeCourseInfo?.title || 'Course learning space'}</h2><p className="mt-2 text-xs leading-5 text-slate-300">Work through each lesson at your own pace.</p></div>
-        <div className="p-4 sm:p-6">
-          {busy ? <p className="py-8 text-center text-sm text-slate-500">Preparing your classroom…</p> : currentLesson ? <>
-            <div className="flex flex-wrap items-center justify-between gap-2"><span className="rounded-full bg-[#f7f0df] px-3 py-1 text-[10px] font-extrabold tracking-wider text-[#9b742b]">LESSON {currentIndex+1} OF {lessons.length}</span><span className="inline-flex items-center gap-1 text-[10px] text-slate-400"><Clock3 size={13}/>{currentLesson.duration_minutes || 10} min</span></div>
-            <h3 className="mt-4 text-xl font-black leading-tight text-[#101a32] sm:text-2xl">{currentLesson.title}</h3>
-            <div className="prose prose-sm mt-5 max-w-none whitespace-pre-wrap break-words text-sm leading-7 text-slate-600">{currentLesson.content || 'Lesson notes will be added soon.'}</div>
-            {currentLesson.video_url && <a href={currentLesson.video_url} target="_blank" rel="noreferrer" className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#f7f5ef] px-4 text-xs font-bold text-[#101a32]"><PlayCircle size={17} className="text-[#a77925]"/> Watch lesson video <ArrowRight size={14}/></a>}
-            <div className="mt-8 flex items-center justify-between gap-3 border-t border-slate-100 pt-4"><button disabled={currentIndex<=0} onClick={() => setActiveLesson(lessons[currentIndex-1]?.id ?? null)} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-slate-200 px-4 text-xs font-bold text-slate-600 disabled:opacity-40"><ArrowLeft size={14}/> Previous</button><button disabled={currentIndex<0 || currentIndex>=lessons.length-1} onClick={() => setActiveLesson(lessons[currentIndex+1]?.id ?? null)} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#101a32] px-4 text-xs font-bold text-white disabled:opacity-40">Next lesson <ArrowRight size={14}/></button></div>
-          </> : <div className="py-10 text-center"><BookOpen size={28} className="mx-auto text-[#a77925]"/><p className="mt-3 font-bold text-[#101a32]">Course content is being prepared</p><p className="mt-1 text-xs text-slate-500">Check back soon for the first lesson.</p></div>}
+    <button onClick={()=>{setActiveCourse(null);setActiveLesson(null);setNotice('')}} className="inline-flex min-h-10 items-center gap-2 text-xs font-black text-sky-700"><ArrowLeft size={15}/> Back to learning dashboard</button>
+    <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_320px]">
+      <section className="min-w-0 overflow-hidden rounded-3xl border border-sky-100 bg-white shadow-sm">
+        <div className="relative overflow-hidden bg-slate-950 p-5 text-white sm:p-7"><div className="absolute -right-10 -top-16 h-52 w-52 rounded-full border-[24px] border-sky-400/15"/><p className="relative text-[10px] font-black tracking-[0.2em] text-sky-300">YOUR DIGITAL CLASSROOM</p><h2 className="relative mt-2 text-xl font-black sm:text-2xl">{activeCourseInfo?.title || 'Course learning space'}</h2><p className="relative mt-2 text-xs leading-5 text-sky-100/70">Read, watch, practise and complete each lesson at your own pace.</p></div>
+        <div className="p-4 sm:p-7">
+          {busy&&!currentLesson ? <p className="py-8 text-center text-sm text-slate-500">Preparing your classroom…</p> : currentLesson ? <>
+            <div className="flex flex-wrap items-center justify-between gap-2"><span className="rounded-full bg-sky-100 px-3 py-1 text-[10px] font-black tracking-wider text-sky-800">LESSON {currentIndex+1} OF {lessons.length}</span><span className="inline-flex items-center gap-1 text-[10px] text-slate-400"><Clock3 size={13}/>{currentLesson.duration_minutes || 10} min</span></div>
+            <div className="mt-3 h-2 overflow-hidden rounded-full bg-sky-50"><div className="h-full rounded-full bg-yellow-400 transition-all duration-500" style={{width:totalLessons?(completedLessons/totalLessons*100)+'%':'0%'}}/></div>
+            <h3 className="mt-5 text-xl font-black leading-tight text-slate-950 sm:text-3xl">{currentLesson.title}</h3>
+            {currentLesson.video_url&&<div className="mt-5 overflow-hidden rounded-2xl bg-slate-950"><a href={currentLesson.video_url} target="_blank" rel="noreferrer" className="flex min-h-40 items-center justify-center gap-3 bg-gradient-to-br from-slate-950 to-sky-950 p-6 text-sm font-bold text-white"><PlayCircle size={42} className="text-yellow-400"/> Open lesson video <ArrowRight size={16}/></a></div>}
+            <article className="prose prose-sm mt-6 max-w-none whitespace-pre-wrap break-words text-sm leading-8 text-slate-700"><div className="mb-3 flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.18em] text-sky-700"><BookOpen size={15}/> Teaching notes</div>{currentLesson.content || 'Lesson notes will be added soon.'}</article>
+            {currentLesson.resource_path&&<button onClick={()=>downloadResource(currentLesson)} className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-xl bg-sky-50 px-4 text-xs font-black text-sky-800"><Download size={16}/> Download lesson resource</button>}
+            <div className="sticky bottom-20 z-20 mt-8 flex items-center justify-between gap-2 rounded-2xl border border-sky-100 bg-white/95 p-3 shadow-lg shadow-sky-950/10 backdrop-blur"><button disabled={currentIndex<=0} onClick={()=>setActiveLesson(lessons[currentIndex-1]?.id??null)} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-slate-200 px-3 text-xs font-bold text-slate-600 disabled:opacity-40"><ArrowLeft size={14}/> Previous</button><button onClick={markComplete} disabled={busy||completedSet.has(currentLesson.id)} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-yellow-400 px-3 text-xs font-black text-slate-950 disabled:opacity-60">{completedSet.has(currentLesson.id)?<CheckCircle2 size={15}/>:<CheckCircle2 size={15}/>} {completedSet.has(currentLesson.id)?'Completed':'Mark complete'}</button><button disabled={currentIndex<0||currentIndex>=lessons.length-1} onClick={()=>setActiveLesson(lessons[currentIndex+1]?.id??null)} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-slate-950 px-3 text-xs font-bold text-white disabled:opacity-40">Next <ArrowRight size={14}/></button></div>
+          </> : <div className="py-10 text-center"><BookOpen size={30} className="mx-auto text-sky-600"/><p className="mt-3 font-bold text-slate-950">Course content is being prepared</p><p className="mt-1 text-xs text-slate-500">Check back soon for your first lesson.</p></div>}
         </div>
       </section>
-      <aside className="min-w-0 rounded-2xl border border-slate-200 bg-white p-4 sm:p-5"><div className="flex items-center gap-2"><BookOpen size={17} className="text-[#a77925]"/><h3 className="font-extrabold text-[#101a32]">Course contents</h3></div><p className="mt-1 text-[10px] text-slate-400">{modules.length} modules · {lessons.length} lessons</p><div className="mt-4 space-y-3">{modules.map(module => <div key={module.id}><p className="mb-2 text-[10px] font-black uppercase tracking-wider text-slate-400">{module.position}. {module.title}</p><div className="space-y-1">{lessons.filter(lesson => lesson.module_id === module.id).map(lesson => <button key={lesson.id} onClick={() => setActiveLesson(lesson.id)} className={`flex min-h-11 w-full items-start gap-2 rounded-xl p-2.5 text-left text-xs transition ${activeLesson === lesson.id ? 'bg-[#f7f0df] font-bold text-[#101a32]' : 'text-slate-600 hover:bg-slate-50'}`}><span className="mt-0.5 shrink-0">{activeLesson === lesson.id ? <PlayCircle size={15} className="text-[#9b742b]"/> : <CheckCircle2 size={15} className="text-slate-300"/>}</span><span className="min-w-0 leading-5">{lesson.title}</span></button>)}</div></div>)}</div></aside>
+      <aside className="min-w-0 rounded-3xl border border-sky-100 bg-white p-4 sm:p-5"><div className="flex items-center justify-between"><div><h3 className="font-black text-slate-950">Course curriculum</h3><p className="mt-1 text-[10px] text-slate-400">{modules.length} modules · {lessons.length} lessons</p></div><LibraryBig className="text-sky-600"/></div><div className="mt-4 space-y-3">{modules.map(module=><div key={module.id} className="overflow-hidden rounded-2xl border border-slate-100"><button onClick={()=>setOpenModules(items=>items.includes(module.id)?items.filter(id=>id!==module.id):[...items,module.id])} className="flex min-h-12 w-full items-center justify-between gap-2 bg-sky-50 px-3 text-left"><span className="text-xs font-black text-slate-900">{module.position}. {module.title}</span><ChevronDown size={16} className={`shrink-0 transition ${openModules.includes(module.id)?'rotate-180':''}`}/></button>{openModules.includes(module.id)&&<div className="space-y-1 p-2">{lessons.filter(l=>l.module_id===module.id).map(lesson=><button key={lesson.id} onClick={()=>setActiveLesson(lesson.id)} className={`flex min-h-11 w-full items-start gap-2 rounded-xl p-2.5 text-left text-xs transition ${activeLesson===lesson.id?'bg-yellow-100 font-black text-slate-950':'text-slate-600 hover:bg-sky-50'}`}><span className="mt-0.5 shrink-0">{completedSet.has(lesson.id)?<CheckCircle2 size={15} className="text-emerald-600"/>:<PlayCircle size={15} className="text-sky-600"/>}</span><span className="min-w-0 leading-5">{lesson.title}</span></button>)}</div>}</div>)}</div></aside>
     </div>
-    {error && <p className="rounded-xl bg-red-50 p-3 text-xs text-red-700">{error}</p>}
+    {notice&&<p className="rounded-xl bg-emerald-50 p-3 text-xs text-emerald-800">{notice}</p>}{error&&<p className="rounded-xl bg-rose-50 p-3 text-xs text-rose-700">{error}</p>}
   </div>
 
-  return <div className="mt-4">
-    {error && <p className="mb-3 rounded-xl bg-red-50 p-3 text-xs text-red-700">{error}</p>}
-    {enrollments.length === 0 ? <div className="rounded-2xl border border-dashed border-[#d2ad60]/60 bg-[#fbfaf7] p-6 text-center sm:p-10"><div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#f7f0df] text-[#9b742b]"><Sparkles size={22}/></div><h3 className="mt-4 font-extrabold text-[#101a32]">Your learning journey starts here</h3><p className="mx-auto mt-2 max-w-sm text-xs leading-6 text-slate-500">When you are enrolled in a programme, it will appear in this library with its lessons and learning materials.</p></div> : <div className="grid gap-3 sm:grid-cols-2">{enrollments.map(item => item.courses && <article key={item.course_id} className="group overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-slate-900/5"><div className="flex items-start justify-between bg-[#101a32] p-4 text-white"><div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#d2ad60] text-[#101a32]"><BookOpen size={19}/></div><span className="rounded-full border border-white/20 px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-wider text-[#f2d58d]">{item.status}</span></div><div className="p-4"><h3 className="font-extrabold leading-snug text-[#101a32]">{item.courses.title}</h3><p className="mt-2 line-clamp-3 text-xs leading-5 text-slate-500">{item.courses.description}</p><button onClick={() => openCourse(item.course_id)} className="mt-4 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-full bg-[#101a32] px-4 text-xs font-bold text-white transition hover:bg-[#263b60]">Enter classroom <ArrowRight size={14}/></button></div></article>)}</div>}
+  return <div className="mt-4 space-y-7">
+    <section className="relative min-h-[210px] overflow-hidden rounded-[28px] bg-slate-950 text-white"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1400&q=85" alt="Students learning together" className="absolute inset-0 h-full w-full object-cover opacity-35"/><div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/80 to-transparent"/><div className="relative max-w-xl p-5 sm:p-8"><span className="inline-flex items-center gap-2 rounded-full border border-sky-300/30 bg-sky-300/10 px-3 py-1 text-[10px] font-black tracking-wider text-sky-200"><Sparkles size={12}/> YOUR NEXT CHAPTER STARTS HERE</span><h2 className="mt-3 text-2xl font-black leading-tight sm:text-3xl">Learn something today. Change something tomorrow.</h2><p data-learner-name className="mt-2 text-xs text-sky-100/75 sm:text-sm">Your learning space is ready when you are.</p></div></section>
+    {notice&&<p className="rounded-xl bg-emerald-50 p-3 text-xs text-emerald-800">{notice}</p>}{error&&<p className="rounded-xl bg-rose-50 p-3 text-xs text-rose-700">{error}</p>}
+    <section className="grid gap-4 lg:grid-cols-[1.2fr_0.8fr]">
+      <div className="rounded-3xl border border-sky-100 bg-white p-5 sm:p-6"><div className="flex items-center justify-between gap-3"><div><p className="text-[10px] font-black tracking-[0.18em] text-sky-700">PICK UP WHERE YOU LEFT OFF</p><h3 className="mt-1 text-lg font-black text-slate-950">Continue learning</h3></div><div className="rounded-xl bg-yellow-100 p-2 text-yellow-700"><PlayCircle size={20}/></div></div>{enrollments.length>0?<div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center"><div className="h-28 w-full overflow-hidden rounded-2xl sm:w-36"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=600&q=80" alt="Online learning on a laptop" className="h-full w-full object-cover"/></div><div className="min-w-0 flex-1"><p className="font-extrabold text-slate-950">{enrollments[0].courses?.title||'Your active course'}</p><p className="mt-1 text-xs text-slate-500">Open your classroom and continue with the next lesson.</p><button onClick={()=>openCourse(enrollments[0].course_id,true)} className="mt-3 inline-flex min-h-10 items-center gap-2 rounded-full bg-sky-500 px-4 text-xs font-black text-slate-950">Resume course <ArrowRight size={14}/></button></div></div>:<p className="mt-4 text-xs leading-6 text-slate-500">Your enrolled programmes will appear here. Explore the course library below to find your next skill.</p>}</div>
+      <div className="rounded-3xl bg-yellow-300 p-5 text-slate-950"><div className="flex items-center justify-between"><p className="text-[10px] font-black tracking-[0.18em]">YOUR MILESTONES</p><Award size={22}/></div><p className="mt-3 text-3xl font-black">{progress.length}</p><p className="text-xs font-bold">Lessons completed</p><p className="mt-3 text-[11px] leading-5 text-slate-800">Every completed lesson builds momentum. Keep going — your next milestone is closer than you think.</p></div>
+    </section>
+    <section><div className="flex items-end justify-between gap-3"><div><p className="text-[10px] font-black tracking-[0.18em] text-sky-700">YOUR PROGRAMMES</p><h3 className="mt-1 text-lg font-black text-slate-950">My course library</h3></div><span className="rounded-full bg-sky-100 px-3 py-1 text-[10px] font-black text-sky-800">{enrollments.length} enrolled</span></div><div className="mt-4 flex snap-x gap-4 overflow-x-auto pb-3">{enrollments.map((item,index)=>{const courseLessons=lessons.filter(l=>l.module_id);const pct=courseLessons.length?Math.round(courseLessons.filter(l=>completedSet.has(l.id)).length/courseLessons.length*100):0;return <article key={item.course_id} className="w-[270px] shrink-0 snap-start overflow-hidden rounded-3xl border border-sky-100 bg-white shadow-sm"><div className="relative h-32"><img src={['https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=700&q=80','https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=700&q=80','https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=700&q=80'][index%3]} alt="" className="h-full w-full object-cover"/><span className="absolute right-3 top-3 rounded-full bg-yellow-400 px-2 py-1 text-[9px] font-black uppercase text-slate-950">{item.status}</span></div><div className="p-4"><h4 className="line-clamp-2 min-h-10 text-sm font-black text-slate-950">{item.courses?.title||'Course'}</h4><div className="mt-3 flex justify-between text-[10px] font-bold text-slate-500"><span>Learning progress</span><span>{pct}%</span></div><div className="mt-2 h-2 overflow-hidden rounded-full bg-sky-50"><div className="h-full rounded-full bg-sky-500 transition-all" style={{width:pct+'%'}}/></div><button onClick={()=>openCourse(item.course_id)} className="mt-4 flex min-h-10 w-full items-center justify-center gap-2 rounded-full bg-slate-950 text-xs font-black text-white">Open classroom <ArrowRight size={14}/></button></div></article>})}{enrollments.length===0&&<div className="w-full rounded-2xl border border-dashed border-sky-200 bg-white p-6 text-center text-xs text-slate-500">You have no active course enrolments yet.</div>}</div></section>
+    <section className="grid gap-5 xl:grid-cols-2">
+      <div className="rounded-3xl border border-sky-100 bg-white p-5 sm:p-6"><div className="flex items-center gap-2"><CalendarDays className="text-sky-600"/><h3 className="font-black text-slate-950">Upcoming live sessions</h3></div><div className="mt-4 space-y-3">{upcoming.map(item=><div key={item.id} className="rounded-2xl bg-sky-50 p-4"><p className="font-bold text-slate-950">{item.title}</p><p className="mt-1 text-xs text-slate-500">{new Date(item.starts_at).toLocaleString()}</p><p className="mt-1 text-xs text-slate-500">{enrollments.find(e=>e.course_id===item.course_id)?.courses?.title}</p>{item.meeting_url&&<a href={item.meeting_url} target="_blank" rel="noreferrer" className="mt-3 inline-flex min-h-9 items-center gap-2 rounded-full bg-sky-500 px-4 text-[10px] font-black text-slate-950"><Video size={14}/> Join session</a>}</div>)}{upcoming.length===0&&<p className="py-4 text-xs text-slate-500">No upcoming live sessions have been scheduled for your courses yet.</p>}</div></div>
+      <div className="rounded-3xl border border-sky-100 bg-white p-5 sm:p-6"><div className="flex items-center gap-2"><Award className="text-yellow-600"/><h3 className="font-black text-slate-950">My certificates</h3></div><div className="mt-4 space-y-3">{certificates.map(cert=><div key={cert.id} className="flex items-center justify-between gap-3 rounded-2xl bg-yellow-50 p-4"><div className="min-w-0"><p className="truncate text-sm font-bold text-slate-950">{availableCourses.find(c=>c.id===cert.course_id)?.title||enrollments.find(e=>e.course_id===cert.course_id)?.courses?.title||'Academy programme'}</p><p className="mt-1 text-[10px] text-slate-500">{cert.certificate_code}</p></div><button onClick={()=>printCertificate(cert)} className="inline-flex min-h-9 shrink-0 items-center gap-1 rounded-full bg-yellow-400 px-3 text-[10px] font-black text-slate-950"><Download size={13}/> Print</button></div>)}{certificates.length===0&&<p className="py-4 text-xs text-slate-500">Certificates issued by the Academy will appear here.</p>}</div></div>
+    </section>
+    <section className="rounded-3xl border border-sky-100 bg-white p-5 sm:p-6"><div className="flex items-center justify-between gap-3"><div><p className="text-[10px] font-black tracking-[0.18em] text-sky-700">DOWNLOADS & HANDOUTS</p><h3 className="mt-1 font-black text-slate-950">Resource library</h3></div><LibraryBig className="text-sky-600"/></div><div className="mt-4 grid gap-2 sm:grid-cols-2">{resourceLessons.map(lesson=><button key={lesson.id} onClick={()=>downloadResource(lesson)} className="flex min-h-12 min-w-0 items-center gap-3 rounded-xl bg-sky-50 p-3 text-left hover:bg-sky-100"><FileText size={18} className="shrink-0 text-sky-700"/><span className="min-w-0 flex-1 truncate text-xs font-bold text-slate-800">{lesson.title}</span><Download size={15} className="shrink-0 text-sky-700"/></button>)}{resourceLessons.length===0&&<p className="py-3 text-xs text-slate-500">Downloadable resources will appear here when attached to your lessons.</p>}</div></section>
+    <section className="rounded-3xl border border-sky-100 bg-white p-5 sm:p-6"><div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end"><div><p className="text-[10px] font-black tracking-[0.18em] text-sky-700">KEEP GROWING</p><h3 className="mt-1 text-lg font-black text-slate-950">Explore the course library</h3></div><label className="relative"><Search size={15} className="absolute left-3 top-3.5 text-slate-400"/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search courses" className="w-full rounded-xl border border-slate-200 py-3 pl-9 pr-3 text-xs sm:w-64"/></label></div><div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">{filteredAvailable.map((course,index)=><article key={course.id} className="overflow-hidden rounded-2xl border border-sky-100"><div className="h-28"><img src={['https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=700&q=80','https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=700&q=80','https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=700&q=80'][index%3]} alt="" className="h-full w-full object-cover"/></div><div className="p-4"><p className="text-[9px] font-black tracking-wider text-sky-700">{course.category}</p><h4 className="mt-1 min-h-10 text-sm font-black text-slate-950">{course.title}</h4><p className="mt-2 text-xs font-bold text-slate-600">KSh {course.price_kes.toLocaleString('en-KE')}</p><button onClick={()=>setPaymentCourse(course.id)} className="mt-3 min-h-10 w-full rounded-full bg-yellow-400 text-xs font-black text-slate-950">Enrol / submit M-Pesa</button></div></article>)}{filteredAvailable.length===0&&<p className="text-xs text-slate-500">No additional published courses found.</p>}</div></section>
+    {payments.length>0&&<section className="rounded-3xl border border-sky-100 bg-white p-5"><h3 className="font-black text-slate-950">My payment submissions</h3><div className="mt-3 space-y-2">{payments.map(p=><div key={p.id} className="flex items-center justify-between gap-3 rounded-xl bg-sky-50 p-3"><div><p className="text-xs font-bold text-slate-950">{availableCourses.find(c=>c.id===p.course_id)?.title||'Course payment'}</p><p className="text-[10px] text-slate-500">{p.mpesa_reference||'No M-Pesa code'} · KSh {p.amount_kes.toLocaleString('en-KE')}</p></div><span className="rounded-full bg-white px-2 py-1 text-[9px] font-black uppercase text-slate-600">{p.status}</span></div>)}</div></section>}
+    {paymentCourse&&<div className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/70 p-4"><form onSubmit={submitPayment} className="w-full max-w-md rounded-3xl bg-white p-5 shadow-2xl"><div className="flex items-center justify-between"><h3 className="font-black text-slate-950">Submit M-Pesa payment</h3><button type="button" onClick={()=>setPaymentCourse(null)} className="rounded-full bg-sky-50 p-2 text-slate-600">×</button></div><p className="mt-2 text-xs text-slate-500">{availableCourses.find(c=>c.id===paymentCourse)?.title} · KSh {availableCourses.find(c=>c.id===paymentCourse)?.price_kes.toLocaleString('en-KE')}</p><input value={mpesaCode} onChange={e=>setMpesaCode(e.target.value)} placeholder="M-Pesa transaction code" className="mt-4 w-full rounded-xl border border-slate-200 px-3 py-3 text-sm"/><textarea value={paymentNote} onChange={e=>setPaymentNote(e.target.value)} placeholder="Optional payment note" rows={3} className="mt-3 w-full rounded-xl border border-slate-200 px-3 py-3 text-sm"/><button disabled={busy} className="mt-4 min-h-11 w-full rounded-full bg-sky-500 text-xs font-black text-slate-950">{busy?'Submitting…':'Submit for verification'}</button><p className="mt-3 text-[10px] leading-5 text-slate-500">Access is granted only after an administrator verifies the payment. This is manual M-Pesa verification, not automatic STK Push.</p></form></div>}
   </div>
 }

@@ -16,6 +16,7 @@ type Course = {
 
 type Profile = { full_name: string; phone: string | null }
 type Role = 'student' | 'admin'
+type ManagedCourse = { id: string; title: string; slug: string; description: string; category: string; price_kes: number; delivery_type: string; status: 'draft' | 'published' | 'archived' }
 
 const courses: Course[] = [
   { category: 'AI & DIGITAL SKILLS', title: 'AI Skills for Everyday Life, Work & Business', description: 'Learn to use AI tools confidently for writing, research, productivity and practical business tasks.', price: 'KSh 500', format: 'Live online training', duration: '2 sessions', tag: 'FOUNDATION COURSE', icon: 'sparkles' },
@@ -44,6 +45,10 @@ function App() {
   const [profileBusy, setProfileBusy] = useState(false)
   const [notice, setNotice] = useState('')
   const [error, setError] = useState('')
+  const [managedCourses, setManagedCourses] = useState<ManagedCourse[]>([])
+  const [learners, setLearners] = useState<{id:string;full_name:string;phone:string|null}[]>([])
+  const [courseBusy, setCourseBusy] = useState(false)
+  const [courseDraft, setCourseDraft] = useState({title:'',description:'',category:'AI & DIGITAL SKILLS',price_kes:'500',delivery_type:'live'})
 
   useEffect(() => {
     if (!supabase) return
@@ -75,6 +80,50 @@ function App() {
     })
     return () => { active = false }
   }, [session])
+
+
+  useEffect(() => {
+    if (!supabase || role !== 'admin' || !session?.user) return
+    let active = true
+    Promise.all([
+      supabase.from('courses').select('*').order('created_at', { ascending: false }),
+      supabase.from('profiles').select('id, full_name, phone').order('created_at', { ascending: false }),
+    ]).then(([courseResult, learnerResult]) => {
+      if (!active) return
+      if (courseResult.error) setError(courseResult.error.message)
+      else setManagedCourses((courseResult.data ?? []) as ManagedCourse[])
+      if (learnerResult.error) setError(learnerResult.error.message)
+      else setLearners(learnerResult.data ?? [])
+    })
+    return () => { active = false }
+  }, [role, session])
+
+  async function createCourse(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (!supabase) return
+    setCourseBusy(true); setError(''); setNotice('')
+    const slug = courseDraft.title.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+    const { data, error: createError } = await supabase.from('courses').insert({
+      title: courseDraft.title.trim(), slug, description: courseDraft.description.trim(),
+      category: courseDraft.category.trim(), price_kes: Number(courseDraft.price_kes),
+      delivery_type: courseDraft.delivery_type, status: 'draft',
+    }).select('*').single()
+    if (createError) setError(createError.message)
+    else {
+      setManagedCourses(items => [data as ManagedCourse, ...items])
+      setCourseDraft({title:'',description:'',category:'AI & DIGITAL SKILLS',price_kes:'500',delivery_type:'live'})
+      setNotice('Course saved as a draft. Publish it when its content is ready.')
+    }
+    setCourseBusy(false)
+  }
+
+  async function changeCourseStatus(course: ManagedCourse) {
+    if (!supabase) return
+    const next = course.status === 'published' ? 'draft' : 'published'
+    const { error: updateError } = await supabase.from('courses').update({status:next,updated_at:new Date().toISOString()}).eq('id',course.id)
+    if (updateError) setError(updateError.message)
+    else setManagedCourses(items => items.map(item => item.id === course.id ? {...item,status:next} : item))
+  }
 
   const closeMenu = () => setMenuOpen(false)
 
@@ -170,10 +219,42 @@ function App() {
             <section className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8">
               <div className="flex items-center gap-3"><BookOpen className="text-[#a77925]" /><h2 className="text-xl font-extrabold text-[#101a32]">{role === 'admin' ? 'Platform overview' : 'My learning'}</h2></div>
               {role === 'admin' ? (
-                <div className="mt-5 space-y-3 text-sm text-slate-600">
-                  <p className="rounded-xl bg-[#f7f5ef] p-4">Admin permissions verified from the protected database role table.</p>
-                  <p className="rounded-xl bg-[#f7f5ef] p-4">Next: learner management, course publishing and M-Pesa payment review.</p>
-                  <p className="text-xs text-slate-400">No payment or enrolment records are being shown at this stage.</p>
+
+                <div className="mt-5 space-y-5 text-sm text-slate-600">
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="rounded-xl bg-[#f7f5ef] p-4"><p className="text-2xl font-extrabold text-[#101a32]">{learners.length}</p><p className="mt-1 text-xs">Registered learners</p></div>
+                    <div className="rounded-xl bg-[#f7f5ef] p-4"><p className="text-2xl font-extrabold text-[#101a32]">{managedCourses.length}</p><p className="mt-1 text-xs">Courses created</p></div>
+                  </div>
+                  <div>
+                    <h3 className="font-extrabold text-[#101a32]">Create a course</h3>
+                    <form onSubmit={createCourse} className="mt-3 grid gap-3">
+                      <input required value={courseDraft.title} onChange={e=>setCourseDraft(v=>({...v,title:e.target.value}))} placeholder="Course title" className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm"/>
+                      <textarea required value={courseDraft.description} onChange={e=>setCourseDraft(v=>({...v,description:e.target.value}))} placeholder="Short course description" rows={3} className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm"/>
+                      <div className="grid grid-cols-2 gap-3">
+                        <input required value={courseDraft.category} onChange={e=>setCourseDraft(v=>({...v,category:e.target.value}))} placeholder="Category" className="min-w-0 rounded-xl border border-slate-200 px-3 py-3 text-sm"/>
+                        <input required type="number" min="0" value={courseDraft.price_kes} onChange={e=>setCourseDraft(v=>({...v,price_kes:e.target.value}))} placeholder="Price (KES)" className="min-w-0 rounded-xl border border-slate-200 px-3 py-3 text-sm"/>
+                      </div>
+                      <select value={courseDraft.delivery_type} onChange={e=>setCourseDraft(v=>({...v,delivery_type:e.target.value}))} className="rounded-xl border border-slate-200 px-4 py-3 text-sm"><option value="live">Live training</option><option value="self_paced">Self-paced course</option><option value="digital_product">Digital product</option><option value="workshop">Workshop</option></select>
+                      <button disabled={courseBusy} className="rounded-full bg-[#101a32] px-5 py-3 font-bold text-white disabled:opacity-50">{courseBusy?'Saving…':'Save course draft'}</button>
+                    </form>
+                  </div>
+                  <div>
+                    <h3 className="font-extrabold text-[#101a32]">Course library</h3>
+                    <div className="mt-3 space-y-2">
+                      {managedCourses.length===0 && <p className="rounded-xl bg-[#f7f5ef] p-4 text-xs">No courses created yet. Add your first course above.</p>}
+                      {managedCourses.map(course=><div key={course.id} className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 p-3">
+                        <div className="min-w-0"><p className="truncate font-bold text-[#101a32]">{course.title}</p><p className="mt-1 text-xs text-slate-500">KSh {course.price_kes.toLocaleString('en-KE')} · {course.status}</p></div>
+                        <button onClick={()=>changeCourseStatus(course)} className="shrink-0 rounded-full border border-[#101a32]/20 px-3 py-2 text-xs font-bold">{course.status==='published'?'Unpublish':'Publish'}</button>
+                      </div>)}
+                    </div>
+                  </div>
+                  <div>
+                    <h3 className="font-extrabold text-[#101a32]">Learner directory</h3>
+                    <div className="mt-3 space-y-2">
+                      {learners.map((learner,i)=><div key={learner.id} className="flex items-center justify-between gap-3 rounded-xl bg-[#f7f5ef] p-3"><div className="min-w-0"><p className="truncate font-bold text-[#101a32]">{learner.full_name||'Learner '+(i+1)}</p><p className="text-xs text-slate-500">{learner.phone||'No phone added'}</p></div><span className="text-[10px] text-slate-400">REGISTERED</span></div>)}
+                    </div>
+                  </div>
+                  <p className="text-xs text-slate-400">Payment review and enrolment controls will be added with the secure checkout stage.</p>
                 </div>
               ) : (
                 <div className="mt-5 rounded-2xl bg-[#f7f5ef] p-5">

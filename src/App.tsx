@@ -45,7 +45,7 @@ function App() {
   const [role, setRole] = useState<Role>('student')
   const [dashboardOpen, setDashboardOpen] = useState(false)
   const [dashboardTab, setDashboardTab] = useState('overview')
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
+  const [sidebarCollapsed] = useState(false)
   const [adminMenuOpen, setAdminMenuOpen] = useState(false)
   const [courseSearch, setCourseSearch] = useState('')
   const [courseStatus, setCourseStatus] = useState('all')

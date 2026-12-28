@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react'
-import { Award, CheckCircle2, Send } from 'lucide-react'
+import { Award, Send } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 
 type Submission = { id: string; submitted_at: string }

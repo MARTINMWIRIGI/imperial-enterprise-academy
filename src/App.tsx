@@ -231,47 +231,50 @@ function App() {
     )
     return (
       <div className="academy-dashboard min-h-screen bg-blue-50 text-slate-950">
-        <header className="sticky top-0 z-40 border-b border-blue-200/70 bg-slate-950 text-white shadow-xl shadow-slate-950/10">
-          <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
-            <div className="flex min-w-0 items-center gap-3"><div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#2457E6] text-white shadow-lg shadow-blue-500/25"><GraduationCap size={22}/></div><div className="min-w-0"><p className="truncate text-[11px] font-black tracking-[0.14em]">IMPERIAL <span className="text-yellow-400">ENTERPRISE ACADEMY</span></p><p className="mt-0.5 text-[9px] font-semibold tracking-[0.2em] text-blue-200/65">LEARN · BUILD · GROW</p></div></div>
+        <div className="bg-white px-4 py-2 text-center text-[10px] font-extrabold tracking-[0.18em] text-[#1746D1]">PRACTICAL DIGITAL SKILLS FOR A CHANGING WORLD</div>
+        <header className="academy-site-header sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 text-slate-950 shadow-sm backdrop-blur">
+          <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-4 lg:px-8">
+            <a href="/" className="flex min-w-0 items-center gap-3" aria-label="Imperial Enterprise Academy home">
+              <div className="academy-logo-mark flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#1746D1]/10 bg-white text-[#1746D1]"><GraduationCap size={25}/></div>
+              <div className="min-w-0"><div className="text-sm font-extrabold tracking-tight text-[#080B16]">IMPERIAL</div><div className="text-[10px] font-semibold tracking-[0.22em] text-slate-500">ENTERPRISE ACADEMY</div></div>
+            </a>
             <div className="flex items-center gap-2">
-              <button onClick={() => setAdminMenuOpen(true)} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/15 text-blue-200 transition hover:border-blue-300/60 hover:bg-white/10 active:scale-95 lg:hidden" aria-label="Open workspace navigation" aria-expanded={adminMenuOpen}><Menu size={20}/></button>
-              <button onClick={signOut} className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-white/15 px-3 text-[11px] font-bold text-blue-100 transition hover:border-red-300/40 hover:bg-red-400/10 hover:text-red-200"><LogOut size={15}/><span className="hidden sm:inline">Sign out</span></button>
+              <button onClick={() => setAdminMenuOpen(true)} className="academy-mobile-menu flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#1746D1]/20 bg-white text-[#1746D1] shadow-sm transition hover:border-[#FFD400] hover:bg-[#F1F4FF] active:scale-95 lg:hidden" aria-label="Open workspace navigation" aria-expanded={adminMenuOpen}><Menu size={21}/></button>
+              <button onClick={signOut} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#1746D1]/20 bg-white px-4 text-xs font-bold text-[#1746D1] transition hover:border-[#FFD400] hover:bg-[#F1F4FF]"><LogOut size={15}/><span className="hidden sm:inline">Sign out</span></button>
             </div>
           </div>
         </header>
-        {adminMenuOpen && <div className="fixed inset-0 z-[60] lg:hidden" role="dialog" aria-modal="true" aria-label="Workspace navigation">
-          <button className="absolute inset-0 bg-slate-950/65 backdrop-blur-sm" onClick={() => setAdminMenuOpen(false)} aria-label="Close navigation menu"/>
-          <aside className="absolute inset-y-0 left-0 flex w-[min(88vw,360px)] flex-col overflow-y-auto border-r border-blue-300/20 bg-slate-950 text-white shadow-2xl shadow-slate-950/40 animate-[academy-drawer-in_.24s_ease-out]">
-            <div className="relative overflow-hidden border-b border-white/10 px-5 pb-6 pt-6">
-              <div className="pointer-events-none absolute -right-10 -top-12 h-40 w-40 rounded-full border-[18px] border-blue-400/10"/>
+        {adminMenuOpen && <div className="academy-portal-drawer fixed inset-0 z-[70] lg:hidden" role="dialog" aria-modal="true" aria-label="Workspace navigation">
+          <button className="academy-drawer-scrim absolute inset-0 h-full w-full bg-[#080B16]/35 backdrop-blur-sm" onClick={() => setAdminMenuOpen(false)} aria-label="Close navigation menu"/>
+          <aside className="academy-portal-panel absolute inset-y-0 left-0 flex w-[min(88vw,390px)] flex-col overflow-y-auto border-r border-[#1746D1]/10 bg-white text-slate-950 shadow-2xl">
+            <div className="relative overflow-hidden border-b border-slate-100 px-5 pb-6 pt-6">
+              <div className="pointer-events-none absolute -right-10 -top-12 h-40 w-40 rounded-full border-[18px] border-[#2457E6]/10"/>
               <div className="relative flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#2457E6] text-white shadow-lg shadow-[#2457E6]/25"><GraduationCap size={27}/></div>
-                  <div><p className="text-xs font-black tracking-[0.14em]">IMPERIAL <span className="text-yellow-400">ACADEMY</span></p><p className="mt-1 text-[10px] tracking-[0.2em] text-blue-100/55">{role === 'admin' ? 'ADMIN CONTROL ROOM' : 'LEARNER PORTAL'}</p></div>
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#1746D1]/10 bg-[#F1F4FF] text-[#1746D1]"><GraduationCap size={27}/></div>
+                  <div><p className="text-xs font-black tracking-[0.14em] text-[#080B16]">IMPERIAL <span className="text-[#1746D1]">ACADEMY</span></p><p className="mt-1 text-[10px] tracking-[0.2em] text-slate-500">{role === 'admin' ? 'ADMIN CONTROL ROOM' : 'LEARNER PORTAL'}</p></div>
                 </div>
-                <button onClick={() => setAdminMenuOpen(false)} className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 text-blue-100 transition hover:bg-white/10" aria-label="Close admin navigation"><X size={18}/></button>
+                <button onClick={() => setAdminMenuOpen(false)} className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition hover:border-[#FFD400] hover:bg-[#FFFBE5] hover:text-[#1746D1]" aria-label="Close workspace menu"><X size={18}/></button>
               </div>
-              <div className="mt-5 flex items-center gap-2 rounded-xl border border-emerald-300/20 bg-emerald-300/10 px-3 py-2"><span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,.8)]"/><span className="text-[10px] font-bold tracking-[0.15em] text-emerald-200">WORKSPACE ONLINE</span><span className="ml-auto text-[10px] text-blue-100/50">{role === 'admin' ? 'ADMIN' : 'LEARNER'}</span></div>
+              <div className="relative mt-5 flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2"><span className="h-2 w-2 rounded-full bg-emerald-500"/><span className="text-[10px] font-bold tracking-[0.15em] text-emerald-800">WORKSPACE ONLINE</span><span className="ml-auto text-[10px] text-slate-500">{role === 'admin' ? 'ADMIN' : 'LEARNER'}</span></div>
             </div>
             <div className="px-4 pt-5">
-              <p className="px-3 text-[9px] font-black tracking-[0.22em] text-blue-200/45">{role === 'admin' ? 'MANAGE YOUR ACADEMY' : 'YOUR LEARNING SPACE'}</p>
+              <p className="px-3 text-[9px] font-black tracking-[0.22em] text-slate-400">{role === 'admin' ? 'MANAGE YOUR ACADEMY' : 'YOUR LEARNING SPACE'}</p>
               <nav className="mt-3 space-y-1.5">
-                {workspaceTabs.map((item, index) => { const Icon = item.icon; return <button key={item.id} onClick={() => { setDashboardTab(item.id); setAdminMenuOpen(false) }} className={`group flex min-h-[52px] w-full items-center gap-3 rounded-2xl px-3 text-left transition duration-200 ${dashboardTab === item.id ? 'bg-[#2457E6] text-white shadow-lg shadow-[#2457E6]/25' : 'text-blue-50/75 hover:bg-white/[0.07] hover:text-white'}`}>
-                  <span className={`flex h-9 w-9 items-center justify-center rounded-xl ${dashboardTab === item.id ? 'bg-slate-950/10' : 'bg-white/[0.07] text-blue-300 group-hover:bg-blue-400/15'}`}><Icon size={17}/></span>
+                {workspaceTabs.map((item, index) => { const Icon = item.icon; return <button key={item.id} onClick={() => { setDashboardTab(item.id); setAdminMenuOpen(false) }} className={`academy-portal-navitem group flex min-h-[52px] w-full items-center gap-3 rounded-2xl px-3 text-left transition duration-200 ${dashboardTab === item.id ? 'is-active bg-[#F1F4FF] text-[#1746D1]' : 'text-slate-600 hover:bg-slate-50 hover:text-[#080B16]'}`}>
+                  <span className={`flex h-9 w-9 items-center justify-center rounded-xl ${dashboardTab === item.id ? 'bg-[#1746D1] text-white' : 'bg-slate-100 text-[#1746D1] group-hover:bg-[#E7EDFF]'}`}><Icon size={17}/></span>
                   <span className="flex-1 text-[13px] font-bold">{item.label}</span>
-                  {dashboardTab === item.id ? <span className="h-2 w-2 rounded-full bg-yellow-400"/> : <span className="text-[9px] font-bold text-white/20">0{index + 1}</span>}
+                  {dashboardTab === item.id ? <span className="h-2 w-2 rounded-full bg-[#FFD400]"/> : <span className="text-[9px] font-bold text-slate-300">0{index + 1}</span>}
                 </button> })}
               </nav>
             </div>
             <div className="mt-auto p-4">
-              <div className="relative overflow-hidden rounded-2xl border border-blue-300/15 bg-gradient-to-br from-blue-400/15 via-slate-900 to-slate-900 p-4">
-                <div className="absolute -right-5 -top-6 h-20 w-20 rounded-full border-[12px] border-yellow-300/10"/>
-                <div className="relative flex items-center gap-2 text-yellow-300"><Sparkles size={16}/><span className="text-[9px] font-black tracking-[0.18em]">THE IMPERIAL EDGE</span></div>
-                <p className="relative mt-3 text-sm font-extrabold">{role === 'admin' ? 'Build something that moves people forward.' : 'Every lesson moves you forward.'}</p>
-                <p className="relative mt-1 text-[11px] leading-5 text-blue-100/55">Learn. Build. Grow.</p>
+              <div className="relative overflow-hidden rounded-2xl border border-[#1746D1]/10 bg-[#F1F4FF] p-4">
+                <div className="relative flex items-center gap-2 text-[#1746D1]"><Sparkles size={16}/><span className="text-[9px] font-black tracking-[0.18em]">THE IMPERIAL EDGE</span></div>
+                <p className="relative mt-3 text-sm font-extrabold text-[#080B16]">{role === 'admin' ? 'Build something that moves people forward.' : 'Every lesson moves you forward.'}</p>
+                <p className="relative mt-1 text-[11px] leading-5 text-slate-500">Learn. Build. Grow.</p>
               </div>
-              <button onClick={signOut} className="mt-3 flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-xs font-bold text-blue-100/65 transition hover:bg-red-400/10 hover:text-red-200"><LogOut size={16}/> Sign out of Academy</button>
+              <button onClick={signOut} className="mt-3 flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-xs font-bold text-slate-600 transition hover:bg-rose-50 hover:text-rose-700"><LogOut size={16}/> Sign out of Academy</button>
             </div>
           </aside>
         </div>}
@@ -337,18 +340,18 @@ function App() {
 
   return (
     <div className="academy-public min-h-screen bg-[#F1F4FF] text-[#172033]">
-      <div className="bg-[#080B16] px-4 py-2 text-center text-xs font-medium tracking-wide text-[#fde047]">PRACTICAL DIGITAL SKILLS FOR A CHANGING WORLD</div>
+      <div className="bg-white px-4 py-2 text-center text-xs font-extrabold tracking-wide text-[#1746D1]">PRACTICAL DIGITAL SKILLS FOR A CHANGING WORLD</div>
       <header className="academy-site-header sticky top-0 z-30 border-b border-slate-200/70 bg-[#F1F4FF]/95 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
           <a href="#" className="flex items-center gap-3" aria-label="Imperial Enterprise Academy home">
-            <div className="academy-logo-mark flex h-11 w-11 items-center justify-center rounded-2xl bg-[#080B16] text-[#fde047]"><GraduationCap size={25} /></div>
+            <div className="academy-logo-mark flex h-11 w-11 items-center justify-center rounded-2xl border border-[#1746D1]/10 bg-white text-[#1746D1]"><GraduationCap size={25} /></div>
             <div><div className="text-sm font-extrabold tracking-tight text-[#080B16]">IMPERIAL</div><div className="text-[10px] font-semibold tracking-[0.22em] text-slate-500">ENTERPRISE ACADEMY</div></div>
           </a>
           <nav className="academy-main-nav hidden items-center gap-8 text-sm font-semibold text-slate-600 md:flex">
             <a className="transition hover:text-[#eab308]" href="#programmes">Programmes</a><a className="transition hover:text-[#eab308]" href="#how-it-works">How it works</a><a className="transition hover:text-[#eab308]" href="#about">About us</a>
           </nav>
           <div className="hidden items-center gap-3 md:flex">
-            {session ? <button onClick={() => { setDashboardOpen(true); setNotice('') }} className="rounded-full bg-[#080B16] px-5 py-3 text-sm font-bold text-white"><UserRound className="mr-1 inline" size={15} /> My dashboard</button> : <button onClick={() => { setAuthMode('signin'); setError(''); setNotice('') }} className="rounded-full border border-[#080B16]/20 px-5 py-3 text-sm font-bold text-[#080B16]"><LogIn className="mr-1 inline" size={15} /> Sign in</button>}
+            {session ? <button onClick={() => { setDashboardOpen(true); setNotice('') }} className="rounded-full bg-[#1746D1] px-5 py-3 text-sm font-bold text-white"><UserRound className="mr-1 inline" size={15} /> My dashboard</button> : <button onClick={() => { setAuthMode('signin'); setError(''); setNotice('') }} className="rounded-full border border-[#080B16]/20 px-5 py-3 text-sm font-bold text-[#080B16]"><LogIn className="mr-1 inline" size={15} /> Sign in</button>}
             <a href="#programmes" className="rounded-full bg-[#2457E6] px-5 py-3 text-sm font-bold text-[#080B16] transition hover:bg-[#facc15]">Explore learning <ArrowRight className="ml-1 inline" size={16} /></a>
           </div>
           <button className="academy-mobile-menu flex h-11 w-11 items-center justify-center rounded-2xl border border-[#2457E6]/25 bg-[#080B16] text-[#FFD400] shadow-lg shadow-[#080B16]/15 transition hover:bg-[#1746D1] md:hidden" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen}>{menuOpen ? <X size={21} /> : <Menu size={21} />}</button>

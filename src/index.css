@@ -115,3 +115,11 @@ button, a { -webkit-tap-highlight-color: transparent; }
 @media (prefers-reduced-motion: reduce) {
   .academy-public main > section:first-child .academy-hero-feature { animation: none; }
 }
+
+/* Contrast tuning for legacy sky utility classes */
+.academy-dashboard [class~="bg-sky-50"], .academy-dashboard [class~="bg-sky-100"], .academy-dashboard [class~="bg-sky-200"] { background-color: #EAF0FF !important; }
+.academy-dashboard [class~="bg-sky-300"], .academy-dashboard [class~="bg-sky-400"], .academy-dashboard [class~="bg-sky-500"], .academy-dashboard [class~="bg-sky-600"] { background-color: var(--academy-royal) !important; }
+.academy-dashboard [class*="bg-sky-400/"], .academy-dashboard [class*="bg-sky-500/"] { background-color: rgba(36,87,230,.14) !important; }
+.academy-dashboard [class~="text-sky-50"], .academy-dashboard [class~="text-sky-100"] { color: #E6ECFF !important; }
+.academy-dashboard [class~="text-sky-200"], .academy-dashboard [class~="text-sky-300"] { color: #9CB4FF !important; }
+.academy-dashboard [class~="text-sky-400"], .academy-dashboard [class~="text-sky-500"], .academy-dashboard [class~="text-sky-600"], .academy-dashboard [class~="text-sky-700"], .academy-dashboard [class~="text-sky-800"], .academy-dashboard [class~="text-sky-900"] { color: var(--academy-royal) !important; }

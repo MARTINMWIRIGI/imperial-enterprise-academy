@@ -13,7 +13,7 @@ const missions = [
 ]
 
 export function LearnerGrowthHub({ learnerName, completedLessons, totalLessons }: { learnerName: string; completedLessons: number; totalLessons: number }) {
-  const [tab, setTab] = useState<'studio' | 'portfolio' | 'challenge' | 'badges'>('studio')
+  const [tab, setTab] = useState<'studio' | 'portfolio' | 'challenge' | 'peer' | 'badges'>('studio')
   const [missionIndex, setMissionIndex] = useState(0)
   const [intent, setIntent] = useState(missions[0].intent)
   const [context, setContext] = useState(missions[0].context)
@@ -76,6 +76,14 @@ export function LearnerGrowthHub({ learnerName, completedLessons, totalLessons }
     setTab('portfolio')
   }
 
+  async function sharePeerPrompt() {
+    const message = 'Imperial Enterprise Academy — Peer Learning Circle\\n\\nThis week’s discussion: What is one small task in your work, studies or daily life that AI could help with? What information should you keep private, and how would you verify the result?\\n\\nShare one example, one risk and one practical check. Keep personal and confidential information out of the discussion.'
+    try {
+      if (navigator.share) await navigator.share({ title: 'Peer Learning Circle', text: message })
+      else { await navigator.clipboard.writeText(message); setNotice('Discussion starter copied. Share it with your study group.'); }
+    } catch { setNotice('Sharing was cancelled or unavailable. You can still copy the discussion starter from this page.'); }
+  }
+
   function exportPortfolio() {
     const body = [
       'IMPERIAL ENTERPRISE ACADEMY — LEARNER PORTFOLIO',
@@ -95,6 +103,7 @@ export function LearnerGrowthHub({ learnerName, completedLessons, totalLessons }
     { id: 'studio' as const, label: 'Practice Studio', icon: WandSparkles },
     { id: 'portfolio' as const, label: 'My portfolio', icon: BriefcaseBusiness },
     { id: 'challenge' as const, label: 'Weekly mission', icon: Target },
+    { id: 'peer' as const, label: 'Peer circle', icon: BookOpenCheck },
     { id: 'badges' as const, label: 'Skill badges', icon: Trophy },
   ]
 
@@ -138,6 +147,11 @@ export function LearnerGrowthHub({ learnerName, completedLessons, totalLessons }
     </div>}
 
     {tab === 'challenge' && <div className="rounded-3xl border border-sky-100 bg-white p-5 sm:p-7"><div className="grid gap-5 md:grid-cols-[1fr_auto] md:items-center"><div><span className="inline-flex items-center gap-2 rounded-full bg-yellow-100 px-3 py-1.5 text-[10px] font-black text-yellow-900"><Target size={13}/> THIS WEEK'S FIELD MISSION</span><h3 className="mt-3 text-xl font-black text-slate-950">Solve one small, real problem with AI.</h3><p className="mt-2 max-w-2xl text-xs leading-6 text-slate-600">Choose a low-risk task from your work, studies or daily routine. Use the IMPACT builder, review the output, verify important claims and write down what improved.</p></div><div className="rounded-2xl bg-slate-950 p-5 text-center text-white"><p className="text-[9px] font-black tracking-widest text-yellow-300">REWARD</p><p className="mt-1 text-3xl font-black">25 XP</p><p className="text-[10px] text-sky-100/70">one completed mission</p></div></div><ol className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{['Choose a real task and remove private details.','Build a prompt using all six IMPACT elements.','Check accuracy, sources and possible risks.','Record the result in your learner portfolio.'].map((step,index)=><li key={step} className="rounded-2xl bg-sky-50 p-4"><span className="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-950 text-[10px] font-black text-yellow-300">{index+1}</span><p className="mt-3 text-xs font-bold leading-5 text-slate-800">{step}</p></li>)}</ol><button onClick={()=>{setChallengeDone(true);setNotice('Weekly mission marked complete. You earned 25 local practice XP.')}} disabled={challengeDone} className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-yellow-300 text-xs font-black text-slate-950 disabled:opacity-60"><CheckCircle2 size={16}/>{challengeDone?'Mission completed':'Mark weekly mission complete'}</button><p className="mt-3 text-[10px] leading-5 text-slate-400">Be honest: mark this complete only after you have done the work. XP and mission status are saved on this device, not synced to your Academy account.</p></div>}
+
+    {tab === 'peer' && <div className="grid gap-4 xl:grid-cols-[1.1fr_.9fr]">
+      <div className="rounded-3xl border border-sky-100 bg-white p-5 sm:p-7"><span className="inline-flex items-center gap-2 rounded-full bg-sky-100 px-3 py-1.5 text-[10px] font-black text-sky-900"><BookOpenCheck size={13}/> LEARN TOGETHER</span><h3 className="mt-3 text-xl font-black text-slate-950">Peer Learning Circle</h3><p className="mt-2 max-w-2xl text-xs leading-6 text-slate-600">Learning gets stronger when you explain an idea, compare approaches and ask thoughtful questions. Use this weekly discussion starter with a classmate, colleague or a group you already belong to.</p><div className="mt-5 rounded-2xl bg-slate-950 p-5 text-white"><p className="text-[9px] font-black tracking-widest text-yellow-300">THIS WEEK'S DISCUSSION</p><h4 className="mt-2 text-lg font-black">Where could AI save you 20 minutes — without putting anyone’s information at risk?</h4><ul className="mt-3 space-y-2 text-xs leading-5 text-sky-100/80"><li>1. Describe the task without sharing private details.</li><li>2. Explain what AI could help draft, organise or clarify.</li><li>3. Name one thing a human must verify before using the result.</li></ul><button onClick={sharePeerPrompt} className="mt-5 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-yellow-300 px-4 text-xs font-black text-slate-950"><Copy size={14}/> Share discussion starter</button></div></div>
+      <div className="rounded-3xl border border-sky-100 bg-white p-5"><h4 className="font-black text-slate-950">A respectful learning space</h4><div className="mt-4 space-y-3">{[['Share what you tried','Talk about the process, not just the final answer.'],['Protect privacy','Do not post passwords, personal data, client records or confidential work.'],['Be curious, not critical','Offer constructive feedback and ask questions before making assumptions.'],['Verify before advising','Separate personal experience from facts that need reliable sources.'],['Make room for everyone','Use clear language and respect different levels of experience.']].map(([heading,copy])=><div key={heading} className="rounded-xl bg-sky-50 p-3"><p className="text-xs font-black text-slate-900">{heading}</p><p className="mt-1 text-[10px] leading-5 text-slate-600">{copy}</p></div>)}</div><p className="mt-4 text-[10px] leading-5 text-slate-400">This is a shareable peer-learning activity, not a live chat room. Academy-managed community access will be added when an official moderated channel is configured.</p></div>
+    </div>}
 
     {tab === 'badges' && <div className="rounded-3xl border border-sky-100 bg-white p-5"><p className="text-[10px] font-black tracking-widest text-sky-700">EARNED THROUGH REAL ACTIVITY</p><h3 className="mt-2 text-lg font-black text-slate-950">Your skill milestones</h3><div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">{[{name:'First Steps',desc:'Complete your first lesson',earned:completedLessons>=1,icon:BookOpenCheck},{name:'Prompt Explorer',desc:'Complete five lessons',earned:completedLessons>=5,icon:Lightbulb},{name:'Learning Builder',desc:'Complete ten lessons',earned:completedLessons>=10,icon:Rocket},{name:'Practice Champion',desc:'Complete a weekly mission',earned:challengeDone,icon:Target},{name:'Portfolio Starter',desc:'Save your first evidence card',earned:items.length>0,icon:BriefcaseBusiness},{name:'Safety Minded',desc:'Complete the safety mission and keep your checks documented',earned:challengeDone&&items.some(item=>/safety|verify|fact/i.test(item.skill+' '+item.outcome)),icon:ShieldCheck}].map(badge=>{const Icon=badge.icon;return <div key={badge.name} className={`flex items-center gap-3 rounded-2xl border p-4 ${badge.earned?'border-yellow-200 bg-yellow-50':'border-slate-100 bg-slate-50 opacity-60'}`}><div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-slate-950 text-yellow-300"><Icon size={20}/></div><div><p className="text-xs font-black text-slate-950">{badge.name}</p><p className="mt-1 text-[10px] leading-5 text-slate-600">{badge.desc}</p><p className="mt-1 text-[9px] font-black tracking-wider text-sky-700">{badge.earned?'UNLOCKED':'LOCKED'}</p></div></div>})}</div></div>}
   </section>

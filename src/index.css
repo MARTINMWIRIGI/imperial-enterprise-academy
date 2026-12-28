@@ -326,3 +326,33 @@ body { background: #F1F4FF; }
 @media (min-width: 1024px) {
   .academy-portal-drawer { display: none !important; }
 }
+
+
+/* Restore the Academy's original header palette (deep ink + yellow strip,
+   pale-blue navigation surface, dark logo mark); hamburger remains white. */
+.academy-public > div:first-child,
+.academy-dashboard > div:first-child {
+  background: #080B16 !important;
+  color: #FDE047 !important;
+}
+.academy-public .academy-site-header,
+.academy-dashboard .academy-site-header {
+  background: rgba(241,244,255,.97) !important;
+  color: #080B16 !important;
+  border-color: rgba(15,23,42,.12) !important;
+}
+.academy-public .academy-logo-mark,
+.academy-dashboard .academy-logo-mark {
+  background: #080B16 !important;
+  color: #FDE047 !important;
+  border-color: rgba(8,11,22,.12) !important;
+}
+.academy-public .academy-mobile-menu,
+.academy-dashboard .academy-mobile-menu {
+  background: #FFFFFF !important;
+  color: #080B16 !important;
+  border: 1px solid rgba(23,70,209,.18) !important;
+  box-shadow: 0 2px 8px rgba(8,11,22,.08) !important;
+}
+.academy-public .academy-main-nav { color: #475569 !important; }
+.academy-dashboard .academy-site-header .academy-main-nav { color: #475569 !important; }

@@ -248,7 +248,7 @@ function App() {
             <div className="px-4 pt-5">
               <p className="px-3 text-[9px] font-black tracking-[0.22em] text-sky-200/45">{role === 'admin' ? 'MANAGE YOUR ACADEMY' : 'YOUR LEARNING SPACE'}</p>
               <nav className="mt-3 space-y-1.5">
-                {workspaceTabs.map((item, index) => { const Icon = item.icon; return <button> key={item.id} onClick={() => { setDashboardTab(item.id); setAdminMenuOpen(false) }} className={`group flex min-h-[52px] w-full items-center gap-3 rounded-2xl px-3 text-left transition duration-200 ${dashboardTab === item.id ? 'bg-sky-400 text-slate-950 shadow-lg shadow-sky-400/15' : 'text-sky-50/75 hover:bg-white/[0.07] hover:text-white'}`}>
+                {workspaceTabs.map((item, index) => { const Icon = item.icon; return <button key={item.id} onClick={() => { setDashboardTab(item.id); setAdminMenuOpen(false) }} className={`group flex min-h-[52px] w-full items-center gap-3 rounded-2xl px-3 text-left transition duration-200 ${dashboardTab === item.id ? 'bg-sky-400 text-slate-950 shadow-lg shadow-sky-400/15' : 'text-sky-50/75 hover:bg-white/[0.07] hover:text-white'}`}>
                   <span className={`flex h-9 w-9 items-center justify-center rounded-xl ${dashboardTab === item.id ? 'bg-slate-950/10' : 'bg-white/[0.07] text-sky-300 group-hover:bg-sky-400/15'}`}><Icon size={17}/></span>
                   <span className="flex-1 text-[13px] font-bold">{item.label}</span>
                   {dashboardTab === item.id ? <span className="h-2 w-2 rounded-full bg-yellow-400"/> : <span className="text-[9px] font-bold text-white/20">0{index + 1}</span>}

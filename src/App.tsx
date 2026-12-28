@@ -238,6 +238,9 @@ function App() {
               <div className="academy-logo-mark flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#1746D1]/10 bg-white text-[#1746D1]"><GraduationCap size={25}/></div>
               <div className="min-w-0"><div className="text-sm font-extrabold tracking-tight text-[#080B16]">IMPERIAL</div><div className="text-[10px] font-semibold tracking-[0.22em] text-slate-500">ENTERPRISE ACADEMY</div></div>
             </a>
+            <nav className="academy-main-nav hidden items-center gap-8 text-sm font-semibold text-slate-600 md:flex">
+              <a className="transition hover:text-[#1746D1]" href="/#programmes">Programmes</a><a className="transition hover:text-[#1746D1]" href="/#how-it-works">How it works</a><a className="transition hover:text-[#1746D1]" href="/#about">About us</a>
+            </nav>
             <div className="flex items-center gap-2">
               <button onClick={() => setAdminMenuOpen(true)} className="academy-mobile-menu flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#1746D1]/20 bg-white text-[#1746D1] shadow-sm transition hover:border-[#FFD400] hover:bg-[#F1F4FF] active:scale-95 lg:hidden" aria-label="Open workspace navigation" aria-expanded={adminMenuOpen}><Menu size={21}/></button>
               <button onClick={signOut} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#1746D1]/20 bg-white px-4 text-xs font-bold text-[#1746D1] transition hover:border-[#FFD400] hover:bg-[#F1F4FF]"><LogOut size={15}/><span className="hidden sm:inline">Sign out</span></button>

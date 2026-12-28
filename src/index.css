@@ -1637,3 +1637,202 @@ html, body { background: var(--iea-ivory) !important; color: var(--iea-ink); }
   .academy-public .academy-hero { background-position: center !important; }
   .academy-public .academy-course-card { box-shadow: 0 8px 24px rgba(23,43,42,.06) !important; }
 }
+
+
+/* IMPERIAL ENTERPRISE ACADEMY — ROYAL AZURE
+   Sapphire navy, confident azure, airy blue-white and restrained silver-blue.
+   Final palette override across public pages and learner/admin workspaces. */
+:root {
+  --iea-ink: #142B55;
+  --iea-blue: #2457A6;
+  --iea-line: #DCE5F1;
+  --iea-yellow: #D7E3F4;
+  --academy-royal: #2457A6;
+  --academy-royal-bright: #326FC4;
+  --academy-ink: #142B55;
+  --academy-yellow: #D7E3F4;
+  --academy-paper: #F4F7FC;
+  --iea-evergreen: #142B55;
+  --iea-jade: #6E96D6;
+  --iea-ivory: #F4F7FC;
+  --iea-champagne: #D7E3F4;
+}
+html, body { background: #F4F7FC !important; color: #142B55 !important; }
+.academy-public, .academy-dashboard { background: #F4F7FC !important; color: #142B55 !important; }
+
+/* Header, brand mark and navigation */
+.academy-public .academy-site-header, .academy-dashboard > header {
+  background: rgba(255,255,255,.97) !important; color: #142B55 !important;
+  border-color: #DCE5F1 !important; box-shadow: 0 6px 24px rgba(20,43,85,.07) !important;
+}
+.academy-logo-mark { background: #142B55 !important; color: #fff !important; box-shadow: 0 8px 20px rgba(20,43,85,.2) !important; }
+.academy-logo-mark:after { background: #6E96D6 !important; }
+.academy-public .academy-main-nav a:after { background: #2457A6 !important; }
+
+/* Hero: deep sapphire with layered azure light */
+.academy-public .academy-hero {
+  background:
+    radial-gradient(ellipse at 82% 12%,rgba(110,150,214,.34),transparent 28rem),
+    radial-gradient(ellipse at 8% 100%,rgba(36,87,166,.28),transparent 25rem),
+    linear-gradient(128deg,#101F3D 0%,#142B55 52%,#2457A6 100%) !important;
+  border: 0 !important;
+}
+.academy-public .academy-hero :is(h1,.text-white) { color: #FFFFFF !important; }
+.academy-public .academy-hero :is(p,.text-slate-300,.text-blue-100\/70) { color: #DCE7F7 !important; }
+.academy-public .academy-hero .academy-hero-feature {
+  background: linear-gradient(145deg,#326FC4 0%,#2457A6 56%,#142B55 100%) !important;
+  color: #FFFFFF !important; border: 1px solid rgba(255,255,255,.2) !important;
+  box-shadow: 0 26px 68px rgba(5,18,43,.32) !important;
+}
+.academy-public .academy-hero .academy-hero-feature * { color: #FFFFFF !important; }
+.academy-public .academy-hero a[href="#programmes"] {
+  background: #FFFFFF !important; color: #142B55 !important; border: 1px solid #FFFFFF !important;
+  box-shadow: 0 8px 22px rgba(4,17,40,.18) !important;
+}
+.academy-public .academy-hero a[href="#programmes"] * { color: #142B55 !important; }
+.academy-public .academy-hero button {
+  background: rgba(255,255,255,.1) !important; color: #FFFFFF !important;
+  border: 1px solid rgba(255,255,255,.3) !important;
+}
+.academy-public .academy-hero button * { color: #FFFFFF !important; }
+
+/* Blue actions with clear hierarchy; no yellow/gold buttons */
+.academy-public button, .academy-dashboard button,
+.academy-public-drawer .academy-public-panel button,
+.academy-portal-drawer .academy-portal-panel button {
+  background: #2457A6 !important; color: #FFFFFF !important;
+  border: 1px solid #2457A6 !important; box-shadow: 0 5px 15px rgba(36,87,166,.16) !important;
+}
+.academy-public button *, .academy-dashboard button *,
+.academy-public-drawer .academy-public-panel button *,
+.academy-portal-drawer .academy-portal-panel button * { color: #FFFFFF !important; }
+.academy-public button:hover, .academy-dashboard button:hover,
+.academy-public-drawer .academy-public-panel button:hover,
+.academy-portal-drawer .academy-portal-panel button:hover {
+  background: #1B478C !important; border-color: #1B478C !important;
+  box-shadow: 0 9px 22px rgba(36,87,166,.22) !important;
+}
+.academy-public button:disabled, .academy-dashboard button:disabled {
+  background: #E5EBF4 !important; color: #71809A !important;
+  border-color: #E5EBF4 !important; box-shadow: none !important;
+}
+
+/* Public sections and cards */
+.academy-public main > section:not(.academy-hero) { background-color: #F4F7FC; }
+.academy-public main > section:nth-child(2), .academy-public #how-it-works {
+  background: linear-gradient(180deg,#F4F7FC 0%,#EAF0F8 100%) !important;
+}
+.academy-public main > section:nth-child(2) > div,
+.academy-public main > section:nth-child(2) article,
+.academy-public #how-it-works .grid > div {
+  background: #FFFFFF !important; border: 1px solid #DCE5F1 !important;
+  box-shadow: 0 10px 28px rgba(20,43,85,.055) !important;
+}
+.academy-public main > section:nth-child(2) > div > div:first-child,
+.academy-public #how-it-works .grid > div > span {
+  background: #E7EFFA !important; color: #2457A6 !important;
+}
+.academy-public #programmes { background: #FFFFFF !important; }
+.academy-public .academy-course-card {
+  background: #FFFFFF !important; border: 1px solid #DCE5F1 !important;
+  box-shadow: 0 12px 32px rgba(20,43,85,.07) !important;
+}
+.academy-public .academy-course-card:hover {
+  border-color: rgba(36,87,166,.4) !important;
+  box-shadow: 0 22px 48px rgba(20,43,85,.13) !important;
+}
+
+/* Deep sapphire feature bands and footer */
+.academy-public #challenge-intro > div, .academy-public #about > div:first-child,
+.academy-public main > section.bg-slate-950,
+.academy-public main > section[class*="bg-[#080B16]"] {
+  background: radial-gradient(circle at 88% 0%,rgba(110,150,214,.24),transparent 24rem),
+    linear-gradient(130deg,#101F3D 0%,#142B55 62%,#2457A6 100%) !important;
+  color: #FFFFFF !important; border: 1px solid rgba(255,255,255,.12) !important;
+}
+.academy-public #challenge-intro > div :is(h2,p,span),
+.academy-public #about > div:first-child :is(h2,p,span),
+.academy-public main > section.bg-slate-950 :is(h2,p,span),
+.academy-public main > section[class*="bg-[#080B16]"] :is(h2,p,span) { color: #FFFFFF !important; }
+.academy-public #challenge-intro > div p, .academy-public #about > div:first-child p { color: #DCE7F7 !important; }
+.academy-public main > section:last-of-type {
+  background: radial-gradient(ellipse at 75% 0%,rgba(110,150,214,.24),transparent 24rem),
+    linear-gradient(130deg,#101F3D,#2457A6) !important;
+}
+.academy-public main > section:last-of-type :is(h2,p) { color: #FFFFFF !important; }
+.academy-public main > section:last-of-type p:first-child { color: #BFD3F0 !important; }
+.academy-public main > section:last-of-type button {
+  background: #FFFFFF !important; color: #142B55 !important; border-color: #FFFFFF !important;
+}
+.academy-public main > section:last-of-type button * { color: #142B55 !important; }
+.academy-public footer { background: #101F3D !important; color: #C9D6E9 !important; border-top: 1px solid rgba(255,255,255,.12) !important; }
+.academy-public footer .text-white { color: #FFFFFF !important; }
+
+/* Slide-out navigation: crisp white surface, blue active states */
+.academy-public-drawer .academy-public-panel, .academy-portal-drawer .academy-portal-panel,
+.academy-dashboard > div[class*="grid"] > aside {
+  background: #FFFFFF !important; color: #142B55 !important; border-color: #DCE5F1 !important;
+  box-shadow: 22px 0 65px rgba(20,43,85,.16) !important;
+}
+.academy-public-drawer .academy-public-panel :is(p,span,small,a,h1,h2,h3),
+.academy-portal-drawer .academy-portal-panel :is(p,span,small,a,h1,h2,h3) { color: #142B55 !important; }
+.academy-public-drawer .academy-public-panel > div:first-child,
+.academy-portal-drawer .academy-portal-panel > div:first-child { background: #F4F7FC !important; border-color: #DCE5F1 !important; }
+.academy-public-drawer .academy-drawer-link:hover,
+.academy-portal-drawer .academy-portal-navitem:hover,
+.academy-dashboard > div[class*="grid"] > aside nav button:hover { background: #EAF1FA !important; color: #2457A6 !important; }
+.academy-public-drawer .academy-drawer-link > span:first-child,
+.academy-portal-drawer .academy-portal-navitem > span:first-child { background: #E7EFFA !important; color: #2457A6 !important; }
+.academy-public-drawer .academy-drawer-link:before,
+.academy-portal-drawer .academy-portal-navitem.is-active:before { background: #2457A6 !important; }
+.academy-dashboard .academy-portal-navitem.is-active { background: #E7EFFA !important; color: #2457A6 !important; border-color: #D4E1F2 !important; }
+.academy-dashboard .academy-portal-navitem.is-active:before { background: #2457A6 !important; }
+.academy-mobile-menu { background: #FFFFFF !important; color: #2457A6 !important; border: 1px solid #D4E1F2 !important; box-shadow: 0 4px 14px rgba(36,87,166,.12) !important; }
+.academy-mobile-menu svg { color: #2457A6 !important; }
+
+/* Learner/admin workspace, forms and tables */
+.academy-dashboard main { color: #142B55 !important; }
+.academy-dashboard main section[class*="bg-white"],
+.academy-dashboard main [class*="rounded-3xl"][class*="bg-white"] {
+  background: #FFFFFF !important; border: 1px solid #DCE5F1 !important;
+  box-shadow: 0 9px 26px rgba(20,43,85,.05) !important;
+}
+.academy-dashboard main [class*="bg-blue-50"],
+.academy-dashboard main [class*="bg-sky-50"],
+.academy-dashboard main [class*="bg-indigo-50"] { background: #EAF1FA !important; border-color: #D8E4F3 !important; }
+.academy-dashboard main [class*="text-blue-"],
+.academy-dashboard main [class*="text-sky-"],
+.academy-dashboard main [class*="text-indigo-"] { color: #2457A6 !important; }
+.academy-dashboard main [class*="border-blue-"],
+.academy-dashboard main [class*="border-sky-"],
+.academy-dashboard main [class*="border-indigo-"] { border-color: #D8E4F3 !important; }
+.academy-dashboard main input, .academy-dashboard main textarea, .academy-dashboard main select {
+  background: #FFFFFF !important; color: #142B55 !important; border: 1px solid #D5DFED !important;
+}
+.academy-dashboard main input:focus, .academy-dashboard main textarea:focus, .academy-dashboard main select:focus {
+  border-color: #6E96D6 !important; box-shadow: 0 0 0 4px rgba(110,150,214,.18) !important;
+}
+.academy-dashboard main input::placeholder, .academy-dashboard main textarea::placeholder { color: #8290A6 !important; }
+.academy-dashboard main th { background: #EAF0F8 !important; color: #1D355E !important; }
+.academy-dashboard main td, .academy-dashboard main th, .academy-dashboard main hr { border-color: #DCE5F1 !important; }
+.academy-dashboard main [class*="bg-slate-950"],
+.academy-dashboard main [class*="bg-black"],
+.academy-dashboard main [class*="bg-[#080B16]"] { background: #142B55 !important; color: #FFFFFF !important; }
+.academy-dashboard main [class*="bg-slate-950"] :is(h1,h2,h3,h4,p,span,label),
+.academy-dashboard main [class*="bg-black"] :is(h1,h2,h3,h4,p,span,label),
+.academy-dashboard main [class*="bg-[#080B16]"] :is(h1,h2,h3,h4,p,span,label) { color: #FFFFFF !important; }
+
+/* Retire old yellow and green utilities in favour of quiet blue accents */
+.academy-public [class*="bg-yellow-"], .academy-dashboard [class*="bg-yellow-"] { background-color: #E7EFFA !important; }
+.academy-public [class*="text-yellow-"], .academy-dashboard [class*="text-yellow-"] { color: #2457A6 !important; }
+.academy-public [class*="border-yellow-"], .academy-dashboard [class*="border-yellow-"] { border-color: #C7D8EE !important; }
+.academy-public [class*="bg-emerald-"], .academy-dashboard [class*="bg-emerald-"] { background-color: #EAF1FA !important; }
+.academy-public [class*="text-emerald-"], .academy-dashboard [class*="text-emerald-"] { color: #2457A6 !important; }
+.academy-public [class*="border-emerald-"], .academy-dashboard [class*="border-emerald-"] { border-color: #D8E4F3 !important; }
+.academy-public :is(a,button):focus-visible,
+.academy-dashboard :is(a,button,input,textarea,select):focus-visible { outline: 3px solid #6E96D6 !important; outline-offset: 3px !important; }
+::selection { background: #D7E3F4 !important; color: #142B55 !important; }
+@media (max-width: 767px) {
+  .academy-public .academy-hero { background-position: center !important; }
+  .academy-public .academy-course-card { box-shadow: 0 8px 24px rgba(20,43,85,.07) !important; }
+}

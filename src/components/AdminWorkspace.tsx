@@ -80,7 +80,7 @@ export function AdminWorkspace({ section, courses, learners }: { section: string
       setStkMessage(data?.error || error?.message || 'Could not start the sandbox payment.')
     } else {
       setStkPaymentId(data.payment_id)
-      setStkMessage(data.message || 'Sandbox STK request accepted. Check the Daraja test result.')
+      setStkMessage(data.message || 'Live STK request accepted. Check the learner’s phone and complete the PIN prompt.')
       await load()
     }
     setStkBusy(false)
@@ -129,13 +129,13 @@ export function AdminWorkspace({ section, courses, learners }: { section: string
 
   if (section === 'payments') return <div className="space-y-5">
     <section className="rounded-3xl border border-sky-200 bg-sky-50 p-4 sm:p-6">
-      <div className="flex flex-wrap items-center justify-between gap-2"><div><p className="text-[10px] font-black tracking-[0.18em] text-sky-800">DARAJA INTEGRATION</p><h3 className="mt-1 text-lg font-black text-slate-950">Test M-PESA Express</h3></div><span className="rounded-full bg-yellow-300 px-3 py-1 text-[9px] font-black text-slate-950">SANDBOX ONLY</span></div>
-      <p className="mt-2 max-w-2xl text-xs leading-5 text-slate-600">Admin-only test area. Uses Safaricom sandbox credentials and does not collect live customer payments. Select a published course and use a phone number accepted by your Daraja sandbox test setup.</p>
+      <div className="flex flex-wrap items-center justify-between gap-2"><div><p className="text-[10px] font-black tracking-[0.18em] text-sky-800">DARAJA INTEGRATION</p><h3 className="mt-1 text-lg font-black text-slate-950">Live M-PESA Express</h3></div><span className="rounded-full bg-yellow-300 px-3 py-1 text-[9px] font-black text-slate-950">PRODUCTION</span></div>
+      <p className="mt-2 max-w-2xl text-xs leading-5 text-slate-600">Live Safaricom payment prompt. This sends a real charge request to the selected phone number. Use only when the learner has explicitly agreed to pay. Select a published course and enter their M-Pesa number.</p>
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
         <select value={stkCourseId} onChange={e=>{setStkCourseId(e.target.value);setStkPaymentId(null);setStkMessage('')}} className="w-full rounded-xl border border-sky-200 bg-white px-3 py-3 text-sm"><option value="">Select course to test</option>{courses.filter(c=>c.status==='published').map(c=><option key={c.id} value={c.id}>{c.title} · {currency(c.price_kes)}</option>)}</select>
         <input value={stkPhone} onChange={e=>setStkPhone(e.target.value)} placeholder="2547XXXXXXXX or 07XXXXXXXX" className="w-full rounded-xl border border-sky-200 bg-white px-3 py-3 text-sm"/>
       </div>
-      <div className="mt-3 flex flex-wrap gap-2"><button type="button" disabled={stkBusy||!stkCourseId||!stkPhone.trim()} onClick={startSandboxStkPush} className="min-h-11 rounded-full bg-slate-950 px-5 text-xs font-black text-white disabled:opacity-50">{stkBusy?'Starting…':'Send sandbox STK request'}</button>{stkPaymentId&&<button type="button" disabled={stkBusy} onClick={checkSandboxPayment} className="min-h-11 rounded-full border border-sky-300 bg-white px-5 text-xs font-black text-sky-900 disabled:opacity-50">{stkBusy?'Checking…':'Check payment status'}</button>}</div>
+      <div className="mt-3 flex flex-wrap gap-2"><button type="button" disabled={stkBusy||!stkCourseId||!stkPhone.trim()} onClick={startSandboxStkPush} className="min-h-11 rounded-full bg-slate-950 px-5 text-xs font-black text-white disabled:opacity-50">{stkBusy?'Starting…':'Send live STK request'}</button>{stkPaymentId&&<button type="button" disabled={stkBusy} onClick={checkSandboxPayment} className="min-h-11 rounded-full border border-sky-300 bg-white px-5 text-xs font-black text-sky-900 disabled:opacity-50">{stkBusy?'Checking…':'Check payment status'}</button>}</div>
       {stkMessage&&<p className="mt-3 rounded-xl border border-sky-100 bg-white p-3 text-xs leading-5 text-slate-700">{stkMessage}</p>}
     </section>
     <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">{[{label:'Total submissions',value:payments.length},{label:'Awaiting review',value:payments.filter(p=>p.status==='pending').length},{label:'Verified',value:payments.filter(p=>p.status==='verified').length},{label:'Verified value',value:currency(payments.filter(p=>p.status==='verified').reduce((a,p)=>a+p.amount_kes,0))}].map(item=><div key={item.label} className="rounded-2xl border border-sky-100 bg-white p-4"><p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">{item.label}</p><p className="mt-2 text-xl font-black text-slate-950">{item.value}</p></div>)}</div>

@@ -1245,3 +1245,80 @@ body { background: #F1F4FF; }
     transition-duration: .01ms !important;
   }
 }
+
+
+/* Refined palette reset: royal blue leads; yellow is a rare accent, not a surface colour. */
+:root {
+  --iea-yellow: #F2C94C;
+  --academy-yellow: #F2C94C;
+}
+.academy-public button,
+.academy-dashboard button,
+.academy-public-drawer .academy-public-panel button,
+.academy-portal-drawer .academy-portal-panel button {
+  background: #1746D1 !important;
+  color: #FFFFFF !important;
+  border-color: #1746D1 !important;
+  box-shadow: 0 5px 14px rgba(23,70,209,.14) !important;
+}
+.academy-public button *,
+.academy-dashboard button *,
+.academy-public-drawer .academy-public-panel button *,
+.academy-portal-drawer .academy-portal-panel button * {
+  color: #FFFFFF !important;
+}
+.academy-public button:hover,
+.academy-dashboard button:hover,
+.academy-public-drawer .academy-public-panel button:hover,
+.academy-portal-drawer .academy-portal-panel button:hover {
+  background: #1039B3 !important;
+  border-color: #1039B3 !important;
+  color: #FFFFFF !important;
+}
+.academy-public button:disabled,
+.academy-dashboard button:disabled {
+  background: #DCE4F5 !important;
+  color: #66738D !important;
+  border-color: #DCE4F5 !important;
+  box-shadow: none !important;
+}
+/* Keep one clear yellow hero action; remove yellow from secondary/card actions. */
+.academy-public .academy-hero a[href="#programmes"] {
+  background: #F2C94C !important;
+  color: #10182B !important;
+  border-color: #F2C94C !important;
+}
+.academy-public .academy-hero a[href="#programmes"] * { color: #10182B !important; }
+.academy-public .academy-course-card button,
+.academy-public-drawer .academy-public-panel button,
+.academy-portal-drawer .academy-portal-panel button,
+.academy-dashboard main button[ type="submit" ] {
+  background: #1746D1 !important;
+  color: #FFFFFF !important;
+  border-color: #1746D1 !important;
+}
+.academy-public .academy-course-card button * ,
+.academy-public-drawer .academy-public-panel button *,
+.academy-portal-drawer .academy-portal-panel button *,
+.academy-dashboard main button[ type="submit" ] * { color: #FFFFFF !important; }
+/* Yellow remains in tiny brand details: markers, progress and selected emphasis only. */
+.academy-logo-mark:after { background: #F2C94C !important; }
+.academy-public main > section:nth-child(2) > div > div:first-child {
+  background: #EAF0FF !important;
+  color: #1746D1 !important;
+}
+.academy-public #how-it-works .grid > div > span {
+  background: #EAF0FF !important;
+  color: #1746D1 !important;
+}
+.academy-public #about > div:first-child:after {
+  border-color: rgba(242,201,76,.18) !important;
+  box-shadow: 0 0 0 22px rgba(242,201,76,.018), 0 0 0 48px rgba(242,201,76,.012) !important;
+}
+.academy-public .academy-drawer-link:before,
+.academy-portal-drawer .academy-portal-navitem.is-active:before {
+  background: #1746D1 !important;
+}
+.academy-dashboard .academy-portal-navitem.is-active:before {
+  background: #1746D1 !important;
+}

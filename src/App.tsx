@@ -10,6 +10,7 @@ import { AdminWorkspace } from './components/AdminWorkspace'
 import { LearningPathFinder } from './components/LearningPathFinder'
 import { AIChallenge } from './components/AIChallenge'
 import { ProjectReviewManager } from './components/ProjectReviewManager'
+import { CertificateVerification } from './components/CertificateVerification'
 
 type Course = {
   category: string
@@ -200,6 +201,8 @@ function App() {
     if (signoutError) setError(signoutError.message)
     else setNotice('You have signed out.')
   }
+
+  if (window.location.pathname === '/verify-certificate') return <CertificateVerification />
 
   if (dashboardOpen && session) {
     const adminTabs = [

@@ -102,14 +102,6 @@ export function LearnerGrowthHub({ learnerName, completedLessons, totalLessons, 
     else setItems(current => current.filter(item => item.id !== id))
   }
 
-  async function sharePeerPrompt() {
-    const message = 'Imperial Enterprise Academy — Peer Learning Circle\\n\\nThis week’s discussion: What is one small task in your work, studies or daily life that AI could help with? What information should you keep private, and how would you verify the result?\\n\\nShare one example, one risk and one practical check. Keep personal and confidential information out of the discussion.'
-    try {
-      if (navigator.share) await navigator.share({ title: 'Peer Learning Circle', text: message })
-      else { await navigator.clipboard.writeText(message); setNotice('Discussion starter copied. Share it with your study group.'); }
-    } catch { setNotice('Sharing was cancelled or unavailable. You can still copy the discussion starter from this page.'); }
-  }
-
   function exportPortfolio() {
     const body = [
       'IMPERIAL ENTERPRISE ACADEMY — LEARNER PORTFOLIO',

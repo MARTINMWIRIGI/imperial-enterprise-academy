@@ -462,3 +462,110 @@ body { background: #F1F4FF; }
   opacity: .72;
   cursor: not-allowed;
 }
+
+
+/* USER-REQUESTED BRAND RULES: yellow actions, white copy on every black surface. */
+.academy-public button,
+.academy-dashboard button {
+  background-color: #FFD400 !important;
+  color: #080B16 !important;
+  border-color: #E5B900 !important;
+}
+.academy-public button :is(svg, span, i),
+.academy-dashboard button :is(svg, span, i) {
+  color: #080B16 !important;
+}
+.academy-public button:hover,
+.academy-dashboard button:hover {
+  background-color: #F4C900 !important;
+  color: #080B16 !important;
+  box-shadow: 0 6px 18px rgba(8,11,22,.14);
+}
+.academy-public button:disabled,
+.academy-dashboard button:disabled {
+  background-color: #E8DFAE !important;
+  color: #555044 !important;
+  border-color: #D8CCA0 !important;
+  box-shadow: none !important;
+}
+
+/* Black/near-black surfaces always carry white or soft-white foreground text. */
+.academy-public [class*="bg-black"],
+.academy-public [class*="bg-slate-950"],
+.academy-public [class*="bg-[#080B16]"],
+.academy-public [class*="bg-[#080b16]"],
+.academy-dashboard [class*="bg-black"],
+.academy-dashboard [class*="bg-slate-950"],
+.academy-dashboard [class*="bg-[#080B16]"],
+.academy-dashboard [class*="bg-[#080b16]"] {
+  color: #FFFFFF !important;
+}
+.academy-public [class*="bg-black"] *,
+.academy-public [class*="bg-slate-950"] *,
+.academy-public [class*="bg-[#080B16]"] *,
+.academy-public [class*="bg-[#080b16]"] *,
+.academy-dashboard [class*="bg-black"] *,
+.academy-dashboard [class*="bg-slate-950"] *,
+.academy-dashboard [class*="bg-[#080B16]"] *,
+.academy-dashboard [class*="bg-[#080b16]"] * {
+  color: #FFFFFF !important;
+}
+/* Keep yellow action buttons readable even when placed inside a dark panel. */
+.academy-public button, .academy-dashboard button,
+.academy-public button *, .academy-dashboard button * {
+  color: #080B16 !important;
+}
+
+/* Hamburger trigger: high-visibility yellow tile with black, crisp icon. */
+.academy-public .academy-mobile-menu,
+.academy-dashboard .academy-mobile-menu,
+.academy-public button[aria-label*="menu" i],
+.academy-dashboard button[aria-label*="menu" i],
+.academy-public button[aria-label*="navigation" i],
+.academy-dashboard button[aria-label*="navigation" i] {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 46px !important;
+  height: 46px !important;
+  min-width: 46px !important;
+  min-height: 46px !important;
+  padding: 0 !important;
+  border: 2px solid #080B16 !important;
+  border-radius: 13px !important;
+  background: #FFD400 !important;
+  color: #080B16 !important;
+  box-shadow: 0 5px 14px rgba(8,11,22,.16) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+.academy-public .academy-mobile-menu svg,
+.academy-dashboard .academy-mobile-menu svg,
+.academy-public button[aria-label*="menu" i] svg,
+.academy-dashboard button[aria-label*="menu" i] svg,
+.academy-public button[aria-label*="navigation" i] svg,
+.academy-dashboard button[aria-label*="navigation" i] svg {
+  color: #080B16 !important;
+  stroke: #080B16 !important;
+  opacity: 1 !important;
+}
+.academy-public .academy-mobile-menu:hover,
+.academy-dashboard .academy-mobile-menu:hover {
+  background: #F4C900 !important;
+  transform: translateY(-1px);
+}
+/* Drawer itself stays clean white; navigation text/icons stay dark and readable. */
+.academy-public-drawer .academy-public-panel,
+.academy-portal-drawer .academy-portal-panel {
+  background: #FFFFFF !important;
+  color: #10182B !important;
+}
+.academy-public-drawer .academy-public-panel :is(a, p, span, small, h1, h2, h3, label),
+.academy-portal-drawer .academy-portal-panel :is(a, p, span, small, h1, h2, h3, label) {
+  color: #10182B !important;
+}
+.academy-public-drawer .academy-public-panel button,
+.academy-portal-drawer .academy-portal-panel button {
+  background: #FFD400 !important;
+  color: #080B16 !important;
+}

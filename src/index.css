@@ -356,3 +356,109 @@ body { background: #F1F4FF; }
 }
 .academy-public .academy-main-nav { color: #475569 !important; }
 .academy-dashboard .academy-site-header .academy-main-nav { color: #475569 !important; }
+
+
+/* SITE-WIDE ACCESSIBLE COLOUR COORDINATION — final contrast layer.
+   Light surfaces use deep ink/slate text; saturated brand surfaces retain white text. */
+:root {
+  --academy-text: #10182B;
+  --academy-muted: #475569;
+  --academy-soft-muted: #52617C;
+  --academy-border: #D9E2F4;
+  --academy-light-surface: #FFFFFF;
+  --academy-tint: #F1F4FF;
+  --academy-blue-surface: #1746D1;
+  --academy-dark-surface: #080B16;
+}
+
+/* Bright cards, panels and nested content: never use pale text on a pale canvas. */
+.academy-public :is(article, .academy-course-card, .academy-hero-feature, .academy-public-panel)
+  :is([class~="text-white"], [class~="text-slate-100"], [class~="text-slate-200"],
+      [class~="text-slate-300"], [class~="text-blue-100"], [class~="text-blue-200"],
+      [class~="text-gray-300"], [class~="text-gray-400"]) {
+  color: var(--academy-text) !important;
+}
+.academy-dashboard [class*="bg-white"] :is([class*="text-white"], [class*="text-slate-100"],
+  [class*="text-slate-200"], [class*="text-slate-300"], [class*="text-blue-100"],
+  [class*="text-blue-200"], [class*="text-gray-300"], [class*="text-gray-400"]),
+.academy-dashboard [class*="bg-slate-50"] :is([class*="text-white"], [class*="text-slate-100"],
+  [class*="text-slate-200"], [class*="text-slate-300"], [class*="text-blue-100"],
+  [class*="text-blue-200"], [class*="text-gray-300"], [class*="text-gray-400"]),
+.academy-dashboard [class*="bg-blue-50"] :is([class*="text-white"], [class*="text-slate-100"],
+  [class*="text-slate-200"], [class*="text-slate-300"], [class*="text-blue-100"],
+  [class*="text-blue-200"], [class*="text-gray-300"], [class*="text-gray-400"]) {
+  color: var(--academy-text) !important;
+}
+
+/* Legacy light-blue utility backgrounds are pale; pair them with readable dark copy. */
+.academy-dashboard [class*="bg-sky-50"] :is([class*="text-sky-"], [class*="text-white"]),
+.academy-dashboard [class*="bg-sky-100"] :is([class*="text-sky-"], [class*="text-white"]),
+.academy-dashboard [class*="bg-blue-50"] :is([class*="text-blue-"], [class*="text-white"]) {
+  color: #17336F !important;
+}
+
+/* Text utility colours that are too faint on white/tinted surfaces. */
+.academy-public :is(.bg-white, .bg-slate-50, .bg-blue-50, .bg-\\[\\#F1F4FF\\])
+  :is([class~="text-slate-400"], [class~="text-slate-500"], [class~="text-gray-400"],
+      [class~="text-gray-500"], [class~="text-blue-300"], [class~="text-yellow-300"]) {
+  color: #52617C !important;
+}
+.academy-dashboard :is([class*="bg-white"], [class*="bg-slate-50"], [class*="bg-blue-50"])
+  :is([class*="text-slate-400"], [class*="text-slate-500"], [class*="text-gray-400"],
+      [class*="text-gray-500"], [class*="text-blue-300"], [class*="text-yellow-300"]) {
+  color: #52617C !important;
+}
+
+/* Ensure light cards and form controls have clear edges and readable input text. */
+.academy-public article, .academy-public .academy-course-card,
+.academy-dashboard [class*="bg-white"] {
+  border-color: var(--academy-border);
+}
+.academy-dashboard input, .academy-dashboard textarea, .academy-dashboard select {
+  color: var(--academy-text) !important;
+  background-color: #FFFFFF;
+}
+.academy-dashboard input::placeholder, .academy-dashboard textarea::placeholder {
+  color: #64748B !important;
+  opacity: 1;
+}
+.academy-public input, .academy-public textarea, .academy-public select {
+  color: var(--academy-text);
+}
+.academy-public input::placeholder, .academy-public textarea::placeholder {
+  color: #64748B;
+  opacity: 1;
+}
+
+/* Keep strong contrast on saturated brand buttons and dark feature surfaces. */
+.academy-public :is(button, a)[class*="bg-blue-"],
+.academy-public :is(button, a)[class*="bg-\\[#1746D1\\]"],
+.academy-dashboard :is(button, a)[class*="bg-blue-"],
+.academy-dashboard :is(button, a)[class*="bg-\\[#1746D1\\]"] {
+  color: #FFFFFF !important;
+}
+.academy-public :is(.academy-hero, footer, [class*="bg-slate-950"], [class*="bg-\\[#080B16\\]"])
+  :is(h1, h2, h3, h4, p, span, label) {
+  text-shadow: none;
+}
+.academy-public .academy-hero :is(h1, h2, h3, h4, p, span, label),
+.academy-public footer :is(h1, h2, h3, h4, p, span, label) {
+  color: inherit;
+}
+.academy-public .academy-hero .text-white,
+.academy-public footer .text-white { color: #FFFFFF !important; }
+
+/* Links, focus states and disabled controls remain distinguishable. */
+.academy-public a:not([class*="bg-"]), .academy-dashboard a:not([class*="bg-"]) {
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+.academy-public :is(button, a):focus-visible,
+.academy-dashboard :is(button, a, input, textarea, select):focus-visible {
+  outline: 3px solid #2457E6 !important;
+  outline-offset: 3px;
+}
+.academy-dashboard button:disabled, .academy-public button:disabled {
+  opacity: .72;
+  cursor: not-allowed;
+}

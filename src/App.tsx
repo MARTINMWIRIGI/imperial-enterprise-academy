@@ -9,6 +9,7 @@ import { EnrollmentManager } from './components/EnrollmentManager'
 import { AdminWorkspace } from './components/AdminWorkspace'
 import { LearningPathFinder } from './components/LearningPathFinder'
 import { AIChallenge } from './components/AIChallenge'
+import { ProjectReviewManager } from './components/ProjectReviewManager'
 
 type Course = {
   category: string
@@ -207,6 +208,7 @@ function App() {
       { id: 'content', label: 'Content Studio', icon: BookOpenCheck },
       { id: 'learners', label: 'Learners', icon: Users },
       { id: 'enrolments', label: 'Enrolments', icon: ShieldCheck },
+      { id: 'projects', label: 'Project Reviews', icon: BookOpenCheck },
       { id: 'payments', label: 'Payments', icon: CreditCard },
       { id: 'reports', label: 'Reports', icon: BarChart3 },
       { id: 'challenge', label: 'AI Challenge', icon: Sparkles },
@@ -312,6 +314,7 @@ function App() {
               {dashboardTab === 'content' && <div className="space-y-5"><section className="rounded-3xl border border-sky-100 bg-white p-4 sm:p-6"><div className="mb-4"><h2 className="text-lg font-black text-slate-950">Content studio</h2><p className="mt-1 text-xs text-slate-500">Build modules, lessons and attach downloadable resources.</p></div><LearningManager courses={managedCourses}/><AssessmentManager courses={managedCourses}/></section><AdminWorkspace section="sessions" courses={managedCourses} learners={learners}/></div>}
               {dashboardTab === 'learners' && <section className="rounded-3xl border border-sky-100 bg-white p-5 sm:p-6"><div className="flex items-center justify-between gap-3"><div><h2 className="text-lg font-black text-slate-950">Learner directory</h2><p className="mt-1 text-xs text-slate-500">{learners.length} registered accounts</p></div><Users className="text-sky-600"/></div><div className="mt-5 grid gap-2 sm:grid-cols-2">{learners.map((learner,i)=><div key={learner.id} className="flex min-w-0 items-center gap-3 rounded-xl bg-sky-50 p-3"><div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-slate-950 text-xs font-black text-yellow-400">{(learner.full_name || 'L').slice(0,1).toUpperCase()}</div><div className="min-w-0 flex-1"><p className="truncate text-sm font-bold text-slate-950">{learner.full_name||'Learner '+(i+1)}</p><p className="truncate text-xs text-slate-500">{learner.phone||'No phone added'}</p></div><span className="text-[9px] font-bold tracking-wider text-emerald-700">ACTIVE</span></div>)}</div></section>}
               {dashboardTab === 'enrolments' && <div className="space-y-4"><div className="rounded-3xl bg-slate-950 p-5 text-white"><h2 className="font-black">Enrolment management</h2><p className="mt-1 text-xs leading-5 text-sky-100/70">Grant complimentary access or manage learner access. Verified M-Pesa submissions also activate enrolment.</p></div><EnrollmentManager courses={managedCourses} learners={learners}/></div>}
+              {dashboardTab === 'projects' && <ProjectReviewManager/>}
               {dashboardTab === 'payments' && <AdminWorkspace section="payments" courses={managedCourses} learners={learners}/>}
               {dashboardTab === 'reports' && <AdminWorkspace section="reports" courses={managedCourses} learners={learners}/>}
               {dashboardTab === 'challenge' && <AIChallenge/>}

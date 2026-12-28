@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { Award, BookOpenCheck, BriefcaseBusiness, CheckCircle2, ClipboardList, Copy, Download, Lightbulb, Rocket, ShieldCheck, Sparkles, Target, Trophy, WandSparkles } from 'lucide-react'
 
 type PortfolioItem = { id: string; title: string; skill: string; outcome: string; createdAt: string }
@@ -67,7 +67,7 @@ export function LearnerGrowthHub({ learnerName, completedLessons, totalLessons }
     }
   }
 
-  function addPortfolioItem(event: React.FormEvent<HTMLFormElement>) {
+  function addPortfolioItem(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (!title.trim() || !outcome.trim()) return
     setItems(current => [{ id: String(Date.now()), title: title.trim(), skill, outcome: outcome.trim(), createdAt: new Date().toISOString() }, ...current])

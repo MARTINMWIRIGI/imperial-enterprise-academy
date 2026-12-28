@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { CheckCircle2, Smartphone } from 'lucide-react'
+import { Smartphone } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 
 export function StkCheckout({ courseId, amount, onPaid }: { courseId: string; amount: number; onPaid: () => void }) {

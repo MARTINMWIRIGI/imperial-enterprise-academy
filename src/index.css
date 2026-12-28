@@ -220,3 +220,109 @@ button, a { -webkit-tap-highlight-color: transparent; }
 @keyframes academy-portal-drawer-in { from { opacity: 0; transform: translateX(-100%); } to { opacity: 1; transform: translateX(0); } }
 .academy-portal-panel { animation: academy-portal-drawer-in .28s cubic-bezier(.2,.8,.2,1) both; }
 @media (prefers-reduced-motion: reduce) { .academy-portal-panel { animation: none !important; } }
+
+
+/* Corrected colour intent: retain the dark academy identity, use blue for dark cards,
+   and keep both public and portal navigation drawers white. */
+:root {
+  --academy-ink: #080B16;
+  --academy-paper: #F1F4FF;
+}
+body { background: #F1F4FF; }
+.academy-public { background: #F1F4FF !important; }
+.academy-public .academy-site-header,
+.academy-dashboard header { background: rgba(255,255,255,.98) !important; color: #10182B !important; }
+.academy-public .academy-hero {
+  background-image: radial-gradient(circle at 82% 12%, rgba(36,87,230,.34), transparent 28rem), linear-gradient(135deg, #080B16 0%, #0B1230 58%, #101B46 100%) !important;
+  border-bottom: 0;
+}
+.academy-public .academy-hero h1,
+.academy-public .academy-hero .text-white { color: #FFFFFF !important; }
+.academy-public .academy-hero .text-slate-300,
+.academy-public .academy-hero .text-blue-100\\/70 { color: #CBD5E1 !important; }
+.academy-public .academy-hero .academy-hero-feature {
+  background: linear-gradient(145deg,#1746D1 0%,#102D83 58%,#080B16 100%) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255,255,255,.16);
+  box-shadow: 0 24px 65px rgba(8,11,22,.35);
+}
+.academy-public .academy-hero .academy-hero-feature .text-white { color: #FFFFFF !important; }
+.academy-public main > section[class*="bg-[#080B16]"],
+.academy-public main > section.bg-slate-950 {
+  background: #080B16 !important;
+  color: #FFFFFF !important;
+}
+.academy-public main > section[class*="bg-[#080B16]"] .text-white,
+.academy-public main > section.bg-slate-950 .text-white { color: #FFFFFF !important; }
+.academy-public main > section[class*="bg-[#080B16]"] .text-slate-300,
+.academy-public main > section.bg-slate-950 .text-slate-300 { color: #CBD5E1 !important; }
+/* Feature cards that were black are now royal blue; the main CTA/footer stay black. */
+.academy-public #challenge-intro > div,
+.academy-public #about > div:first-child {
+  background: linear-gradient(145deg,#2457E6 0%,#1746D1 58%,#102D83 100%) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255,255,255,.14);
+}
+.academy-public #challenge-intro > div h2,
+.academy-public #about > div:first-child .text-white { color: #FFFFFF !important; }
+.academy-public footer {
+  background: #080B16 !important;
+  color: #AAB5CC !important;
+  border-top: 1px solid rgba(255,255,255,.08) !important;
+}
+.academy-public footer .text-white { color: #FFFFFF !important; }
+/* White drawer surfaces and predictable, accessible hamburger controls. */
+.academy-public-drawer .academy-public-panel,
+.academy-portal-drawer .academy-portal-panel {
+  background: #FFFFFF !important;
+  color: #10182B !important;
+  width: min(88vw, 390px);
+  max-width: calc(100vw - 24px);
+  min-height: 100dvh;
+  overscroll-behavior: contain;
+  box-shadow: 18px 0 48px rgba(8,11,22,.18);
+}
+.academy-public-drawer .academy-drawer-scrim,
+.academy-portal-drawer .academy-drawer-scrim {
+  display: block;
+  background: rgba(8,11,22,.58) !important;
+  cursor: pointer;
+}
+.academy-mobile-menu {
+  position: relative;
+  z-index: 45;
+  display: inline-flex !important;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  flex: 0 0 44px;
+  align-items: center;
+  justify-content: center;
+  visibility: visible;
+  opacity: 1;
+  background: #FFFFFF !important;
+  color: #1746D1 !important;
+  border: 1px solid rgba(23,70,209,.24) !important;
+  box-shadow: 0 4px 14px rgba(23,70,209,.12);
+}
+.academy-public-drawer .academy-public-panel { animation: academy-drawer-in .26s cubic-bezier(.2,.8,.2,1) both; }
+.academy-portal-drawer .academy-portal-panel { animation: academy-portal-drawer-in .26s cubic-bezier(.2,.8,.2,1) both; }
+@media (max-width: 767px) {
+  .academy-public header .academy-mobile-menu { display: inline-flex !important; }
+  .academy-public-drawer, .academy-portal-drawer { position: fixed !important; inset: 0 !important; z-index: 100 !important; }
+  .academy-public-drawer aside, .academy-portal-drawer aside {
+    position: absolute !important;
+    top: 0 !important; bottom: 0 !important; left: 0 !important;
+    height: 100dvh;
+    max-height: 100dvh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+@media (min-width: 768px) {
+  .academy-public-drawer { display: none !important; }
+}
+@media (min-width: 1024px) {
+  .academy-portal-drawer { display: none !important; }
+}

@@ -33,6 +33,7 @@ export function LearnerGrowthHub({ learnerName, completedLessons, totalLessons, 
   const [skill, setSkill] = useState('Prompt writing')
   const [outcome, setOutcome] = useState('')
   const [challengeDone, setChallengeDone] = useState(false)
+  const [completedMissions, setCompletedMissions] = useState(0)
   const [notice, setNotice] = useState('')
 
   useEffect(() => {
@@ -41,13 +42,17 @@ export function LearnerGrowthHub({ learnerName, completedLessons, totalLessons, 
     async function loadGrowthData() {
       const [portfolioResult, missionResult] = await Promise.all([
         supabase!.from('learner_portfolio_items').select('id,title,skill,outcome,created_at').eq('user_id', userId).order('created_at', { ascending: false }),
-        supabase!.from('learner_weekly_missions').select('user_id,week_start,completed_at').eq('user_id', userId).eq('week_start', currentWeekStart()).maybeSingle(),
+        supabase!.from('learner_weekly_missions').select('user_id,week_start,completed_at').eq('user_id', userId),
       ])
       if (!active) return
       if (portfolioResult.error) setNotice('Could not load your portfolio: ' + portfolioResult.error.message)
       else setItems((portfolioResult.data ?? []).map(row => ({ id: row.id, title: row.title, skill: row.skill, outcome: row.outcome, createdAt: row.created_at })))
-      if (missionResult.error) setNotice('Could not load your weekly mission: ' + missionResult.error.message)
-      else setChallengeDone(Boolean(missionResult.data))
+      if (missionResult.error) setNotice('Could not load your weekly missions: ' + missionResult.error.message)
+      else {
+        const missions = missionResult.data ?? []
+        setCompletedMissions(missions.length)
+        setChallengeDone(missions.some(mission => mission.week_start === currentWeekStart()))
+      }
     }
     void loadGrowthData()
     return () => { active = false }
@@ -63,7 +68,7 @@ export function LearnerGrowthHub({ learnerName, completedLessons, totalLessons, 
   ].join('\n\n'), [intent, context, audience, format, constraints])
 
   const lessonXp = Math.max(0, Math.min(completedLessons, totalLessons || completedLessons)) * 10
-  const practiceXp = (challengeDone ? 25 : 0) + items.length * 15
+  const practiceXp = completedMissions * 25 + items.length * 15
   const xp = lessonXp + practiceXp
   const progressPct = totalLessons > 0 ? Math.min(100, Math.round(completedLessons / totalLessons * 100)) : 0
 
@@ -92,7 +97,7 @@ export function LearnerGrowthHub({ learnerName, completedLessons, totalLessons, 
     if (!supabase || !userId || challengeDone) return
     const { error: saveError } = await supabase.from('learner_weekly_missions').upsert({ user_id: userId, week_start: currentWeekStart(), completed_at: new Date().toISOString() }, { onConflict: 'user_id,week_start' })
     if (saveError) setNotice('Could not save the mission: ' + saveError.message)
-    else { setChallengeDone(true); setNotice('Weekly mission saved to your Academy account. You earned 25 XP.') }
+    else { setChallengeDone(true); setCompletedMissions(count => count + 1); setNotice('Weekly mission saved to your Academy account. You earned 25 XP.') }
   }
 
   async function removePortfolioItem(id: string) {

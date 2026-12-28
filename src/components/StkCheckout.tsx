@@ -40,6 +40,8 @@ export function StkCheckout({ courseId, amount, onPaid, onOpenCourse }: { course
     setBusy(false)
   }
 
+  const messageIsError = /could not|not completed|error/i.test(message)
+
   if (paid) return <section className="mt-5 rounded-3xl border border-emerald-200 bg-emerald-50 p-5 text-center">
     <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500 text-white"><CheckCircle2 size={30}/></div>
     <p className="mt-4 text-[10px] font-black tracking-[0.2em] text-emerald-800">PAYMENT SUCCESSFUL</p>
@@ -53,7 +55,7 @@ export function StkCheckout({ courseId, amount, onPaid, onOpenCourse }: { course
     <div className="flex items-center gap-3"><div className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-500 text-slate-950"><Smartphone size={19}/></div><div><p className="text-[10px] font-black tracking-wider text-sky-900">PAY SECURELY WITH M-PESA</p><p className="mt-0.5 text-xs text-slate-600">A PIN prompt will appear on your phone.</p></div></div>
     <label className="mt-4 block text-[10px] font-black tracking-wider text-slate-600">M-PESA PHONE NUMBER<input value={phone} onChange={e=>setPhone(e.target.value)} placeholder="07XX XXX XXX" inputMode="tel" autoComplete="tel" className="mt-2 min-h-12 w-full rounded-xl border border-slate-200 bg-white px-4 text-base font-semibold text-slate-950 outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-100"/></label>
     <button type="button" disabled={busy || !phone.trim()} onClick={paymentId ? check : start} className="mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-slate-950 px-5 text-xs font-black text-white transition hover:bg-sky-900 disabled:opacity-50">{busy?<><LoaderCircle size={16} className="animate-spin"/> Processing…</>:paymentId?'I've paid — check status':'Send M-Pesa payment prompt'}</button>
-    {message && <p className={`mt-3 flex items-start gap-2 rounded-xl p-3 text-xs leading-5 ${message.toLowerCase().includes('could not')||message.toLowerCase().includes('not completed')||message.toLowerCase().includes('error')?'bg-rose-50 text-rose-700':'bg-white text-slate-700'}`}><CircleAlert size={15} className="mt-0.5 shrink-0"/>{message}</p>}
+    {message && <p className={`mt-3 flex items-start gap-2 rounded-xl p-3 text-xs leading-5 ${messageIsError ? 'bg-rose-50 text-rose-700' : 'bg-white text-slate-700'}`}><CircleAlert size={15} className="mt-0.5 shrink-0"/>{message}</p>}
     <p className="mt-3 text-center text-[10px] leading-5 text-slate-500">Your course unlocks automatically after Safaricom confirms your payment. Never share your M-Pesa PIN.</p>
   </section>
 }

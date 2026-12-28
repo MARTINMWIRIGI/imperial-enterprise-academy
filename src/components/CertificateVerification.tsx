@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type FormEvent } from 'react'
 import { BadgeCheck, Search, ShieldCheck } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 
@@ -16,7 +16,7 @@ export function CertificateVerification() {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
 
-  async function verify(event: React.FormEvent<HTMLFormElement>) {
+  async function verify(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (!supabase || !code.trim()) return
     setBusy(true); setError(''); setResult(null)

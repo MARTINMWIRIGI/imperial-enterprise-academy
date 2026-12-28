@@ -4,7 +4,7 @@ import { supabase } from '../lib/supabase'
 
 type Course = { id: string; title: string; price_kes: number; status?: string }
 type Learner = { id: string; full_name: string; phone: string | null }
-type Payment = { id: string; user_id: string; course_id: string; amount_kes: number; mpesa_reference: string | null; status: string; learner_note: string; admin_note: string; submitted_at: string }
+type Payment = { id: string; user_id: string; course_id: string; amount_kes: number; mpesa_reference: string | null; mpesa_receipt_number?: string | null; mpesa_phone_number?: string | null; payment_method?: string; payment_environment?: string; mpesa_result_desc?: string | null; status: string; learner_note: string; admin_note: string; submitted_at: string }
 type LiveSession = { id: string; course_id: string; title: string; description: string; starts_at: string; meeting_url: string | null; status: string }
 type Certificate = { id: string; user_id: string; course_id: string; certificate_code: string; issued_at: string }
 
@@ -18,6 +18,11 @@ export function AdminWorkspace({ section, courses, learners }: { section: string
   const [message, setMessage] = useState('')
   const [sessionDraft, setSessionDraft] = useState({ course_id: '', title: '', description: '', starts_at: '', meeting_url: '' })
   const [issueDraft, setIssueDraft] = useState({ course_id: '', user_id: '' })
+  const [stkCourseId, setStkCourseId] = useState('')
+  const [stkPhone, setStkPhone] = useState('')
+  const [stkPaymentId, setStkPaymentId] = useState<string | null>(null)
+  const [stkMessage, setStkMessage] = useState('')
+  const [stkBusy, setStkBusy] = useState(false)
 
   async function load() {
     if (!supabase) return
@@ -61,6 +66,40 @@ export function AdminWorkspace({ section, courses, learners }: { section: string
     await load(); setBusy(false)
   }
 
+  async function startSandboxStkPush() {
+    if (!supabase || !stkCourseId || !stkPhone.trim()) return
+    setStkBusy(true); setMessage(''); setStkMessage('')
+    const { data, error } = await supabase.functions.invoke('mpesa-stk-push', {
+      body: { course_id: stkCourseId, phone_number: stkPhone.trim() },
+    })
+    if (error || !data?.ok) {
+      setStkMessage(data?.error || error?.message || 'Could not start the sandbox payment.')
+    } else {
+      setStkPaymentId(data.payment_id)
+      setStkMessage(data.message || 'Sandbox STK request accepted. Check the Daraja test result.')
+      await load()
+    }
+    setStkBusy(false)
+  }
+
+  async function checkSandboxPayment() {
+    if (!supabase || !stkPaymentId) return
+    setStkBusy(true)
+    const { data, error } = await supabase.from('payments')
+      .select('status,mpesa_receipt_number,mpesa_result_desc')
+      .eq('id', stkPaymentId).maybeSingle()
+    if (error) setStkMessage(error.message)
+    else if (data?.status === 'verified') {
+      setStkMessage('Payment verified' + (data.mpesa_receipt_number ? ' · Receipt: ' + data.mpesa_receipt_number : '') + '. The enrolment is active.')
+      await load()
+    } else if (data?.status === 'rejected') {
+      setStkMessage(data.mpesa_result_desc || 'The sandbox payment was not completed.')
+      await load()
+    } else {
+      setStkMessage('Payment is still pending. Wait for Safaricom callback, then check again.')
+    }
+    setStkBusy(false)
+  }
   async function issueCertificate(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (!supabase) return
@@ -85,6 +124,16 @@ export function AdminWorkspace({ section, courses, learners }: { section: string
   const courseName = (id:string) => courses.find(c=>c.id===id)?.title || 'Course'
 
   if (section === 'payments') return <div className="space-y-5">
+    <section className="rounded-3xl border border-sky-200 bg-sky-50 p-4 sm:p-6">
+      <div className="flex flex-wrap items-center justify-between gap-2"><div><p className="text-[10px] font-black tracking-[0.18em] text-sky-800">DARAJA INTEGRATION</p><h3 className="mt-1 text-lg font-black text-slate-950">Test M-PESA Express</h3></div><span className="rounded-full bg-yellow-300 px-3 py-1 text-[9px] font-black text-slate-950">SANDBOX ONLY</span></div>
+      <p className="mt-2 max-w-2xl text-xs leading-5 text-slate-600">Admin-only test area. Uses Safaricom sandbox credentials and does not collect live customer payments. Select a published course and use a phone number accepted by your Daraja sandbox test setup.</p>
+      <div className="mt-4 grid gap-3 sm:grid-cols-2">
+        <select value={stkCourseId} onChange={e=>{setStkCourseId(e.target.value);setStkPaymentId(null);setStkMessage('')}} className="w-full rounded-xl border border-sky-200 bg-white px-3 py-3 text-sm"><option value="">Select course to test</option>{courses.filter(c=>c.status==='published').map(c=><option key={c.id} value={c.id}>{c.title} · {currency(c.price_kes)}</option>)}</select>
+        <input value={stkPhone} onChange={e=>setStkPhone(e.target.value)} placeholder="2547XXXXXXXX or 07XXXXXXXX" className="w-full rounded-xl border border-sky-200 bg-white px-3 py-3 text-sm"/>
+      </div>
+      <div className="mt-3 flex flex-wrap gap-2"><button type="button" disabled={stkBusy||!stkCourseId||!stkPhone.trim()} onClick={startSandboxStkPush} className="min-h-11 rounded-full bg-slate-950 px-5 text-xs font-black text-white disabled:opacity-50">{stkBusy?'Starting…':'Send sandbox STK request'}</button>{stkPaymentId&&<button type="button" disabled={stkBusy} onClick={checkSandboxPayment} className="min-h-11 rounded-full border border-sky-300 bg-white px-5 text-xs font-black text-sky-900 disabled:opacity-50">{stkBusy?'Checking…':'Check payment status'}</button>}</div>
+      {stkMessage&&<p className="mt-3 rounded-xl border border-sky-100 bg-white p-3 text-xs leading-5 text-slate-700">{stkMessage}</p>}
+    </section>
     <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">{[{label:'Total submissions',value:payments.length},{label:'Awaiting review',value:payments.filter(p=>p.status==='pending').length},{label:'Verified',value:payments.filter(p=>p.status==='verified').length},{label:'Verified value',value:currency(payments.filter(p=>p.status==='verified').reduce((a,p)=>a+p.amount_kes,0))}].map(item=><div key={item.label} className="rounded-2xl border border-sky-100 bg-white p-4"><p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">{item.label}</p><p className="mt-2 text-xl font-black text-slate-950">{item.value}</p></div>)}</div>
     <section className="rounded-3xl border border-sky-100 bg-white p-4 sm:p-6"><div className="flex flex-col gap-3 sm:flex-row"><label className="relative min-w-0 flex-1"><Search size={16} className="absolute left-3 top-3.5 text-slate-400"/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search learner, course or M-Pesa code" className="w-full rounded-xl border border-slate-200 py-3 pl-9 pr-3 text-sm"/></label><select value={statusFilter} onChange={e=>setStatusFilter(e.target.value)} className="rounded-xl border border-slate-200 px-3 py-3 text-sm"><option value="all">All statuses</option><option value="pending">Pending</option><option value="verified">Verified</option><option value="rejected">Rejected</option></select></div>
       <div className="mt-4 space-y-3">{filteredPayments.map(p=><article key={p.id} className="rounded-2xl border border-slate-100 p-4"><div className="flex flex-wrap items-start justify-between gap-3"><div><p className="font-extrabold text-slate-950">{learnerName(p.user_id)}</p><p className="mt-1 text-xs text-slate-500">{courseName(p.course_id)} · {new Date(p.submitted_at).toLocaleString()}</p></div><span className={`rounded-full px-3 py-1 text-[10px] font-black uppercase ${p.status==='verified'?'bg-emerald-50 text-emerald-700':p.status==='rejected'?'bg-rose-50 text-rose-700':'bg-yellow-100 text-slate-900'}`}>{p.status}</span></div><div className="mt-3 flex flex-wrap items-center justify-between gap-3"><div><p className="text-lg font-black text-slate-950">{currency(p.amount_kes)}</p><p className="text-xs text-slate-500">M-Pesa reference: {p.mpesa_reference || 'Not supplied'}</p></div>{p.status==='pending'&&<div className="flex gap-2"><button disabled={busy} onClick={()=>updatePayment(p,'rejected')} className="min-h-10 rounded-full border border-rose-200 px-4 text-xs font-bold text-rose-700">Reject</button><button disabled={busy} onClick={()=>updatePayment(p,'verified')} className="min-h-10 rounded-full bg-sky-500 px-4 text-xs font-bold text-slate-950">Verify & enrol</button></div>}</div></article>)}{filteredPayments.length===0&&<p className="py-8 text-center text-sm text-slate-500">No payment records match these filters.</p>}</div>

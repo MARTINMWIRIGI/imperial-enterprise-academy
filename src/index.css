@@ -123,3 +123,22 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .academy-dashboard [class~="text-sky-50"], .academy-dashboard [class~="text-sky-100"] { color: #E6ECFF !important; }
 .academy-dashboard [class~="text-sky-200"], .academy-dashboard [class~="text-sky-300"] { color: #9CB4FF !important; }
 .academy-dashboard [class~="text-sky-400"], .academy-dashboard [class~="text-sky-500"], .academy-dashboard [class~="text-sky-600"], .academy-dashboard [class~="text-sky-700"], .academy-dashboard [class~="text-sky-800"], .academy-dashboard [class~="text-sky-900"] { color: var(--academy-royal) !important; }
+
+
+/* Signature left-slide navigation for the public site and authenticated portals */
+.academy-public-drawer { isolation: isolate; }
+.academy-drawer-scrim { animation: academy-scrim-in .22s ease-out both; }
+.academy-public-panel { border-right: 1px solid rgba(255,212,0,.16); animation: academy-drawer-in .28s cubic-bezier(.2,.8,.2,1) both; }
+.academy-drawer-orbit { box-shadow: 0 0 0 24px rgba(36,87,230,.035), 0 0 0 48px rgba(255,212,0,.018); }
+.academy-drawer-link { position: relative; overflow: hidden; }
+.academy-drawer-link:before { content: ""; position: absolute; inset: 10px auto 10px 0; width: 3px; border-radius: 0 99px 99px 0; background: var(--academy-yellow); transform: scaleY(0); transition: transform .2s ease; }
+.academy-drawer-link:hover:before, .academy-drawer-link:focus-visible:before { transform: scaleY(1); }
+.academy-dashboard [class*="bg-blue-400"] { background-color: var(--academy-royal-bright) !important; }
+.academy-dashboard [class*="shadow-blue-400"] { --tw-shadow-color: rgba(36,87,230,.2) !important; }
+.academy-dashboard aside nav button[ class*="bg-\\[#2457E6\\]" ] { color: white; }
+.academy-dashboard header button[aria-label="Open workspace navigation"] { background: rgba(36,87,230,.14); color: #FFD400; border-color: rgba(255,212,0,.28); }
+@keyframes academy-scrim-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .academy-public-panel, .academy-drawer-scrim { animation: none !important; }
+  .academy-drawer-link:before { transition: none !important; }
+}

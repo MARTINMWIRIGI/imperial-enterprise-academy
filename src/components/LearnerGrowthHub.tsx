@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
-import { Award, BookOpenCheck, BriefcaseBusiness, CheckCircle2, ClipboardList, Copy, Download, Lightbulb, Rocket, ShieldCheck, Sparkles, Target, Trophy, WandSparkles } from 'lucide-react'
+import { Award, BookOpenCheck, BriefcaseBusiness, CheckCircle2, Copy, Download, Lightbulb, Rocket, ShieldCheck, Sparkles, Target, Trophy, WandSparkles } from 'lucide-react'
 
 type PortfolioItem = { id: string; title: string; skill: string; outcome: string; createdAt: string }
 

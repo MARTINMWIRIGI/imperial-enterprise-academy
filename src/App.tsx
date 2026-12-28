@@ -247,7 +247,7 @@ function App() {
               <div className="pointer-events-none absolute -right-10 -top-12 h-40 w-40 rounded-full border-[18px] border-blue-400/10"/>
               <div className="relative flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-400 text-slate-950 shadow-lg shadow-blue-400/20"><GraduationCap size={27}/></div>
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#2457E6] text-white shadow-lg shadow-[#2457E6]/25"><GraduationCap size={27}/></div>
                   <div><p className="text-xs font-black tracking-[0.14em]">IMPERIAL <span className="text-yellow-400">ACADEMY</span></p><p className="mt-1 text-[10px] tracking-[0.2em] text-blue-100/55">{role === 'admin' ? 'ADMIN CONTROL ROOM' : 'LEARNER PORTAL'}</p></div>
                 </div>
                 <button onClick={() => setAdminMenuOpen(false)} className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 text-blue-100 transition hover:bg-white/10" aria-label="Close admin navigation"><X size={18}/></button>
@@ -257,7 +257,7 @@ function App() {
             <div className="px-4 pt-5">
               <p className="px-3 text-[9px] font-black tracking-[0.22em] text-blue-200/45">{role === 'admin' ? 'MANAGE YOUR ACADEMY' : 'YOUR LEARNING SPACE'}</p>
               <nav className="mt-3 space-y-1.5">
-                {workspaceTabs.map((item, index) => { const Icon = item.icon; return <button key={item.id} onClick={() => { setDashboardTab(item.id); setAdminMenuOpen(false) }} className={`group flex min-h-[52px] w-full items-center gap-3 rounded-2xl px-3 text-left transition duration-200 ${dashboardTab === item.id ? 'bg-blue-400 text-slate-950 shadow-lg shadow-blue-400/15' : 'text-blue-50/75 hover:bg-white/[0.07] hover:text-white'}`}>
+                {workspaceTabs.map((item, index) => { const Icon = item.icon; return <button key={item.id} onClick={() => { setDashboardTab(item.id); setAdminMenuOpen(false) }} className={`group flex min-h-[52px] w-full items-center gap-3 rounded-2xl px-3 text-left transition duration-200 ${dashboardTab === item.id ? 'bg-[#2457E6] text-white shadow-lg shadow-[#2457E6]/25' : 'text-blue-50/75 hover:bg-white/[0.07] hover:text-white'}`}>
                   <span className={`flex h-9 w-9 items-center justify-center rounded-xl ${dashboardTab === item.id ? 'bg-slate-950/10' : 'bg-white/[0.07] text-blue-300 group-hover:bg-blue-400/15'}`}><Icon size={17}/></span>
                   <span className="flex-1 text-[13px] font-bold">{item.label}</span>
                   {dashboardTab === item.id ? <span className="h-2 w-2 rounded-full bg-yellow-400"/> : <span className="text-[9px] font-bold text-white/20">0{index + 1}</span>}
@@ -281,7 +281,7 @@ function App() {
             <nav className="mt-4 space-y-1">
               {workspaceTabs.map(item => {
                 const Icon = item.icon
-                return <button key={item.id} onClick={() => setDashboardTab(item.id)} className={`flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-left text-sm font-semibold transition ${dashboardTab === item.id ? 'bg-blue-400 text-slate-950 shadow-md shadow-blue-500/20' : 'text-slate-600 hover:bg-blue-50 hover:text-slate-950'}`}><Icon size={17}/>{!sidebarCollapsed && item.label}{dashboardTab === item.id && <span className="ml-auto h-1.5 w-1.5 rounded-full bg-yellow-400"/>}</button>
+                return <button key={item.id} onClick={() => setDashboardTab(item.id)} className={`flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-left text-sm font-semibold transition ${dashboardTab === item.id ? 'bg-[#2457E6] text-white shadow-md shadow-[#2457E6]/25' : 'text-slate-600 hover:bg-blue-50 hover:text-slate-950'}`}><Icon size={17}/>{!sidebarCollapsed && item.label}{dashboardTab === item.id && <span className="ml-auto h-1.5 w-1.5 rounded-full bg-yellow-400"/>}</button>
               })}
             </nav>
             <div className={sidebarCollapsed ? "mt-8 flex justify-center" : "mt-10 overflow-hidden rounded-2xl bg-slate-950 p-4 text-white"}>
@@ -351,12 +351,40 @@ function App() {
             {session ? <button onClick={() => { setDashboardOpen(true); setNotice('') }} className="rounded-full bg-[#080B16] px-5 py-3 text-sm font-bold text-white"><UserRound className="mr-1 inline" size={15} /> My dashboard</button> : <button onClick={() => { setAuthMode('signin'); setError(''); setNotice('') }} className="rounded-full border border-[#080B16]/20 px-5 py-3 text-sm font-bold text-[#080B16]"><LogIn className="mr-1 inline" size={15} /> Sign in</button>}
             <a href="#programmes" className="rounded-full bg-[#2457E6] px-5 py-3 text-sm font-bold text-[#080B16] transition hover:bg-[#facc15]">Explore learning <ArrowRight className="ml-1 inline" size={16} /></a>
           </div>
-          <button className="academy-mobile-menu rounded-xl border border-[#1746D1]/15 bg-white p-2.5 text-[#080B16] shadow-sm md:hidden" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation" aria-expanded={menuOpen}>{menuOpen ? <X /> : <Menu />}</button>
+          <button className="academy-mobile-menu flex h-11 w-11 items-center justify-center rounded-2xl border border-[#2457E6]/25 bg-[#080B16] text-[#FFD400] shadow-lg shadow-[#080B16]/15 transition hover:bg-[#1746D1] md:hidden" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen}>{menuOpen ? <X size={21} /> : <Menu size={21} />}</button>
         </div>
-        {menuOpen && <nav className="academy-mobile-nav flex flex-col gap-4 border-t border-slate-200 bg-[#F1F4FF] px-6 py-5 text-sm font-semibold md:hidden">
-          <a href="#programmes" onClick={closeMenu}>Programmes</a><a href="#how-it-works" onClick={closeMenu}>How it works</a><a href="#about" onClick={closeMenu}>About us</a>
-          {session ? <button onClick={() => { setDashboardOpen(true); closeMenu() }} className="text-left text-[#1746D1]">My dashboard</button> : <button onClick={() => { setAuthMode('signin'); closeMenu() }} className="text-left text-[#1746D1]">Sign in / Create account</button>}
-        </nav>}
+        {menuOpen && <div className="academy-public-drawer fixed inset-0 z-[70] md:hidden" role="dialog" aria-modal="true" aria-label="Main navigation">
+          <button className="academy-drawer-scrim absolute inset-0 h-full w-full bg-[#080B16]/75 backdrop-blur-sm" onClick={closeMenu} aria-label="Close navigation"/>
+          <aside className="academy-public-panel absolute inset-y-0 left-0 flex w-[min(88vw,390px)] flex-col overflow-y-auto bg-[#080B16] text-white shadow-2xl">
+            <div className="relative overflow-hidden border-b border-white/10 px-6 pb-6 pt-7">
+              <div className="academy-drawer-orbit pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full border-[22px] border-[#2457E6]/15"/>
+              <div className="relative flex items-start justify-between gap-3">
+                <a href="#" onClick={closeMenu} className="flex items-center gap-3">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#2457E6] text-[#FFD400] shadow-lg shadow-[#2457E6]/30"><GraduationCap size={27}/></span>
+                  <span><span className="block text-xs font-black tracking-[0.14em]">IMPERIAL <span className="text-[#FFD400]">ENTERPRISE</span></span><span className="mt-1 block text-[10px] font-semibold tracking-[0.2em] text-blue-100/55">ACADEMY · LEARN BUILD GROW</span></span>
+                </a>
+                <button onClick={closeMenu} className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-white transition hover:border-[#FFD400]/50 hover:bg-[#FFD400]/10 hover:text-[#FFD400]" aria-label="Close menu"><X size={19}/></button>
+              </div>
+              <div className="relative mt-6 rounded-2xl border border-[#2457E6]/25 bg-gradient-to-r from-[#1746D1]/25 to-white/[0.03] p-4">
+                <p className="text-[9px] font-black tracking-[0.22em] text-[#FFD400]">YOUR NEXT CHAPTER STARTS HERE</p>
+                <p className="mt-2 text-lg font-extrabold leading-snug">Turn curiosity into practical skills.</p>
+                <p className="mt-1 text-xs leading-5 text-blue-100/60">Explore, learn and put knowledge to work.</p>
+              </div>
+            </div>
+            <nav className="px-4 py-5">
+              <p className="px-3 text-[9px] font-black tracking-[0.22em] text-blue-100/40">EXPLORE THE ACADEMY</p>
+              <div className="mt-3 space-y-2">
+                <a href="#programmes" onClick={closeMenu} className="academy-drawer-link group flex min-h-[58px] items-center gap-3 rounded-2xl px-3 text-sm font-bold text-white/85 transition hover:bg-white/[0.07]"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#2457E6]/20 text-[#8EABFF] group-hover:bg-[#2457E6] group-hover:text-white"><BookOpen size={18}/></span><span className="flex-1">Programmes<small className="mt-1 block text-[10px] font-medium text-white/40">Find your next skill</small></span><ArrowRight size={16} className="text-[#FFD400]"/></a>
+                <a href="#how-it-works" onClick={closeMenu} className="academy-drawer-link group flex min-h-[58px] items-center gap-3 rounded-2xl px-3 text-sm font-bold text-white/85 transition hover:bg-white/[0.07]"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#2457E6]/20 text-[#8EABFF] group-hover:bg-[#2457E6] group-hover:text-white"><Sparkles size={18}/></span><span className="flex-1">How it works<small className="mt-1 block text-[10px] font-medium text-white/40">A simple path to progress</small></span><ArrowRight size={16} className="text-[#FFD400]"/></a>
+                <a href="#about" onClick={closeMenu} className="academy-drawer-link group flex min-h-[58px] items-center gap-3 rounded-2xl px-3 text-sm font-bold text-white/85 transition hover:bg-white/[0.07]"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#2457E6]/20 text-[#8EABFF] group-hover:bg-[#2457E6] group-hover:text-white"><GraduationCap size={18}/></span><span className="flex-1">About us<small className="mt-1 block text-[10px] font-medium text-white/40">Our learning philosophy</small></span><ArrowRight size={16} className="text-[#FFD400]"/></a>
+              </div>
+            </nav>
+            <div className="mt-auto border-t border-white/10 p-5">
+              {session ? <button onClick={() => { setDashboardOpen(true); closeMenu() }} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-[#FFD400] px-5 text-sm font-extrabold text-[#080B16] shadow-lg shadow-[#FFD400]/10 transition hover:bg-white"><UserRound size={17}/> Open my dashboard <ArrowRight size={16}/></button> : <button onClick={() => { setAuthMode('signin'); setError(''); setNotice(''); closeMenu() }} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-[#2457E6] px-5 text-sm font-extrabold text-white shadow-lg shadow-[#2457E6]/20 transition hover:bg-[#FFD400] hover:text-[#080B16]"><LogIn size={17}/> Sign in / Create account <ArrowRight size={16}/></button>}
+              <p className="mt-4 text-center text-[9px] font-semibold tracking-[0.18em] text-white/30">IMPERIAL ENTERPRISE KENYA</p>
+            </div>
+          </aside>
+        </div>}
       </header>
 
       {notice && <div className="mx-auto max-w-7xl px-5 pt-4 text-sm text-emerald-700">{notice}</div>}

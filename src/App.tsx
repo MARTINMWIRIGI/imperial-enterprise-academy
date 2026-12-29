@@ -29,11 +29,7 @@ type Profile = { full_name: string; phone: string | null }
 type Role = 'student' | 'admin'
 type ManagedCourse = { id: string; title: string; slug: string; description: string; category: string; price_kes: number; delivery_type: string; status: 'draft' | 'published' | 'archived' }
 
-const courses: Course[] = [
-  { category: 'AI & DIGITAL SKILLS', title: 'AI Skills for Everyday Life, Work & Business', description: 'A beginner-friendly, phone-first course with 10 practical modules. Learn the IMPACT prompt method, verify AI answers, protect personal data and build a useful workflow using Kenyan examples.', price: 'KSh 299', format: 'Self-paced learning', duration: '8–10 hours · 5-week guide', tag: 'FOUNDATION COURSE', icon: 'sparkles' },
-  { category: 'BUSINESS TOOLKIT', title: '50 Practical ChatGPT Prompts', description: 'A practical digital guide with ready-to-adapt prompts for work, study, marketing and everyday tasks.', price: 'KSh 250', format: 'Digital e-book', duration: 'Instant access after launch', icon: 'book' },
-  { category: 'BUSINESS & MARKETING', title: 'Digital Marketing for Beginners', description: 'Understand the foundations of online visibility, content planning and turning attention into enquiries.', price: 'KSh 750', format: 'Live online workshop', duration: '1 workshop', icon: 'marketing' },
-]
+const courses: Course[] = []
 
 function CourseIcon({ type }: { type: Course['icon'] }) {
   if (type === 'book') return <BookOpen size={21} />

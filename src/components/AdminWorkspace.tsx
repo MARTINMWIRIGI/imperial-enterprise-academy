@@ -70,14 +70,14 @@ export function AdminWorkspace({ section, courses, learners }: { section: string
     await load(); setBusy(false)
   }
 
-  async function startSandboxStkPush() {
+  async function startLiveStkPush() {
     if (!supabase || !stkCourseId || !stkPhone.trim()) return
     setStkBusy(true); setMessage(''); setStkMessage('')
     const { data, error } = await supabase.functions.invoke('mpesa-stk-push', {
       body: { course_id: stkCourseId, phone_number: stkPhone.trim() },
     })
     if (error || !data?.ok) {
-      setStkMessage(data?.error || error?.message || 'Could not start the sandbox payment.')
+      setStkMessage(data?.error || error?.message || 'Could not start the live payment request.')
     } else {
       setStkPaymentId(data.payment_id)
       setStkMessage(data.message || 'Live STK request accepted. Check the learner’s phone and complete the PIN prompt.')
@@ -86,7 +86,7 @@ export function AdminWorkspace({ section, courses, learners }: { section: string
     setStkBusy(false)
   }
 
-  async function checkSandboxPayment() {
+  async function checkLivePayment() {
     if (!supabase || !stkPaymentId) return
     setStkBusy(true)
     const { data, error } = await supabase.from('payments')
@@ -97,10 +97,10 @@ export function AdminWorkspace({ section, courses, learners }: { section: string
       setStkMessage('Payment verified' + (data.mpesa_receipt_number ? ' · Receipt: ' + data.mpesa_receipt_number : '') + '. The enrolment is active.')
       await load()
     } else if (data?.status === 'rejected') {
-      setStkMessage(data.mpesa_result_desc || 'The sandbox payment was not completed.')
+      setStkMessage(data.mpesa_result_desc || 'The payment was not completed.')
       await load()
     } else {
-      setStkMessage('Payment is still pending. Wait for Safaricom callback, then check again.')
+      setStkMessage('Payment is still pending. Wait for the Safaricom callback, then check again.')
     }
     setStkBusy(false)
   }
@@ -108,7 +108,9 @@ export function AdminWorkspace({ section, courses, learners }: { section: string
     event.preventDefault()
     if (!supabase) return
     setBusy(true); setMessage('')
-    const code = 'IEA-'+new Date().getFullYear()+'-'+Math.random().toString(36).slice(2,8).toUpperCase()
+    const randomBytes = crypto.getRandomValues(new Uint8Array(16))
+    const randomCode = Array.from(randomBytes, byte => byte.toString(16).padStart(2, '0')).join('').toUpperCase()
+    const code = 'IEA-'+new Date().getFullYear()+'-'+randomCode
     const { error } = await supabase.from('certificates').insert({...issueDraft,certificate_code:code})
     setMessage(error?.message ?? 'Certificate issued and added to the learner’s certificate library.')
     if (!error) { setIssueDraft({course_id:'',user_id:''}); await load() }
@@ -132,7 +134,7 @@ export function AdminWorkspace({ section, courses, learners }: { section: string
       <div className="flex flex-wrap items-center justify-between gap-2"><div><p className="text-[10px] font-black tracking-[0.18em] text-sky-800">DARAJA INTEGRATION</p><h3 className="mt-1 text-lg font-black text-slate-950">Live M-PESA Express</h3></div><span className="rounded-full bg-yellow-300 px-3 py-1 text-[9px] font-black text-slate-950">PRODUCTION</span></div>
       <p className="mt-2 max-w-2xl text-xs leading-5 text-slate-600">Live Safaricom payment prompt. This sends a real charge request to the selected phone number. Use only when the learner has explicitly agreed to pay. Select a published course and enter their M-Pesa number.</p>
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
-        <select value={stkCourseId} onChange={e=>{setStkCourseId(e.target.value);setStkPaymentId(null);setStkMessage('')}} className="w-full rounded-xl border border-sky-200 bg-white px-3 py-3 text-sm"><option value="">Select course to test</option>{courses.filter(c=>c.status==='published').map(c=><option key={c.id} value={c.id}>{c.title} · {currency(c.price_kes)}</option>)}</select>
+        <select value={stkCourseId} onChange={e=>{setStkCourseId(e.target.value);setStkPaymentId(null);setStkMessage('')}} className="w-full rounded-xl border border-sky-200 bg-white px-3 py-3 text-sm"><option value="">Select course</option>{courses.filter(c=>c.status==='published').map(c=><option key={c.id} value={c.id}>{c.title} · {currency(c.price_kes)}</option>)}</select>
         <input value={stkPhone} onChange={e=>setStkPhone(e.target.value)} placeholder="2547XXXXXXXX or 07XXXXXXXX" className="w-full rounded-xl border border-sky-200 bg-white px-3 py-3 text-sm"/>
       </div>
       <div className="mt-3 flex flex-wrap gap-2"><button type="button" disabled={stkBusy||!stkCourseId||!stkPhone.trim()} onClick={startSandboxStkPush} className="min-h-11 rounded-full bg-slate-950 px-5 text-xs font-black text-white disabled:opacity-50">{stkBusy?'Starting…':'Send live STK request'}</button>{stkPaymentId&&<button type="button" disabled={stkBusy} onClick={checkSandboxPayment} className="min-h-11 rounded-full border border-sky-300 bg-white px-5 text-xs font-black text-sky-900 disabled:opacity-50">{stkBusy?'Checking…':'Check payment status'}</button>}</div>

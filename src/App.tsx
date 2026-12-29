@@ -379,7 +379,7 @@ function App() {
             <div className={sidebarCollapsed ? "mt-8 flex justify-center" : "mt-10 overflow-hidden rounded-2xl bg-slate-950 p-4 text-white"}>
               <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-yellow-400 text-slate-950"><Sparkles size={18}/></div>
               {!sidebarCollapsed && <p className="mt-4 text-sm font-extrabold">Make your next move count.</p>}
-              {!sidebarCollapsed && <p className="mt-1 text-xs leading-5 text-blue-100/70">Practical digital skills for a changing world.</p>}
+              {!sidebarCollapsed && }
               {!sidebarCollapsed && <><div className="mt-4 h-px bg-white/10"/><p className="mt-3 text-[10px] tracking-wider text-blue-300">IMPERIAL ENTERPRISE KENYA</p></>}
             </div>
             <button onClick={signOut} className="mt-5 flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-xs font-bold text-slate-500 transition hover:bg-red-50 hover:text-red-700"><LogOut size={16}/> Sign out of Academy</button>
@@ -429,12 +429,11 @@ function App() {
 
   return (
     <div className="academy-public min-h-screen bg-[#F1F4FF] text-[#172033]">
-      <div className="bg-white px-4 py-2 text-center text-xs font-extrabold tracking-wide text-[#1746D1]">PRACTICAL DIGITAL SKILLS FOR A CHANGING WORLD</div>
       <header className="academy-site-header sticky top-0 z-30 border-b border-slate-200/70 bg-[#F1F4FF]/95 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
           <a href="/" className="flex items-center gap-3" aria-label="Imperial Enterprise Academy home">
             <div className="academy-logo-mark flex h-11 w-11 items-center justify-center rounded-2xl border border-[#1746D1]/10 bg-white text-[#1746D1]"><GraduationCap size={25} /></div>
-            <div><div className="text-sm font-extrabold tracking-tight text-[#080B16]">IMPERIAL</div><div className="text-[10px] font-semibold tracking-[0.22em] text-slate-500">ENTERPRISE ACADEMY</div></div>
+            <div className="academy-brand-wordmark"><div className="academy-brand-primary">IMPERIAL<span className="academy-brand-accent">.</span></div><div className="academy-brand-secondary">ENTERPRISE <span>ACADEMY</span></div></div>
           </a>
           <nav className="academy-main-nav hidden items-center gap-2 text-sm font-semibold text-slate-600 md:flex" aria-label="Main navigation">
             <a className="academy-nav-link" href="/">Home</a>
@@ -592,6 +591,7 @@ function App() {
 
         <section className="bg-[#080B16] px-5 py-16 text-center lg:py-20"><p className="text-xs font-extrabold tracking-[0.2em] text-[#facc15]">YOUR NEXT STEP STARTS HERE</p><h2 className="mx-auto mt-4 max-w-2xl text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Ready to learn something useful?</h2><p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-slate-300">Create your account, choose a programme and complete your enrolment with M-Pesa.</p><button onClick={() => setAuthMode('signup')} className="mt-8 rounded-full bg-[#2457E6] px-7 py-4 text-sm font-extrabold text-[#080B16] hover:bg-[#fde047]">Create your free account</button></section>
       </main>}
+      <section className="academy-prefooter-motto" aria-label="Academy motto"><span className="academy-prefooter-rule"/><p>PRACTICAL DIGITAL SKILLS <i>FOR A CHANGING WORLD</i></p><span className="academy-prefooter-subtitle">Learn with purpose. Build with confidence. Grow with every skill.</span><span className="academy-prefooter-rule"/></section>
       <PublicFooter onSignup={() => { setAuthMode("signup"); setError(""); setNotice("") }} />
 
       {authMode && <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#080B16]/75 p-4" role="dialog" aria-modal="true" aria-labelledby="auth-title" onClick={() => setAuthMode(null)}>

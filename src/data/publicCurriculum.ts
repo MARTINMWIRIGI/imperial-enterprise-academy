@@ -1,3 +1,4 @@
+// Public-facing curriculum outline, transcribed from the current published course modules.
 export type CurriculumModule = { title: string; description: string; lessons: number; minutes: number }
 export type CourseCurriculum = { modules: CurriculumModule[]; note?: string }
 

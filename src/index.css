@@ -432,3 +432,164 @@ button:active { transform: translateY(1px); }
 @media (prefers-reduced-motion: reduce) {
   .academy-public .academy-hero-float-top,.academy-public .academy-hero-float-bottom { animation: none !important; }
 }
+
+
+/* Mobile-first hero composition: tighter rhythm, clearer CTA hierarchy, no floating overlap */
+@media (max-width: 767px) {
+  .academy-public .academy-hero {
+    background:
+      radial-gradient(ellipse at 90% 8%,rgba(119,164,245,.28),transparent 18rem),
+      radial-gradient(ellipse at 4% 68%,rgba(40,89,197,.24),transparent 20rem),
+      linear-gradient(155deg,#101d36 0%,#18345e 58%,#244d8b 100%) !important;
+    isolation: isolate;
+  }
+  .academy-public .academy-hero > div.mx-auto {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 30px !important;
+    padding: 48px 20px 42px !important;
+  }
+  .academy-public .academy-hero > div.mx-auto > div:first-child {
+    width: 100%;
+    text-align: left;
+  }
+  .academy-public .academy-hero .hero-kicker {
+    margin-bottom: 20px !important;
+    padding: 8px 13px !important;
+    font-size: 9px !important;
+    letter-spacing: .16em !important;
+    background: rgba(255,255,255,.10) !important;
+    border-color: rgba(255,255,255,.22) !important;
+  }
+  .academy-public .academy-hero h1 {
+    max-width: 11ch !important;
+    margin: 0 !important;
+    font-size: clamp(2.55rem,11.8vw,3.7rem) !important;
+    line-height: .99 !important;
+    letter-spacing: -.067em !important;
+    text-wrap: balance;
+  }
+  .academy-public .academy-hero h1 br { display: block; }
+  .academy-public .academy-hero > div.mx-auto > div:first-child > p {
+    max-width: 35rem !important;
+    margin-top: 18px !important;
+    font-size: 15px !important;
+    line-height: 1.75 !important;
+    color: #d4deed !important;
+  }
+  .academy-public .academy-hero > div.mx-auto > div:first-child > div.mt-9 {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+    margin-top: 24px !important;
+  }
+  .academy-public .academy-hero .hero-explore-programmes,
+  .academy-public .academy-hero > div.mx-auto > div:first-child > div.mt-9 button {
+    display: flex !important;
+    width: 100% !important;
+    min-height: 54px !important;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 20px !important;
+    font-size: 14px !important;
+  }
+  .academy-public .academy-hero > div.mx-auto > div:first-child > div.mt-10 {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 9px 12px !important;
+    margin-top: 19px !important;
+    font-size: 10px !important;
+    line-height: 1.45 !important;
+  }
+  .academy-public .academy-hero > div.mx-auto > div:first-child > div.mt-10 span {
+    align-items: flex-start !important;
+    gap: 6px !important;
+  }
+  .academy-public .academy-hero > div.mx-auto > div:first-child > div.mt-10 svg {
+    flex: 0 0 auto;
+    margin-top: 1px;
+    color: #a9c8ff !important;
+  }
+  .academy-public .academy-hero-visual {
+    width: 100% !important;
+    max-width: 440px !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+  }
+  .academy-public .academy-hero-visual > div:first-child { display: none !important; }
+  .academy-public .academy-hero-float {
+    position: relative !important;
+    inset: auto !important;
+    display: inline-flex !important;
+    vertical-align: middle;
+    align-items: center;
+    gap: 7px;
+    margin: 0 6px 10px 0 !important;
+    padding: 9px 11px !important;
+    border-radius: 12px !important;
+    box-shadow: 0 8px 22px rgba(5,18,42,.16) !important;
+    animation: none !important;
+  }
+  .academy-public .academy-hero-float span:first-child {
+    display: none !important;
+  }
+  .academy-public .academy-hero-float span:last-child {
+    margin: 0 !important;
+    font-size: 10px !important;
+    white-space: nowrap;
+  }
+  .academy-public .academy-hero-feature {
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 20px !important;
+    border-radius: 23px !important;
+    box-shadow: 0 18px 42px rgba(4,13,31,.22) !important;
+  }
+  .academy-public .academy-hero-feature > div:first-child {
+    font-size: 9px !important;
+    letter-spacing: .15em !important;
+  }
+  .academy-public .academy-hero-feature > div:first-child svg { width: 17px; height: 17px; }
+  .academy-public .academy-hero-feature > div:nth-of-type(2) {
+    min-height: 132px !important;
+    margin-top: 17px !important;
+    margin-bottom: 18px !important;
+    border-radius: 18px !important;
+  }
+  .academy-public .academy-hero-feature > div:nth-of-type(2) > div {
+    width: 88px !important;
+    height: 88px !important;
+  }
+  .academy-public .academy-hero-feature > div:nth-of-type(2) > div svg {
+    width: 43px !important;
+    height: 43px !important;
+  }
+  .academy-public .academy-hero-feature > p:nth-of-type(1) {
+    font-size: clamp(1.25rem,6vw,1.55rem) !important;
+    line-height: 1.18 !important;
+  }
+  .academy-public .academy-hero-feature > p:nth-of-type(2) {
+    margin-top: 8px !important;
+    font-size: 12px !important;
+    line-height: 1.6 !important;
+  }
+  .academy-public .academy-hero-feature > div:last-child {
+    margin-top: 17px !important;
+    padding-top: 13px !important;
+    font-size: 9px !important;
+    letter-spacing: .06em !important;
+  }
+  .academy-public .academy-hero-orb { opacity: .45; }
+}
+@media (max-width: 380px) {
+  .academy-public .academy-hero > div.mx-auto { padding-inline: 16px !important; }
+  .academy-public .academy-hero h1 { font-size: clamp(2.35rem,11.4vw,2.8rem) !important; }
+  .academy-public .academy-hero-feature { padding: 17px !important; }
+  .academy-public .academy-hero > div.mx-auto > div:first-child > div.mt-10 { grid-template-columns: 1fr !important; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .academy-public .academy-hero > div.mx-auto { gap: 34px !important; padding-top: 76px !important; padding-bottom: 76px !important; }
+  .academy-public .academy-hero h1 { font-size: clamp(3.2rem,6.4vw,4.5rem) !important; }
+  .academy-public .academy-hero-feature { min-height: 360px !important; }
+}

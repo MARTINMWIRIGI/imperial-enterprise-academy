@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState, type FormEvent } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState, type FormEvent } from 'react'
 import type { Session } from '@supabase/supabase-js'
 import { ArrowRight, BarChart3, BookOpen, CheckCircle2, ChevronLeft, ChevronRight, Clock3, CreditCard, GraduationCap, LayoutDashboard, LibraryBig, LogIn, LogOut, Menu, PlayCircle, ShieldCheck, Sparkles, UserRound, Users, Settings, BookOpenCheck, X } from 'lucide-react'
 import { supabase } from './lib/supabase'
@@ -40,6 +40,35 @@ function CourseIcon({ type }: { type: Course['icon'] }) {
 }
 
 function App() {
+  const programmeTrackRef = useRef<HTMLDivElement | null>(null)
+  const programmePauseRef = useRef(false)
+
+  useEffect(() => {
+    const track = programmeTrackRef.current
+    if (!track) return
+    const cards = track.querySelectorAll<HTMLElement>('.academy-programme-card')
+    if (cards.length < 2) return
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    if (reducedMotion.matches) return
+
+    const interval = window.setInterval(() => {
+      if (programmePauseRef.current || document.hidden) return
+      const firstCard = track.querySelector<HTMLElement>('.academy-programme-card')
+      if (!firstCard) return
+      const styles = window.getComputedStyle(track)
+      const gap = Number.parseFloat(styles.columnGap || styles.gap || '0') || 0
+      const step = firstCard.getBoundingClientRect().width + gap
+      const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - step * 0.6
+      if (atEnd) {
+        track.scrollTo({ left: 0, behavior: 'smooth' })
+      } else {
+        track.scrollBy({ left: step, behavior: 'smooth' })
+      }
+    }, 3600)
+
+    return () => window.clearInterval(interval)
+  }, [publishedCourses.length])
   const [menuOpen, setMenuOpen] = useState(false)
   const [selectedCourse, setSelectedCourse] = useState<Course | null>(null)
   const [authMode, setAuthMode] = useState<'signin' | 'signup' | null>(null)
@@ -531,7 +560,7 @@ function App() {
               <button type="button" aria-label="Next programmes" onClick={() => document.getElementById('academy-programme-track')?.scrollBy({left:380,behavior:'smooth'})}><ChevronRight size={20}/></button>
             </div>
           </div>
-          <div id="academy-programme-track" className="academy-programme-track" role="region" aria-label="Available programmes" tabIndex={0}>
+          <div id="academy-programme-track" ref={programmeTrackRef} className="academy-programme-track" role="region" aria-label="Available programmes" tabIndex={0} onMouseEnter={() => { programmePauseRef.current = true }} onMouseLeave={() => { programmePauseRef.current = false }} onFocusCapture={() => { programmePauseRef.current = true }} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) programmePauseRef.current = false }} onTouchStart={() => { programmePauseRef.current = true }} onTouchEnd={() => { window.setTimeout(() => { programmePauseRef.current = false }, 1800) }}>
             {catalogueCourses.length === 0 ? <p className="w-full rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">Our programme catalogue is being updated. Please check back soon.</p> : catalogueCourses.map((course,index) => <article key={course.title} className="academy-programme-card group">
               <div className="academy-programme-art">
                 <img src={["/images/Gemini_Generated_Image%20(1).jpeg","/images/Gemini_Generated_Image%20(2).jpeg","/images/Gemini_Generated_Image%20(3).jpeg","/images/Gemini_Generated_Image_26a70ace4d50e0fc.jpeg"][index%4]} alt={`Learners building practical skills in ${course.title}`} loading="lazy" decoding="async" onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1100&q=85" }}/>

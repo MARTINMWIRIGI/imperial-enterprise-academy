@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useState, type FormEvent } from 'react'
 import type { Session } from '@supabase/supabase-js'
-import { ArrowRight, BarChart3, BookOpen, CheckCircle2, ChevronRight, Clock3, CreditCard, GraduationCap, LayoutDashboard, LibraryBig, LogIn, LogOut, Menu, PlayCircle, ShieldCheck, Sparkles, UserRound, Users, Settings, BookOpenCheck, X } from 'lucide-react'
+import { ArrowRight, BarChart3, BookOpen, CheckCircle2, ChevronLeft, ChevronRight, Clock3, CreditCard, GraduationCap, LayoutDashboard, LibraryBig, LogIn, LogOut, Menu, PlayCircle, ShieldCheck, Sparkles, UserRound, Users, Settings, BookOpenCheck, X } from 'lucide-react'
 import { supabase } from './lib/supabase'
 const LearningManager = lazy(() => import('./components/LearningManager').then(m => ({ default: m.LearningManager })))
 const AssessmentManager = lazy(() => import('./components/AssessmentManager').then(m => ({ default: m.AssessmentManager })))
@@ -495,12 +495,43 @@ function App() {
           </div>
         </section>
 
-        <section id="programmes" className="mx-auto max-w-7xl scroll-mt-24 px-5 py-16 lg:px-8 lg:py-24">
-          <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end"><div><p className="text-xs font-extrabold tracking-[0.2em] text-[#1746D1]">START LEARNING</p><h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#080B16] sm:text-4xl">Explore our programmes</h2><p className="mt-3 max-w-2xl text-sm leading-7 text-slate-500 sm:text-base">Practical learning experiences designed to help you take your next step.</p></div><span className="text-sm font-semibold text-slate-400">Initial learning collection</span></div>
-          <div className="mt-10 flex snap-x gap-6 overflow-x-auto pb-4">{catalogueCourses.length === 0 ? <p className="w-full rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">Our programme catalogue is being updated. Please check back soon.</p> : catalogueCourses.map((course,index) => <article key={course.title} className="academy-course-card group flex w-[min(86vw,370px)] shrink-0 snap-start flex-col overflow-hidden rounded-3xl border border-blue-100 bg-white transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-900/10">
-            <div className="relative h-44 overflow-hidden bg-slate-950"><img src={["https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=85"][index%3]} alt="" className="h-full w-full object-cover opacity-75 transition duration-700 group-hover:scale-105"/><div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-slate-950/20"/><div className="absolute bottom-4 right-5 flex h-12 w-12 items-center justify-center rounded-xl border border-white/30 bg-slate-950/40 text-yellow-300 backdrop-blur"><CourseIcon type={course.icon} /></div>{course.tag && <span className="absolute left-5 top-5 rounded-full bg-[#2457E6] px-3 py-1 text-[10px] font-extrabold tracking-widest text-[#080B16]">{course.tag}</span>}<span className="absolute bottom-4 right-5 text-xs font-bold tracking-[0.18em] text-white/45">0{index+1} / IEA</span></div>
-            <div className="flex flex-1 flex-col p-6"><p className="text-[10px] font-extrabold tracking-[0.17em] text-[#1746D1]">{course.category}</p><h3 className="mt-3 text-xl font-extrabold leading-snug text-[#080B16]">{course.title}</h3><p className="mt-3 flex-1 text-sm leading-6 text-slate-500">{course.description}</p><div className="mt-5 flex flex-wrap gap-3 border-t border-slate-100 pt-4 text-xs font-medium text-slate-500"><span className="flex items-center gap-1.5"><PlayCircle size={14} /> {course.format}</span><span className="flex items-center gap-1.5"><Clock3 size={14} /> {course.duration}</span></div><div className="mt-6 flex items-center justify-between"><div><span className="text-[10px] font-bold tracking-widest text-slate-400">LAUNCH PRICE</span><p className="text-2xl font-extrabold text-[#080B16]">{course.price}</p></div><button onClick={() => setSelectedCourse(course)} className="rounded-full bg-[#080B16] px-5 py-3 text-xs font-bold text-white hover:bg-[#173BA8]">View details <ArrowRight className="ml-1 inline" size={14} /></button></div></div>
-          </article>)}</div><p className="mt-6 text-xs leading-5 text-slate-400">Choose a programme, create your free account and complete checkout securely with M-Pesa from your learner dashboard.</p>
+        <section id="programmes" className="academy-programmes-section mx-auto max-w-7xl scroll-mt-24 px-5 py-16 lg:px-8 lg:py-24">
+          <div className="academy-programmes-heading">
+            <div className="max-w-2xl">
+              <p className="academy-programmes-eyebrow"><span/> YOUR NEXT SKILL STARTS HERE</p>
+              <h2>Explore our <em>programmes.</em></h2>
+              <p className="academy-programmes-lede">Practical learning experiences designed to help you turn new knowledge into real-world progress.</p>
+            </div>
+            <div className="academy-carousel-controls" aria-label="Programme carousel controls">
+              <span className="academy-carousel-count">{catalogueCourses.length.toString().padStart(2,'0')} <i>/ PROGRAMMES</i></span>
+              <button type="button" aria-label="Previous programmes" onClick={() => document.getElementById('academy-programme-track')?.scrollBy({left:-380,behavior:'smooth'})}><ChevronLeft size={20}/></button>
+              <button type="button" aria-label="Next programmes" onClick={() => document.getElementById('academy-programme-track')?.scrollBy({left:380,behavior:'smooth'})}><ChevronRight size={20}/></button>
+            </div>
+          </div>
+          <div id="academy-programme-track" className="academy-programme-track" role="region" aria-label="Available programmes" tabIndex={0}>
+            {catalogueCourses.length === 0 ? <p className="w-full rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">Our programme catalogue is being updated. Please check back soon.</p> : catalogueCourses.map((course,index) => <article key={course.title} className="academy-programme-card group">
+              <div className="academy-programme-art">
+                <img src={["https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1100&q=85","https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1100&q=85","https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1100&q=85"][index%3]} alt="" loading="lazy"/>
+                <div className="academy-programme-art-shade"/>
+                <span className="academy-programme-number">0{index+1}<i> / IEA</i></span>
+                <span className="academy-programme-category">{course.category}</span>
+                <span className="academy-programme-icon"><CourseIcon type={course.icon}/></span>
+                {course.tag && <span className="academy-programme-tag">{course.tag}</span>}
+              </div>
+              <div className="academy-programme-content">
+                <div className="academy-programme-title-row"><span>THE LEARNING COLLECTION</span><span className="academy-programme-spark"><Sparkles size={15}/></span></div>
+                <h3>{course.title}</h3>
+                <p className="academy-programme-description">{course.description}</p>
+                <div className="academy-programme-meta"><span><PlayCircle size={14}/>{course.format}</span><span><Clock3 size={14}/>{course.duration}</span></div>
+                <div className="academy-programme-footer">
+                  <div><span className="academy-programme-price-label">PROGRAMME FEE</span><strong>{course.price}</strong></div>
+                  <button type="button" onClick={() => setSelectedCourse(course)}>Discover <ArrowRight size={16}/></button>
+                </div>
+              </div>
+            </article>)}
+          </div>
+          <div className="academy-programmes-bottom"><span><i/> SWIPE TO EXPLORE</span><span>Choose a programme · Create your account · Start learning</span></div>
+          <p className="mt-5 text-xs leading-5 text-slate-400">Choose a programme, create your free account and complete checkout securely with M-Pesa from your learner dashboard.</p>
         </section>
 
         <section id="how-it-works" className="scroll-mt-24 bg-[#F1F4FF] py-16 lg:py-20"><div className="mx-auto max-w-7xl px-5 lg:px-8"><div className="max-w-2xl"><p className="text-xs font-extrabold tracking-[0.2em] text-[#1746D1]">SIMPLE BY DESIGN</p><h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#080B16] sm:text-4xl">A clear path from learning to doing.</h2></div><div className="mt-10 grid gap-8 md:grid-cols-3">{[['01','Choose your programme','Explore courses and practical resources that match your goals.'],['02','Learn and participate','Join a scheduled live class or work through self-paced material.'],['03','Put skills into action','Practise with guided activities and track your learning journey.']].map(([number,title,copy]) => <div key={number} className="border-t-2 border-[#2457E6] pt-5"><span className="text-sm font-extrabold tracking-widest text-[#eab308]">{number}</span><h3 className="mt-4 text-xl font-extrabold text-[#080B16]">{title}</h3><p className="mt-3 text-sm leading-7 text-slate-600">{copy}</p></div>)}</div></div></section>

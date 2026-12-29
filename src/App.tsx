@@ -218,7 +218,7 @@ function App() {
     else {
       setManagedCourses(items => items.map(item => item.id === course.id ? {...item,status:next} : item))
       setNotice(next==='published'?'Course published. Its assessments are now available to eligible learners.':'Course moved back to draft and its assessments were unpublished.')
-      if(next==='published') setPublishedCourses(items=>[{id:course.id,title:course.title,description:course.description,price_kes:course.price_kes,category:course.category,delivery_type:course.delivery_type},...items.filter(item=>item.id!==course.id)])
+      if(next==='published') setPublishedCourses(items=>[{id:course.id,slug:course.slug,title:course.title,description:course.description,price_kes:course.price_kes,category:course.category,delivery_type:course.delivery_type},...items.filter(item=>item.id!==course.id)])
       else setPublishedCourses(items=>items.filter(item=>item.id!==course.id))
     }
   }

@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useState, type FormEvent } from 'react'
 import type { Session } from '@supabase/supabase-js'
-import { ArrowRight, BarChart3, BookOpen, CheckCircle2, ChevronRight, Clock3, CreditCard, GraduationCap, LayoutDashboard, LibraryBig, LogIn, LogOut, Menu, PlayCircle, ShieldCheck, Sparkles, Star, UserRound, Users, Settings, BookOpenCheck, X } from 'lucide-react'
+import { ArrowRight, BarChart3, BookOpen, CheckCircle2, ChevronRight, Clock3, CreditCard, GraduationCap, LayoutDashboard, LibraryBig, LogIn, LogOut, Menu, PlayCircle, ShieldCheck, Sparkles, UserRound, Users, Settings, BookOpenCheck, X } from 'lucide-react'
 import { supabase } from './lib/supabase'
 const LearningManager = lazy(() => import('./components/LearningManager').then(m => ({ default: m.LearningManager })))
 const AssessmentManager = lazy(() => import('./components/AssessmentManager').then(m => ({ default: m.AssessmentManager })))
@@ -343,9 +343,8 @@ function App() {
 
   return (
     <div className="academy-public min-h-screen bg-[#F1F4FF] text-[#172033]">
-      <div className="bg-white px-4 py-2 text-center text-xs font-extrabold tracking-wide text-[#1746D1]">PRACTICAL DIGITAL SKILLS FOR A CHANGING WORLD</div>
-      <header className="academy-site-header sticky top-0 z-30 border-b border-slate-200/70 bg-[#F1F4FF]/95 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
+      <header className="academy-site-header sticky top-0 z-30 border-b border-[#E7E7E4] bg-white">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 lg:px-8">
           <a href="#" className="flex items-center gap-3" aria-label="Imperial Enterprise Academy home">
             <div className="academy-logo-mark flex h-11 w-11 items-center justify-center rounded-2xl border border-[#1746D1]/10 bg-white text-[#1746D1]"><GraduationCap size={25} /></div>
             <div><div className="text-sm font-extrabold tracking-tight text-[#080B16]">IMPERIAL</div><div className="text-[10px] font-semibold tracking-[0.22em] text-slate-500">ENTERPRISE ACADEMY</div></div>
@@ -353,11 +352,16 @@ function App() {
           <nav className="academy-main-nav hidden items-center gap-8 text-sm font-semibold text-slate-600 md:flex">
             <a className="transition hover:text-[#eab308]" href="#programmes">Programmes</a><a className="transition hover:text-[#eab308]" href="#how-it-works">How it works</a><a className="transition hover:text-[#eab308]" href="#about">About us</a>
           </nav>
-          <div className="hidden items-center gap-3 md:flex">
-            {session ? <button onClick={() => { setDashboardOpen(true); setNotice('') }} className="rounded-full bg-[#1746D1] px-5 py-3 text-sm font-bold text-white"><UserRound className="mr-1 inline" size={15} /> My dashboard</button> : <button onClick={() => { setAuthMode('signin'); setError(''); setNotice('') }} className="rounded-full border border-[#080B16]/20 px-5 py-3 text-sm font-bold text-[#080B16]"><LogIn className="mr-1 inline" size={15} /> Sign in</button>}
-            <a href="#programmes" className="rounded-full bg-[#2457E6] px-5 py-3 text-sm font-bold text-[#080B16] transition hover:bg-[#facc15]">Explore learning <ArrowRight className="ml-1 inline" size={16} /></a>
+          <div className="hidden items-center gap-7 md:flex">
+            <a className="text-sm font-semibold text-[#252733] transition hover:text-[#4F46E5]" href="#programmes">Programmes</a>
+            <a className="text-sm font-semibold text-[#252733] transition hover:text-[#4F46E5]" href="#how-it-works">How it works</a>
+            <a className="text-sm font-semibold text-[#252733] transition hover:text-[#4F46E5]" href="#about">About us</a>
+            {session ? <button onClick={() => { setDashboardOpen(true); setNotice('') }} className="rounded-full bg-[#4F46E5] px-5 py-2.5 text-sm font-bold text-white"><UserRound className="mr-1 inline" size={15} /> My dashboard</button> : <button onClick={() => { setAuthMode('signin'); setError(''); setNotice('') }} className="rounded-full px-1 py-2 text-sm font-bold text-[#252733] hover:text-[#4F46E5]">Sign in</button>}
           </div>
-          <button className="academy-mobile-menu flex h-11 w-11 items-center justify-center rounded-2xl border border-[#2457E6]/25 bg-[#080B16] text-[#FFD400] shadow-lg shadow-[#080B16]/15 transition hover:bg-[#1746D1] md:hidden" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen}>{menuOpen ? <X size={21} /> : <Menu size={21} />}</button>
+          <div className="flex items-center gap-4 md:hidden">
+            {session ? <button onClick={() => { setDashboardOpen(true); setNotice('') }} className="text-sm font-bold text-[#252733]">Dashboard</button> : <button onClick={() => { setAuthMode('signin'); setError(''); setNotice('') }} className="text-sm font-bold text-[#252733]">Sign in</button>}
+            <button className="academy-mobile-menu flex h-10 w-10 items-center justify-center bg-transparent text-[#252733]" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen}>{menuOpen ? <X size={23} /> : <Menu size={23} />}</button>
+          </div>
         </div>
         {menuOpen && <div className="academy-public-drawer fixed inset-0 z-[70] md:hidden" role="dialog" aria-modal="true" aria-label="Main navigation">
           <button className="academy-drawer-scrim absolute inset-0 h-full w-full bg-[#080B16]/75 backdrop-blur-sm" onClick={closeMenu} aria-label="Close navigation"/>
@@ -397,21 +401,20 @@ function App() {
       {error && <div className="mx-auto max-w-7xl px-5 pt-4 text-sm text-red-700">{error}</div>}
 
       <main>
-        <section className="academy-hero relative overflow-hidden bg-[#080B16]">
-          <div className="pointer-events-none absolute -right-24 -top-32 h-96 w-96 rounded-full border border-[#2457E6]/20" /><div className="pointer-events-none absolute -right-10 -top-16 h-72 w-72 rounded-full border border-[#2457E6]/20" />
-          <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 md:grid-cols-[1.1fr_.9fr] md:py-28 lg:px-8">
-            <div className="relative z-10">
-              <div className="hero-kicker mb-6 inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-bold tracking-[0.16em]"><Sparkles size={14} /> LEARN. BUILD. GROW.</div>
-              <h1 className="max-w-3xl text-4xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-6xl">Skills that move you <span className="hero-forward-word">forward.</span></h1>
-              <p className="mt-6 max-w-xl text-base leading-8 text-slate-300 sm:text-lg">Practical courses, live training and digital resources to help you work smarter, build confidently and grow in a changing digital world.</p>
-              <div className="mt-9 flex flex-col gap-3 sm:flex-row"><a href="#programmes" className="hero-explore-programmes rounded-full px-7 py-4 text-center text-sm font-extrabold text-white shadow-lg transition hover:-translate-y-0.5">Explore programmes <ArrowRight className="ml-2 inline" size={17} /></a>{session ? <button onClick={() => setDashboardOpen(true)} className="rounded-full border border-white/25 px-7 py-4 text-sm font-bold text-white hover:bg-white/10">Open my dashboard</button> : <button onClick={() => setAuthMode('signup')} className="rounded-full border border-white/25 px-7 py-4 text-sm font-bold text-white hover:bg-white/10">Create a free account</button>}</div>
-              <div className="mt-10 flex flex-wrap gap-x-7 gap-y-3 text-xs font-medium text-slate-300"><span className="flex items-center gap-2"><CheckCircle2 size={15} className="text-[#facc15]" /> Practical and accessible</span><span className="flex items-center gap-2"><CheckCircle2 size={15} className="text-[#facc15]" /> Live and self-paced options</span></div>
+        <section className="academy-hero relative overflow-hidden bg-[#F9F8F4]">
+          <div className="mx-auto flex w-full max-w-[1100px] flex-col items-center px-4 pb-10 pt-9 text-center sm:px-6 sm:pb-14 sm:pt-14">
+            <div className="hero-kicker mb-5 inline-flex items-center rounded-full bg-[#ECEBFD] px-3.5 py-2 text-[11px] font-bold tracking-wide text-[#4F46E5]">Learn · Build · Grow</div>
+            <h1 className="max-w-4xl text-[38px] font-extrabold leading-[1.12] tracking-[-0.045em] text-[#252733] sm:text-5xl lg:text-[58px]">Skills that move you <span className="hero-forward-word text-[#4F46E5]">forward.</span></h1>
+            <p className="mt-5 max-w-3xl text-base leading-7 text-[#686873] sm:text-lg sm:leading-8">Practical courses, live training and digital resources to help you work smarter, build confidently and grow in a changing digital world.</p>
+            <div className="academy-hero-placeholder mt-8 flex min-h-[190px] w-full max-w-[820px] items-center justify-center sm:min-h-[270px]" role="img" aria-label="Placeholder for an image of the Imperial Enterprise Academy learning platform">
+              <div className="flex flex-col items-center gap-3 text-[#858592]">
+                <LayoutDashboard size={42} strokeWidth={1.35}/>
+                <span className="text-xs font-semibold tracking-wide">Your Academy platform preview</span>
+                <span className="text-[10px]">Platform image placeholder</span>
+              </div>
             </div>
-            <div className="relative mx-auto w-full max-w-md"><div className="absolute -inset-4 rounded-[2rem] border border-[#2457E6]/20" /><div className="academy-hero-feature relative overflow-hidden rounded-[1.7rem] border border-white/10 bg-gradient-to-br from-[#111B43] to-[#080B16] p-7 shadow-2xl sm:p-9"><img src="https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?auto=format&fit=crop&w=900&q=85" alt="" className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-15"/>
-              <div className="flex items-center justify-between"><span className="text-xs font-bold tracking-[0.2em] text-[#facc15]">YOUR NEXT CHAPTER</span><Sparkles className="text-[#facc15]" size={20} /></div>
-              <div className="my-10 flex h-44 items-center justify-center rounded-2xl border border-white/10 bg-[#080B16]/60"><div className="relative flex h-28 w-28 items-center justify-center rounded-full border border-[#2457E6]/50 bg-[#2457E6]/10"><GraduationCap size={58} strokeWidth={1.2} className="text-[#facc15]" /><span className="absolute -right-3 -top-1 flex h-9 w-9 items-center justify-center rounded-full bg-[#2457E6] text-[#080B16]"><Star size={16} fill="currentColor" /></span></div></div>
-              <p className="text-2xl font-extrabold leading-snug text-white">Turn knowledge into <span className="text-[#facc15]">possibility.</span></p><p className="mt-3 text-sm leading-6 text-slate-300">Start with a practical skill. Apply what you learn. Keep growing.</p><div className="mt-7 flex items-center justify-between border-t border-white/10 pt-5 text-xs text-slate-300"><span>IMPERIAL ENTERPRISE ACADEMY</span><span className="font-bold tracking-widest text-[#facc15]">IEA / 01</span></div>
-            </div></div>
+            <a href="#programmes" className="hero-explore-programmes mt-7 flex min-h-12 w-full items-center justify-center rounded-full bg-[#4F46E5] px-7 py-3.5 text-sm font-bold text-white transition hover:bg-[#4338CA]">Explore programmes <ArrowRight className="ml-2 inline" size={17}/></a>
+            <button onClick={() => { if (session) { setDashboardOpen(true); setNotice('') } else { setAuthMode('signup'); setError(''); setNotice('') } }} className="mt-4 text-sm font-semibold text-[#4F46E5] underline-offset-4 hover:underline">{session ? 'Open your learning account' : 'Create a free account'}</button>
           </div>
         </section>
 

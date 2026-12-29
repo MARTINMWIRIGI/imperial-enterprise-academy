@@ -1,5 +1,5 @@
-import { useEffect } from 'react'
-import { ArrowRight, BookOpen, CheckCircle2, Clock3, GraduationCap, Sparkles } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { ArrowRight, BookOpen, CheckCircle2, Clock3, GraduationCap, Sparkles, X, PlayCircle, ClipboardCheck, Lightbulb } from 'lucide-react'
 
 type PublicCourse = { id: string; title: string; description: string; price_kes: number; category: string; delivery_type: string }
 type Props = { page: string; courses: PublicCourse[]; onSignup: () => void }
@@ -19,6 +19,7 @@ const pageMeta: Record<string, { title: string; description: string }> = {
 }
 
 export function MarketingPages({ page, courses, onSignup }: Props) {
+  const [selectedCourse, setSelectedCourse] = useState<PublicCourse | null>(null)
   const meta = pageMeta[page]
   useEffect(() => {
     if (!meta) return
@@ -26,6 +27,19 @@ export function MarketingPages({ page, courses, onSignup }: Props) {
     const description = document.querySelector('meta[name="description"]')
     if (description) description.setAttribute('content', meta.description)
   }, [meta?.title, meta?.description])
+
+  useEffect(() => {
+    if (!selectedCourse) return
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const onKeyDown = (event: KeyboardEvent) => { if (event.key === 'Escape') setSelectedCourse(null) }
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', onKeyDown)
+    }
+  }, [selectedCourse])
+
   if (!meta) return null
 
   const intro = page === '/programmes'
@@ -35,6 +49,14 @@ export function MarketingPages({ page, courses, onSignup }: Props) {
       : page === '/about'
         ? ['ABOUT THE ACADEMY', 'Practical knowledge should create opportunity.', 'Imperial Enterprise Academy makes useful digital skills more accessible to curious minds, ambitious doers and growing businesses.']
         : ['28-DAY AI CHALLENGE', 'Make AI part of your everyday toolkit.', 'Build confidence with AI through manageable lessons, guided practice and real-world use cases.']
+
+  const deliveryLabel = (value: string) => value === 'self_paced' ? 'Self-paced learning' : value.replace(/_/g, ' ').replace(/\b\w/g, letter => letter.toUpperCase())
+  const process = [
+    { icon: BookOpen, title: 'Start with guided lessons', copy: 'Work through the learning materials in a clear sequence, building understanding one topic at a time.' },
+    { icon: PlayCircle, title: 'Practise as you learn', copy: 'Use the activities and examples provided in the programme to connect concepts with practical tasks.' },
+    { icon: ClipboardCheck, title: 'Check your understanding', copy: 'Complete the available knowledge checks and assessments to review what you have learned.' },
+    { icon: Lightbulb, title: 'Apply your new skills', copy: 'Take the ideas and techniques into your studies, work or business and continue developing your ability.' },
+  ]
 
   return <main className="min-h-[65vh] bg-[#F1F4FF]">
     <section className="relative overflow-hidden bg-[#101D36] text-white">
@@ -48,9 +70,9 @@ export function MarketingPages({ page, courses, onSignup }: Props) {
       </div>
     </section>
 
-    {page === '/programmes' && <section className="mx-auto max-w-7xl px-5 py-16 lg:px-8">
-      <div className="mb-8 flex flex-wrap items-end justify-between gap-4"><div><p className="text-xs font-black tracking-[0.18em] text-[#2859C5]">THE LEARNING CATALOGUE</p><h2 className="mt-2 text-3xl font-black text-[#132744]">Explore available programmes</h2><p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">Choose a learning path that fits your goals and take the next step.</p></div><span className="rounded-full bg-white px-4 py-2 text-xs font-bold text-slate-600">{courses.length} published programmes</span></div>
-      {courses.length ? <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{courses.map((course,index) => <article key={course.id} className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm"><div className="relative h-48"><img src={['/images/Gemini_Generated_Image (1).jpeg','/images/Gemini_Generated_Image (2).jpeg','/images/Gemini_Generated_Image (3).jpeg','/images/Gemini_Generated_Image_26a70ace4d50e0fc.jpeg'][index%4]} alt={course.title} className="h-full w-full object-cover" loading="lazy"/><span className="absolute bottom-3 left-3 rounded-full bg-white/95 px-3 py-1 text-[10px] font-black text-[#2859C5]">{course.category}</span></div><div className="p-5"><h3 className="text-lg font-extrabold text-[#132744]">{course.title}</h3><p className="mt-2 line-clamp-3 text-sm leading-6 text-slate-600">{course.description}</p><div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4"><span className="text-sm font-black text-[#132744]">{course.price_kes === 0 ? 'Free' : 'KSh '+course.price_kes.toLocaleString('en-KE')}</span><button onClick={onSignup} className="inline-flex items-center gap-1 text-xs font-extrabold text-[#2859C5]">Get started <ArrowRight size={15}/></button></div></div></article>)}</div> : <div className="rounded-3xl border border-dashed border-slate-300 bg-white p-10 text-center"><BookOpen className="mx-auto text-[#2859C5]" size={30}/><h3 className="mt-3 font-bold text-[#132744]">Programmes are being prepared</h3><p className="mt-2 text-sm text-slate-500">Please check back soon for the published course catalogue.</p></div>}
+    {page === '/programmes' && <section className="mx-auto max-w-7xl px-5 py-14 sm:py-16 lg:px-8">
+      <div className="mb-8 flex flex-wrap items-end justify-between gap-4"><div><p className="text-xs font-black tracking-[0.18em] text-[#2859C5]">THE LEARNING CATALOGUE</p><h2 className="mt-2 text-3xl font-black text-[#132744]">Explore available programmes</h2><p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">Open any programme to understand what it covers, how the learning journey works and what to expect before you get started.</p></div><span className="rounded-full bg-white px-4 py-2 text-xs font-bold text-slate-600">{courses.length} published programmes</span></div>
+      {courses.length ? <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{courses.map((course,index) => <article key={course.id} className="group flex h-full flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl"><div className="relative h-48 shrink-0 overflow-hidden"><img src={['/images/Gemini_Generated_Image (1).jpeg','/images/Gemini_Generated_Image (2).jpeg','/images/Gemini_Generated_Image (3).jpeg','/images/Gemini_Generated_Image_26a70ace4d50e0fc.jpeg'][index%4]} alt={course.title} className="h-full w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy"/><div className="absolute inset-0 bg-gradient-to-t from-[#101D36]/65 via-transparent to-transparent"/><span className="absolute bottom-3 left-3 max-w-[85%] truncate rounded-full bg-white/95 px-3 py-1.5 text-[10px] font-black text-[#2859C5]">{course.category}</span></div><div className="flex flex-1 flex-col p-5"><h3 className="text-lg font-extrabold leading-snug text-[#132744]">{course.title}</h3><p className="mt-2 line-clamp-3 text-sm leading-6 text-slate-600">{course.description || 'Explore the programme overview and learning journey to see how this course can support your goals.'}</p><div className="mt-4 flex flex-wrap gap-2 text-[10px] font-semibold text-slate-500"><span className="rounded-full bg-slate-100 px-3 py-1.5">{deliveryLabel(course.delivery_type)}</span><span className="rounded-full bg-slate-100 px-3 py-1.5">Structured modules</span></div><div className="mt-auto flex items-center justify-between gap-3 border-t border-slate-100 pt-5 mt-5"><span className="text-base font-black text-[#132744]">{course.price_kes === 0 ? 'Free' : 'KSh '+course.price_kes.toLocaleString('en-KE')}</span><button onClick={() => setSelectedCourse(course)} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#2859C5] px-4 text-xs font-extrabold text-white transition hover:bg-[#1d478f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">View programme <ArrowRight size={15}/></button></div></div></article>)}</div> : <div className="rounded-3xl border border-dashed border-slate-300 bg-white p-10 text-center"><BookOpen className="mx-auto text-[#2859C5]" size={30}/><h3 className="mt-3 font-bold text-[#132744]">Programmes are being prepared</h3><p className="mt-2 text-sm text-slate-500">Please check back soon for the published course catalogue.</p></div>}
     </section>}
 
     {page === '/how-it-works' && <section className="mx-auto grid max-w-7xl gap-6 px-5 py-16 md:grid-cols-3 lg:px-8">{[['01','Choose a programme','Explore the catalogue and select a programme that matches your goals.'],['02','Learn and participate','Access your learner space, follow lessons and complete practical activities.'],['03','Apply what you learn','Use your new skills in your work, studies or business and keep building momentum.']].map(([n,title,copy],i)=><article key={n} className="overflow-hidden rounded-3xl border border-slate-200 bg-white"><img src={[images.programmes,images.journey,images.about][i]} alt="" className="h-52 w-full object-cover" loading="lazy"/><div className="p-6"><span className="text-xs font-black tracking-widest text-[#2859C5]">STEP {n}</span><h2 className="mt-2 text-xl font-extrabold text-[#132744]">{title}</h2><p className="mt-3 text-sm leading-7 text-slate-600">{copy}</p></div></article>)}</section>}
@@ -60,5 +82,22 @@ export function MarketingPages({ page, courses, onSignup }: Props) {
     {page === '/ai-challenge' && <section className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-16 lg:grid-cols-2 lg:px-8"><div><p className="text-xs font-black tracking-[0.2em] text-[#2859C5]">START SMALL. BUILD A HABIT.</p><h2 className="mt-3 text-3xl font-black leading-tight text-[#132744]">28 days of practical AI learning.</h2><p className="mt-5 text-sm leading-7 text-slate-600">Explore AI fundamentals, prompt writing, everyday productivity, business workflows and responsible use through short learning sessions and activities.</p><ul className="mt-6 space-y-3 text-sm text-slate-700"><li className="flex gap-2"><CheckCircle2 className="shrink-0 text-[#2859C5]"/> Bite-sized daily learning</li><li className="flex gap-2"><CheckCircle2 className="shrink-0 text-[#2859C5]"/> Hands-on exercises and knowledge checks</li><li className="flex gap-2"><CheckCircle2 className="shrink-0 text-[#2859C5]"/> Progress saved in your learner account</li></ul><button onClick={onSignup} className="mt-8 inline-flex min-h-12 items-center gap-2 rounded-full bg-[#2859C5] px-6 text-sm font-bold text-white">Join the challenge <Sparkles size={16}/></button></div><img src={images.challenge} alt="Digital learning and AI skills in practice" className="h-[360px] w-full rounded-3xl object-cover" loading="lazy"/></section>}
 
     <section className="bg-white px-5 py-12 text-center"><Clock3 className="mx-auto text-[#2859C5]" size={25}/><p className="mt-3 text-sm font-semibold text-[#132744]">Your next chapter starts here.</p><a href="/" className="mt-3 inline-flex items-center gap-2 text-xs font-bold text-[#2859C5]">Visit the Academy homepage <ArrowRight size={15}/></a></section>
+
+    {selectedCourse && <div className="academy-course-detail fixed inset-0 z-[100] flex items-end justify-center bg-[#08172d]/65 p-0 backdrop-blur-sm sm:items-center sm:p-5" onMouseDown={event => { if (event.target === event.currentTarget) setSelectedCourse(null) }}>
+      <section role="dialog" aria-modal="true" aria-labelledby="academy-course-detail-title" className="relative max-h-[94dvh] w-full max-w-3xl overflow-y-auto rounded-t-[28px] bg-white shadow-2xl sm:rounded-[28px]">
+        <div className="relative overflow-hidden bg-[#101D36] px-6 pb-7 pt-7 text-white sm:px-9 sm:pt-9">
+          <div className="absolute -right-14 -top-24 h-64 w-64 rounded-full border-[32px] border-white/5"/>
+          <div className="relative flex items-start justify-between gap-4"><div><p className="text-[10px] font-black tracking-[.2em] text-[#AFC9FF]">{selectedCourse.category}</p><h2 id="academy-course-detail-title" className="mt-3 max-w-2xl text-2xl font-black leading-tight sm:text-3xl">{selectedCourse.title}</h2></div><button onClick={() => setSelectedCourse(null)} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/10 text-white hover:bg-white/20" aria-label="Close programme details"><X size={19}/></button></div>
+          <p className="relative mt-4 max-w-2xl text-sm leading-7 text-blue-50/80">{selectedCourse.description || 'This programme is designed to help you develop practical knowledge in this subject area. Review the learning process below to understand how you will work through it.'}</p>
+          <div className="relative mt-5 flex flex-wrap gap-2"><span className="rounded-full border border-white/20 bg-white/10 px-3 py-2 text-xs font-bold">{deliveryLabel(selectedCourse.delivery_type)}</span><span className="rounded-full border border-white/20 bg-white/10 px-3 py-2 text-xs font-bold">{selectedCourse.price_kes === 0 ? 'Free programme' : 'KSh '+selectedCourse.price_kes.toLocaleString('en-KE')}</span></div>
+        </div>
+        <div className="px-6 py-7 sm:px-9">
+          <p className="text-[10px] font-black tracking-[.2em] text-[#2859C5]">PROGRAMME OVERVIEW</p><h3 className="mt-2 text-xl font-extrabold text-[#132744]">What this programme entails</h3><p className="mt-3 text-sm leading-7 text-slate-600">{selectedCourse.description || 'The programme focuses on the subject area shown above. Its published course lessons and modules provide the detailed topics and activities learners will complete.'} The exact topics and lesson sequence are presented inside the learner space as you progress through the course.</p>
+          <div className="mt-7"><p className="text-[10px] font-black tracking-[.2em] text-[#2859C5]">YOUR LEARNING PROCESS</p><div className="mt-4 grid gap-3 sm:grid-cols-2">{process.map((step,index)=>{const Icon=step.icon;return <article key={step.title} className="rounded-2xl border border-slate-200 bg-[#F7F9FD] p-4"><div className="flex items-center gap-3"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E8F0FF] text-[#2859C5]"><Icon size={18}/></span><span className="text-[9px] font-black tracking-widest text-slate-400">STEP 0{index+1}</span></div><h4 className="mt-3 text-sm font-extrabold text-[#132744]">{step.title}</h4><p className="mt-2 text-xs leading-6 text-slate-600">{step.copy}</p></article>})}</div></div>
+          <div className="mt-6 rounded-2xl border border-blue-100 bg-blue-50/70 p-4"><p className="text-xs font-extrabold text-[#132744]">How to get started</p><p className="mt-1 text-xs leading-6 text-slate-600">Create your free Academy account to access the learner area. From there, you can follow the available course content and track your learning progress.</p></div>
+          <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end"><button onClick={() => setSelectedCourse(null)} className="min-h-12 rounded-full border border-slate-200 px-6 text-sm font-bold text-slate-600 hover:bg-slate-50">Continue exploring</button><button onClick={() => { setSelectedCourse(null); onSignup() }} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#2859C5] px-6 text-sm font-extrabold text-white hover:bg-[#1d478f]">Create account to get started <ArrowRight size={16}/></button></div>
+        </div>
+      </section>
+    </div>}
   </main>
 }

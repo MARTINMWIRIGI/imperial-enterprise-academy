@@ -605,7 +605,6 @@ function App() {
             <button disabled={authBusy} className="w-full rounded-full bg-[#080B16] px-6 py-4 text-sm font-bold text-white disabled:opacity-50">{authBusy ? 'Please wait…' : authMode === 'signup' ? 'Create account' : 'Sign in'}</button>
           </form>
           <p className="mt-6 text-center text-sm text-slate-500">{authMode === 'signup' ? 'Already have an account?' : 'New to the Academy?'} <button onClick={() => { setAuthMode(authMode === 'signup' ? 'signin' : 'signup'); setError(''); setNotice('') }} className="font-bold text-[#eab308]">{authMode === 'signup' ? 'Sign in' : 'Create an account'}</button></p>
-          <p className="mt-4 text-center text-[11px] leading-5 text-slate-400">Your account is protected by secure authentication and row-level database permissions.</p>
         </div>
       </div>}
 

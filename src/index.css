@@ -227,3 +227,79 @@ button:active { transform: translateY(1px); }
 @media (prefers-reduced-motion: reduce) {
   *,*::before,*::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
+
+
+/* Homepage refinements: hierarchy, card rhythm and consistent calls to action */
+.academy-public .academy-site-header > div { min-height: 76px; }
+.academy-public .academy-site-header .academy-logo-mark { border-radius: 15px !important; }
+.academy-public .academy-site-header nav a { padding: 10px 0; }
+.academy-public .academy-site-header > div > div:last-child a[href="#programmes"],
+.academy-public .academy-site-header > div > div:last-child a[href="/#programmes"] {
+  background: var(--iea-blue) !important; color: #fff !important; border: 1px solid var(--iea-blue) !important;
+  border-radius: 999px !important; padding: 12px 20px !important; box-shadow: 0 8px 20px rgba(40,89,197,.18);
+}
+.academy-public .academy-site-header > div > div:last-child a[href="#programmes"] *,
+.academy-public .academy-site-header > div > div:last-child a[href="/#programmes"] * { color: #fff !important; }
+.academy-public .academy-site-header > div > div:last-child button {
+  border-color: #dbe3ef !important; color: var(--iea-navy) !important; background: #fff !important;
+}
+.academy-public .academy-site-header .academy-mobile-menu { background: #fff !important; color: var(--iea-navy) !important; }
+.academy-public .academy-site-header .academy-mobile-menu svg { color: var(--iea-navy) !important; }
+.academy-public .academy-hero .hero-kicker { border-radius: 999px !important; letter-spacing: .14em; }
+.academy-public .academy-hero .hero-explore-programmes { min-height: 54px; padding-inline: 28px !important; }
+.academy-public .academy-hero .hero-explore-programmes:hover { transform: translateY(-2px); }
+.academy-public .academy-hero > div { position: relative; }
+.academy-public .academy-hero-feature > div:first-child { color: #b9d1f7 !important; }
+.academy-public .academy-hero-feature svg { color: #a9c8ff !important; }
+.academy-public main > section.mx-auto.grid.max-w-7xl { padding-top: 26px; padding-bottom: 26px; }
+.academy-public main > section.mx-auto.grid.max-w-7xl > div {
+  min-height: 112px; align-items: flex-start; border-radius: 20px !important; border-color: var(--iea-line) !important;
+  box-shadow: 0 8px 24px rgba(16,29,54,.045);
+}
+.academy-public main > section.mx-auto.grid.max-w-7xl > div > div:first-child {
+  background: var(--iea-blue-pale) !important; color: var(--iea-blue) !important; border-radius: 13px !important;
+}
+.academy-public #programmes { padding-top: 76px; padding-bottom: 82px; }
+.academy-public #programmes h2 { color: var(--iea-navy) !important; letter-spacing: -.045em; }
+.academy-public #programmes article { width: min(86vw, 370px); border-radius: 22px !important; overflow: hidden; }
+.academy-public #programmes article > div:first-child { height: 190px; background: #142542 !important; }
+.academy-public #programmes article > div:first-child > div:last-child {
+  background: rgba(16,29,54,.76) !important; color: #dce8fb !important; border-color: rgba(255,255,255,.22) !important;
+}
+.academy-public #programmes article > div:first-child > div:last-child svg { color: #c4d9fb !important; }
+.academy-public #programmes article > div:first-child > span:first-of-type {
+  background: rgba(40,89,197,.95) !important; color: #fff !important; border: 1px solid rgba(255,255,255,.2);
+}
+.academy-public #programmes article h3 { color: var(--iea-navy) !important; letter-spacing: -.025em; }
+.academy-public #programmes article p.text-2xl { color: var(--iea-navy) !important; }
+.academy-public #programmes article button {
+  background: var(--iea-blue) !important; color: white !important; border: 1px solid var(--iea-blue) !important;
+  border-radius: 999px !important; min-height: 44px; padding-inline: 18px !important;
+}
+.academy-public #programmes article button * { color: white !important; }
+.academy-public #programmes article button:hover { background: var(--iea-blue-hover) !important; }
+.academy-public #how-it-works { padding-top: 76px; padding-bottom: 76px; }
+.academy-public #how-it-works h2 { color: var(--iea-navy) !important; letter-spacing: -.04em; }
+.academy-public #about { padding-top: 70px; padding-bottom: 70px; }
+.academy-public #about > div:first-child { padding: clamp(24px,5vw,56px) !important; }
+.academy-public #about > div:first-child h2 { letter-spacing: -.04em; }
+.academy-public .academy-public-panel .academy-drawer-link {
+  display: flex; align-items: center; min-height: 50px; border: 1px solid transparent; border-radius: 14px; padding: 12px 14px;
+}
+.academy-public .academy-public-panel .academy-drawer-link:hover { border-color: rgba(169,200,255,.16); }
+.academy-public .academy-public-panel button:last-child { border-radius: 999px !important; }
+.academy-public main > section:last-of-type { border-radius: 0 !important; }
+.academy-public main > section:last-of-type button { min-height: 50px; border-radius: 999px !important; padding-inline: 24px !important; }
+.academy-public footer a:hover { color: #a9c8ff !important; }
+@media (min-width: 1024px) {
+  .academy-public .academy-hero > div { padding-top: 112px; padding-bottom: 112px; }
+  .academy-public .academy-hero-feature { min-height: 440px; }
+}
+@media (max-width: 640px) {
+  .academy-public .academy-hero > div { gap: 36px; padding-top: 64px; padding-bottom: 60px; }
+  .academy-public .academy-hero h1 { font-size: clamp(2.5rem, 11vw, 3.5rem); }
+  .academy-public .academy-hero .hero-explore-programmes,
+  .academy-public .academy-hero button { width: 100%; min-height: 52px; }
+  .academy-public #programmes { padding-top: 54px; padding-bottom: 56px; }
+  .academy-public #programmes article { width: min(88vw, 340px); }
+}

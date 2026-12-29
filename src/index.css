@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap");
 @import "tailwindcss";
 
 :root {
@@ -2211,4 +2212,65 @@ html,body { background:#F8F8F6 !important; color:#172F58 !important; }
 .academy-public .academy-hero a.hero-explore-programmes svg {
   color:#FFFFFF !important;
   stroke:#FFFFFF !important;
+}
+
+
+/* Imperial Academy — Stage 1 public header and hero */
+.academy-public {
+  --iea-paper: #F9F8F4;
+  --iea-ink: #252733;
+  --iea-indigo: #4F46E5;
+  --iea-lavender: #ECEBFD;
+  font-family: "Poppins", ui-sans-serif, system-ui, sans-serif !important;
+  background: var(--iea-paper) !important;
+  color: var(--iea-ink) !important;
+}
+.academy-public .academy-site-header {
+  background: #fff !important;
+  border-bottom: 1px solid #E7E7E4 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+.academy-public .academy-mobile-menu {
+  background: transparent !important;
+  color: #252733 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.academy-public .academy-main-nav a:hover { color: #4F46E5 !important; }
+.academy-public .academy-hero {
+  background: #F9F8F4 !important;
+  color: #252733 !important;
+  background-image: none !important;
+}
+.academy-public .academy-hero .hero-kicker {
+  background: #ECEBFD !important;
+  border: 0 !important;
+  color: #4F46E5 !important;
+  letter-spacing: .02em !important;
+}
+.academy-public .academy-hero h1 { color: #252733 !important; }
+.academy-public .academy-hero .hero-forward-word { color: #4F46E5 !important; }
+.academy-public .academy-hero p { color: #686873 !important; }
+.academy-public .academy-hero-placeholder {
+  border: 1px dashed #D8D7D1;
+  border-radius: 16px;
+  background: #F3F1EB;
+}
+.academy-public .academy-hero .hero-explore-programmes {
+  background: #4F46E5 !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+.academy-public .academy-hero .hero-explore-programmes:hover { background: #4338CA !important; }
+.academy-public .academy-public-panel {
+  background: #fff !important;
+  color: #252733 !important;
+}
+.academy-public .academy-public-panel a:hover { background: #ECEBFD !important; }
+@media (max-width: 640px) {
+  .academy-public .academy-site-header > div { padding-top: 10px !important; padding-bottom: 10px !important; }
+  .academy-public .academy-hero > div { padding-left: 16px !important; padding-right: 16px !important; }
+  .academy-public .academy-hero h1 { font-size: 40px !important; }
+  .academy-public .academy-hero-placeholder { min-height: 180px; }
 }

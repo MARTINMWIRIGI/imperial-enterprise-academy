@@ -379,7 +379,6 @@ function App() {
             <div className={sidebarCollapsed ? "mt-8 flex justify-center" : "mt-10 overflow-hidden rounded-2xl bg-slate-950 p-4 text-white"}>
               <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-yellow-400 text-slate-950"><Sparkles size={18}/></div>
               {!sidebarCollapsed && <p className="mt-4 text-sm font-extrabold">Make your next move count.</p>}
-              {!sidebarCollapsed && }
               {!sidebarCollapsed && <><div className="mt-4 h-px bg-white/10"/><p className="mt-3 text-[10px] tracking-wider text-blue-300">IMPERIAL ENTERPRISE KENYA</p></>}
             </div>
             <button onClick={signOut} className="mt-5 flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-xs font-bold text-slate-500 transition hover:bg-red-50 hover:text-red-700"><LogOut size={16}/> Sign out of Academy</button>

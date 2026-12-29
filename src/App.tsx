@@ -317,7 +317,6 @@ function App() {
     )
     return (
       <div className="academy-dashboard min-h-screen bg-blue-50 text-slate-950">
-        <div className="bg-white px-4 py-2 text-center text-[10px] font-extrabold tracking-[0.18em] text-[#1746D1]">PRACTICAL DIGITAL SKILLS FOR A CHANGING WORLD</div>
         <header className="academy-site-header sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 text-slate-950 shadow-sm backdrop-blur">
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-4 lg:px-8">
             <a href="/" className="flex min-w-0 items-center gap-3" aria-label="Imperial Enterprise Academy home">

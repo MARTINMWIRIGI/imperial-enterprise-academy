@@ -20,12 +20,13 @@ const pageMeta: Record<string, { title: string; description: string }> = {
 
 export function MarketingPages({ page, courses, onSignup }: Props) {
   const meta = pageMeta[page]
-  if (!meta) return null
   useEffect(() => {
+    if (!meta) return
     document.title = meta.title
     const description = document.querySelector('meta[name="description"]')
     if (description) description.setAttribute('content', meta.description)
-  }, [meta.title, meta.description])
+  }, [meta?.title, meta?.description])
+  if (!meta) return null
 
   const intro = page === '/programmes'
     ? ['LEARN SOMETHING USEFUL', 'Programmes built for real-world progress.', 'Explore practical learning experiences designed to help you build confidence and apply new skills.']

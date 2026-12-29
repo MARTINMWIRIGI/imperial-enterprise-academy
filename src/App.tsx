@@ -1,6 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState, type FormEvent } from 'react'
 import type { Session } from '@supabase/supabase-js'
-import { createPortal } from 'react-dom'
 import { ArrowRight, BarChart3, BookOpen, CheckCircle2, ChevronLeft, ChevronRight, Clock3, CreditCard, GraduationCap, LayoutDashboard, LibraryBig, LogIn, LogOut, Menu, PlayCircle, ShieldCheck, Sparkles, UserRound, Users, Settings, BookOpenCheck, X } from 'lucide-react'
 import { supabase } from './lib/supabase'
 import { MarketingPages } from './components/MarketingPages'
@@ -45,8 +44,6 @@ function App() {
   const programmePauseRef = useRef(false)
 
   const [menuOpen, setMenuOpen] = useState(false)
-  const mobileMenuButtonRef = useRef<HTMLButtonElement | null>(null)
-  const mobileDrawerRef = useRef<HTMLElement | null>(null)
   const [selectedCourse, setSelectedCourse] = useState<Course | null>(null)
   const [authMode, setAuthMode] = useState<'signin' | 'signup' | null>(null)
   const [session, setSession] = useState<Session | null>(null)
@@ -227,45 +224,6 @@ function App() {
   }
 
   const closeMenu = () => setMenuOpen(false)
-
-  useEffect(() => {
-    if (!menuOpen) return
-
-    const scrollY = window.scrollY
-    const body = document.body
-    const previousStyles = { position: body.style.position, top: body.style.top, left: body.style.left, right: body.style.right, width: body.style.width, overflow: body.style.overflow }
-    body.style.position = 'fixed'
-    body.style.top = `-${scrollY}px`
-    body.style.left = '0'
-    body.style.right = '0'
-    body.style.width = '100%'
-    body.style.overflow = 'hidden'
-
-    const selector = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
-    const focusFirst = () => mobileDrawerRef.current?.querySelector<HTMLElement>(selector)?.focus()
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') { event.preventDefault(); closeMenu(); return }
-      if (event.key !== 'Tab' || !mobileDrawerRef.current) return
-      const items = Array.from(mobileDrawerRef.current.querySelectorAll<HTMLElement>(selector)).filter(item => item.offsetWidth > 0 || item.offsetHeight > 0)
-      if (!items.length) return
-      const first = items[0], last = items[items.length - 1]
-      if (event.shiftKey && (document.activeElement === first || !mobileDrawerRef.current.contains(document.activeElement))) { event.preventDefault(); last.focus() }
-      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus() }
-    }
-    const handleResize = () => { if (window.matchMedia('(min-width: 768px)').matches) closeMenu() }
-    const focusFrame = window.requestAnimationFrame(focusFirst)
-    document.addEventListener('keydown', handleKeyDown)
-    window.addEventListener('resize', handleResize)
-    return () => {
-      window.cancelAnimationFrame(focusFrame)
-      document.removeEventListener('keydown', handleKeyDown)
-      window.removeEventListener('resize', handleResize)
-      body.style.position = previousStyles.position; body.style.top = previousStyles.top; body.style.left = previousStyles.left
-      body.style.right = previousStyles.right; body.style.width = previousStyles.width; body.style.overflow = previousStyles.overflow
-      window.scrollTo(0, scrollY)
-      mobileMenuButtonRef.current?.focus()
-    }
-  }, [menuOpen])
 
   async function submitAuth(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -498,12 +456,12 @@ function App() {
             {session ? <button onClick={() => { setDashboardOpen(true); setNotice('') }} className="rounded-full bg-[#1746D1] px-5 py-3 text-sm font-bold text-white"><UserRound className="mr-1 inline" size={15} /> My dashboard</button> : <button onClick={() => { setAuthMode('signin'); setError(''); setNotice('') }} className="rounded-full border border-[#080B16]/20 px-5 py-3 text-sm font-bold text-[#080B16]"><LogIn className="mr-1 inline" size={15} /> Sign in</button>}
             <a href="/programmes" className="rounded-full bg-[#2457E6] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#facc15] hover:text-[#080B16]">Explore learning <ArrowRight className="ml-1 inline" size={16} /></a>
           </div>
-          <button ref={mobileMenuButtonRef} type="button" className="academy-mobile-menu flex h-11 w-11 items-center justify-center rounded-2xl border border-[#2457E6]/25 bg-white text-[#1746D1] shadow-sm transition hover:bg-[#EAF0FC] md:hidden" onClick={() => setMenuOpen(open => !open)} aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-controls="academy-mobile-navigation" aria-expanded={menuOpen}>{menuOpen ? <X size={21} /> : <Menu size={21} />}</button>
+          <button type="button" className="academy-mobile-menu flex h-11 w-11 items-center justify-center rounded-2xl border border-[#2457E6]/25 bg-white text-[#1746D1] shadow-sm transition hover:bg-[#EAF0FC] md:hidden" onClick={() => setMenuOpen(open => !open)} aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-controls="academy-mobile-navigation" aria-expanded={menuOpen}>{menuOpen ? <X size={21} /> : <Menu size={21} />}</button>
         </div>
       </header>
-        {menuOpen && createPortal(<div id="academy-mobile-navigation" className="academy-public-drawer fixed inset-0 z-[2147483000] md:hidden" role="dialog" aria-modal="true" aria-label="Main navigation">
+        {menuOpen && <div id="academy-mobile-navigation" className="academy-public-drawer fixed inset-0 z-[100] md:hidden" role="dialog" aria-modal="true" aria-label="Main navigation">
           <button type="button" className="academy-drawer-scrim absolute inset-0 h-full w-full bg-[#101D36]/35 backdrop-blur-sm" onClick={closeMenu} aria-label="Close navigation"/>
-          <aside ref={mobileDrawerRef} className="academy-public-panel absolute inset-y-0 left-0 z-10 flex w-[min(88vw,390px)] flex-col overflow-y-auto bg-white text-[#101D36] shadow-2xl">
+          <aside className="academy-public-panel absolute inset-y-0 left-0 z-10 flex w-[min(88vw,390px)] flex-col overflow-y-auto bg-white text-[#101D36] shadow-2xl">
             <div className="relative overflow-hidden border-b border-white/10 px-6 pb-6 pt-7">
               <div className="academy-drawer-orbit pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full border-[22px] border-[#2457E6]/15"/>
               <div className="relative flex items-start justify-between gap-3">
@@ -538,7 +496,7 @@ function App() {
               <p className="mt-4 text-center text-[9px] font-semibold tracking-[0.18em] text-white/30">IMPERIAL ENTERPRISE KENYA</p>
             </div>
           </aside>
-        </div>, document.body)}
+        </div>}
 
       {notice && <div className="mx-auto max-w-7xl px-5 pt-4 text-sm text-emerald-700">{notice}</div>}
       {error && <div className="mx-auto max-w-7xl px-5 pt-4 text-sm text-red-700">{error}</div>}

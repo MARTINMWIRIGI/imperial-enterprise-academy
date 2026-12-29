@@ -1,4 +1,5 @@
 // Public-facing curriculum outline, transcribed from the current published course modules.
+// Keep this catalogue limited to titles, descriptions, lesson counts and durations intended for public display.
 export type CurriculumModule = { title: string; description: string; lessons: number; minutes: number }
 export type CourseCurriculum = { modules: CurriculumModule[]; note?: string }
 

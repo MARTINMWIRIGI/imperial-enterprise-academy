@@ -172,6 +172,10 @@ function App() {
       const {data:questionRows,error:questionError} = await supabase.from('quiz_questions').select('id,quiz_id').in('quiz_id',quizRows.map(row=>row.id))
       if (questionError) { setError(questionError.message); return }
       if (quizRows.some(quiz=>!questionRows?.some(question=>question.quiz_id===quiz.id))) { setError('Every assessment needs at least one question before publishing.'); return }
+      const questionIds = (questionRows ?? []).map(question=>question.id)
+      const {data:answerRows,error:answerError} = await supabase.from('quiz_answer_keys').select('question_id').in('question_id',questionIds)
+      if (answerError) { setError(answerError.message); return }
+      if (questionIds.some(id=>!answerRows?.some(answer=>answer.question_id===id))) { setError('Every assessment question needs a verified answer key before publishing.'); return }
       const {error:publishQuizError} = await supabase.from('course_quizzes').update({is_published:true,updated_at:new Date().toISOString()}).in('module_id',moduleIds)
       if (publishQuizError) { setError(publishQuizError.message); return }
     } else {

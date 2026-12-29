@@ -2147,3 +2147,35 @@ html,body { background:#F8F8F6 !important; color:#172F58 !important; }
 .academy-public-drawer .academy-public-panel button[aria-label="Close menu"] svg {
   color:#FF7A18 !important;stroke:#FF7A18 !important;
 }
+
+
+/* Hero headline and primary Explore programmes CTA */
+.academy-public .hero-forward-word {
+  color:#FF7A18 !important;
+  font-family:Georgia,"Times New Roman",serif !important;
+  font-style:italic !important;
+  font-weight:800 !important;
+  letter-spacing:-.035em !important;
+  text-shadow:0 3px 18px rgba(255,122,24,.2) !important;
+}
+.academy-public a.hero-explore-programmes,
+.academy-public a.hero-explore-programmes:visited {
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  background:#FF7A18 !important;
+  color:#FFFFFF !important;
+  border:1px solid #FF7A18 !important;
+  font-weight:800 !important;
+  box-shadow:0 10px 26px rgba(255,122,24,.24) !important;
+}
+.academy-public a.hero-explore-programmes *,
+.academy-public a.hero-explore-programmes:visited * {
+  color:#FFFFFF !important;
+  font-weight:800 !important;
+}
+.academy-public a.hero-explore-programmes:hover {
+  background:#E9650B !important;
+  border-color:#E9650B !important;
+  color:#FFFFFF !important;
+}

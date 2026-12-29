@@ -450,21 +450,30 @@ function App() {
       {error && <div className="mx-auto max-w-7xl px-5 pt-4 text-sm text-red-700">{error}</div>}
 
       <main>
-        <section className="academy-hero relative overflow-hidden bg-[#101D36]">
-          <div className="academy-hero-orb academy-hero-orb-one pointer-events-none absolute -right-24 -top-32 h-96 w-96 rounded-full border border-blue-200/20" /><div className="academy-hero-orb academy-hero-orb-two pointer-events-none absolute -right-10 -top-16 h-72 w-72 rounded-full border border-blue-200/20" /><div className="pointer-events-none absolute -bottom-32 left-[38%] h-80 w-80 rounded-full bg-blue-500/10 blur-3xl" />
-          <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 py-16 md:grid-cols-[1.08fr_.92fr] md:py-24 lg:px-8">
-            <div className="relative z-10">
-              <div className="hero-kicker mb-6 inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-bold tracking-[0.16em]"><Sparkles size={14} /> LEARN. BUILD. GROW.</div>
-              <h1 className="max-w-3xl text-4xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-6xl">Build skills. <span className="hero-forward-word">Unlock</span><br/> your next level.</h1>
-              <p className="mt-6 max-w-xl text-base leading-8 text-slate-300 sm:text-lg">Learn practical digital skills you can put to work — from AI and business tools to the confidence to build what comes next.</p>
-              <div className="mt-9 flex flex-col gap-3 sm:flex-row"><a href="#programmes" className="hero-explore-programmes rounded-full px-7 py-4 text-center text-sm font-extrabold text-white shadow-lg transition hover:-translate-y-0.5">Explore programmes <ArrowRight className="ml-2 inline" size={17} /></a>{session ? <button onClick={() => setDashboardOpen(true)} className="rounded-full border border-white/25 px-7 py-4 text-sm font-bold text-white hover:bg-white/10">Open my dashboard</button> : <button onClick={() => setAuthMode('signup')} className="rounded-full border border-white/25 px-7 py-4 text-sm font-bold text-white hover:bg-white/10">Create a free account</button>}</div>
-              <div className="mt-10 flex flex-wrap gap-x-7 gap-y-3 text-xs font-medium text-slate-300"><span className="flex items-center gap-2"><CheckCircle2 size={15} className="text-[#facc15]" /> Built for real-world use</span><span className="flex items-center gap-2"><CheckCircle2 size={15} className="text-[#facc15]" /> Learn at your own pace</span></div>
+        <section className="academy-hero academy-hero-stage relative overflow-hidden">
+          <div className="academy-hero-glow academy-hero-glow-one pointer-events-none absolute" />
+          <div className="academy-hero-glow academy-hero-glow-two pointer-events-none absolute" />
+          <div className="academy-hero-grid mx-auto grid max-w-7xl items-center gap-10 px-5 lg:px-8">
+            <div className="academy-hero-copy relative z-10">
+              <div className="academy-hero-eyebrow mb-6 inline-flex items-center gap-2"><span className="academy-hero-eyebrow-dot"/><span>IMPERIAL ENTERPRISE ACADEMY</span></div>
+              <h1>Learn skills that <span>move you forward.</span></h1>
+              <p className="academy-hero-description">Practical digital skills for real opportunities. Explore AI, business tools and the knowledge to turn your next idea into action.</p>
+              <div className="academy-hero-actions">
+                <a href="#programmes" className="academy-hero-primary">Explore programmes <ArrowRight size={17}/></a>
+                {session ? <button onClick={() => setDashboardOpen(true)} className="academy-hero-secondary">Open my dashboard</button> : <button onClick={() => setAuthMode('signup')} className="academy-hero-secondary">Create a free account</button>}
+              </div>
+              <div className="academy-hero-proof"><span><CheckCircle2 size={16}/> Learn at your own pace</span><span><CheckCircle2 size={16}/> Skills you can put to work</span></div>
             </div>
-            <div className="academy-hero-visual relative mx-auto w-full max-w-md"><div className="absolute -inset-4 rounded-[2rem] border border-blue-100/25" /><div className="academy-hero-float academy-hero-float-top absolute -right-3 top-8 z-10 rounded-2xl border border-white/70 bg-white px-4 py-3 shadow-xl"><span className="block text-[9px] font-extrabold tracking-widest text-[#2859C5]">LEARN BY DOING</span><span className="mt-1 block text-xs font-bold text-[#101D36]">Practical skills</span></div><div className="academy-hero-float academy-hero-float-bottom absolute -bottom-5 -left-4 z-10 rounded-2xl border border-white/70 bg-white px-4 py-3 shadow-xl"><span className="block text-[9px] font-extrabold tracking-widest text-[#2859C5]">YOUR JOURNEY</span><span className="mt-1 block text-xs font-bold text-[#101D36]">Learn · Apply · Grow</span></div><div className="academy-hero-feature relative overflow-hidden rounded-[1.7rem] border border-white/10 bg-gradient-to-br from-[#111B43] to-[#080B16] p-7 shadow-2xl sm:p-9"><img src="https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?auto=format&fit=crop&w=900&q=85" alt="" className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-15"/>
-              <div className="flex items-center justify-between"><span className="text-xs font-bold tracking-[0.2em] text-[#facc15]">YOUR NEXT CHAPTER</span><Sparkles className="text-[#facc15]" size={20} /></div>
-              <div className="my-10 flex h-44 items-center justify-center rounded-2xl border border-white/10 bg-[#080B16]/60"><div className="relative flex h-28 w-28 items-center justify-center rounded-full border border-[#2457E6]/50 bg-[#2457E6]/10"><GraduationCap size={58} strokeWidth={1.2} className="text-[#facc15]" /><span className="absolute -right-3 -top-1 flex h-9 w-9 items-center justify-center rounded-full bg-[#2457E6] text-[#080B16]"><Star size={16} fill="currentColor" /></span></div></div>
-              <p className="text-2xl font-extrabold leading-snug text-white">Turn knowledge into <span className="text-[#facc15]">possibility.</span></p><p className="mt-3 text-sm leading-6 text-slate-300">Start with a practical skill. Apply what you learn. Keep growing.</p><div className="mt-7 flex items-center justify-between border-t border-white/10 pt-5 text-xs text-slate-300"><span>IMPERIAL ENTERPRISE ACADEMY</span><span className="font-bold tracking-widest text-[#facc15]">IEA / 01</span></div>
-            </div></div>
+            <div className="academy-hero-art" aria-label="Learners collaborating and building practical skills">
+              <div className="academy-hero-photo-frame">
+                <img className="academy-hero-photo" src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=90" alt="A diverse team collaborating around a table with laptops" />
+                <div className="academy-hero-photo-shade"/>
+                <div className="academy-hero-photo-caption"><span className="academy-hero-caption-mark"><GraduationCap size={19}/></span><span><strong>Skills for what’s next</strong><small>Learn · Apply · Grow</small></span></div>
+              </div>
+              <div className="academy-hero-floating academy-hero-floating-top"><span className="academy-hero-floating-icon"><Sparkles size={17}/></span><span><strong>Make ideas happen</strong><small>Build confidence through practice</small></span></div>
+              <div className="academy-hero-floating academy-hero-floating-bottom"><span className="academy-hero-floating-check"><CheckCircle2 size={18}/></span><span><strong>Your next step starts here</strong><small>One skill can open new doors</small></span></div>
+              <div className="academy-hero-art-index">01 <span>/ LEARN TO MOVE FORWARD</span></div>
+            </div>
           </div>
         </section>
 

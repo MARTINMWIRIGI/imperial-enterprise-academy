@@ -43,7 +43,7 @@ export function AdminWorkspace({ section, courses, learners }: { section: string
   useEffect(() => { load() }, [])
 
   useEffect(() => {
-    if (!supabase || !issueDraft.course_id || !issueDraft.user_id) { setEligibility(null); return }
+    if (!supabase || !issueDraft.course_id || !issueDraft.user_id) { setEligibility(null); setEligibilityLoading(false); return }
     let active = true
     setEligibilityLoading(true)
     supabase.rpc('get_certificate_eligibility', { p_course_id: issueDraft.course_id, p_user_id: issueDraft.user_id })

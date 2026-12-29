@@ -710,3 +710,84 @@ button:active { transform: translateY(1px); }
   .academy-public #programmes article > div:first-child { height: 145px !important; }
   .academy-public #challenge-intro > div { padding: 19px !important; }
 }
+
+
+/* Learner portal and authentication: responsive finishing pass */
+@media (max-width: 767px) {
+  .academy-dashboard { overflow-x: clip; }
+  .academy-dashboard > header .mx-auto { padding: 10px 14px !important; }
+  .academy-dashboard .academy-portal-panel { width: min(90vw, 360px) !important; }
+  .academy-dashboard main,
+  .academy-dashboard .academy-dashboard-content { min-width: 0; }
+  .academy-dashboard .academy-portal-drawer aside { padding-bottom: env(safe-area-inset-bottom); }
+  .academy-dashboard .academy-portal-drawer button { min-height: 46px; }
+  .academy-dashboard .grid { min-width: 0; }
+  .academy-dashboard article,
+  .academy-dashboard section { min-width: 0; }
+  .academy-dashboard input,
+  .academy-dashboard select,
+  .academy-dashboard textarea { max-width: 100%; }
+  .academy-dashboard .academy-site-header button { min-width: 42px; }
+  .academy-dashboard .academy-dashboard-content > section { border-radius: 20px !important; }
+  .academy-dashboard .academy-dashboard-content .grid { gap: 12px !important; }
+  .academy-dashboard .academy-dashboard-content h1,
+  .academy-dashboard .academy-dashboard-content h2 { overflow-wrap: anywhere; }
+  .academy-dashboard .academy-dashboard-content .overflow-x-auto {
+    margin-right: -4px;
+    padding-right: 4px;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+  }
+  .academy-dashboard [role="dialog"] {
+    align-items: flex-end !important;
+    padding: 12px !important;
+  }
+  .academy-dashboard [role="dialog"] > div {
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-radius: 24px 24px 18px 18px !important;
+    padding: 22px !important;
+  }
+  .academy-dashboard .sticky.bottom-20 {
+    bottom: max(12px, env(safe-area-inset-bottom)) !important;
+    flex-wrap: wrap;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    padding: 10px !important;
+  }
+  .academy-dashboard .sticky.bottom-20 button {
+    min-height: 44px;
+    flex: 1 1 auto;
+    justify-content: center;
+    padding-inline: 10px !important;
+    font-size: 11px !important;
+  }
+  .academy-dashboard .xl\\:grid-cols-\\[minmax\\(0\\,1fr\\)_320px\\] {
+    grid-template-columns: minmax(0,1fr) !important;
+  }
+}
+@media (max-width: 420px) {
+  .academy-dashboard .sticky.bottom-20 button { flex-basis: 100%; }
+  .academy-dashboard .academy-portal-panel { width: 88vw !important; }
+}
+@media (max-width: 767px) {
+  body > #root [role="dialog"][aria-labelledby="auth-title"] {
+    align-items: flex-end !important;
+    padding: 12px !important;
+  }
+  body > #root [role="dialog"][aria-labelledby="auth-title"] > div {
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-radius: 24px 24px 18px 18px !important;
+    padding: 22px !important;
+  }
+  body > #root [role="dialog"][aria-labelledby="auth-title"] input {
+    min-height: 48px;
+    font-size: 16px !important;
+  }
+  body > #root [role="dialog"][aria-labelledby="auth-title"] form > button {
+    min-height: 50px;
+  }
+}

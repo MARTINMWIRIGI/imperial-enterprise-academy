@@ -470,7 +470,7 @@ function App() {
             </div>
             <div className="academy-v4-visual">
               <div className="academy-v4-image-wrap">
-                <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1400&q=90" alt="A diverse group collaborating around a table with laptops" />
+                <img src="https://www.launchpadke.com/2023/08/Coworking-space-westlands-1024x656.jpeg" alt="Kenyan professionals collaborating around laptops in a bright Nairobi coworking space" />
                 <div className="academy-v4-image-wash"/>
                 <div className="academy-v4-image-label"><span className="academy-v4-cap"><GraduationCap size={20}/></span><span><strong>Learn by doing</strong><small>Skills built for everyday opportunities</small></span></div>
               </div>

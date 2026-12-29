@@ -1647,3 +1647,52 @@ body > #root [role="dialog"][aria-labelledby="auth-title"] p button { color: #31
 @media(max-width:600px){.academy-hero-v4{min-height:0}.academy-v4-inner{min-height:0;gap:30px;padding:42px 21px 46px}.academy-v4-kicker{font-size:9px;letter-spacing:.15em}.academy-v4-kicker-line{width:24px}.academy-v4-copy h1{max-width:10.5ch;margin-top:22px;font-size:clamp(3.05rem,12vw,4.15rem);line-height:1.01}.academy-v4-intro{margin-top:18px;font-size:14px;line-height:1.75}.academy-v4-actions{display:grid;grid-template-columns:1fr;gap:10px;margin-top:23px}.academy-v4-primary,.academy-v4-secondary{width:100%;min-height:53px}.academy-v4-trust{gap:9px 14px;margin-top:19px;font-size:10px}.academy-v4-scroll-note{margin-top:27px;font-size:8px}.academy-v4-visual{padding:0 7px 22px}.academy-v4-image-wrap{height:clamp(245px,70vw,350px);border-radius:110px 19px 19px 19px}.academy-v4-image-wrap:before{inset:9px;border-radius:101px 13px 13px 13px}.academy-v4-image-label{left:18px;bottom:18px}.academy-v4-image-label strong{font-size:11px}.academy-v4-image-label small{font-size:9px}.academy-v4-float{gap:8px;padding:10px 11px;border-radius:13px}.academy-v4-float-top{top:19px;right:0}.academy-v4-float-bottom{bottom:0;left:0}.academy-v4-float strong{font-size:10px}.academy-v4-float small{font-size:9px}.academy-v4-float-icon,.academy-v4-check{width:31px;height:31px;border-radius:10px}.academy-v4-image-index{right:10px;font-size:8px}}
 @media(max-width:360px){.academy-v4-inner{padding-inline:17px}.academy-v4-copy h1{font-size:2.85rem}.academy-v4-image-wrap{height:235px}.academy-v4-float{max-width:calc(100% - 6px)}}
 @media(prefers-reduced-motion:reduce){.academy-hero-v4 *{transition:none!important}}
+
+
+/* Programmes carousel — editorial course cards with tactile horizontal navigation */
+.academy-programmes-section{position:relative;overflow:hidden}
+.academy-programmes-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:28px}
+.academy-programmes-eyebrow{display:flex;align-items:center;gap:10px;color:#315f9f;font-size:10px;font-weight:900;letter-spacing:.19em}
+.academy-programmes-eyebrow>span{width:8px;height:8px;border-radius:50%;background:#3e8b71;box-shadow:0 0 0 5px rgba(62,139,113,.12)}
+.academy-programmes-heading h2{margin-top:14px;color:#132744;font-family:"Space Grotesk","Plus Jakarta Sans",sans-serif;font-size:clamp(2.2rem,4.3vw,3.5rem);font-weight:700;line-height:1.05;letter-spacing:-.065em}
+.academy-programmes-heading h2 em{color:#3568bd;font-style:normal}
+.academy-programmes-lede{max-width:55ch;margin-top:15px;color:#65758b;font-size:14px;line-height:1.8}
+.academy-carousel-controls{display:flex;flex:none;align-items:center;gap:10px;padding-bottom:4px}
+.academy-carousel-count{margin-right:9px;color:#315f9f;font-size:11px;font-weight:900;letter-spacing:.12em}
+.academy-carousel-count i{color:#94a2b5;font-size:9px;font-style:normal;font-weight:700}
+.academy-carousel-controls button{display:flex;width:46px;height:46px;align-items:center;justify-content:center;border:1px solid #d8e1ee;border-radius:50%;background:#fff;color:#234574;box-shadow:0 6px 18px rgba(20,45,80,.06);transition:all .2s}
+.academy-carousel-controls button:hover{transform:translateY(-2px);border-color:#3568bd;background:#3568bd;color:#fff}
+.academy-programme-track{display:grid;grid-auto-columns:minmax(285px,370px);grid-auto-flow:column;gap:22px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:34px 2px 24px;scrollbar-width:thin;scrollbar-color:#b9c9df transparent}
+.academy-programme-track::-webkit-scrollbar{height:6px}
+.academy-programme-track::-webkit-scrollbar-track{background:#e9eef5;border-radius:99px}
+.academy-programme-track::-webkit-scrollbar-thumb{background:#b9c9df;border-radius:99px}
+.academy-public #programmes .academy-programme-card{display:flex;width:100%!important;min-width:0;min-height:510px;flex-direction:column;overflow:hidden;scroll-snap-align:start;border:1px solid #e0e7f1!important;border-radius:25px!important;background:#fff!important;box-shadow:0 12px 32px rgba(18,43,77,.07)!important;transition:transform .28s,box-shadow .28s,border-color .28s}
+.academy-public #programmes .academy-programme-card:hover{transform:translateY(-6px);border-color:#b9cbea!important;box-shadow:0 24px 48px rgba(18,43,77,.13)!important}
+.academy-programme-art{position:relative;height:205px;flex:none;overflow:hidden;background:#203d68}
+.academy-programme-art img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.academy-programme-card:hover .academy-programme-art img{transform:scale(1.06)}
+.academy-programme-art-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,27,52,.22),transparent 38%,rgba(10,27,52,.74))}
+.academy-programme-number{position:absolute;top:18px;right:19px;color:#fff;font-size:17px;font-weight:800;letter-spacing:.04em}
+.academy-programme-number i{color:rgba(255,255,255,.68);font-size:9px;font-style:normal;letter-spacing:.14em}
+.academy-programme-category{position:absolute;bottom:19px;left:21px;max-width:calc(100% - 90px);color:#fff;font-size:10px;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
+.academy-programme-icon{position:absolute;right:19px;bottom:14px;display:flex;width:42px;height:42px;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.35);border-radius:14px;background:rgba(255,255,255,.16);color:#fff;backdrop-filter:blur(12px)}
+.academy-programme-tag{position:absolute;top:18px;left:18px;border:1px solid rgba(255,255,255,.35);border-radius:99px;background:rgba(255,255,255,.9);padding:7px 10px;color:#24436e;font-size:8px;font-weight:900;letter-spacing:.13em}
+.academy-programme-content{display:flex;flex:1;flex-direction:column;padding:23px 23px 21px}
+.academy-programme-title-row{display:flex;align-items:center;justify-content:space-between;color:#8b9bb0;font-size:8px;font-weight:900;letter-spacing:.15em}
+.academy-programme-spark{display:flex;width:28px;height:28px;align-items:center;justify-content:center;border-radius:9px;background:#edf3fc;color:#3568bd}
+.academy-public #programmes .academy-programme-card h3{margin-top:14px;color:#142746!important;font-family:"Space Grotesk","Plus Jakarta Sans",sans-serif;font-size:23px;font-weight:700;line-height:1.2;letter-spacing:-.045em}
+.academy-programme-description{display:-webkit-box;min-height:68px;margin-top:11px;overflow:hidden;color:#687990;font-size:12px;line-height:1.75;-webkit-box-orient:vertical;-webkit-line-clamp:3}
+.academy-programme-meta{display:flex;flex-wrap:wrap;gap:9px 16px;margin-top:17px;border-top:1px solid #edf1f6;padding-top:15px;color:#77879b;font-size:10px;font-weight:650}
+.academy-programme-meta span{display:inline-flex;align-items:center;gap:6px}
+.academy-programme-meta svg{color:#5278b3}
+.academy-programme-footer{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:auto;padding-top:20px}
+.academy-programme-price-label{display:block;color:#92a0b2;font-size:8px;font-weight:900;letter-spacing:.15em}
+.academy-programme-footer strong{display:block;margin-top:5px;color:#142746;font-family:"Space Grotesk","Plus Jakarta Sans",sans-serif;font-size:23px;font-weight:700;letter-spacing:-.04em}
+.academy-public #programmes .academy-programme-footer button{display:inline-flex;min-height:43px;align-items:center;gap:8px;border:1px solid #2859b8!important;border-radius:999px!important;background:#2859b8!important;padding:0 16px!important;color:#fff!important;font-size:11px;font-weight:800}
+.academy-public #programmes .academy-programme-footer button *{color:#fff!important}
+.academy-public #programmes .academy-programme-footer button:hover{transform:translateY(-2px);background:#1d478f!important}
+.academy-programmes-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#98a6b8;font-size:9px;font-weight:750;letter-spacing:.1em}
+.academy-programmes-bottom>span:first-child{display:inline-flex;align-items:center;gap:9px;color:#5278b3}
+.academy-programmes-bottom i{width:7px;height:7px;border-radius:50%;background:#3e8b71}
+@media(max-width:650px){.academy-programmes-heading{align-items:flex-start;flex-direction:column;gap:19px}.academy-programmes-heading h2{font-size:2.45rem}.academy-carousel-controls{width:100%;justify-content:flex-end}.academy-carousel-count{margin-right:auto}.academy-carousel-controls button{width:42px;height:42px}.academy-programme-track{grid-auto-columns:minmax(270px,84vw);gap:15px;padding-top:25px}.academy-public #programmes .academy-programme-card{min-height:490px}.academy-programme-art{height:190px}.academy-programme-content{padding:20px}.academy-programme-description{min-height:62px}.academy-programmes-bottom{align-items:flex-start;flex-direction:column;gap:7px}}
+@media(prefers-reduced-motion:reduce){.academy-programme-track{scroll-behavior:auto}.academy-programme-card,.academy-programme-art img{transition:none}}

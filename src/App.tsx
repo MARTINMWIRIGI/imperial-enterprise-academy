@@ -261,7 +261,7 @@ function App() {
 
   if (window.location.pathname === '/verify-certificate') return <Suspense fallback={<FeatureFallback />}><CertificateVerification /></Suspense>
 
-  const catalogueCourses: Course[] = [...courses,...publishedCourses.filter(item=>!courses.some(existing=>existing.title===item.title)).map(item=>({category:item.category,title:item.title,description:item.description,price:item.price_kes===0?'Free':'KSh '+item.price_kes.toLocaleString('en-KE'),format:item.delivery_type==='self_paced'?'Self-paced learning':item.delivery_type.replace('_',' '),duration:'Structured modules',tag:'ACADEMY PROGRAMME',icon:item.category.toLowerCase().includes('marketing')?'marketing':'sparkles'}))]
+  const catalogueCourses: Course[] = [...courses,...publishedCourses.filter(item=>!courses.some(existing=>existing.title===item.title)).map(item=>({category:item.category,title:item.title,description:item.description,price:item.price_kes===0?'Free':'KSh '+item.price_kes.toLocaleString('en-KE'),format:item.delivery_type==='self_paced'?'Self-paced learning':item.delivery_type.replace('_',' '),duration:'Structured modules',tag:'ACADEMY PROGRAMME',icon:(item.category.toLowerCase().includes('marketing')?'marketing':'sparkles') as Course['icon']}))]
 
   if (dashboardOpen && session) {
     const adminTabs = [

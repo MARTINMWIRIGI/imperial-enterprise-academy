@@ -3,6 +3,7 @@ import type { Session } from '@supabase/supabase-js'
 import { ArrowRight, BarChart3, BookOpen, CheckCircle2, ChevronLeft, ChevronRight, Clock3, CreditCard, GraduationCap, LayoutDashboard, LibraryBig, LogIn, LogOut, Menu, PlayCircle, ShieldCheck, Sparkles, UserRound, Users, Settings, BookOpenCheck, X } from 'lucide-react'
 import { supabase } from './lib/supabase'
 import { MarketingPages } from './components/MarketingPages'
+import { PublicFooter } from './components/PublicFooter'
 const LearningManager = lazy(() => import('./components/LearningManager').then(m => ({ default: m.LearningManager })))
 const AssessmentManager = lazy(() => import('./components/AssessmentManager').then(m => ({ default: m.AssessmentManager })))
 const StudentLearning = lazy(() => import('./components/StudentLearning').then(m => ({ default: m.StudentLearning })))
@@ -406,8 +407,21 @@ function App() {
             <div className="academy-logo-mark flex h-11 w-11 items-center justify-center rounded-2xl border border-[#1746D1]/10 bg-white text-[#1746D1]"><GraduationCap size={25} /></div>
             <div><div className="text-sm font-extrabold tracking-tight text-[#080B16]">IMPERIAL</div><div className="text-[10px] font-semibold tracking-[0.22em] text-slate-500">ENTERPRISE ACADEMY</div></div>
           </a>
-          <nav className="academy-main-nav hidden items-center gap-8 text-sm font-semibold text-slate-600 md:flex">
-            <a className="transition hover:text-[#2859C5]" href="/programmes">Programmes</a><a className="transition hover:text-[#2859C5]" href="/how-it-works">How it works</a><a className="transition hover:text-[#2859C5]" href="/about">About us</a><a className="transition hover:text-[#2859C5]" href="/ai-challenge">AI Challenge</a>
+          <nav className="academy-main-nav hidden items-center gap-2 text-sm font-semibold text-slate-600 md:flex" aria-label="Main navigation">
+            <a className="academy-nav-link" href="/">Home</a>
+            <div className="academy-nav-group"><a className="academy-nav-link academy-nav-trigger" href="/programmes">Learn <span aria-hidden="true">⌄</span></a>
+              <div className="academy-nav-dropdown">
+                <a href="/programmes"><strong>All programmes</strong><small>Explore practical courses and learning paths</small></a>
+                <a href="/how-it-works"><strong>How learning works</strong><small>Your journey from start to progress</small></a>
+                <a href="/ai-challenge"><strong>28-Day AI Challenge</strong><small>Build confidence with AI, one day at a time</small></a>
+              </div>
+            </div>
+            <div className="academy-nav-group"><a className="academy-nav-link academy-nav-trigger" href="/about">Academy <span aria-hidden="true">⌄</span></a>
+              <div className="academy-nav-dropdown academy-nav-dropdown-right">
+                <a href="/about"><strong>About us</strong><small>Our purpose and learning philosophy</small></a>
+                <a href="/how-it-works"><strong>Our approach</strong><small>Practical, guided and accessible learning</small></a>
+              </div>
+            </div>
           </nav>
           <div className="hidden items-center gap-3 md:flex">
             {session ? <button onClick={() => { setDashboardOpen(true); setNotice('') }} className="rounded-full bg-[#1746D1] px-5 py-3 text-sm font-bold text-white"><UserRound className="mr-1 inline" size={15} /> My dashboard</button> : <button onClick={() => { setAuthMode('signin'); setError(''); setNotice('') }} className="rounded-full border border-[#080B16]/20 px-5 py-3 text-sm font-bold text-[#080B16]"><LogIn className="mr-1 inline" size={15} /> Sign in</button>}
@@ -434,12 +448,18 @@ function App() {
                 <p className="mt-1 text-xs leading-5 text-blue-100/60">Explore, learn and put knowledge to work.</p>
               </div>
             </div>
-            <nav className="px-4 py-5">
-              <p className="px-3 text-[9px] font-black tracking-[0.22em] text-blue-100/40">EXPLORE THE ACADEMY</p>
+            <nav className="academy-mobile-links px-4 py-5" aria-label="Mobile main navigation">
+              <p className="px-3 text-[9px] font-black tracking-[0.22em] text-blue-100/40">START LEARNING</p>
               <div className="mt-3 space-y-2">
-                <a href="/programmes" onClick={closeMenu} className="academy-drawer-link group flex min-h-[58px] items-center gap-3 rounded-2xl px-3 text-sm font-bold text-white/85 transition hover:bg-white/[0.07]"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#2457E6]/20 text-[#8EABFF] group-hover:bg-[#2457E6] group-hover:text-white"><BookOpen size={18}/></span><span className="flex-1">Programmes<small className="mt-1 block text-[10px] font-medium text-white/40">Find your next skill</small></span><ArrowRight size={16} className="text-[#FFD400]"/></a>
-                <a href="/how-it-works" onClick={closeMenu} className="academy-drawer-link group flex min-h-[58px] items-center gap-3 rounded-2xl px-3 text-sm font-bold text-white/85 transition hover:bg-white/[0.07]"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#2457E6]/20 text-[#8EABFF] group-hover:bg-[#2457E6] group-hover:text-white"><Sparkles size={18}/></span><span className="flex-1">How it works<small className="mt-1 block text-[10px] font-medium text-white/40">A simple path to progress</small></span><ArrowRight size={16} className="text-[#FFD400]"/></a>
-                <a href="/about" onClick={closeMenu} className="academy-drawer-link group flex min-h-[58px] items-center gap-3 rounded-2xl px-3 text-sm font-bold text-white/85 transition hover:bg-white/[0.07]"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#2457E6]/20 text-[#8EABFF] group-hover:bg-[#2457E6] group-hover:text-white"><GraduationCap size={18}/></span><span className="flex-1">About us<small className="mt-1 block text-[10px] font-medium text-white/40">Our learning philosophy</small></span><ArrowRight size={16} className="text-[#FFD400]"/></a>
+                <a href="/" onClick={closeMenu} className="academy-drawer-link"><span className="academy-drawer-icon"><GraduationCap size={18}/></span><span><strong>Home</strong><small>Discover the Academy</small></span><ArrowRight size={16}/></a>
+                <div className="academy-mobile-subgroup"><p>LEARN</p>
+                  <a href="/programmes" onClick={closeMenu} className="academy-drawer-link"><span className="academy-drawer-icon"><BookOpen size={18}/></span><span><strong>Programmes</strong><small>Browse courses and skills paths</small></span><ArrowRight size={16}/></a>
+                  <a href="/how-it-works" onClick={closeMenu} className="academy-drawer-link"><span className="academy-drawer-icon"><Sparkles size={18}/></span><span><strong>How it works</strong><small>Your learning journey, step by step</small></span><ArrowRight size={16}/></a>
+                  <a href="/ai-challenge" onClick={closeMenu} className="academy-drawer-link"><span className="academy-drawer-icon"><Sparkles size={18}/></span><span><strong>28-Day AI Challenge</strong><small>Build practical AI confidence</small></span><ArrowRight size={16}/></a>
+                </div>
+                <div className="academy-mobile-subgroup"><p>DISCOVER THE ACADEMY</p>
+                  <a href="/about" onClick={closeMenu} className="academy-drawer-link"><span className="academy-drawer-icon"><GraduationCap size={18}/></span><span><strong>About us</strong><small>Our mission and approach</small></span><ArrowRight size={16}/></a>
+                </div>
               </div>
             </nav>
             <div className="mt-auto border-t border-white/10 p-5">
@@ -462,7 +482,7 @@ function App() {
               <h1>Turn curiosity into <em>real-world skills.</em></h1>
               <p className="academy-v4-intro">Learn practical AI, digital and business skills you can put to work — whether you're starting out, growing a business or preparing for what's next.</p>
               <div className="academy-v4-actions">
-                <a href="#programmes" className="academy-v4-primary">Explore programmes <ArrowRight size={18}/></a>
+                <a href="/programmes" className="academy-v4-primary">Explore programmes <ArrowRight size={18}/></a>
                 {session ? <button onClick={() => setDashboardOpen(true)} className="academy-v4-secondary">Open my dashboard</button> : <button onClick={() => setAuthMode('signup')} className="academy-v4-secondary">Create a free account</button>}
               </div>
               <div className="academy-v4-trust">
@@ -493,7 +513,7 @@ function App() {
             <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full border-[32px] border-blue-400/10"/>
             <div className="relative grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
               <div><span className="inline-flex items-center gap-2 rounded-full bg-yellow-300 px-3 py-1.5 text-[10px] font-black tracking-wider text-slate-950"><Sparkles size={13}/> 28-DAY AI CHALLENGE</span><h2 className="mt-4 max-w-2xl text-2xl font-black leading-tight sm:text-3xl">Build a practical AI habit in 28 days.</h2><p className="mt-3 max-w-2xl text-sm leading-7 text-blue-100/75">Daily bite-sized lessons, hands-on activities and knowledge checks — from AI basics to business workflows and responsible use. Your progress is saved as you go.</p></div>
-              <button onClick={() => { if (!session) setAuthMode('signup'); else { setDashboardTab('challenge'); setDashboardOpen(true) } }} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-blue-400 px-6 text-xs font-black text-slate-950 transition hover:bg-yellow-300">{session ? 'Open my challenge' : 'Join the free challenge'} <ArrowRight size={15}/></button>
+              <a href="/ai-challenge" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-blue-400 px-6 text-xs font-black text-slate-950 transition hover:bg-yellow-300">Discover the 28-Day AI Challenge <ArrowRight size={15}/></a>
             </div>
           </div>
         </section>
@@ -543,7 +563,7 @@ function App() {
 
         <section className="bg-[#080B16] px-5 py-16 text-center lg:py-20"><p className="text-xs font-extrabold tracking-[0.2em] text-[#facc15]">YOUR NEXT STEP STARTS HERE</p><h2 className="mx-auto mt-4 max-w-2xl text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Ready to learn something useful?</h2><p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-slate-300">Create your account, choose a programme and complete your enrolment with M-Pesa.</p><button onClick={() => setAuthMode('signup')} className="mt-8 rounded-full bg-[#2457E6] px-7 py-4 text-sm font-extrabold text-[#080B16] hover:bg-[#fde047]">Create your free account</button></section>
       </main>}
-      <footer className="bg-[#080B16] px-5 py-8 text-slate-400"><div className="mx-auto flex max-w-7xl flex-col gap-5 sm:flex-row sm:items-center sm:justify-between"><div className="flex items-center gap-3"><div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#2457E6] text-[#080B16]"><GraduationCap size={20} /></div><div><p className="text-sm font-extrabold text-white">IMPERIAL ENTERPRISE ACADEMY</p><p className="text-xs">Learn. Build. Grow.</p></div></div><p className="text-xs">© {new Date().getFullYear()} Imperial Enterprise Kenya. All rights reserved.</p></div></footer>
+      <PublicFooter onSignup={() => { setAuthMode("signup"); setError(""); setNotice("") }} />
 
       {authMode && <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#080B16]/75 p-4" role="dialog" aria-modal="true" aria-labelledby="auth-title" onClick={() => setAuthMode(null)}>
         <div className="w-full max-w-md rounded-3xl bg-white p-7 shadow-2xl sm:p-9" onClick={event => event.stopPropagation()}>

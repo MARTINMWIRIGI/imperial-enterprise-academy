@@ -593,3 +593,120 @@ button:active { transform: translateY(1px); }
   .academy-public .academy-hero h1 { font-size: clamp(3.2rem,6.4vw,4.5rem) !important; }
   .academy-public .academy-hero-feature { min-height: 360px !important; }
 }
+
+
+/* Mobile experience pass: homepage sections below the hero */
+@media (max-width: 767px) {
+  .academy-public main > section.mx-auto.grid.max-w-7xl {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+    padding: 22px 18px !important;
+  }
+  .academy-public main > section.mx-auto.grid.max-w-7xl > div {
+    min-height: 0 !important;
+    align-items: center !important;
+    padding: 15px !important;
+    border-radius: 17px !important;
+    gap: 13px !important;
+  }
+  .academy-public #challenge-intro {
+    padding: 34px 18px !important;
+  }
+  .academy-public #challenge-intro > div {
+    padding: 22px !important;
+    border-radius: 22px !important;
+  }
+  .academy-public #challenge-intro h2 {
+    font-size: clamp(1.55rem,7vw,2rem) !important;
+    line-height: 1.12 !important;
+    letter-spacing: -.045em !important;
+  }
+  .academy-public #challenge-intro p {
+    font-size: 13px !important;
+    line-height: 1.7 !important;
+  }
+  .academy-public #challenge-intro button {
+    width: 100% !important;
+    min-height: 50px !important;
+    margin-top: 2px;
+  }
+  .academy-public #programmes {
+    padding: 52px 18px 58px !important;
+    scroll-margin-top: 78px;
+  }
+  .academy-public #programmes > div:first-child {
+    display: block !important;
+  }
+  .academy-public #programmes h2,
+  .academy-public #how-it-works h2,
+  .academy-public #about h2 {
+    font-size: clamp(1.8rem,8vw,2.35rem) !important;
+    line-height: 1.08 !important;
+  }
+  .academy-public #programmes > div:first-child > span {
+    display: inline-flex;
+    margin-top: 14px;
+    font-size: 11px !important;
+  }
+  .academy-public #programmes > div.mt-10 {
+    margin-top: 25px !important;
+    margin-right: -18px;
+    padding-right: 18px !important;
+    gap: 14px !important;
+    scroll-padding-left: 18px;
+  }
+  .academy-public #programmes article {
+    width: min(84vw,330px) !important;
+    border-radius: 20px !important;
+  }
+  .academy-public #programmes article > div:first-child {
+    height: 160px !important;
+  }
+  .academy-public #how-it-works {
+    padding: 52px 18px !important;
+    scroll-margin-top: 78px;
+  }
+  .academy-public #how-it-works > div {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  .academy-public #how-it-works > div > div {
+    gap: 13px !important;
+  }
+  .academy-public #how-it-works article,
+  .academy-public #how-it-works > div > div > div {
+    border-radius: 18px !important;
+  }
+  .academy-public #about {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+    padding: 52px 18px !important;
+    scroll-margin-top: 78px;
+  }
+  .academy-public #about > div:first-child {
+    padding: 23px !important;
+    border-radius: 22px !important;
+  }
+  .academy-public main > section:last-of-type {
+    padding: 48px 20px !important;
+  }
+  .academy-public main > section:last-of-type h2 {
+    font-size: clamp(1.75rem,8vw,2.35rem) !important;
+    line-height: 1.1 !important;
+  }
+  .academy-public main > section:last-of-type button {
+    width: 100% !important;
+    max-width: 360px;
+  }
+  .academy-public footer {
+    padding-bottom: calc(28px + env(safe-area-inset-bottom)) !important;
+  }
+  .academy-public footer > div {
+    gap: 26px !important;
+  }
+}
+@media (max-width: 380px) {
+  .academy-public #programmes article { width: 86vw !important; }
+  .academy-public #programmes article > div:first-child { height: 145px !important; }
+  .academy-public #challenge-intro > div { padding: 19px !important; }
+}

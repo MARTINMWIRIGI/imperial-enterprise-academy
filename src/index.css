@@ -303,3 +303,68 @@ button:active { transform: translateY(1px); }
   .academy-public #programmes { padding-top: 54px; padding-bottom: 56px; }
   .academy-public #programmes article { width: min(88vw, 340px); }
 }
+
+
+/* Light-surface refinement: no black or near-black cards */
+.academy-public .academy-hero .academy-hero-feature {
+  background: linear-gradient(145deg,#ffffff 0%,#f1f5fc 100%) !important;
+  border: 1px solid #dfe7f3 !important;
+  box-shadow: 0 24px 60px rgba(16,29,54,.16) !important;
+}
+.academy-public .academy-hero .academy-hero-feature > img { opacity: .045 !important; }
+.academy-public .academy-hero .academy-hero-feature * { color: var(--iea-navy) !important; }
+.academy-public .academy-hero .academy-hero-feature svg { color: var(--iea-blue) !important; }
+.academy-public .academy-hero .academy-hero-feature > div:nth-of-type(2) {
+  background: #eaf0fc !important; border-color: #d8e3f5 !important;
+}
+.academy-public .academy-hero .academy-hero-feature > div:nth-of-type(2) > div {
+  background: #fff !important; border-color: #b9cbed !important;
+}
+.academy-public .academy-hero .academy-hero-feature > div:nth-of-type(2) > div span {
+  background: var(--iea-blue) !important;
+}
+.academy-public #challenge-intro > div {
+  background: linear-gradient(135deg,#edf3ff 0%,#f8faff 100%) !important;
+  color: var(--iea-navy) !important; border: 1px solid #dce6f5 !important;
+  box-shadow: var(--iea-shadow);
+}
+.academy-public #challenge-intro h2 { color: var(--iea-navy) !important; }
+.academy-public #challenge-intro p { color: #5d6c82 !important; }
+.academy-public #challenge-intro button { background: var(--iea-blue) !important; color: white !important; }
+.academy-public #about > div:first-child {
+  background: linear-gradient(145deg,#eaf0fc 0%,#f7f9fd 100%) !important;
+  border: 1px solid #dce6f5 !important; box-shadow: var(--iea-shadow);
+}
+.academy-public #about > div:first-child :is(h2,p,span) { color: var(--iea-navy) !important; }
+.academy-public #about > div:first-child svg { color: var(--iea-blue) !important; }
+.academy-public main > section:last-of-type {
+  background: linear-gradient(135deg,#eaf0fc 0%,#f6f8fc 100%) !important;
+  border-top: 1px solid #dce6f5 !important; border-bottom: 1px solid #dce6f5 !important;
+}
+.academy-public main > section:last-of-type :is(h2,p) { color: var(--iea-navy) !important; }
+.academy-public main > section:last-of-type p:first-child { color: var(--iea-blue) !important; }
+.academy-public main > section:last-of-type button { background: var(--iea-blue) !important; color: #fff !important; }
+.academy-public .academy-public-panel {
+  background: linear-gradient(165deg,#ffffff 0%,#f1f5fc 100%) !important;
+  color: var(--iea-navy) !important; border-right: 1px solid var(--iea-line) !important;
+}
+.academy-public .academy-public-panel :is(p,span,small,a,h1,h2,h3,li,strong) { color: var(--iea-navy) !important; }
+.academy-public .academy-public-panel .academy-drawer-link:hover { background: #eaf0fc !important; }
+.academy-public .academy-public-panel > div:first-child { background: #f5f7fb !important; border-color: var(--iea-line) !important; }
+.academy-dashboard main [class*="bg-slate-950"]:not(button),
+.academy-dashboard main [class*="bg-black"]:not(button),
+.academy-dashboard main [class*="bg-[#080B16]"]:not(button) {
+  background: #f1f5fc !important; color: var(--iea-navy) !important;
+  border: 1px solid #dce6f5 !important; box-shadow: 0 8px 26px rgba(16,29,54,.045) !important;
+}
+.academy-dashboard main [class*="bg-slate-950"]:not(button) :is(h1,h2,h3,h4,p,span,label),
+.academy-dashboard main [class*="bg-black"]:not(button) :is(h1,h2,h3,h4,p,span,label),
+.academy-dashboard main [class*="bg-[#080B16]"]:not(button) :is(h1,h2,h3,h4,p,span,label) { color: var(--iea-navy) !important; }
+.academy-dashboard main button[class*="bg-slate-950"],
+.academy-dashboard main button[class*="bg-black"],
+.academy-dashboard main button[class*="bg-[#080B16]"] {
+  background: var(--iea-blue) !important; color: #fff !important; border-color: var(--iea-blue) !important;
+}
+.academy-dashboard main button[class*="bg-slate-950"] *,
+.academy-dashboard main button[class*="bg-black"] *,
+.academy-dashboard main button[class*="bg-[#080B16]"] * { color: #fff !important; }

@@ -6,7 +6,8 @@ type Course = { id: string; title: string; price_kes: number; status?: string }
 type Learner = { id: string; full_name: string; phone: string | null }
 type Payment = { id: string; user_id: string; course_id: string; amount_kes: number; mpesa_reference: string | null; mpesa_receipt_number?: string | null; mpesa_phone_number?: string | null; payment_method?: string; payment_environment?: string; mpesa_result_desc?: string | null; mpesa_result_code?: number | null; status: string; learner_note: string; admin_note: string; submitted_at: string }
 type LiveSession = { id: string; course_id: string; title: string; description: string; starts_at: string; meeting_url: string | null; status: string }
-type Certificate = { id: string; user_id: string; course_id: string; certificate_code: string; issued_at: string }\ntype CertificateEligibility = { enrolled:boolean; lessons_total:number; lessons_completed:number; lessons_complete:boolean; quizzes_required:number; quizzes_passed:number; quizzes_complete:boolean; project_required:boolean; project_passed:boolean; eligible:boolean }
+type Certificate = { id: string; user_id: string; course_id: string; certificate_code: string; issued_at: string }
+type CertificateEligibility = { enrolled:boolean; lessons_total:number; lessons_completed:number; lessons_complete:boolean; quizzes_required:number; quizzes_passed:number; quizzes_complete:boolean; project_required:boolean; project_passed:boolean; eligible:boolean }
 
 export function AdminWorkspace({ section, courses, learners }: { section: string; courses: Course[]; learners: Learner[] }) {
   const [payments, setPayments] = useState<Payment[]>([])
@@ -17,7 +18,9 @@ export function AdminWorkspace({ section, courses, learners }: { section: string
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('')
   const [sessionDraft, setSessionDraft] = useState({ course_id: '', title: '', description: '', starts_at: '', meeting_url: '' })
-  const [issueDraft, setIssueDraft] = useState({ course_id: '', user_id: '' })\n  const [eligibility, setEligibility] = useState<CertificateEligibility | null>(null)\n  const [eligibilityLoading, setEligibilityLoading] = useState(false)
+  const [issueDraft, setIssueDraft] = useState({ course_id: '', user_id: '' })
+  const [eligibility, setEligibility] = useState<CertificateEligibility | null>(null)
+  const [eligibilityLoading, setEligibilityLoading] = useState(false)
   const [stkCourseId, setStkCourseId] = useState('')
   const [stkPhone, setStkPhone] = useState('')
   const [stkPaymentId, setStkPaymentId] = useState<string | null>(null)
@@ -37,7 +40,16 @@ export function AdminWorkspace({ section, courses, learners }: { section: string
     setCertificates((c.data ?? []) as Certificate[])
   }
 
-  useEffect(() => { load() }, [])\n\n  useEffect(() => {\n    if (!supabase || !issueDraft.course_id || !issueDraft.user_id) { setEligibility(null); return }\n    let active = true\n    setEligibilityLoading(true)\n    supabase.rpc('get_certificate_eligibility', { p_course_id: issueDraft.course_id, p_user_id: issueDraft.user_id })\n      .then(({ data, error }) => { if (!active) return; setEligibility(error ? null : data as CertificateEligibility); if (error) setMessage(error.message); setEligibilityLoading(false) })\n    return () => { active = false }\n  }, [issueDraft.course_id, issueDraft.user_id])
+  useEffect(() => { load() }, [])
+
+  useEffect(() => {
+    if (!supabase || !issueDraft.course_id || !issueDraft.user_id) { setEligibility(null); return }
+    let active = true
+    setEligibilityLoading(true)
+    supabase.rpc('get_certificate_eligibility', { p_course_id: issueDraft.course_id, p_user_id: issueDraft.user_id })
+      .then(({ data, error }) => { if (!active) return; setEligibility(error ? null : data as CertificateEligibility); if (error) setMessage(error.message); setEligibilityLoading(false) })
+    return () => { active = false }
+  }, [issueDraft.course_id, issueDraft.user_id])
 
   async function createSession(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()

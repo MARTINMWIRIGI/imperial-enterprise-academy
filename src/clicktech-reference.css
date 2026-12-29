@@ -437,3 +437,10 @@ body { background: var(--iea-paper); }
   }
   .academy-public main > section:nth-of-type(2) { grid-template-columns:repeat(3,minmax(0,1fr)); }
 }
+
+/* Final order: hero → trust strip → featured challenge → learning steps → programmes → learning path → about → CTA. */
+.academy-public #how-it-works { order:4 !important; }
+.academy-public #programmes { order:5 !important; }
+.academy-public #learning-path { order:6 !important; }
+.academy-public #about { order:7 !important; }
+.academy-public main > section:last-of-type { order:8 !important; }

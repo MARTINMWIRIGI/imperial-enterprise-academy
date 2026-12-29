@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { ArrowRight, BookOpen, CheckCircle2, Clock3, GraduationCap, Sparkles } from 'lucide-react'
 
 type PublicCourse = { id: string; title: string; description: string; price_kes: number; category: string; delivery_type: string }
@@ -20,9 +21,11 @@ const pageMeta: Record<string, { title: string; description: string }> = {
 export function MarketingPages({ page, courses, onSignup }: Props) {
   const meta = pageMeta[page]
   if (!meta) return null
-  document.title = meta.title
-  const description = document.querySelector('meta[name="description"]')
-  if (description) description.setAttribute('content', meta.description)
+  useEffect(() => {
+    document.title = meta.title
+    const description = document.querySelector('meta[name="description"]')
+    if (description) description.setAttribute('content', meta.description)
+  }, [meta.title, meta.description])
 
   const intro = page === '/programmes'
     ? ['LEARN SOMETHING USEFUL', 'Programmes built for real-world progress.', 'Explore practical learning experiences designed to help you build confidence and apply new skills.']

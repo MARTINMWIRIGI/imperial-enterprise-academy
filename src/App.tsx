@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useState, type FormEvent } from 'react'
 import type { Session } from '@supabase/supabase-js'
-import { ArrowRight, BarChart3, BookOpen, CheckCircle2, ChevronRight, Clock3, CreditCard, GraduationCap, LayoutDashboard, LibraryBig, LogOut, Menu, PlayCircle, ShieldCheck, Sparkles, UserRound, Users, Settings, BookOpenCheck, X } from 'lucide-react'
+import { ArrowRight, BarChart3, BookOpen, CheckCircle2, ChevronRight, Clock3, CreditCard, GraduationCap, LayoutDashboard, LibraryBig, LogOut, Menu, PlayCircle, ShieldCheck, Sparkles, UserRound, Users, Settings, Award, Target, TrendingUp, BookOpenCheck, X } from 'lucide-react'
 import { supabase } from './lib/supabase'
 const LearningManager = lazy(() => import('./components/LearningManager').then(m => ({ default: m.LearningManager })))
 const AssessmentManager = lazy(() => import('./components/AssessmentManager').then(m => ({ default: m.AssessmentManager })))
@@ -386,8 +386,18 @@ function App() {
             <span className="hero-kicker mb-5 inline-flex items-center rounded-full bg-[#ECEBFD] px-4 py-2 text-xs font-bold tracking-wide text-[#4F46E5]">Learn · Build · Grow</span>
             <h1 className="max-w-4xl text-[40px] font-extrabold leading-[1.12] tracking-[-0.04em] text-[#252733] sm:text-5xl lg:text-[60px]">Skills that move you <span className="hero-forward-word text-[#4F46E5]">forward.</span></h1>
             <p className="mt-5 max-w-3xl text-base leading-7 text-[#686873] sm:text-lg sm:leading-8">Practical courses, live training and digital resources to help you work smarter, build confidently and grow in a changing digital world.</p>
-            <div className="academy-hero-placeholder mt-8 flex min-h-[190px] w-full items-center justify-center sm:min-h-[290px]" role="img" aria-label="Imperial Enterprise Academy platform image placeholder. Replace with academy-hero.png when available.">
-              <div className="flex flex-col items-center gap-3 text-[#858592]"><LayoutDashboard size={42} strokeWidth={1.35}/><span className="text-xs font-semibold tracking-wide">Imperial Enterprise Academy</span><span className="text-[10px]">Platform image placeholder · academy-hero.png</span></div>
+            <div className="academy-hero-visual mt-9 w-full max-w-[980px]" role="img" aria-label="A preview of the Imperial Enterprise Academy learning experience">
+              <div className="academy-visual-window">
+                <div className="academy-visual-topbar"><span className="academy-window-dots"><i/><i/><i/></span><span className="academy-window-label">IMPERIAL LEARNING SPACE</span><span className="academy-window-status"><span/> YOUR NEXT CHAPTER</span></div>
+                <div className="academy-visual-body">
+                  <div className="academy-visual-sidebar"><div className="academy-visual-brand"><span><GraduationCap size={17}/></span><b>IMPERIAL<br/><small>ACADEMY</small></b></div><div className="academy-visual-side-active"><LayoutDashboard size={15}/> Overview</div><div><BookOpen size={15}/> My learning</div><div><Target size={15}/> My goals</div><div><Award size={15}/> Achievements</div><div className="academy-visual-side-bottom"><span/> Learning in progress</div></div>
+                  <div className="academy-visual-content"><div className="academy-visual-welcome"><div><span>YOUR LEARNING JOURNEY</span><h3>Make your next move count.</h3><p>Practical knowledge. Skills you can put to work.</p></div><div className="academy-visual-avatar"><UserRound size={20}/></div></div>
+                    <div className="academy-visual-stats"><div><span>LEARN</span><b><BookOpen size={17}/> Build your foundation</b><small>Start with the essentials</small></div><div><span>BUILD</span><b><Sparkles size={17}/> Put ideas into action</b><small>Practise with real tasks</small></div><div><span>GROW</span><b><TrendingUp size={17}/> Move with confidence</b><small>Keep developing your skills</small></div></div>
+                    <div className="academy-visual-course"><div className="academy-visual-course-art"><Sparkles size={25}/></div><div><span>FEATURED LEARNING</span><b>AI skills for everyday life, work &amp; business</b><small>A practical place to begin</small></div><span className="academy-visual-arrow"><ArrowRight size={18}/></span></div>
+                  </div>
+                </div>
+              </div>
+              <div className="academy-visual-caption"><span><CheckCircle2 size={14}/> Practical learning, built around real life</span><span>Learn at your pace <ArrowRight size={13}/></span></div>
             </div>
             <a href="#programmes" className="hero-explore-programmes mt-7 flex min-h-12 w-full items-center justify-center rounded-full bg-[#4F46E5] px-7 py-3.5 text-sm font-bold text-white transition hover:bg-[#4338CA]">Explore programmes <ArrowRight className="ml-2 inline" size={17}/></a>
             <button onClick={() => { if (session) { setDashboardOpen(true); setNotice('') } else { setAuthMode('signup'); setError(''); setNotice('') } }} className="mt-4 min-h-11 px-4 text-sm font-semibold text-[#4F46E5] underline-offset-4 hover:underline">{session ? 'Open your learning account' : 'Create a free account'}</button>

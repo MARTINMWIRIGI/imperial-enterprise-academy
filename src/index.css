@@ -1696,3 +1696,25 @@ body > #root [role="dialog"][aria-labelledby="auth-title"] p button { color: #31
 .academy-programmes-bottom i{width:7px;height:7px;border-radius:50%;background:#3e8b71}
 @media(max-width:650px){.academy-programmes-heading{align-items:flex-start;flex-direction:column;gap:19px}.academy-programmes-heading h2{font-size:2.45rem}.academy-carousel-controls{width:100%;justify-content:flex-end}.academy-carousel-count{margin-right:auto}.academy-carousel-controls button{width:42px;height:42px}.academy-programme-track{grid-auto-columns:minmax(270px,84vw);gap:15px;padding-top:25px}.academy-public #programmes .academy-programme-card{min-height:490px}.academy-programme-art{height:190px}.academy-programme-content{padding:20px}.academy-programme-description{min-height:62px}.academy-programmes-bottom{align-items:flex-start;flex-direction:column;gap:7px}}
 @media(prefers-reduced-motion:reduce){.academy-programme-track{scroll-behavior:auto}.academy-programme-card,.academy-programme-art img{transition:none}}
+
+/* Kenyan digital-learning imagery system across the public homepage */
+.academy-journey-section{background:linear-gradient(180deg,#f2f6fc 0%,#fff 100%)}
+.academy-journey-card{overflow:hidden;border:1px solid #e0e8f2;border-radius:22px;background:#fff;box-shadow:0 12px 32px rgba(19,39,68,.06);transition:transform .25s,box-shadow .25s}
+.academy-journey-card:hover{transform:translateY(-5px);box-shadow:0 20px 42px rgba(19,39,68,.12)}
+.academy-journey-image{position:relative;height:190px;overflow:hidden;background:#dce7f5}
+.academy-journey-image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.academy-journey-card:hover .academy-journey-image img{transform:scale(1.05)}
+.academy-journey-image:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(12,32,61,.42))}
+.academy-journey-image>span{position:absolute;z-index:1;right:16px;bottom:13px;color:#fff;font-family:"Space Grotesk",sans-serif;font-size:26px;font-weight:700}
+.academy-journey-copy{padding:22px 22px 24px}
+.academy-journey-copy h3{color:#142746;font-family:"Space Grotesk","Plus Jakarta Sans",sans-serif;font-size:19px;font-weight:700;letter-spacing:-.035em}
+.academy-journey-copy p{margin-top:9px;color:#687990;font-size:12px;line-height:1.8}
+.academy-about-visual{position:relative;min-height:390px;overflow:hidden;border-radius:28px;background:#dce7f5;box-shadow:0 20px 48px rgba(19,39,68,.12)}
+.academy-about-visual>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.academy-about-visual:after{content:"";position:absolute;inset:25% 0 0;background:linear-gradient(180deg,transparent,rgba(10,29,55,.88))}
+.academy-about-overlay{position:absolute;z-index:1;right:0;bottom:0;left:0;padding:30px;color:#fff}
+.academy-about-overlay>span{display:inline-flex;align-items:center;gap:8px;color:#dce9ff;font-size:9px;font-weight:900;letter-spacing:.18em}
+.academy-about-overlay strong{display:block;max-width:13ch;margin-top:14px;font-family:"Space Grotesk","Plus Jakarta Sans",sans-serif;font-size:clamp(1.9rem,3.4vw,2.7rem);font-weight:700;line-height:1.08;letter-spacing:-.055em}
+.academy-about-overlay small{display:block;margin-top:12px;color:rgba(255,255,255,.8);font-size:11px}
+.academy-v4-image-wrap img,.academy-programme-art img,.academy-journey-image img,.academy-about-visual img{background:#dce7f5}
+@media(max-width:650px){.academy-journey-image{height:175px}.academy-journey-grid{gap:15px}.academy-journey-copy{padding:18px}.academy-about-visual{min-height:340px;border-radius:22px}.academy-about-overlay{padding:22px}}

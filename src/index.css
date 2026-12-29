@@ -1882,3 +1882,47 @@ body > #root [role="dialog"][aria-labelledby="auth-title"] p button { color: #31
 @media(prefers-reduced-motion:reduce) {
   .academy-course-detail,.academy-course-detail > section,.academy-public-drawer .academy-public-panel { animation:none!important; }
 }
+
+
+/* Mobile brand header: royal blue, crisp white navigation and editorial wordmark */
+.academy-brand-wordmark { display:flex; flex-direction:column; line-height:1; gap:5px; }
+.academy-brand-primary { color:#fff; font-family:"Space Grotesk","Plus Jakarta Sans",sans-serif; font-size:17px; font-weight:900; letter-spacing:.075em; }
+.academy-brand-accent { color:#ffd66b; }
+.academy-brand-secondary { color:rgba(255,255,255,.9); font-size:9px; font-weight:800; letter-spacing:.19em; }
+.academy-brand-secondary span { color:#c9dcff; }
+.academy-prefooter-motto {
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
+  padding:34px 20px 38px; text-align:center; color:#fff;
+  background:radial-gradient(ellipse at 50% 0%,rgba(92,143,255,.28),transparent 55%),linear-gradient(120deg,#102b68 0%,#1746a8 52%,#12377f 100%);
+}
+.academy-prefooter-motto p { margin:0; font-family:"Space Grotesk","Plus Jakarta Sans",sans-serif; font-size:clamp(13px,2.4vw,18px); font-weight:900; letter-spacing:.15em; line-height:1.5; }
+.academy-prefooter-motto p i { color:#c7dcff; font-style:normal; }
+.academy-prefooter-subtitle { color:rgba(255,255,255,.72); font-size:11px; letter-spacing:.035em; }
+.academy-prefooter-rule { width:42px; height:2px; border-radius:9px; background:#ffd66b; }
+@media (max-width:767px) {
+  .academy-public .academy-site-header {
+    background:#1746D1 !important; background-color:#1746D1 !important;
+    border-bottom:1px solid rgba(255,255,255,.18) !important;
+    box-shadow:0 8px 24px rgba(13,47,128,.22) !important;
+    backdrop-filter:none !important;
+  }
+  .academy-public .academy-site-header .academy-logo-mark {
+    background:rgba(255,255,255,.13) !important; color:#fff !important;
+    border:1px solid rgba(255,255,255,.28) !important;
+    box-shadow:0 5px 14px rgba(8,30,92,.18) !important;
+  }
+  .academy-public .academy-site-header .academy-logo-mark svg { color:#fff !important; stroke:currentColor !important; }
+  .academy-public .academy-site-header .academy-brand-wordmark,
+  .academy-public .academy-site-header .academy-brand-wordmark * { color:#fff !important; }
+  .academy-public .academy-site-header .academy-brand-accent { color:#ffd66b !important; }
+  .academy-public .academy-site-header .academy-brand-secondary span { color:#d9e7ff !important; }
+  .academy-public .academy-site-header .academy-mobile-menu {
+    background:rgba(255,255,255,.13) !important; color:#fff !important;
+    border:1px solid rgba(255,255,255,.3) !important;
+    box-shadow:0 5px 14px rgba(8,30,92,.18) !important;
+  }
+  .academy-public .academy-site-header .academy-mobile-menu svg { color:#fff !important; stroke:#fff !important; }
+  .academy-public .academy-site-header a { color:#fff; }
+  .academy-public .academy-site-header > div { min-height:68px; padding-top:10px; padding-bottom:10px; }
+  .academy-prefooter-motto { padding:30px 18px 32px; }
+}

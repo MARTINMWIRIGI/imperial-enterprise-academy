@@ -2078,3 +2078,72 @@ html,body { background:#F8F8F6 !important; color:#172F58 !important; }
 .academy-public button:disabled,.academy-dashboard button:disabled {
   background:#E8EBF0 !important;color:#788397 !important;border-color:#E8EBF0 !important;
 }
+
+
+/* Homepage hero and mobile navigation refinements requested */
+.academy-public .academy-hero h1 span {
+  color:#FF7A18 !important;
+  font-style:italic !important;
+  font-family:Georgia,"Times New Roman",serif !important;
+  font-weight:700 !important;
+  letter-spacing:-.035em !important;
+  text-shadow:0 3px 18px rgba(255,122,24,.18) !important;
+}
+.academy-public .academy-hero a[href="#programmes"] {
+  background:#FF7A18 !important;
+  color:#FFFFFF !important;
+  border-color:#FF7A18 !important;
+  font-weight:800 !important;
+  box-shadow:0 10px 26px rgba(255,122,24,.24) !important;
+}
+.academy-public .academy-hero a[href="#programmes"] * {
+  color:#FFFFFF !important;
+  font-weight:800 !important;
+}
+.academy-public .academy-mobile-menu {
+  background:#0047AB !important;
+  color:#FFFFFF !important;
+  border:1px solid #0047AB !important;
+}
+.academy-public .academy-mobile-menu svg { color:#FFFFFF !important; stroke:#FFFFFF !important; }
+
+/* Open public menu: midnight surface, white copy, orange iconography */
+.academy-public-drawer .academy-public-panel {
+  background:linear-gradient(160deg,#07152F 0%,#102B55 100%) !important;
+  color:#FFFFFF !important;
+  border-color:rgba(255,255,255,.14) !important;
+}
+.academy-public-drawer .academy-public-panel :is(p,span,small,a,h1,h2,h3,li,strong) {
+  color:#FFFFFF !important;
+}
+.academy-public-drawer .academy-public-panel :is(svg) {
+  color:#FF7A18 !important;
+  stroke:#FF7A18 !important;
+}
+.academy-public-drawer .academy-public-panel .academy-drawer-link,
+.academy-public-drawer .academy-public-panel .academy-drawer-link * {
+  color:#FFFFFF !important;
+}
+.academy-public-drawer .academy-public-panel .academy-drawer-link svg,
+.academy-public-drawer .academy-public-panel .academy-drawer-link > span:first-child {
+  color:#FF7A18 !important;
+  stroke:#FF7A18 !important;
+}
+.academy-public-drawer .academy-public-panel .academy-drawer-link:hover {
+  background:rgba(255,122,24,.12) !important;
+}
+.academy-public-drawer .academy-public-panel .academy-drawer-link:before {
+  background:#FF7A18 !important;
+}
+.academy-public-drawer .academy-public-panel > div:first-child {
+  background:rgba(255,255,255,.045) !important;
+  border-color:rgba(255,255,255,.12) !important;
+}
+.academy-public-drawer .academy-public-panel button[aria-label="Close menu"] {
+  background:rgba(255,255,255,.08) !important;
+  color:#FFFFFF !important;
+  border-color:rgba(255,255,255,.18) !important;
+}
+.academy-public-drawer .academy-public-panel button[aria-label="Close menu"] svg {
+  color:#FF7A18 !important;stroke:#FF7A18 !important;
+}

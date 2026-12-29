@@ -14,7 +14,8 @@ type Lesson = { id: string; module_id: string; title: string; content: string; v
 type Progress = { lesson_id: string; completed_at: string }
 type LibraryLesson = { id: string; course_id: string; title: string; resource_path: string | null }
 type LiveSession = { id: string; course_id: string; title: string; description: string; starts_at: string; meeting_url: string | null; status: string }
-type Certificate = { id: string; course_id: string; certificate_code: string; issued_at: string }\ntype CertificateEligibility = { course_id:string; lessons_total:number; lessons_completed:number; lessons_complete:boolean; quizzes_required:number; quizzes_passed:number; quizzes_complete:boolean; project_required:boolean; project_passed:boolean; eligible:boolean }
+type Certificate = { id: string; course_id: string; certificate_code: string; issued_at: string }
+type CertificateEligibility = { course_id:string; lessons_total:number; lessons_completed:number; lessons_complete:boolean; quizzes_required:number; quizzes_passed:number; quizzes_complete:boolean; project_required:boolean; project_passed:boolean; eligible:boolean }
 
 export function StudentLearning() {
   const [enrollments, setEnrollments] = useState<Enrollment[]>([])
@@ -25,7 +26,8 @@ export function StudentLearning() {
   const [libraryLessons, setLibraryLessons] = useState<LibraryLesson[]>([])
   const [learnerName, setLearnerName] = useState('Learner')
   const [sessions, setSessions] = useState<LiveSession[]>([])
-  const [certificates, setCertificates] = useState<Certificate[]>([])\n  const [certificateEligibility, setCertificateEligibility] = useState<CertificateEligibility[]>([])
+  const [certificates, setCertificates] = useState<Certificate[]>([])
+  const [certificateEligibility, setCertificateEligibility] = useState<CertificateEligibility[]>([])
   const [payments, setPayments] = useState<{id:string;course_id:string;amount_kes:number;mpesa_reference:string|null;status:string;submitted_at:string}[]>([])
   const [activeCourse, setActiveCourse] = useState<string | null>(null)
   const [previewCourseInfo, setPreviewCourseInfo] = useState<{id:string;title:string;description:string;price_kes:number;category:string} | null>(null)

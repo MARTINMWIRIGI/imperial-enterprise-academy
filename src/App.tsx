@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useState, type FormEvent } from 'react'
 import type { Session } from '@supabase/supabase-js'
-import { ArrowRight, BarChart3, BookOpen, CheckCircle2, ChevronRight, Clock3, CreditCard, GraduationCap, LayoutDashboard, LibraryBig, LogIn, LogOut, Menu, PlayCircle, ShieldCheck, Sparkles, Star, UserRound, Users, Settings, BookOpenCheck, X } from 'lucide-react'
+import { ArrowRight, BarChart3, BookOpen, CheckCircle2, ChevronRight, Clock3, CreditCard, GraduationCap, LayoutDashboard, LibraryBig, LogIn, LogOut, Menu, PlayCircle, ShieldCheck, Sparkles, UserRound, Users, Settings, BookOpenCheck, X } from 'lucide-react'
 import { supabase } from './lib/supabase'
 const LearningManager = lazy(() => import('./components/LearningManager').then(m => ({ default: m.LearningManager })))
 const AssessmentManager = lazy(() => import('./components/AssessmentManager').then(m => ({ default: m.AssessmentManager })))

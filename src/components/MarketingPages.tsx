@@ -52,6 +52,9 @@ export function MarketingPages({ page, courses, onSignup }: Props) {
         : ['28-DAY AI CHALLENGE', 'Make AI part of your everyday toolkit.', 'Build confidence with AI through manageable lessons, guided practice and real-world use cases.']
 
   const deliveryLabel = (value: string) => value === 'self_paced' ? 'Self-paced learning' : value.replace(/_/g, ' ').replace(/\b\w/g, letter => letter.toUpperCase())
+  const selectedCurriculum = selectedCourse ? publicCurriculum[selectedCourse.slug] : undefined
+  const selectedLessonCount = selectedCurriculum?.modules.reduce((total, module) => total + module.lessons, 0) ?? 0
+  const selectedMinutes = selectedCurriculum?.modules.reduce((total, module) => total + module.minutes, 0) ?? 0
   const process = [
     { icon: BookOpen, title: 'Start with guided lessons', copy: 'Work through the learning materials in a clear sequence, building understanding one topic at a time.' },
     { icon: PlayCircle, title: 'Practise as you learn', copy: 'Use the activities and examples provided in the programme to connect concepts with practical tasks.' },

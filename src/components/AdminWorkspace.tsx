@@ -6,7 +6,7 @@ type Course = { id: string; title: string; price_kes: number; status?: string }
 type Learner = { id: string; full_name: string; phone: string | null }
 type Payment = { id: string; user_id: string; course_id: string; amount_kes: number; mpesa_reference: string | null; mpesa_receipt_number?: string | null; mpesa_phone_number?: string | null; payment_method?: string; payment_environment?: string; mpesa_result_desc?: string | null; mpesa_result_code?: number | null; status: string; learner_note: string; admin_note: string; submitted_at: string }
 type LiveSession = { id: string; course_id: string; title: string; description: string; starts_at: string; meeting_url: string | null; status: string }
-type Certificate = { id: string; user_id: string; course_id: string; certificate_code: string; issued_at: string }
+type Certificate = { id: string; user_id: string; course_id: string; certificate_code: string; issued_at: string }\ntype CertificateEligibility = { enrolled:boolean; lessons_total:number; lessons_completed:number; lessons_complete:boolean; quizzes_required:number; quizzes_passed:number; quizzes_complete:boolean; project_required:boolean; project_passed:boolean; eligible:boolean }
 
 export function AdminWorkspace({ section, courses, learners }: { section: string; courses: Course[]; learners: Learner[] }) {
   const [payments, setPayments] = useState<Payment[]>([])
@@ -17,7 +17,7 @@ export function AdminWorkspace({ section, courses, learners }: { section: string
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('')
   const [sessionDraft, setSessionDraft] = useState({ course_id: '', title: '', description: '', starts_at: '', meeting_url: '' })
-  const [issueDraft, setIssueDraft] = useState({ course_id: '', user_id: '' })
+  const [issueDraft, setIssueDraft] = useState({ course_id: '', user_id: '' })\n  const [eligibility, setEligibility] = useState<CertificateEligibility | null>(null)\n  const [eligibilityLoading, setEligibilityLoading] = useState(false)
   const [stkCourseId, setStkCourseId] = useState('')
   const [stkPhone, setStkPhone] = useState('')
   const [stkPaymentId, setStkPaymentId] = useState<string | null>(null)
@@ -37,7 +37,7 @@ export function AdminWorkspace({ section, courses, learners }: { section: string
     setCertificates((c.data ?? []) as Certificate[])
   }
 
-  useEffect(() => { load() }, [])
+  useEffect(() => { load() }, [])\n\n  useEffect(() => {\n    if (!supabase || !issueDraft.course_id || !issueDraft.user_id) { setEligibility(null); return }\n    let active = true\n    setEligibilityLoading(true)\n    supabase.rpc('get_certificate_eligibility', { p_course_id: issueDraft.course_id, p_user_id: issueDraft.user_id })\n      .then(({ data, error }) => { if (!active) return; setEligibility(error ? null : data as CertificateEligibility); if (error) setMessage(error.message); setEligibilityLoading(false) })\n    return () => { active = false }\n  }, [issueDraft.course_id, issueDraft.user_id])
 
   async function createSession(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -106,14 +106,18 @@ export function AdminWorkspace({ section, courses, learners }: { section: string
   }
   async function issueCertificate(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (!supabase) return
+    if (!supabase || !issueDraft.course_id || !issueDraft.user_id || !eligibility?.eligible) return
     setBusy(true); setMessage('')
-    const randomBytes = crypto.getRandomValues(new Uint8Array(16))
-    const randomCode = Array.from(randomBytes, byte => byte.toString(16).padStart(2, '0')).join('').toUpperCase()
-    const code = 'IEA-'+new Date().getFullYear()+'-'+randomCode
-    const { error } = await supabase.from('certificates').insert({...issueDraft,certificate_code:code})
-    setMessage(error?.message ?? 'Certificate issued and added to the learner’s certificate library.')
-    if (!error) { setIssueDraft({course_id:'',user_id:''}); await load() }
+    const { data, error } = await supabase.rpc('issue_course_certificate', {
+      p_course_id: issueDraft.course_id, p_user_id: issueDraft.user_id,
+    })
+    if (error) setMessage(error.message)
+    else {
+      setMessage(data?.status === 'already_issued' ? 'This learner already has a certificate for this programme.' : 'Certificate issued successfully and added to the learner’s certificate library.')
+      setIssueDraft({course_id:'',user_id:''})
+      setEligibility(null)
+      await load()
+    }
     setBusy(false)
   }
 
@@ -158,8 +162,7 @@ export function AdminWorkspace({ section, courses, learners }: { section: string
         <form onSubmit={createSession} className="mt-5 space-y-3"><select required value={sessionDraft.course_id} onChange={e=>setSessionDraft(v=>({...v,course_id:e.target.value}))} className="w-full rounded-xl border border-slate-200 px-3 py-3 text-sm"><option value="">Select course</option>{courses.map(c=><option key={c.id} value={c.id}>{c.title}</option>)}</select><input required value={sessionDraft.title} onChange={e=>setSessionDraft(v=>({...v,title:e.target.value}))} placeholder="Session title" className="w-full rounded-xl border border-slate-200 px-3 py-3 text-sm"/><textarea value={sessionDraft.description} onChange={e=>setSessionDraft(v=>({...v,description:e.target.value}))} placeholder="What will learners cover?" rows={2} className="w-full rounded-xl border border-slate-200 px-3 py-3 text-sm"/><input required type="datetime-local" value={sessionDraft.starts_at} onChange={e=>setSessionDraft(v=>({...v,starts_at:e.target.value}))} className="w-full rounded-xl border border-slate-200 px-3 py-3 text-sm"/><input type="url" value={sessionDraft.meeting_url} onChange={e=>setSessionDraft(v=>({...v,meeting_url:e.target.value}))} placeholder="Google Meet / Zoom link (optional)" className="w-full rounded-xl border border-slate-200 px-3 py-3 text-sm"/><button disabled={busy} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-sky-500 px-5 text-xs font-black text-slate-950"><Plus size={15}/> Publish session</button></form>
       </section>
       <section className="rounded-3xl border border-sky-100 bg-white p-5 sm:p-6"><div className="flex items-center gap-3"><div className="rounded-xl bg-yellow-100 p-2 text-yellow-700"><FileBadge/></div><div><h3 className="font-black text-slate-950">Issue a certificate</h3><p className="text-xs text-slate-500">Issue after checking course completion.</p></div></div>
-        <form onSubmit={issueCertificate} className="mt-5 space-y-3"><select required value={issueDraft.course_id} onChange={e=>setIssueDraft(v=>({...v,course_id:e.target.value}))} className="w-full rounded-xl border border-slate-200 px-3 py-3 text-sm"><option value="">Select course</option>{courses.map(c=><option key={c.id} value={c.id}>{c.title}</option>)}</select><select required value={issueDraft.user_id} onChange={e=>setIssueDraft(v=>({...v,user_id:e.target.value}))} className="w-full rounded-xl border border-slate-200 px-3 py-3 text-sm"><option value="">Select learner</option>{learners.map(l=><option key={l.id} value={l.id}>{l.full_name || l.id}</option>)}</select><button disabled={busy} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-yellow-400 px-5 text-xs font-black text-slate-950"><FileBadge size={15}/> Issue certificate</button></form>
-        <p className="mt-3 text-[11px] leading-5 text-slate-500">Certificate issuance is an administrator action. Review learner completion before issuing.</p>
+        <form onSubmit={issueCertificate} className="mt-5 space-y-3"><select required value={issueDraft.course_id} onChange={e=>setIssueDraft(v=>({...v,course_id:e.target.value}))} className="w-full rounded-xl border border-slate-200 px-3 py-3 text-sm"><option value="">Select course</option>{courses.map(c=><option key={c.id} value={c.id}>{c.title}</option>)}</select><select required value={issueDraft.user_id} onChange={e=>setIssueDraft(v=>({...v,user_id:e.target.value}))} className="w-full rounded-xl border border-slate-200 px-3 py-3 text-sm"><option value="">Select learner</option>{learners.map(l=><option key={l.id} value={l.id}>{l.full_name || l.id}</option>)}</select>{eligibilityLoading&&<p className="rounded-xl bg-sky-50 p-3 text-xs text-sky-800">Checking completion requirements…</p>}{eligibility&&!eligibilityLoading&&<div className="rounded-2xl border border-sky-100 bg-sky-50 p-4"><p className="text-xs font-black text-slate-950">Certificate eligibility</p><div className="mt-3 space-y-2 text-xs">{[[eligibility.enrolled,'Active or completed enrolment'],[eligibility.lessons_complete,'Lessons completed: '+eligibility.lessons_completed+'/'+eligibility.lessons_total],[eligibility.quizzes_complete,'Required quizzes passed: '+eligibility.quizzes_passed+'/'+eligibility.quizzes_required],...(eligibility.project_required?[[eligibility.project_passed,'Final project approved']]:[])].map(([ok,label]:any)=><p key={String(label)} className={ok?'text-emerald-800':'text-amber-800'}>{ok?'✓':'•'} {label}</p>)}</div><p className="mt-3 text-[11px] font-bold">{eligibility.eligible?'All requirements met. Ready for administrator issuance.':'Certificate issuance is locked until all requirements are met.'}</p></div>}<button disabled={busy||eligibilityLoading||!eligibility?.eligible} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-yellow-400 px-5 text-xs font-black text-slate-950 disabled:opacity-50"><FileBadge size={15}/> Issue certificate</button></form><p className="mt-3 text-[11px] leading-5 text-slate-500">Issuance is protected by a server-side eligibility check; changing browser values cannot bypass it.</p>
       </section>
     </div>
     <section className="rounded-3xl border border-sky-100 bg-white p-5 sm:p-6"><h3 className="font-black text-slate-950">Live sessions</h3><div className="mt-3 space-y-2">{sessions.map(s=><div key={s.id} className="flex flex-col justify-between gap-3 rounded-2xl bg-sky-50/70 p-4 sm:flex-row sm:items-center"><div><p className="font-bold text-slate-950">{s.title}</p><p className="mt-1 text-xs text-slate-500">{courseName(s.course_id)} · {new Date(s.starts_at).toLocaleString()}</p></div><div className="flex items-center gap-2">{s.meeting_url&&<a href={s.meeting_url} target="_blank" rel="noreferrer" className="rounded-full border border-sky-200 px-3 py-2 text-[10px] font-bold text-sky-800">Open link</a>}<select value={s.status} onChange={e=>setSessionStatus(s,e.target.value)} className="rounded-full border border-slate-200 bg-white px-3 py-2 text-[10px]"><option value="scheduled">Scheduled</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select></div></div>)}{sessions.length===0&&<p className="py-5 text-sm text-slate-500">No sessions scheduled yet.</p>}</div></section>

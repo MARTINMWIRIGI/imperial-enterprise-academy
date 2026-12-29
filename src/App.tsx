@@ -450,29 +450,33 @@ function App() {
       {error && <div className="mx-auto max-w-7xl px-5 pt-4 text-sm text-red-700">{error}</div>}
 
       <main>
-        <section className="academy-hero academy-hero-stage relative overflow-hidden">
-          <div className="academy-hero-glow academy-hero-glow-one pointer-events-none absolute" />
-          <div className="academy-hero-glow academy-hero-glow-two pointer-events-none absolute" />
-          <div className="academy-hero-grid mx-auto grid max-w-7xl items-center gap-10 px-5 lg:px-8">
-            <div className="academy-hero-copy relative z-10">
-              <div className="academy-hero-eyebrow mb-6 inline-flex items-center gap-2"><span className="academy-hero-eyebrow-dot"/><span>IMPERIAL ENTERPRISE ACADEMY</span></div>
-              <h1>Learn skills that <span>move you forward.</span></h1>
-              <p className="academy-hero-description">Practical digital skills for real opportunities. Explore AI, business tools and the knowledge to turn your next idea into action.</p>
-              <div className="academy-hero-actions">
-                <a href="#programmes" className="academy-hero-primary">Explore programmes <ArrowRight size={17}/></a>
-                {session ? <button onClick={() => setDashboardOpen(true)} className="academy-hero-secondary">Open my dashboard</button> : <button onClick={() => setAuthMode('signup')} className="academy-hero-secondary">Create a free account</button>}
+        <section className="academy-hero-v4 relative overflow-hidden">
+          <div className="academy-v4-orb academy-v4-orb-one" aria-hidden="true"/>
+          <div className="academy-v4-orb academy-v4-orb-two" aria-hidden="true"/>
+          <div className="academy-v4-inner mx-auto">
+            <div className="academy-v4-copy">
+              <div className="academy-v4-kicker"><span/><span>IMPERIAL ENTERPRISE ACADEMY</span><span className="academy-v4-kicker-line"/></div>
+              <h1>Turn curiosity into <em>real-world skills.</em></h1>
+              <p className="academy-v4-intro">Learn practical AI, digital and business skills you can put to work — whether you're starting out, growing a business or preparing for what's next.</p>
+              <div className="academy-v4-actions">
+                <a href="#programmes" className="academy-v4-primary">Explore programmes <ArrowRight size={18}/></a>
+                {session ? <button onClick={() => setDashboardOpen(true)} className="academy-v4-secondary">Open my dashboard</button> : <button onClick={() => setAuthMode('signup')} className="academy-v4-secondary">Create a free account</button>}
               </div>
-              <div className="academy-hero-proof"><span><CheckCircle2 size={16}/> Learn at your own pace</span><span><CheckCircle2 size={16}/> Skills you can put to work</span></div>
+              <div className="academy-v4-trust">
+                <span><CheckCircle2 size={17}/> Practical, guided learning</span>
+                <span><CheckCircle2 size={17}/> Learn at your own pace</span>
+              </div>
+              <div className="academy-v4-scroll-note"><span>01</span><span className="academy-v4-scroll-rule"/><span>YOUR NEXT CHAPTER STARTS HERE</span></div>
             </div>
-            <div className="academy-hero-art" aria-label="Learners collaborating and building practical skills">
-              <div className="academy-hero-photo-frame">
-                <img className="academy-hero-photo" src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=90" alt="A diverse team collaborating around a table with laptops" />
-                <div className="academy-hero-photo-shade"/>
-                <div className="academy-hero-photo-caption"><span className="academy-hero-caption-mark"><GraduationCap size={19}/></span><span><strong>Skills for what’s next</strong><small>Learn · Apply · Grow</small></span></div>
+            <div className="academy-v4-visual">
+              <div className="academy-v4-image-wrap">
+                <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1400&q=90" alt="A diverse group collaborating around a table with laptops" />
+                <div className="academy-v4-image-wash"/>
+                <div className="academy-v4-image-label"><span className="academy-v4-cap"><GraduationCap size={20}/></span><span><strong>Learn by doing</strong><small>Skills built for everyday opportunities</small></span></div>
               </div>
-              <div className="academy-hero-floating academy-hero-floating-top"><span className="academy-hero-floating-icon"><Sparkles size={17}/></span><span><strong>Make ideas happen</strong><small>Build confidence through practice</small></span></div>
-              <div className="academy-hero-floating academy-hero-floating-bottom"><span className="academy-hero-floating-check"><CheckCircle2 size={18}/></span><span><strong>Your next step starts here</strong><small>One skill can open new doors</small></span></div>
-              <div className="academy-hero-art-index">01 <span>/ LEARN TO MOVE FORWARD</span></div>
+              <div className="academy-v4-float academy-v4-float-top"><span className="academy-v4-float-icon"><Sparkles size={18}/></span><span><strong>Build confidence</strong><small>One skill at a time</small></span></div>
+              <div className="academy-v4-float academy-v4-float-bottom"><span className="academy-v4-check"><CheckCircle2 size={18}/></span><span><strong>Make progress that matters</strong><small>Learn · Practise · Grow</small></span></div>
+              <div className="academy-v4-image-index">LEARN <b>•</b> APPLY <b>•</b> GROW</div>
             </div>
           </div>
         </section>

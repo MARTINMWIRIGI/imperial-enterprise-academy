@@ -1926,3 +1926,24 @@ body > #root [role="dialog"][aria-labelledby="auth-title"] p button { color: #31
   :is(.academy-public,.academy-dashboard) .academy-site-header > div { min-height:68px; padding-top:10px; padding-bottom:10px; }
   .academy-prefooter-motto { padding:30px 18px 32px; }
 }
+
+
+/* Editorial calligraphy accent: Allura complements the existing Space Grotesk headings */
+.academy-public main > section:not(.academy-hero) h2 {
+  font-family: "Allura", "Space Grotesk", cursive !important;
+  font-size: clamp(2.35rem, 4.2vw, 3.35rem) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+  line-height: 1.12 !important;
+}
+.academy-public .academy-hero h1,
+.academy-dashboard h1,
+.academy-dashboard h2,
+.academy-dashboard h3 {
+  font-family: "Space Grotesk", "Plus Jakarta Sans", sans-serif;
+}
+@media (max-width: 600px) {
+  .academy-public main > section:not(.academy-hero) h2 {
+    font-size: clamp(2.1rem, 9vw, 2.7rem) !important;
+  }
+}

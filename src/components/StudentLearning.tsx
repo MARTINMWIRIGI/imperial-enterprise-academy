@@ -99,7 +99,7 @@ export function StudentLearning() {
       setModules(orderedModules.map(({course_lessons:_lessons,...module}) => module))
       setLessons(orderedLessons)
       const completed = new Set(progress.map(item=>item.lesson_id))
-      const nextLesson = resume ? orderedLessons.find(item=>!completed.has(item.id)) : orderedLessons[0]
+      const nextLesson = resume ? (orderedLessons.find(item=>!completed.has(item.id)) ?? orderedLessons[orderedLessons.length - 1]) : orderedLessons[0]
       setActiveLesson((nextLesson ?? orderedLessons[0])?.id ?? null)
       setOpenModules(orderedModules.map(item=>item.id))
     }

@@ -63,7 +63,7 @@ function App() {
   const [notice, setNotice] = useState('')
   const [error, setError] = useState('')
   const [managedCourses, setManagedCourses] = useState<ManagedCourse[]>([])
-  const [publishedCourses, setPublishedCourses] = useState<{id:string;title:string;description:string;price_kes:number;category:string;delivery_type:string}[]>([])
+  const [publishedCourses, setPublishedCourses] = useState<{id:string;slug:string;title:string;description:string;price_kes:number;category:string;delivery_type:string}[]>([])
   useEffect(() => {
     const track = programmeTrackRef.current
     if (!track) return
@@ -98,7 +98,7 @@ function App() {
   useEffect(() => {
     if (!supabase) return
     let active = true
-    supabase.from('courses').select('id,title,description,price_kes,category,delivery_type').eq('status','published').order('created_at',{ascending:false}).then(({data}) => { if(active) setPublishedCourses((data ?? []) as typeof publishedCourses) })
+    supabase.from('courses').select('id,slug,title,description,price_kes,category,delivery_type').eq('status','published').order('created_at',{ascending:false}).then(({data}) => { if(active) setPublishedCourses((data ?? []) as typeof publishedCourses) })
     return () => { active = false }
   }, [])
 

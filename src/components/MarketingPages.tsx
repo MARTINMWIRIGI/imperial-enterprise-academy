@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
+import { publicCurriculum } from '../data/publicCurriculum'
 import { ArrowRight, BookOpen, CheckCircle2, Clock3, GraduationCap, Sparkles, X, PlayCircle, ClipboardCheck, Lightbulb } from 'lucide-react'
 
-type PublicCourse = { id: string; title: string; description: string; price_kes: number; category: string; delivery_type: string }
+type PublicCourse = { id: string; slug: string; title: string; description: string; price_kes: number; category: string; delivery_type: string }
 type Props = { page: string; courses: PublicCourse[]; onSignup: () => void }
 
 const images = {
@@ -93,6 +94,20 @@ export function MarketingPages({ page, courses, onSignup }: Props) {
         </div>
         <div className="px-6 py-7 sm:px-9">
           <p className="text-[10px] font-black tracking-[.2em] text-[#2859C5]">PROGRAMME OVERVIEW</p><h3 className="mt-2 text-xl font-extrabold text-[#132744]">What this programme entails</h3><p className="mt-3 text-sm leading-7 text-slate-600">{selectedCourse.description || 'The programme focuses on the subject area shown above. Its published course lessons and modules provide the detailed topics and activities learners will complete.'} The exact topics and lesson sequence are presented inside the learner space as you progress through the course.</p>
+          {selectedCurriculum && <section className="mt-7" aria-labelledby="course-curriculum-heading">
+            <p className="text-[10px] font-black tracking-[.2em] text-[#2859C5]">INSIDE THE CURRICULUM</p>
+            <h3 id="course-curriculum-heading" className="mt-2 text-xl font-extrabold text-[#132744]">What you will cover</h3>
+            <div className="mt-4 grid grid-cols-3 gap-2">
+              <div className="rounded-2xl bg-[#F1F5FC] p-3 text-center"><p className="text-xl font-black text-[#17345E]">{selectedCurriculum.modules.length}</p><p className="mt-1 text-[10px] font-bold text-slate-500">Modules</p></div>
+              <div className="rounded-2xl bg-[#F1F5FC] p-3 text-center"><p className="text-xl font-black text-[#17345E]">{selectedLessonCount}</p><p className="mt-1 text-[10px] font-bold text-slate-500">Lessons</p></div>
+              <div className="rounded-2xl bg-[#F1F5FC] p-3 text-center"><p className="text-xl font-black text-[#17345E]">{Math.floor(selectedMinutes/60)}h {selectedMinutes%60}m</p><p className="mt-1 text-[10px] font-bold text-slate-500">Lesson time</p></div>
+            </div>
+            <p className="mt-2 text-[10px] leading-5 text-slate-500">Lesson time is the sum of the durations currently recorded in the course curriculum; practice time may vary.</p>
+            <div className="mt-4 space-y-3">{selectedCurriculum.modules.map((module,index)=><article key={module.title+index} className="rounded-2xl border border-slate-200 bg-white p-4">
+              <div className="flex items-start gap-3"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#E8F0FF] text-xs font-black text-[#2859C5]">{String(index+1).padStart(2,'0')}</span><div className="min-w-0 flex-1"><h4 className="text-sm font-extrabold text-[#132744]">{module.title}</h4><p className="mt-1 text-xs leading-6 text-slate-600">{module.description}</p><div className="mt-2 flex flex-wrap gap-2"><span className="rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-bold text-slate-500">{module.lessons} lessons</span><span className="rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-bold text-slate-500">{module.minutes} min</span></div></div></div>
+            </article>)}</div>
+            {selectedCurriculum.note && <p className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs leading-6 text-amber-900">{selectedCurriculum.note}</p>}
+          </section>}
           <div className="mt-7"><p className="text-[10px] font-black tracking-[.2em] text-[#2859C5]">YOUR LEARNING PROCESS</p><div className="mt-4 grid gap-3 sm:grid-cols-2">{process.map((step,index)=>{const Icon=step.icon;return <article key={step.title} className="rounded-2xl border border-slate-200 bg-[#F7F9FD] p-4"><div className="flex items-center gap-3"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E8F0FF] text-[#2859C5]"><Icon size={18}/></span><span className="text-[9px] font-black tracking-widest text-slate-400">STEP 0{index+1}</span></div><h4 className="mt-3 text-sm font-extrabold text-[#132744]">{step.title}</h4><p className="mt-2 text-xs leading-6 text-slate-600">{step.copy}</p></article>})}</div></div>
           <div className="mt-6 rounded-2xl border border-blue-100 bg-blue-50/70 p-4"><p className="text-xs font-extrabold text-[#132744]">How to get started</p><p className="mt-1 text-xs leading-6 text-slate-600">Create your free Academy account to access the learner area. From there, you can follow the available course content and track your learning progress.</p></div>
           <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end"><button onClick={() => setSelectedCourse(null)} className="min-h-12 rounded-full border border-slate-200 px-6 text-sm font-bold text-slate-600 hover:bg-slate-50">Continue exploring</button><button onClick={() => { setSelectedCourse(null); onSignup() }} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#2859C5] px-6 text-sm font-extrabold text-white hover:bg-[#1d478f]">Create account to get started <ArrowRight size={16}/></button></div>

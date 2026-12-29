@@ -408,7 +408,7 @@ function App() {
               <button onClick={signOut} className="mt-3 flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-xs font-bold text-slate-600 transition hover:bg-rose-50 hover:text-rose-700"><LogOut size={16}/> Sign out of Academy</button>
             </div>
           </aside>
-        </div>, document.body)}
+        </div>}
         <div className={sidebarCollapsed ? "mx-auto grid max-w-[1600px] lg:grid-cols-[84px_minmax(0,1fr)]" : "mx-auto grid max-w-[1600px] lg:grid-cols-[252px_minmax(0,1fr)]"}>
           <aside className="sticky top-[65px] hidden h-[calc(100vh-65px)] overflow-y-auto border-r border-blue-100 bg-white px-4 py-7 lg:block">
             <p className="px-3 text-[10px] font-black tracking-[0.2em] text-slate-400">{role === 'admin' ? 'ACADEMY WORKSPACE' : 'YOUR LEARNING SPACE'}</p>
@@ -538,7 +538,7 @@ function App() {
               <p className="mt-4 text-center text-[9px] font-semibold tracking-[0.18em] text-white/30">IMPERIAL ENTERPRISE KENYA</p>
             </div>
           </aside>
-        </div>}
+        </div>, document.body)}
 
       {notice && <div className="mx-auto max-w-7xl px-5 pt-4 text-sm text-emerald-700">{notice}</div>}
       {error && <div className="mx-auto max-w-7xl px-5 pt-4 text-sm text-red-700">{error}</div>}

@@ -1292,3 +1292,181 @@ body > #root [role="dialog"][aria-labelledby="auth-title"] p button { color: #31
 @media (prefers-reduced-motion: reduce) {
   .academy-public *, .academy-dashboard * { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+
+/* --------------------------------------------------------------------------
+   Hero art direction v2 — image-led, confident, responsive and uncluttered.
+   -------------------------------------------------------------------------- */
+.academy-public main > .academy-hero.academy-hero-stage {
+  position: relative; isolation: isolate; overflow: hidden;
+  height: 600px !important; min-height: 600px !important; max-height: 600px !important;
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 82% 12%,rgba(99,145,213,.28),transparent 29rem),
+    linear-gradient(115deg,#122746 0%,#1b3962 52%,#244a7b 100%) !important;
+}
+.academy-hero-stage .academy-hero-glow { pointer-events:none; position:absolute; border-radius:999px; }
+.academy-hero-stage .academy-hero-glow-one {
+  width:430px;height:430px;right:-150px;top:-210px;
+  border:1px solid rgba(225,237,255,.16); box-shadow:0 0 0 42px rgba(225,237,255,.025),0 0 0 84px rgba(225,237,255,.02);
+}
+.academy-hero-stage .academy-hero-glow-two {
+  width:310px;height:310px;left:-220px;bottom:-220px;
+  background:rgba(74,126,204,.17);filter:blur(8px);
+}
+.academy-hero-stage .academy-hero-grid {
+  position:relative;z-index:1;width:100%;height:100%;min-height:0;
+  grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);
+  gap:clamp(36px,5vw,76px);padding-top:48px!important;padding-bottom:48px!important;
+}
+.academy-hero-stage .academy-hero-copy { max-width:610px; }
+.academy-hero-stage .academy-hero-eyebrow {
+  color:#d7e6fc;font-size:10px;font-weight:850;letter-spacing:.2em;
+}
+.academy-hero-stage .academy-hero-eyebrow-dot {
+  width:8px;height:8px;border-radius:50%;background:#e6bd63;
+  box-shadow:0 0 0 5px rgba(230,189,99,.14);
+}
+.academy-hero-stage .academy-hero-copy h1 {
+  max-width:640px;margin:0;color:#fff!important;
+  font-size:clamp(3.35rem,5.4vw,5.15rem)!important;
+  font-weight:850!important;line-height:.99!important;letter-spacing:-.067em!important;
+  text-wrap:balance;
+}
+.academy-hero-stage .academy-hero-copy h1 span {
+  display:block;color:#b9d3fb!important;-webkit-text-fill-color:#b9d3fb!important;
+}
+.academy-hero-stage .academy-hero-description {
+  max-width:505px;margin-top:24px!important;color:#d8e4f4!important;
+  font-size:16px!important;line-height:1.8!important;
+}
+.academy-hero-stage .academy-hero-actions {
+  display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:30px;
+}
+.academy-hero-stage .academy-hero-primary,
+.academy-hero-stage .academy-hero-secondary {
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:54px;padding:0 23px;border-radius:999px;font-size:13px;font-weight:800;
+  transition:transform .2s ease,background .2s ease,border-color .2s ease;
+}
+.academy-hero-stage .academy-hero-primary {
+  color:#fff!important;background:#4778ce;border:1px solid #6f98df;
+  box-shadow:0 12px 28px rgba(4,17,38,.22);
+}
+.academy-hero-stage .academy-hero-primary:hover { background:#5b8add;transform:translateY(-2px); }
+.academy-hero-stage .academy-hero-primary svg { color:#fff!important; }
+.academy-hero-stage .academy-hero-secondary {
+  color:#fff!important;background:rgba(255,255,255,.055);
+  border:1px solid rgba(226,237,252,.36);
+}
+.academy-hero-stage .academy-hero-secondary:hover { background:rgba(255,255,255,.13);border-color:rgba(226,237,252,.65); }
+.academy-hero-stage .academy-hero-proof {
+  display:flex;flex-wrap:wrap;gap:12px 22px;margin-top:25px;
+  color:#d3e0f1;font-size:11px;font-weight:650;
+}
+.academy-hero-stage .academy-hero-proof span { display:inline-flex;align-items:center;gap:8px; }
+.academy-hero-stage .academy-hero-proof svg { color:#e6bd63; }
+.academy-hero-stage .academy-hero-art {
+  position:relative;width:100%;max-width:520px;justify-self:end;
+  padding:15px 15px 27px 15px;
+}
+.academy-hero-stage .academy-hero-art:before {
+  content:"";position:absolute;inset:0 0 38px 35px;
+  border:1px solid rgba(222,236,255,.26);border-radius:30px;
+  transform:rotate(3deg);
+}
+.academy-hero-stage .academy-hero-photo-frame {
+  position:relative;z-index:1;height:370px;overflow:hidden;
+  border:7px solid rgba(255,255,255,.94);border-radius:27px;
+  background:#dce7f5;box-shadow:0 28px 70px rgba(4,16,35,.32);
+}
+.academy-hero-stage .academy-hero-photo {
+  display:block;width:100%;height:100%;object-fit:cover;object-position:center;
+  transform:scale(1.015);
+}
+.academy-hero-stage .academy-hero-photo-shade {
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(8,25,49,.02) 35%,rgba(8,25,49,.7) 100%);
+}
+.academy-hero-stage .academy-hero-photo-caption {
+  position:absolute;left:20px;right:20px;bottom:19px;
+  display:flex;align-items:center;gap:12px;color:#fff;
+}
+.academy-hero-stage .academy-hero-caption-mark {
+  display:flex;width:42px;height:42px;align-items:center;justify-content:center;
+  border:1px solid rgba(255,255,255,.35);border-radius:14px;
+  background:rgba(255,255,255,.16);backdrop-filter:blur(10px);
+}
+.academy-hero-stage .academy-hero-photo-caption strong,
+.academy-hero-stage .academy-hero-floating strong { display:block;font-size:12px;font-weight:850; }
+.academy-hero-stage .academy-hero-photo-caption small,
+.academy-hero-stage .academy-hero-floating small { display:block;margin-top:4px;font-size:10px;opacity:.78; }
+.academy-hero-stage .academy-hero-floating {
+  position:absolute;z-index:2;display:flex;align-items:center;gap:11px;
+  padding:13px 16px;border:1px solid #e1e9f3;border-radius:17px;
+  color:#19365e;background:rgba(255,255,255,.97);
+  box-shadow:0 16px 38px rgba(6,21,44,.2);backdrop-filter:blur(12px);
+}
+.academy-hero-stage .academy-hero-floating-top { top:49px;right:-8px; }
+.academy-hero-stage .academy-hero-floating-bottom { bottom:1px;left:-16px; }
+.academy-hero-stage .academy-hero-floating small { color:#708097;opacity:1; }
+.academy-hero-stage .academy-hero-floating-icon,
+.academy-hero-stage .academy-hero-floating-check {
+  display:flex;width:36px;height:36px;flex:none;align-items:center;justify-content:center;
+  border-radius:12px;background:#edf3fc;color:#315fbd;
+}
+.academy-hero-stage .academy-hero-floating-check { background:#edf6f1;color:#34815b; }
+.academy-hero-stage .academy-hero-art-index {
+  position:absolute;right:20px;bottom:0;color:#e7c777;font-size:11px;font-weight:900;letter-spacing:.12em;
+}
+.academy-hero-stage .academy-hero-art-index span { color:rgba(231,240,252,.58);font-size:8px;letter-spacing:.17em; }
+@media (min-width:768px) and (max-width:1023px) {
+  .academy-public main > .academy-hero.academy-hero-stage { height:auto!important;min-height:600px!important;max-height:none!important; }
+  .academy-hero-stage .academy-hero-grid { height:auto;min-height:600px;gap:30px;padding-block:55px!important; }
+  .academy-hero-stage .academy-hero-copy h1 { font-size:clamp(3rem,5.8vw,4rem)!important; }
+  .academy-hero-stage .academy-hero-photo-frame { height:320px; }
+  .academy-hero-stage .academy-hero-floating-top { right:-4px; }
+}
+@media (max-width:767px) {
+  .academy-public main > .academy-hero.academy-hero-stage { height:auto!important;min-height:0!important;max-height:none!important; }
+  .academy-hero-stage .academy-hero-grid {
+    height:auto;min-height:0;grid-template-columns:minmax(0,1fr);gap:26px;
+    padding:48px 20px 48px!important;
+  }
+  .academy-hero-stage .academy-hero-copy { max-width:600px; }
+  .academy-hero-stage .academy-hero-eyebrow { margin-bottom:20px!important;font-size:9px; }
+  .academy-hero-stage .academy-hero-copy h1 {
+    max-width:12ch;font-size:clamp(2.8rem,11vw,4rem)!important;
+    line-height:1.01!important;letter-spacing:-.065em!important;
+  }
+  .academy-hero-stage .academy-hero-description {
+    max-width:540px;margin-top:17px!important;font-size:14px!important;line-height:1.7!important;
+  }
+  .academy-hero-stage .academy-hero-actions { display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:22px; }
+  .academy-hero-stage .academy-hero-primary,
+  .academy-hero-stage .academy-hero-secondary {
+    min-height:50px;padding:0 12px;font-size:11px;white-space:nowrap;
+  }
+  .academy-hero-stage .academy-hero-proof { margin-top:17px;gap:8px 14px;font-size:10px; }
+  .academy-hero-stage .academy-hero-art { max-width:520px;justify-self:center;padding:7px 8px 22px; }
+  .academy-hero-stage .academy-hero-art:before { inset:0 0 30px 20px;border-radius:23px; }
+  .academy-hero-stage .academy-hero-photo-frame { height:clamp(205px,61vw,300px);border-width:5px;border-radius:22px; }
+  .academy-hero-stage .academy-hero-photo-caption { left:14px;right:14px;bottom:13px; }
+  .academy-hero-stage .academy-hero-floating { padding:10px 12px;border-radius:14px;gap:8px; }
+  .academy-hero-stage .academy-hero-floating-top { top:20px;right:-2px; }
+  .academy-hero-stage .academy-hero-floating-bottom { bottom:0;left:-3px; }
+  .academy-hero-stage .academy-hero-floating strong { font-size:10px; }
+  .academy-hero-stage .academy-hero-floating small { font-size:9px; }
+  .academy-hero-stage .academy-hero-floating-icon,
+  .academy-hero-stage .academy-hero-floating-check { width:30px;height:30px;border-radius:10px; }
+  .academy-hero-stage .academy-hero-art-index { right:13px;font-size:9px; }
+}
+@media (max-width:380px) {
+  .academy-hero-stage .academy-hero-grid { padding-inline:16px!important; }
+  .academy-hero-stage .academy-hero-actions { grid-template-columns:1fr; }
+  .academy-hero-stage .academy-hero-photo-frame { height:205px; }
+  .academy-hero-stage .academy-hero-floating-top { right:-1px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .academy-hero-stage * { transition:none!important; }
+}

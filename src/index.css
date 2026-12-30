@@ -2045,3 +2045,7 @@ body > #root [role="dialog"][aria-labelledby="auth-title"] p button { color: #31
 .academy-dashboard main .iea-ai-challenge .challenge-task-card label { background:#fff !important; }
 .academy-dashboard main .iea-ai-challenge .challenge-answer { background:#fff !important; color:#30435e !important; }
 .academy-dashboard main .iea-ai-challenge .challenge-answer.is-selected { background:#eaf2ff !important; color:#163c75 !important; }
+
+.academy-dashboard main .iea-ai-challenge .challenge-score-card > div:nth-of-type(1) { background:#e8eef8 !important; }
+.academy-dashboard main .iea-ai-challenge .challenge-score-card > div:nth-of-type(1) > div { background:linear-gradient(90deg,#2d67cb,#5c9af4) !important; }
+.academy-dashboard main .iea-ai-challenge .challenge-score-card > div:nth-of-type(1) > div > div { background:transparent !important; }

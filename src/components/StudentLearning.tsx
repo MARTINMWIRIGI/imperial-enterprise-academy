@@ -45,10 +45,12 @@ function LessonMarkdown({ content }: { content: string }) {
     if (!line) { index++; continue }
     const key = 'lesson-block-' + index
     const heading = line.match(/^(#{1,3})\s+(.+)$/)
-    if (heading) {
-      const level = heading[1].length
+    const legacyHeading = !heading && /^[A-Z0-9][A-Z0-9 &'-]{2,}$/.test(line)
+    if (heading || legacyHeading) {
+      const level = heading ? heading[1].length : 2
+      const title = heading ? heading[2] : line
       const classes = level === 1 ? 'mt-8 mb-4 text-2xl font-black tracking-tight text-slate-950' : level === 2 ? 'mt-7 mb-3 text-xl font-extrabold text-slate-950' : 'mt-5 mb-2 text-base font-extrabold text-sky-950'
-      blocks.push(<h4 key={key} className={classes}>{renderLessonInline(heading[2], key)}</h4>)
+      blocks.push(<h4 key={key} className={classes}>{renderLessonInline(title, key)}</h4>)
       index++; continue
     }
     if (/^(---|\*\*\*)$/.test(line)) { blocks.push(<hr key={key} className="my-6 border-slate-200"/>); index++; continue }

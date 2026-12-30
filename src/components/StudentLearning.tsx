@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, Award, BookOpen, CalendarDays, CheckCircle2, ChevronDown, Clock3, Download, FileText, LibraryBig, PlayCircle, Search, Sparkles, Video, Maximize2, Minimize2, Bookmark, LockKeyhole, WandSparkles, BriefcaseBusiness, Target, Users, Trophy, Volume2, Pause, Minus, Plus, Sun, Moon } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 import { AIChallenge } from './AIChallenge'
@@ -130,6 +130,14 @@ export function StudentLearning({ section = 'overview', onNavigate }: { section?
   const [readerTheme, setReaderTheme] = useState<'paper'|'night'|'warm'>('paper')
   const [autoRead, setAutoRead] = useState(false)
   const [bookmarks, setBookmarks] = useState<string[]>([])
+  const [readerProgress, setReaderProgress] = useState<Record<string, number>>({})
+  const [readerNotes, setReaderNotes] = useState<{id:string;lesson_id:string;quote:string;body:string;kind:'highlight'|'note';created_at:string}[]>([])
+  const [selectedQuote, setSelectedQuote] = useState('')
+  const [noteDraft, setNoteDraft] = useState('')
+  const [showReaderNotes, setShowReaderNotes] = useState(false)
+  const [readerDataReady, setReaderDataReady] = useState(false)
+  const [isFullscreen, setIsFullscreen] = useState(false)
+  const readerSaveTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const [openModules, setOpenModules] = useState<string[]>([])
   const [paymentCourse, setPaymentCourse] = useState<string | null>(null)
   const [search, setSearch] = useState('')
@@ -145,6 +153,15 @@ export function StudentLearning({ section = 'overview', onNavigate }: { section?
       const user = (await supabase!.auth.getUser()).data.user
       if (!active || !user) return
       setUserId(user.id)
+      const { data: readerData } = await supabase!.from('learner_reader_data').select('*').eq('user_id', user.id).maybeSingle()
+      if (readerData) {
+        setReaderFontSize(readerData.font_size || 19)
+        setReaderTheme((readerData.theme || 'paper') as 'paper'|'warm'|'night')
+        setReaderProgress((readerData.reading_progress || {}) as Record<string,number>)
+        setBookmarks((readerData.bookmarks || []) as string[])
+        setReaderNotes((readerData.notes || []) as typeof readerNotes)
+      }
+      setReaderDataReady(true)
       const [e,c,p,s,cert,pay,profile] = await Promise.all([
         supabase!.from('course_enrollments').select('course_id,status,courses(id,title,description,price_kes)').eq('user_id',user.id).in('status',['active','completed']),
         supabase!.from('courses').select('id,title,description,price_kes,category').eq('status','published').order('created_at',{ascending:false}),
@@ -200,7 +217,8 @@ export function StudentLearning({ section = 'overview', onNavigate }: { section?
       setModules(orderedModules.map(({course_lessons:_lessons,...module}) => module))
       setLessons(orderedLessons)
       const completed = new Set(progress.map(item=>item.lesson_id))
-      const nextLesson = resume ? (orderedLessons.find(item=>!completed.has(item.id)) ?? orderedLessons[orderedLessons.length - 1]) : orderedLessons[0]
+      const inProgressLesson = orderedLessons.find(item => (readerProgress[item.id] || 0) > 0 && (readerProgress[item.id] || 0) < 100)
+      const nextLesson = resume ? (inProgressLesson ?? orderedLessons.find(item=>!completed.has(item.id)) ?? orderedLessons[orderedLessons.length - 1]) : orderedLessons[0]
       setActiveLesson((nextLesson ?? orderedLessons[0])?.id ?? null)
       setOpenModules(orderedModules.map(item=>item.id))
     }
@@ -245,6 +263,34 @@ export function StudentLearning({ section = 'overview', onNavigate }: { section?
   }
 
   const currentLesson = useMemo(() => lessons.find(item => item.id === activeLesson) ?? null, [lessons, activeLesson])
+
+  useEffect(() => {
+    if (!supabase || !userId || !readerDataReady) return
+    if (readerSaveTimer.current) clearTimeout(readerSaveTimer.current)
+    readerSaveTimer.current = setTimeout(async () => {
+      await supabase!.from('learner_reader_data').upsert({
+        user_id: userId, font_size: readerFontSize, theme: readerTheme,
+        reading_progress: readerProgress, bookmarks, notes: readerNotes, updated_at: new Date().toISOString(),
+      }, { onConflict: 'user_id' })
+    }, 650)
+    return () => { if (readerSaveTimer.current) clearTimeout(readerSaveTimer.current) }
+  }, [userId, readerDataReady, readerFontSize, readerTheme, readerProgress, bookmarks, readerNotes])
+
+  async function toggleReaderFullscreen() {
+    try {
+      if (!document.fullscreenElement) await document.documentElement.requestFullscreen()
+      else await document.exitFullscreen()
+    } catch { setNotice('Fullscreen is not available in this browser. You can still use book mode.') }
+  }
+
+  function saveReaderAnnotation(kind: 'highlight'|'note') {
+    const quote = selectedQuote.trim()
+    if (!quote) { setNotice('Select a passage in the book first, then choose highlight or note.'); return }
+    if (kind === 'note' && !noteDraft.trim()) { setNotice('Write a short personal note before saving.'); return }
+    setReaderNotes(items => [{ id: String(Date.now()), lesson_id: currentLesson?.id || '', quote, body: kind === 'note' ? noteDraft.trim() : '', kind, created_at: new Date().toISOString() }, ...items])
+    setSelectedQuote(''); setNoteDraft(''); setShowReaderNotes(true); setNotice(kind === 'highlight' ? 'Passage saved to your highlights.' : 'Personal note saved.')
+    window.getSelection()?.removeAllRanges()
+  }
 
   useEffect(() => {
     if (!immersive || !autoRead || !currentLesson || typeof window === 'undefined' || !('speechSynthesis' in window)) return
@@ -342,8 +388,11 @@ export function StudentLearning({ section = 'overview', onNavigate }: { section?
       <button type="button" onClick={()=>setActiveCourseTab('resources')} className={`flex min-h-11 items-center justify-center gap-2 rounded-xl px-3 text-xs font-black transition ${activeCourseTab==='resources'?'bg-blue-600 text-white shadow':'text-slate-600 hover:bg-sky-50'}`}><LibraryBig size={15}/> Course Resources</button>
     </nav>}
     {immersive && <style>{`
-      @keyframes bookPageOpen { from { opacity: .45; transform: perspective(1400px) rotateY(-7deg) translateX(18px); filter: blur(1px); } to { opacity: 1; transform: perspective(1400px) rotateY(0) translateX(0); filter: blur(0); } }
-      .book-page-open { animation: bookPageOpen .58s cubic-bezier(.2,.75,.25,1) both; transform-origin: left center; }
+      @keyframes bookPageOpen { 0% { opacity: .25; transform: perspective(1800px) rotateY(-24deg) rotateX(2deg) translateX(34px) scale(.985); filter: blur(1.5px); box-shadow: -24px 12px 45px rgba(0,0,0,.18); } 55% { opacity: .9; transform: perspective(1800px) rotateY(5deg) translateX(-3px) scale(1.005); } 100% { opacity: 1; transform: perspective(1800px) rotateY(0) rotateX(0) translateX(0) scale(1); filter: blur(0); } }
+      .book-page-open { animation: bookPageOpen .78s cubic-bezier(.2,.75,.25,1) both; transform-origin: left center; backface-visibility: hidden; transform-style: preserve-3d; }
+      .reader-prose p, .reader-prose li { text-wrap: pretty; }
+      .reader-prose p { margin-block: 1.2em; }
+      .reader-prose h4 { letter-spacing: -.025em; }
       @media (prefers-reduced-motion: reduce) { .book-page-open { animation: none; } }
     `}</style>}
     {immersive && <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-3 text-white shadow-xl backdrop-blur-xl">

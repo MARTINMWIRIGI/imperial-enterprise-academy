@@ -343,10 +343,10 @@ function App() {
               <button onClick={signOut} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#1746D1]/20 bg-white px-4 text-xs font-bold text-[#1746D1] transition hover:border-[#FFD400] hover:bg-[#F1F4FF]"><LogOut size={15}/><span>Sign out</span></button>
               <a href="/programmes" className="rounded-full bg-[#2457E6] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#facc15] hover:text-[#080B16]">Explore learning <ArrowRight className="ml-1 inline" size={16} /></a>
             </div>
-            <button type="button" className="academy-mobile-menu flex h-11 w-11 items-center justify-center rounded-2xl border border-[#2457E6]/25 bg-white text-[#1746D1] shadow-sm transition hover:bg-[#EAF0FC] md:hidden" onClick={() => setAdminMenuOpen(true)} aria-label="Open workspace navigation" aria-controls="academy-portal-navigation" aria-expanded={adminMenuOpen}><Menu size={21}/></button>
+            <button type="button" className="academy-mobile-menu flex h-11 w-11 items-center justify-center rounded-2xl border border-[#2457E6]/25 bg-white text-[#1746D1] shadow-sm transition hover:bg-[#EAF0FC] lg:hidden" onClick={() => setAdminMenuOpen(true)} aria-label="Open workspace navigation" aria-controls="academy-portal-navigation" aria-expanded={adminMenuOpen}><Menu size={21}/></button>
           </div>
         </header>
-        {adminMenuOpen && <div id="academy-portal-navigation" className="academy-portal-drawer fixed inset-0 z-[70] md:hidden" role="dialog" aria-modal="true" aria-label="Workspace navigation">
+        {adminMenuOpen && <div id="academy-portal-navigation" className="academy-portal-drawer fixed inset-0 z-[70] lg:hidden" role="dialog" aria-modal="true" aria-label="Workspace navigation">
           <button className="academy-drawer-scrim absolute inset-0 h-full w-full bg-[#080B16]/35 backdrop-blur-sm" onClick={() => setAdminMenuOpen(false)} aria-label="Close navigation menu"/>
           <aside className="academy-portal-panel absolute inset-y-0 left-0 flex w-[min(88vw,390px)] flex-col overflow-y-auto border-r border-[#1746D1]/10 bg-white text-slate-950 shadow-2xl">
             <div className="relative overflow-hidden border-b border-slate-100 px-5 pb-6 pt-6">

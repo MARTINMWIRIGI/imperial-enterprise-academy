@@ -51,6 +51,11 @@ function App() {
   const [role, setRole] = useState<Role>('student')
   const [dashboardOpen, setDashboardOpen] = useState(false)
   const [dashboardTab, setDashboardTab] = useState('overview')
+  const navigateWorkspace = (section: string) => {
+    setDashboardTab(section)
+    setAdminMenuOpen(false)
+    if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
   const [sidebarCollapsed] = useState(false)
   const [adminMenuOpen, setAdminMenuOpen] = useState(false)
   const [courseSearch, setCourseSearch] = useState('')
@@ -351,9 +356,9 @@ function App() {
             <button type="button" className="academy-mobile-menu flex h-11 w-11 items-center justify-center rounded-2xl border border-[#2457E6]/25 bg-white text-[#1746D1] shadow-sm transition hover:bg-[#EAF0FC] lg:hidden" onClick={() => setAdminMenuOpen(true)} aria-label="Open workspace navigation" aria-controls="academy-portal-navigation" aria-expanded={adminMenuOpen}><Menu size={21}/></button>
           </div>
         </header>
-        {adminMenuOpen && <div id="academy-portal-navigation" className="academy-portal-drawer fixed inset-0 z-[70] lg:hidden" role="dialog" aria-modal="true" aria-label="Workspace navigation">
-          <button className="academy-drawer-scrim absolute inset-0 h-full w-full bg-[#080B16]/35 backdrop-blur-sm" onClick={() => setAdminMenuOpen(false)} aria-label="Close navigation menu"/>
-          <aside className="academy-portal-panel absolute inset-y-0 left-0 flex w-[min(88vw,390px)] flex-col overflow-y-auto border-r border-[#1746D1]/10 bg-white text-slate-950 shadow-2xl">
+        {adminMenuOpen && <div id="academy-portal-navigation" className="academy-portal-drawer fixed inset-0 z-[9999] isolate lg:hidden" role="dialog" aria-modal="true" aria-label="Workspace navigation">
+          <button type="button" className="academy-drawer-scrim absolute inset-0 z-0 h-full w-full bg-[#080B16]/35 backdrop-blur-sm" onClick={() => setAdminMenuOpen(false)} aria-label="Close navigation menu"/>
+          <aside className="academy-portal-panel pointer-events-auto absolute inset-y-0 left-0 z-10 flex w-[min(88vw,390px)] flex-col overflow-y-auto border-r border-[#1746D1]/10 bg-white text-slate-950 shadow-2xl">
             <div className="relative overflow-hidden border-b border-slate-100 px-5 pb-6 pt-6">
               <div className="pointer-events-none absolute -right-10 -top-12 h-40 w-40 rounded-full border-[18px] border-[#2457E6]/10"/>
               <div className="relative flex items-start justify-between gap-3">
@@ -367,8 +372,8 @@ function App() {
             </div>
             <div className="px-4 pt-5">
               <p className="px-3 text-[9px] font-black tracking-[0.22em] text-slate-400">{role === 'admin' ? 'MANAGE YOUR ACADEMY' : 'YOUR LEARNING SPACE'}</p>
-              <nav className="mt-3 space-y-1.5">
-                {workspaceTabs.map((item, index) => { const Icon = item.icon; return <button key={item.id} onClick={() => { setDashboardTab(item.id); setAdminMenuOpen(false) }} className={`academy-portal-navitem group flex min-h-[52px] w-full items-center gap-3 rounded-2xl px-3 text-left transition duration-200 ${dashboardTab === item.id ? 'is-active bg-[#F1F4FF] text-[#1746D1]' : 'text-slate-600 hover:bg-slate-50 hover:text-[#080B16]'}`}>
+              <nav className="relative z-10 mt-3 space-y-1.5">
+                {workspaceTabs.map((item, index) => { const Icon = item.icon; return <button type="button" key={item.id} onClick={(event) => { event.preventDefault(); event.stopPropagation(); navigateWorkspace(item.id) }} className={`academy-portal-navitem group flex min-h-[52px] w-full items-center gap-3 rounded-2xl px-3 text-left transition duration-200 ${dashboardTab === item.id ? 'is-active bg-[#F1F4FF] text-[#1746D1]' : 'text-slate-600 hover:bg-slate-50 hover:text-[#080B16]'}`}>
                   <span className={`flex h-9 w-9 items-center justify-center rounded-xl ${dashboardTab === item.id ? 'bg-[#1746D1] text-white' : 'bg-slate-100 text-[#1746D1] group-hover:bg-[#E7EDFF]'}`}><Icon size={17}/></span>
                   <span className="flex-1 text-[13px] font-bold">{item.label}</span>
                   {dashboardTab === item.id ? <span className="h-2 w-2 rounded-full bg-[#FFD400]"/> : <span className="text-[9px] font-bold text-slate-300">0{index + 1}</span>}
@@ -435,7 +440,7 @@ function App() {
               {dashboardTab === 'challenge' && <Suspense fallback={<FeatureFallback />}><AdminChallengeManager/></Suspense>}
               {dashboardTab === 'community' && <Suspense fallback={<FeatureFallback />}><CommunityHub userId={session.user.id} isAdmin/></Suspense>}
               {dashboardTab === 'settings' && <section className="max-w-2xl rounded-3xl border border-blue-100 bg-white p-5 sm:p-7"><h2 className="text-lg font-black text-slate-950">Your profile</h2><p className="mt-1 text-xs text-slate-500">Signed in as {session.user.email}</p><form onSubmit={saveProfile} className="mt-6 space-y-4"><label className="block text-xs font-bold text-slate-600">Full name<input value={profile.full_name} onChange={e => setProfile(p => ({ ...p, full_name: e.target.value }))} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm" placeholder="Your full name"/></label><label className="block text-xs font-bold text-slate-600">Phone number<input value={profile.phone ?? ''} onChange={e => setProfile(p => ({ ...p, phone: e.target.value }))} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm" placeholder="e.g. 07xx xxx xxx"/></label><button disabled={profileBusy} className="min-h-11 rounded-full bg-slate-950 px-6 text-sm font-bold text-white">{profileBusy?'Saving…':'Save profile'}</button></form></section>}
-            </> : dashboardTab === 'settings' ? <section className="max-w-2xl rounded-3xl border border-blue-100 bg-white p-5 sm:p-7"><h2 className="text-lg font-black text-slate-950">Your profile</h2><p className="mt-1 text-xs text-slate-500">Signed in as {session.user.email}</p><form onSubmit={saveProfile} className="mt-6 space-y-4"><label className="block text-xs font-bold text-slate-600">Full name<input value={profile.full_name} onChange={e => setProfile(p => ({ ...p, full_name: e.target.value }))} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm" placeholder="Your full name"/></label><label className="block text-xs font-bold text-slate-600">Phone number<input value={profile.phone ?? ''} onChange={e => setProfile(p => ({ ...p, phone: e.target.value }))} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm" placeholder="e.g. 07xx xxx xxx"/></label><button disabled={profileBusy} className="min-h-11 rounded-full bg-slate-950 px-6 text-sm font-bold text-white">{profileBusy?'Saving…':'Save profile'}</button></form></section> : <Suspense fallback={<FeatureFallback />}><StudentLearning section={dashboardTab} onNavigate={setDashboardTab}/></Suspense>}
+            </> : dashboardTab === 'settings' ? <section className="max-w-2xl rounded-3xl border border-blue-100 bg-white p-5 sm:p-7"><h2 className="text-lg font-black text-slate-950">Your profile</h2><p className="mt-1 text-xs text-slate-500">Signed in as {session.user.email}</p><form onSubmit={saveProfile} className="mt-6 space-y-4"><label className="block text-xs font-bold text-slate-600">Full name<input value={profile.full_name} onChange={e => setProfile(p => ({ ...p, full_name: e.target.value }))} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm" placeholder="Your full name"/></label><label className="block text-xs font-bold text-slate-600">Phone number<input value={profile.phone ?? ''} onChange={e => setProfile(p => ({ ...p, phone: e.target.value }))} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm" placeholder="e.g. 07xx xxx xxx"/></label><button disabled={profileBusy} className="min-h-11 rounded-full bg-slate-950 px-6 text-sm font-bold text-white">{profileBusy?'Saving…':'Save profile'}</button></form></section> : <Suspense fallback={<FeatureFallback />}><StudentLearning key={dashboardTab} section={dashboardTab} onNavigate={navigateWorkspace}/></Suspense>}
             <p className="mt-8 hidden text-[10px] text-slate-400 sm:block">Your account data is protected by database row-level security.</p>
           </main>
         </div>

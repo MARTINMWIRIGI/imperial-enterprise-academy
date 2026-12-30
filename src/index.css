@@ -1993,3 +1993,43 @@ body > #root [role="dialog"][aria-labelledby="auth-title"] p button { color: #31
 @media(prefers-reduced-motion:reduce) {
   .learner-dashboard-v2 *, .learner-dashboard-v2 *::before,.learner-dashboard-v2 *::after { scroll-behavior:auto!important;transition:none!important; }
 }
+
+
+/* 28-day AI Challenge: brighter learning surfaces, readable contrast and playful feedback */
+.iea-ai-challenge { background:#fff !important; color:#1b2d49 !important; }
+.iea-ai-challenge > div:first-child { background:linear-gradient(125deg,#102342 0%,#173b69 58%,#2457a0 100%) !important; }
+.iea-ai-challenge > div:first-child :is(h2,p,span) { color:#fff !important; }
+.iea-ai-challenge > div:first-child p.text-sky-100\/70 { color:#dce9fb !important; }
+.iea-ai-challenge .challenge-score-card { min-width:170px; padding:16px 18px; border:1px solid rgba(255,255,255,.75); border-radius:18px; background:#fff !important; color:#152b4c !important; box-shadow:0 12px 30px rgba(3,17,39,.18); }
+.iea-ai-challenge .challenge-score-card :is(p,span,div) { color:#152b4c !important; }
+.iea-ai-challenge .challenge-score-card > div:nth-of-type(1) { background:#e8eef8 !important; }
+.iea-ai-challenge .challenge-score-card > div:nth-of-type(1) > div { background:linear-gradient(90deg,#2d67cb,#5c9af4) !important; }
+.iea-ai-challenge .challenge-achievement-strip { display:flex; align-items:center; gap:12px; padding:14px; border:1px solid #d9e5f5; border-radius:18px; background:linear-gradient(135deg,#f1f6ff,#fff) !important; color:#19365e !important; }
+.iea-ai-challenge .challenge-achievement-strip :is(p,span) { color:#24456f !important; }
+.iea-ai-challenge .challenge-achievement-strip > div:nth-child(2) > div:nth-of-type(1) { background:#dce7f6 !important; }
+.iea-ai-challenge .challenge-achievement-strip > div:nth-child(2) > div:nth-of-type(1) > div { background:linear-gradient(90deg,#2859c5,#78a8f2) !important; }
+.iea-ai-challenge .challenge-achievement-icon { display:flex; width:38px; height:38px; flex:0 0 38px; align-items:center; justify-content:center; border-radius:12px; background:#e5efff; color:#2859c5 !important; }
+.iea-ai-challenge .challenge-task-card { border:1px solid #f0d89e !important; background:linear-gradient(145deg,#fff9e9,#fffdf7) !important; color:#243a59 !important; box-shadow:0 8px 22px rgba(116,85,25,.06); }
+.iea-ai-challenge .challenge-task-card :is(p,span,label) { color:#243a59 !important; }
+.iea-ai-challenge .challenge-mission-tag { padding:6px 9px; border-radius:999px; background:#ffedbd !important; color:#79510a !important; font-size:9px; font-weight:900; letter-spacing:.08em; white-space:nowrap; }
+.iea-ai-challenge .challenge-task-card label { background:rgba(255,255,255,.85) !important; border:1px solid #f1e5c8; border-radius:12px; }
+.iea-ai-challenge .challenge-task-card button { color:#2458aa !important; }
+.iea-ai-challenge .challenge-task-card textarea { display:block; min-height:64px; border:1px solid #d9e2ef !important; background:#fff !important; color:#1b2d49 !important; }
+.iea-ai-challenge .challenge-task-card textarea::placeholder { color:#8190a5 !important; }
+.iea-ai-challenge .challenge-reflection-prompt { border:1px solid #c9dcfa; background:#edf4ff !important; color:#23436e !important; }
+.iea-ai-challenge .challenge-quiz-card { border-color:#e1e8f2 !important; }
+.iea-ai-challenge .challenge-quiz-tag { padding:6px 9px; border-radius:999px; background:#eaf1ff !important; color:#2859a9 !important; font-size:9px; font-weight:900; letter-spacing:.07em; }
+.iea-ai-challenge .challenge-answer { border-color:#dce4ef !important; background:#fff !important; color:#30435e !important; }
+.iea-ai-challenge .challenge-answer:hover { border-color:#8aafe9 !important; background:#f5f8ff !important; }
+.iea-ai-challenge .challenge-answer.is-selected { border-color:#3973cf !important; background:#eaf2ff !important; color:#163c75 !important; box-shadow:0 0 0 2px rgba(57,115,207,.10); }
+.iea-ai-challenge .challenge-answer-letter { background:#edf2f8 !important; color:#38516f !important; }
+.iea-ai-challenge .challenge-feedback.correct { padding:11px 13px; border:1px solid #b7e4cc; border-radius:12px; background:#edfbf3 !important; color:#17633c !important; }
+.iea-ai-challenge .challenge-feedback.retry { padding:11px 13px; border:1px solid #f2d69b; border-radius:12px; background:#fff8e9 !important; color:#80560d !important; }
+.iea-ai-challenge button.bg-slate-950 { background:#2859c5 !important; color:#fff !important; box-shadow:0 8px 18px rgba(40,89,197,.2); }
+.iea-ai-challenge button.bg-slate-950 * { color:#fff !important; }
+.iea-ai-challenge :is(h3,h4) { color:#172b49 !important; }
+@media(max-width:640px) {
+  .iea-ai-challenge .challenge-score-card { width:100%; min-width:0; }
+  .iea-ai-challenge .challenge-task-card { padding:14px !important; }
+  .iea-ai-challenge .challenge-mission-tag { font-size:8px; }
+}

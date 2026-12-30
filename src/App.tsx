@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState, type FormEvent } from 'react'
 import type { Session } from '@supabase/supabase-js'
-import { ArrowRight, BarChart3, BookOpen, CheckCircle2, ChevronLeft, ChevronRight, Clock3, CreditCard, GraduationCap, LayoutDashboard, LibraryBig, LogIn, LogOut, Menu, PlayCircle, ShieldCheck, Sparkles, UserRound, Users, Settings, BookOpenCheck, X, WandSparkles, BriefcaseBusiness, Target, Trophy } from 'lucide-react'
+import { ArrowRight, BarChart3, BookOpen, CheckCircle2, ChevronLeft, ChevronRight, Clock3, CreditCard, GraduationCap, LayoutDashboard, LibraryBig, LogIn, LogOut, Menu, PlayCircle, ShieldCheck, Sparkles, Eye, EyeOff, UserRound, Users, Settings, BookOpenCheck, X, WandSparkles, BriefcaseBusiness, Target, Trophy } from 'lucide-react'
 import { supabase } from './lib/supabase'
 import { MarketingPages } from './components/MarketingPages'
 import { PublicFooter } from './components/PublicFooter'
@@ -63,10 +63,31 @@ function App() {
   const [fullName, setFullName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
+  const [resetBusy, setResetBusy] = useState(false)
   const [authBusy, setAuthBusy] = useState(false)
   const [profileBusy, setProfileBusy] = useState(false)
   const [notice, setNotice] = useState('')
   const [error, setError] = useState('')
+  const sendPasswordReset = async () => {
+    if (!email.trim()) {
+      setError('Enter your account email address first, then choose Forgot password.')
+      setNotice('')
+      return
+    }
+    setResetBusy(true)
+    setError('')
+    setNotice('')
+    try {
+      const { error: resetError } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: window.location.origin })
+      if (resetError) throw resetError
+      setNotice('If an account exists for this email, a password reset link has been sent. Check your inbox and spam folder.')
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'We could not send the reset email. Please try again.')
+    } finally {
+      setResetBusy(false)
+    }
+  }
   const [managedCourses, setManagedCourses] = useState<ManagedCourse[]>([])
   const [publishedCourses, setPublishedCourses] = useState<{id:string;slug:string;title:string;description:string;price_kes:number;category:string;delivery_type:string}[]>([])
   useEffect(() => {
@@ -622,11 +643,18 @@ function App() {
           <form onSubmit={submitAuth} className="mt-7 space-y-4">
             {authMode === 'signup' && <label className="block text-xs font-bold text-slate-600">Full name<input required value={fullName} onChange={e => setFullName(e.target.value)} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none focus:border-[#2457E6]" placeholder="Enter your full name" /></label>}
             <label className="block text-xs font-bold text-slate-600">Email address<input required type="email" value={email} onChange={e => setEmail(e.target.value)} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none focus:border-[#2457E6]" placeholder="you@example.com" autoComplete="email" /></label>
-            <label className="block text-xs font-bold text-slate-600">Password<input required type="password" minLength={8} value={password} onChange={e => setPassword(e.target.value)} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none focus:border-[#2457E6]" placeholder="At least 8 characters" autoComplete={authMode === 'signup' ? 'new-password' : 'current-password'} /></label>
+            <div>
+              <label htmlFor="academy-auth-password" className="block text-xs font-bold text-slate-600">Password</label>
+              <div className="relative mt-2">
+                <input id="academy-auth-password" required type={showPassword ? 'text' : 'password'} minLength={8} value={password} onChange={e => setPassword(e.target.value)} className="w-full rounded-xl border border-slate-200 px-4 py-3 pr-12 text-sm outline-none focus:border-[#2457E6]" placeholder="At least 8 characters" autoComplete={authMode === 'signup' ? 'new-password' : 'current-password'} />
+                <button type="button" onClick={() => setShowPassword(value => !value)} className="absolute inset-y-0 right-2 flex w-10 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-900" aria-label={showPassword ? 'Hide password' : 'Show password'} aria-pressed={showPassword}><span className="sr-only">{showPassword ? 'Hide password' : 'Show password'}</span>{showPassword ? <EyeOff size={18}/> : <Eye size={18}/>}</button>
+              </div>
+              {authMode === 'signin' && <div className="mt-2 text-right"><button type="button" onClick={sendPasswordReset} disabled={resetBusy} className="text-xs font-bold text-[#1746D1] underline-offset-4 hover:underline disabled:opacity-50">{resetBusy ? 'Sending reset link…' : 'Forgot password?'}</button></div>}
+            </div>
             {error && <p className="rounded-xl bg-red-50 p-3 text-xs leading-5 text-red-700">{error}</p>}{notice && <p className="rounded-xl bg-emerald-50 p-3 text-xs leading-5 text-emerald-700">{notice}</p>}
             <button disabled={authBusy} className="w-full rounded-full bg-[#080B16] px-6 py-4 text-sm font-bold text-white disabled:opacity-50">{authBusy ? 'Please wait…' : authMode === 'signup' ? 'Create account' : 'Sign in'}</button>
           </form>
-          <p className="mt-6 text-center text-sm text-slate-500">{authMode === 'signup' ? 'Already have an account?' : 'New to the Academy?'} <button onClick={() => { setAuthMode(authMode === 'signup' ? 'signin' : 'signup'); setError(''); setNotice('') }} className="font-bold text-[#eab308]">{authMode === 'signup' ? 'Sign in' : 'Create an account'}</button></p>
+          <p className="mt-6 text-center text-sm text-slate-500">{authMode === 'signup' ? 'Already have an account?' : 'New to the Academy?'} <button onClick={() => { setAuthMode(authMode === 'signup' ? 'signin' : 'signup'); setError(''); setNotice(''); setShowPassword(false) }} className="font-bold text-[#eab308]">{authMode === 'signup' ? 'Sign in' : 'Create an account'}</button></p>
         </div>
       </div>}
 

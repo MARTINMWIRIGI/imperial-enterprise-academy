@@ -20,11 +20,16 @@ type CertificateEligibility = { course_id:string; lessons_total:number; lessons_
 
 function getLearnerLessonContent(raw: string) {
   if (!raw) return ''
+  let learnerContent = raw
   try {
     const parsed = JSON.parse(raw)
-    if (parsed?.format === 'academy-lesson-v1') return typeof parsed.learner === 'string' ? parsed.learner : ''
+    if (parsed?.format === 'academy-lesson-v1') learnerContent = typeof parsed.learner === 'string' ? parsed.learner : ''
   } catch { /* Legacy plain-text lesson content is supported. */ }
-  return raw
+  // Never expose instructor recording notes if they were accidentally included in legacy lesson text.
+  return learnerContent
+    .replace(/(?:^|\\n)\\s*#{0,3}\\s*INSTRUCTOR RECORDING NOTES\\s*[—–-]\\s*CONCEPT EXPLAINER\\s*\\n[\\s\\S]*?(?=\\n#{1,3}\\s|\\n[A-Z][A-Z0-9 &’'-]{2,}\\n|$)/gi, '')
+    .replace(/INSTRUCTOR RECORDING NOTES\\s*[—–-]\\s*CONCEPT EXPLAINER/gi, '')
+    .trim()
 }
 
 function renderLessonInline(value: string, prefix: string) {

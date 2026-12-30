@@ -405,8 +405,8 @@ function App() {
             <div className={role !== 'admin' && dashboardTab !== 'settings' ? "learner-dashboard-shell-intro mb-6 hidden" : "mb-6 flex items-end justify-between gap-4"}>
               <div className="min-w-0">
                 <p className="text-[10px] font-black tracking-[0.22em] text-blue-700">{role === 'admin' ? 'ACADEMY CONTROL CENTRE' : 'YOUR LEARNING JOURNEY'}</p>
-                <h1 className="mt-2 text-2xl font-black tracking-tight text-slate-950 sm:text-3xl">{role === 'admin' ? (adminTabs.find(t => t.id === dashboardTab)?.label || 'Overview') : (dashboardTab === 'settings' ? 'Your profile' : `Welcome back${profile.full_name ? ', ' + profile.full_name.split(' ')[0] : ''}!`)}</h1>
-                <p className="mt-2 max-w-2xl text-xs leading-6 text-slate-500 sm:text-sm">{role === 'admin' ? 'Your courses, learners, content and business operations in one place.' : 'Every lesson is a step towards something bigger. Let’s keep moving.'}</p>
+                <h1 className="mt-2 text-2xl font-black tracking-tight text-slate-950 sm:text-3xl">{role === 'admin' ? (adminTabs.find(t => t.id === dashboardTab)?.label || 'Overview') : (studentTabs.find(t => t.id === dashboardTab)?.label || 'My learning')}</h1>
+                <p className="mt-2 max-w-2xl text-xs leading-6 text-slate-500 sm:text-sm">{role === 'admin' ? 'Your courses, learners, content and business operations in one place.' : ({overview:'Your learning progress, programmes and next steps — all in one place.',practice:'Experiment, practise new skills and turn ideas into useful work.',portfolio:'Your growing collection of practical work and learning evidence.',mission:'A focused weekly task to turn learning into action.',peer:'Connect, share ideas and learn alongside the Academy community.',badges:'Track the skills and milestones you are building.',settings:'Keep your learner profile and contact details up to date.'}[dashboardTab] || 'Every lesson is a step towards something bigger.')}</p>
               </div>
               {role === 'admin' && <div className="hidden rounded-xl border border-blue-200 bg-white px-4 py-2 text-right sm:block"><p className="text-[10px] font-bold tracking-wider text-slate-400">WORKSPACE STATUS</p><p className="mt-1 flex items-center gap-2 text-xs font-bold text-emerald-700"><span className="h-2 w-2 rounded-full bg-emerald-500"/> Active</p></div>}
             </div>
@@ -524,7 +524,7 @@ function App() {
           <div className="academy-v4-inner mx-auto">
             <div className="academy-v4-copy">
               <div className="academy-v4-kicker"><span/><span>IMPERIAL ENTERPRISE ACADEMY</span><span className="academy-v4-kicker-line"/></div>
-              <h1>Turn curiosity into <em>real-world skills.</em></h1>
+              <h1>Turn curiosity into <em>Real World Skills.</em></h1>
               <p className="academy-v4-intro">Learn practical AI, digital and business skills you can put to work — whether you're starting out, growing a business or preparing for what's next.</p>
               <div className="academy-v4-actions">
                 <a href="/programmes" className="academy-v4-primary">Explore programmes <ArrowRight size={18}/></a>

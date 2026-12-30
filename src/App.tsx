@@ -77,6 +77,7 @@ function App() {
     setError('')
     setNotice('')
     try {
+      if (!supabase) throw new Error('Authentication is temporarily unavailable. Please try again later.')
       const { error: updateError } = await supabase.auth.updateUser({ password })
       if (updateError) throw updateError
       setRecoveryMode(false)
@@ -99,6 +100,7 @@ function App() {
     setError('')
     setNotice('')
     try {
+      if (!supabase) throw new Error('Authentication is temporarily unavailable. Please try again later.')
       const { error: resetError } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: window.location.origin })
       if (resetError) throw resetError
       setNotice('If an account exists for this email, a password reset link has been sent. Check your inbox and spam folder.')

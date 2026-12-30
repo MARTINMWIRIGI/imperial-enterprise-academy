@@ -18,6 +18,59 @@ type LiveSession = { id: string; course_id: string; title: string; description: 
 type Certificate = { id: string; course_id: string; certificate_code: string; issued_at: string }
 type CertificateEligibility = { course_id:string; lessons_total:number; lessons_completed:number; lessons_complete:boolean; quizzes_required:number; quizzes_passed:number; quizzes_complete:boolean; project_required:boolean; project_passed:boolean; eligible:boolean }
 
+function getLearnerLessonContent(raw: string) {
+  if (!raw) return ''
+  try {
+    const parsed = JSON.parse(raw)
+    if (parsed?.format === 'academy-lesson-v1') return typeof parsed.learner === 'string' ? parsed.learner : ''
+  } catch { /* Legacy plain-text lesson content is supported. */ }
+  return raw
+}
+
+function renderLessonInline(value: string, prefix: string) {
+  return value.split(/(\\*\\*[^*]+\\*\\*|\\*[^*]+\\*|\x60[^\x60]+\x60)/g).map((part, index) => {
+    if (part.startsWith('**') && part.endsWith('**')) return <strong key={prefix + index} className="font-extrabold text-slate-950">{part.slice(2, -2)}</strong>
+    if (part.startsWith('*') && part.endsWith('*')) return <em key={prefix + index}>{part.slice(1, -1)}</em>
+    if (part.startsWith('`') && part.endsWith('`')) return <code key={prefix + index} className="rounded bg-slate-100 px-1.5 py-0.5 text-[0.9em] font-semibold text-sky-900">{part.slice(1, -1)}</code>
+    return part
+  })
+}
+
+function LessonMarkdown({ content }: { content: string }) {
+  const lines = content.replace(/\\r/g, '').split('\\n')
+  const blocks: JSX.Element[] = []
+  let index = 0
+  while (index < lines.length) {
+    const line = lines[index].trim()
+    if (!line) { index++; continue }
+    const key = 'lesson-block-' + index
+    const heading = line.match(/^(#{1,3})\\s+(.+)$/)
+    if (heading) {
+      const level = heading[1].length
+      const classes = level === 1 ? 'mt-8 mb-4 text-2xl font-black tracking-tight text-slate-950' : level === 2 ? 'mt-7 mb-3 text-xl font-extrabold text-slate-950' : 'mt-5 mb-2 text-base font-extrabold text-sky-950'
+      blocks.push(<h4 key={key} className={classes}>{renderLessonInline(heading[2], key)}</h4>)
+      index++; continue
+    }
+    if (/^(---|\\*\\*\\*)$/.test(line)) { blocks.push(<hr key={key} className="my-6 border-slate-200"/>); index++; continue }
+    if (line.startsWith('> ')) { blocks.push(<blockquote key={key} className="my-4 border-l-4 border-yellow-400 bg-yellow-50 px-4 py-3 text-slate-700">{renderLessonInline(line.slice(2), key)}</blockquote>); index++; continue }
+    if (/^[-*]\\s+/.test(line)) {
+      const list: string[] = []
+      while (index < lines.length && /^\\s*[-*]\\s+/.test(lines[index])) { list.push(lines[index].trim().replace(/^[-*]\\s+/, '')); index++ }
+      blocks.push(<ul key={key} className="my-3 list-disc space-y-2 pl-6 marker:text-sky-600">{list.map((item,i)=><li key={key+'-'+i} className="pl-1">{renderLessonInline(item,key+'-'+i)}</li>)}</ul>)
+      continue
+    }
+    if (/^\\d+[.)]\\s+/.test(line)) {
+      const list: string[] = []
+      while (index < lines.length && /^\\s*\\d+[.)]\\s+/.test(lines[index])) { list.push(lines[index].trim().replace(/^\\d+[.)]\\s+/, '')); index++ }
+      blocks.push(<ol key={key} className="my-3 list-decimal space-y-2 pl-6 marker:font-bold marker:text-sky-700">{list.map((item,i)=><li key={key+'-'+i} className="pl-1">{renderLessonInline(item,key+'-'+i)}</li>)}</ol>)
+      continue
+    }
+    blocks.push(<p key={key} className="my-3 leading-8 text-slate-700">{renderLessonInline(line,key)}</p>)
+    index++
+  }
+  return <div className="lesson-rich-content">{blocks}</div>
+}
+
 export function StudentLearning({ section = 'overview', onNavigate }: { section?: string; onNavigate?: (section: string) => void }) {
   const [enrollments, setEnrollments] = useState<Enrollment[]>([])
   const [availableCourses, setAvailableCourses] = useState<{id:string;title:string;description:string;price_kes:number;category:string}[]>([])
@@ -221,7 +274,7 @@ export function StudentLearning({ section = 'overview', onNavigate }: { section?
             <div className="mt-3 h-2 overflow-hidden rounded-full bg-sky-50"><div className="h-full rounded-full bg-yellow-400 transition-all duration-500" style={{width:totalLessons?(completedLessons/totalLessons*100)+'%':'0%'}}/></div>
             <div className="mt-6 flex items-center justify-between gap-2"><p className="text-[10px] font-black uppercase tracking-[0.18em] text-sky-700">{currentModule?.title||'Your lesson'}</p><button onClick={()=>setBookmarks(items=>items.includes(currentLesson.id)?items.filter(id=>id!==currentLesson.id):[...items,currentLesson.id])} className={`inline-flex min-h-9 items-center gap-2 rounded-full px-3 text-[10px] font-black ${bookmarks.includes(currentLesson.id)?'bg-yellow-100 text-yellow-800':'bg-slate-100 text-slate-500'}`}><Bookmark size={13} fill={bookmarks.includes(currentLesson.id)?'currentColor':'none'}/>{bookmarks.includes(currentLesson.id)?'Bookmarked':'Bookmark page'}</button></div><h3 className={`mt-3 font-black leading-tight text-slate-950 ${immersive?'text-3xl sm:text-5xl':'text-xl sm:text-3xl'}`}>{currentLesson.title}</h3>
             {currentLesson.video_url&&<div className="mt-5 overflow-hidden rounded-2xl bg-slate-950"><a href={currentLesson.video_url} target="_blank" rel="noreferrer" className="flex min-h-40 items-center justify-center gap-3 bg-gradient-to-br from-slate-950 to-sky-950 p-6 text-sm font-bold text-white"><PlayCircle size={42} className="text-yellow-400"/> Open lesson video <ArrowRight size={16}/></a></div>}
-            <article className={`prose prose-sm mt-8 max-w-none whitespace-pre-wrap break-words text-slate-700 ${immersive?'text-base leading-[2.1]':'text-sm leading-8'}`}><div className="mb-5 flex items-center gap-2 border-b border-sky-100 pb-3 text-[10px] font-black uppercase tracking-[0.18em] text-sky-700"><BookOpen size={15}/> {immersive?'Read this page':'Teaching notes'}</div>{(currentLesson.content || 'Lesson notes will be added soon.').split('\n').map((line,index)=>{const item=line.trim();if(!item)return <div key={index} className="h-2"/>;if(/^[A-Z0-9][A-Z0-9 &'-]{2,}$/.test(item))return <h4 key={index} className="mb-1 mt-6 text-sm font-black tracking-wide text-slate-950">{item}</h4>;if(/^\d+\./.test(item))return <p key={index} className="ml-2 font-medium">{item}</p>;if(item.startsWith('- '))return <p key={index} className="ml-3">• {item.slice(2)}</p>;return <p key={index}>{item}</p>})}</article>
+            <article className={`mt-8 max-w-none break-words text-slate-700 ${immersive?'text-base leading-[2.1]':'text-sm leading-8'}`}><div className="mb-5 flex items-center gap-2 border-b border-sky-100 pb-3 text-[10px] font-black uppercase tracking-[0.18em] text-sky-700"><BookOpen size={15}/> {immersive?'LESSON CONTENT':'WHAT YOU WILL LEARN'}</div><LessonMarkdown content={getLearnerLessonContent(currentLesson.content) || 'This lesson is being prepared. Please check back soon.'}/></article>
             {!isPreview && activeCourseInfo?.title && <CourseResourceHub courseTitle={activeCourseInfo.title} />}
             {!isPreview && currentModule?.position === modules.length && activeCourse && <FinalProjectSubmission courseId={activeCourse} userId={userId} />}
             {!isPreview && currentLesson.resource_path&&<button onClick={()=>downloadResource(currentLesson)} className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-xl bg-sky-50 px-4 text-xs font-black text-sky-800"><Download size={16}/> Download lesson resource</button>}

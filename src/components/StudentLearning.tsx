@@ -25,8 +25,34 @@ function getLearnerLessonContent(raw: string) {
     const parsed = JSON.parse(raw)
     if (parsed?.format === 'academy-lesson-v1') learnerContent = typeof parsed.learner === 'string' ? parsed.learner : ''
   } catch { /* Legacy plain-text lesson content is supported. */ }
-  // Strip the full instructor-only section from legacy content before rendering to learners.
-  return learnerContent
+
+  // Keep learner material while suppressing production and facilitation directions.
+  const lines = learnerContent.replace(/\r/g, '').split('\n')
+  const visible: string[] = []
+  let hidingInstructorSection = false
+  const isSectionHeading = (line: string) => {
+    const value = line.trim().replace(/^#{1,3}\s*/, '')
+    return /^[A-Z0-9][A-Z0-9 &’'—–-]{2,}$/.test(value)
+  }
+  const isInstructorHeading = (line: string) => {
+    const value = line.trim().replace(/^#{1,3}\s*/, '')
+    return /^(INSTRUCTOR|FACILITATOR|TEACHER)(?:\b|\s|—|–|-)/i.test(value)
+      || /^(?:BEFORE YOU START|DEMONSTRATION GOAL|ON[- ]SCREEN CUES|RECORDING NOTES|PRESENTER NOTES|DELIVERY NOTES|FACILITATOR NOTES)\b/i.test(value)
+      || /^(?:INSTRUCTOR VIDEO SCRIPT|VIDEO RECORDING SCRIPT)\b/i.test(value)
+  }
+
+  for (const line of lines) {
+    if (isSectionHeading(line)) {
+      if (isInstructorHeading(line)) {
+        hidingInstructorSection = true
+        continue
+      }
+      hidingInstructorSection = false
+    }
+    if (!hidingInstructorSection) visible.push(line)
+  }
+
+  return visible.join('\n')
     .replace(/^\s*#{0,3}\s*INSTRUCTOR RECORDING NOTES\s*[—–-]\s*CONCEPT EXPLAINER\s*[\s\S]*?(?=^\s*#{1,3}\s+|^[A-Z][A-Z0-9 &’'-]{2,}\s*$|$)/gim, '')
     .replace(/INSTRUCTOR RECORDING NOTES\s*[—–-]\s*CONCEPT EXPLAINER/gi, '')
     .trim()

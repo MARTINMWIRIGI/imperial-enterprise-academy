@@ -209,8 +209,42 @@ export function StudentLearning() {
     <section className="rounded-3xl border border-sky-100 bg-white p-5 sm:p-6"><div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end"><div><p className="text-[10px] font-black tracking-[0.18em] text-sky-700">COURSES AVAILABLE TO YOU</p><h3 className="mt-1 text-lg font-black text-slate-950">Find your next skill</h3></div><label className="relative"><Search size={15} className="absolute left-3 top-3.5 text-slate-400"/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search courses" className="w-full rounded-xl border border-slate-200 py-3 pl-9 pr-3 text-xs sm:w-64"/></label></div><div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">{filteredAvailable.map((course,index)=><article key={course.id} className="overflow-hidden rounded-2xl border border-sky-100"><div className="h-28"><img src={['https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=700&q=80','https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=700&q=80','https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=700&q=80'][index%3]} alt="" className="h-full w-full object-cover"/></div><div className="p-4"><p className="text-[9px] font-black tracking-wider text-sky-700">{course.category}</p><h4 className="mt-1 min-h-10 text-sm font-black text-slate-950">{course.title}</h4><p className="mt-2 text-xs font-bold text-slate-600"><span>KSh {course.price_kes.toLocaleString('en-KE')}</span></p>{previewCourseIds.includes(course.id)&&<button onClick={()=>openPreview(course.id)} className="mt-3 min-h-10 w-full rounded-full border border-sky-200 bg-sky-50 text-xs font-black text-sky-800">Preview sample lessons</button>}<button onClick={()=>setPaymentCourse(course.id)} className="mt-2 min-h-10 w-full rounded-full bg-yellow-400 text-xs font-black text-slate-950">Enrol with M-Pesa</button></div></article>)}{filteredAvailable.length===0&&<p className="text-xs text-slate-500">No additional published courses found.</p>}</div></section>
   </div>
 
-  return <div className="mt-4 space-y-7">
-    <section className="relative min-h-[210px] overflow-hidden rounded-[28px] bg-slate-950 text-white"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1400&q=85" alt="Students learning together" className="absolute inset-0 h-full w-full object-cover opacity-35"/><div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/80 to-transparent"/><div className="relative max-w-xl p-5 sm:p-8"><span className="inline-flex items-center gap-2 rounded-full border border-sky-300/30 bg-sky-300/10 px-3 py-1 text-[10px] font-black tracking-wider text-sky-200"><Sparkles size={12}/> YOUR NEXT CHAPTER STARTS HERE</span><h2 className="mt-3 text-2xl font-black leading-tight sm:text-3xl">Learn something today. Change something tomorrow.</h2><p className="mt-2 text-xs text-sky-100/75 sm:text-sm">{learnerName}, your learning space is ready when you are.</p></div></section>
+  const completedInProgrammes = progress.filter(item=>libraryLessons.some(lesson=>lesson.id===item.lesson_id)).length
+  const totalProgrammeLessons = libraryLessons.length
+  const overallProgress = totalProgrammeLessons ? Math.round(completedInProgrammes/totalProgrammeLessons*100) : 0
+  return <div className="learner-dashboard-v2 mt-4 space-y-7">
+    <section className="learner-command-hero relative isolate overflow-hidden rounded-[30px] text-white">
+      <img src="/images/Gemini_Generated_Image.jpeg" alt="African professionals learning and collaborating in a modern workspace" className="absolute inset-0 -z-20 h-full w-full object-cover" onError={(event)=>{event.currentTarget.onerror=null;event.currentTarget.src="/images/Gemini_Generated_Image%20(1).jpeg"}}/>
+      <div className="learner-command-overlay absolute inset-0 -z-10"/>
+      <div className="learner-command-orbit learner-command-orbit-one" aria-hidden="true"/>
+      <div className="learner-command-orbit learner-command-orbit-two" aria-hidden="true"/>
+      <div className="relative grid min-h-[330px] items-center gap-7 p-6 sm:p-9 lg:grid-cols-[minmax(0,1fr)_260px] lg:p-11">
+        <div className="max-w-2xl">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1.5 text-[9px] font-black tracking-[0.2em] text-blue-100 backdrop-blur"><Sparkles size={13}/> YOUR PERSONAL LEARNING SPACE</span>
+          <p className="mt-5 text-[10px] font-bold uppercase tracking-[0.24em] text-[#FFD66B]">A little progress every day adds up</p>
+          <h2 className="mt-2 max-w-xl text-3xl font-black leading-[1.08] tracking-tight sm:text-4xl lg:text-[46px]">Your next big thing starts with <span className="text-[#FFD66B]">one lesson.</span></h2>
+          <p className="mt-3 max-w-lg text-xs leading-6 text-blue-50/80 sm:text-sm">{learnerName}, this is your space to learn, experiment and turn new knowledge into real-world confidence.</p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            {enrollments.length>0 ? <button onClick={()=>openCourse((enrollments.find(item=>item.course_id===[...progress].sort((a,b)=>new Date(b.completed_at).getTime()-new Date(a.completed_at).getTime()).map(item=>libraryLessons.find(lesson=>lesson.id===item.lesson_id)?.course_id).find(Boolean))??enrollments[0]).course_id,true)} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#FFD66B] px-5 text-xs font-black text-[#10234B] shadow-lg shadow-black/20 transition hover:-translate-y-0.5 hover:bg-white">Continue learning <ArrowRight size={16}/></button> : <a href="/programmes" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#FFD66B] px-5 text-xs font-black text-[#10234B] shadow-lg shadow-black/20 transition hover:-translate-y-0.5 hover:bg-white">Explore programmes <ArrowRight size={16}/></a>}
+            <span className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 text-[10px] font-bold text-white backdrop-blur"><CheckCircle2 size={14} className="text-[#FFD66B]"/> Learn at your own pace</span>
+          </div>
+        </div>
+        <div className="learner-hero-progress relative rounded-[24px] border border-white/20 bg-[#071827]/65 p-5 shadow-2xl backdrop-blur-xl">
+          <div className="flex items-center justify-between gap-2"><span className="text-[9px] font-black tracking-[0.18em] text-blue-100/75">YOUR MOMENTUM</span><span className="rounded-full bg-emerald-400/15 px-2 py-1 text-[8px] font-black text-emerald-200">IN MOTION</span></div>
+          <div className="relative mx-auto mt-5 flex h-32 w-32 items-center justify-center rounded-full" style={{background:'conic-gradient(#FFD66B '+overallProgress+'%,rgba(255,255,255,.14) 0)'}}>
+            <div className="flex h-[108px] w-[108px] flex-col items-center justify-center rounded-full bg-[#10234B]"><strong className="text-3xl font-black text-white">{overallProgress}%</strong><span className="mt-1 text-[8px] font-bold uppercase tracking-[0.16em] text-blue-100/65">Progress</span></div>
+          </div>
+          <p className="mt-4 text-center text-xs font-bold text-white">{completedInProgrammes} lessons completed</p>
+          <p className="mt-1 text-center text-[10px] leading-5 text-blue-100/65">{totalProgrammeLessons>0 ? 'Keep building on the work you have started.' : 'Your first learning milestone is waiting.'}</p>
+        </div>
+      </div>
+      <div className="learner-hero-footer relative grid grid-cols-3 border-t border-white/15 bg-[#071827]/45 backdrop-blur sm:grid-cols-4">
+        <div className="px-4 py-4 text-center"><strong>{enrollments.length}</strong><span>Programmes</span></div>
+        <div className="border-l border-white/10 px-3 py-4 text-center"><strong>{completedInProgrammes}</strong><span>Lessons done</span></div>
+        <div className="border-l border-white/10 px-3 py-4 text-center"><strong>{certificates.length}</strong><span>Certificates</span></div>
+        <div className="hidden border-l border-white/10 px-3 py-4 text-center sm:block"><strong>{upcoming.length}</strong><span>Live sessions</span></div>
+      </div>
+    </section>
     {notice&&<p className="rounded-xl bg-emerald-50 p-3 text-xs text-emerald-800">{notice}</p>}{error&&<p className="rounded-xl bg-rose-50 p-3 text-xs text-rose-700">{error}</p>}
     <AIChallenge />
     <LearnerGrowthHub learnerName={learnerName} completedLessons={progress.filter(item=>libraryLessons.some(lesson=>lesson.id===item.lesson_id)).length} totalLessons={libraryLessons.length} userId={userId} canParticipate={enrollments.length > 0} />

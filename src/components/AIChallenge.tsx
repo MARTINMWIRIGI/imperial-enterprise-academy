@@ -74,6 +74,16 @@ export function AIChallenge() {
   }, [])
 
   const completedIds = useMemo(() => new Set(progress.filter(item => item.is_correct).map(item => item.day_id)), [progress])
+
+  const completedCount = completedIds.size
+  const activeDay = days.find(day => day.day_number === selectedDay) ?? days[0]
+  const allComplete = days.length === 28 && completedCount === 28
+  const unlockedThrough = Math.min(28, completedCount + 1)
+  const xp = completedCount * 50
+  const nextMilestone = completedCount < 7 ? 7 : completedCount < 14 ? 14 : completedCount < 21 ? 21 : 28
+  const milestoneLabel = completedCount >= 28 ? 'Challenge champion' : completedCount >= 21 ? 'Almost unstoppable' : completedCount >= 14 ? 'Momentum builder' : completedCount >= 7 ? 'Consistency starter' : 'First steps'
+  const milestoneProgress = Math.min(100, completedCount / nextMilestone * 100)
+
   const saveDailyWork = (dayNumber: number) => {
     const targetDay = days.find(day => day.day_number === dayNumber)
     const saved = targetDay ? dailyWork.find(item => item.day_id === targetDay.id) : undefined
@@ -113,15 +123,6 @@ export function AIChallenge() {
     }, 700)
     return () => window.clearTimeout(timeout)
   }, [workDirty, taskChecked, reflection, activeDay?.id, startedAt, userId])
-
-  const completedCount = completedIds.size
-  const activeDay = days.find(day => day.day_number === selectedDay) ?? days[0]
-  const allComplete = days.length === 28 && completedCount === 28
-  const unlockedThrough = Math.min(28, completedCount + 1)
-  const xp = completedCount * 50
-  const nextMilestone = completedCount < 7 ? 7 : completedCount < 14 ? 14 : completedCount < 21 ? 21 : 28
-  const milestoneLabel = completedCount >= 28 ? 'Challenge champion' : completedCount >= 21 ? 'Almost unstoppable' : completedCount >= 14 ? 'Momentum builder' : completedCount >= 7 ? 'Consistency starter' : 'First steps'
-  const milestoneProgress = Math.min(100, completedCount / nextMilestone * 100)
 
   async function startChallenge() {
     if (!supabase || !userId) return

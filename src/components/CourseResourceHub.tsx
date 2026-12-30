@@ -1,12 +1,12 @@
-import { BookOpen, Download, ExternalLink, ClipboardCheck, Target, FileCheck2 } from 'lucide-react'
+import { BookOpen, Download, ClipboardCheck, Target, FileCheck2 } from 'lucide-react'
 
 type Assignment = { module: string; title: string; brief: string; deliverable: string }
-type CoursePack = { match: string[]; workbook: string; resource?: string; assignments: Assignment[] }
+type CoursePack = { match: string[]; resource: string; assignments: Assignment[] }
 
 const packs: CoursePack[] = [
   {
     match: ['AI Skills for Everyday Life', 'AI Skills for Everyday Life, Work & Business'],
-    workbook: 'https://canva.link/cmdkyx2jd3hncoj',
+    resource: '/resources/ai-skills-everyday-life.html',
     resource: '/resources/ai-skills-everyday-life.html',
     assignments: [
       {module:'01 · Understanding Artificial Intelligence',title:'AI spot-check',brief:'Identify five apps or phone features you used recently that may use AI. Explain what each does and whether it is AI, rule-based or uncertain.',deliverable:'A five-row table with the feature, what it does, your classification and reason.'},
@@ -23,7 +23,7 @@ const packs: CoursePack[] = [
   },
   {
     match:['ChatGPT Mastery for Kenyan Small Business Owners','ChatGPT Mastery'],
-    workbook:'https://canva.link/lnujgslcl3zi9nl',
+    resource: '/resources/chatgpt-small-business.html',
     assignments:[
       {module:'01 · Start Here: ChatGPT for Small Business',title:'Select a low-risk task',brief:'List five weekly business tasks. Score each for data sensitivity, cost of a mistake and time saved. Choose a task that is useful and easy to check.',deliverable:'Completed task-selection table and a clear reason for your choice.'},
       {module:'02 · Safe Setup and Everyday Business Workflows',title:'Staff safe-use checklist',brief:'Write eight plain-language rules for your team, including what must never be pasted into ChatGPT. Add green, amber and red examples.',deliverable:'One-page safe-use checklist, named approver and one team member’s feedback.'},
@@ -38,7 +38,7 @@ const packs: CoursePack[] = [
   },
   {
     match:['AI-Powered Digital Marketing for Small Businesses'],
-    workbook:'https://canva.link/yq5xa04d13qmq5f',
+    resource: '/resources/ai-digital-marketing.html',
     assignments:[
       {module:'01 · Marketing Foundations and Customer Understanding',title:'Audience and offer canvas',brief:'Choose one offer. Describe the customer, the problem, where they spend time, why they might choose you and how they order.',deliverable:'One-page audience and offer canvas with one measurable 14-day goal.'},
       {module:'02 · Plan Content Around Real Customer Needs',title:'Customer question themes',brief:'Collect at least ten real customer questions without names or phone numbers. Group them into three to five themes and tally frequency.',deliverable:'Question bank, theme tallies and top three content themes.'},
@@ -51,7 +51,7 @@ const packs: CoursePack[] = [
   },
   {
     match:['AI for Productivity and Professional Work'],
-    workbook:'https://canva.link/0rs69nbluraz2y1',
+    resource: '/resources/ai-productivity-professional-work.html',
     assignments:[
       {module:'01 · AI at Work: Foundations',title:'Choose a suitable work task',brief:'List recurring tasks and assess their risk, sensitivity and potential time savings. Select one low-risk task for an AI-assisted trial.',deliverable:'Task-selection matrix and a reasoned choice.'},
       {module:'02 · Organise Tasks, Meetings and Projects',title:'Turn notes into an action plan',brief:'Use anonymised meeting notes to create decisions, actions, owners and deadlines. Mark unclear details for confirmation.',deliverable:'Meeting summary, action register and follow-up message.'},
@@ -64,7 +64,7 @@ const packs: CoursePack[] = [
   },
   {
     match:['Prompt Engineering Masterclass'],
-    workbook:'https://canva.link/dvdqfn3jc8944fm',
+    resource: '/resources/prompt-engineering-masterclass.html',
     assignments:[
       {module:'01 · Prompt Engineering Foundations',title:'Prompt anatomy lab',brief:'Write one task as a bare prompt, a task-and-audience prompt, and a fully structured prompt. Run and compare all three.',deliverable:'Three prompt versions, output summaries and a comparison.'},
       {module:'02 · Structured Prompts for Complex Tasks',title:'Task decomposition map',brief:'Break one complex task into four to six ordered steps. Write a prompt and a check for every step.',deliverable:'Decomposition map with prompts, checks and final reviewed summary.'},
@@ -77,7 +77,7 @@ const packs: CoursePack[] = [
   },
   {
     match:['Build Websites with AI: From Idea to Launch'],
-    workbook:'https://canva.link/BUILD_WEBSITES_LINK_PENDING',
+    resource: '/resources/build-websites-with-ai.html',
     assignments:[
       {module:'01 · Website Planning and AI Foundations',title:'Website opportunity brief',brief:'Choose a real organisation or fictional venture. Define the website goal, target audience, primary action and success measure.',deliverable:'One-page website opportunity brief.'},
       {module:'02 · Write a Website Brief',title:'Create the website requirements brief',brief:'Describe the business, audience, pages, content, features, constraints and acceptance criteria. Label assumptions clearly.',deliverable:'Website brief with scope and measurable acceptance criteria.'},
@@ -90,7 +90,7 @@ const packs: CoursePack[] = [
   },
   {
     match:['AI for Entrepreneurs and SMEs'],
-    workbook:'https://canva.link/oqz3rdpxb2oh6kr',
+    resource: '/resources/ai-entrepreneurs-smes.html',
     assignments:[
       {module:'01 · AI Opportunity Discovery',title:'Find a useful AI opportunity',brief:'List recurring business tasks, estimate their time cost and rank possible AI uses by value, effort and risk.',deliverable:'Opportunity matrix and one selected pilot.'},
       {module:'02 · Customer Discovery and Business Planning',title:'Test a customer problem',brief:'Prepare customer interview questions and a simple business assumption map. Use real feedback or label practice responses as fictional.',deliverable:'Customer discovery plan and assumption log.'},
@@ -108,7 +108,6 @@ export function CourseResourceHub({ courseTitle }: { courseTitle: string }) {
   const pack = packs.find(item => item.match.some(name => normalised.includes(name.toLowerCase())))
   if (!pack) return null
 
-  const workbookLink = pack.workbook.includes('PENDING') ? null : pack.workbook
 
   return (
     <section className="mt-8 space-y-5" aria-label="Course resources and practical assignments">
@@ -118,9 +117,9 @@ export function CourseResourceHub({ courseTitle }: { courseTitle: string }) {
             <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-sky-100 text-sky-800"><BookOpen size={23}/></span>
             <div><p className="text-[10px] font-black tracking-[0.18em] text-sky-700">YOUR COURSE COMPANION</p><h3 className="mt-1 text-lg font-black text-slate-950">Downloadable learning workbook</h3><p className="mt-1 max-w-xl text-xs leading-5 text-slate-600">Use the workbook alongside your lessons. It includes guided practice, worksheets, templates and a portfolio-ready capstone.</p></div>
           </div>
-          <div className="flex flex-wrap gap-2">{workbookLink && <a href={workbookLink} target="_blank" rel="noreferrer" className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-slate-950 px-5 text-xs font-black text-white transition hover:bg-sky-800"><BookOpen size={15}/> Canva workbook <ExternalLink size={13}/></a>}{pack.resource && <a href={pack.resource} target="_blank" rel="noreferrer" className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full border border-sky-200 bg-white px-5 text-xs font-black text-sky-900 transition hover:bg-sky-50"><Download size={15}/> Website workbook</a>}</div>
+          <div className="flex flex-wrap gap-2"><a href={pack.resource} className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-[#2457E6] px-5 text-xs font-black text-white transition hover:bg-[#1746D1]"><BookOpen size={15}/> Open workbook</a><a href={pack.resource} download className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full border border-blue-200 bg-white px-5 text-xs font-black text-blue-800 transition hover:bg-blue-50"><Download size={15}/> Download from Academy</a></div>
         </div>
-        <div className="flex flex-wrap items-center gap-2 border-t border-slate-100 px-5 py-3 text-[10px] leading-5 text-slate-500 sm:px-6"><FileCheck2 size={14} className="text-emerald-600"/> The website workbook is hosted with the Academy. Open it to edit your reflection notes, or use Print / Save as PDF to keep an offline copy. The Canva version remains available for full design editing.</div>
+        <div className="flex flex-wrap items-center gap-2 border-t border-slate-100 px-5 py-3 text-[10px] leading-5 text-slate-500 sm:px-6"><FileCheck2 size={14} className="text-emerald-600"/> Your workbook is hosted on the Academy website. Open it to edit your reflection notes, or use Print / Save as PDF to keep an offline copy. The Canva version remains available for full design editing.</div>
       </div>
 
       <div className="rounded-3xl border border-sky-100 bg-white p-5 sm:p-6">

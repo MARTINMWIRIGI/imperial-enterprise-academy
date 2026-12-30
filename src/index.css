@@ -2049,3 +2049,49 @@ body > #root [role="dialog"][aria-labelledby="auth-title"] p button { color: #31
 .academy-dashboard main .iea-ai-challenge .challenge-score-card > div:nth-of-type(1) { background:#e8eef8 !important; }
 .academy-dashboard main .iea-ai-challenge .challenge-score-card > div:nth-of-type(1) > div { background:linear-gradient(90deg,#2d67cb,#5c9af4) !important; }
 .academy-dashboard main .iea-ai-challenge .challenge-score-card > div:nth-of-type(1) > div > div { background:transparent !important; }
+
+
+/* Learner portal dark-card readability repair — keep dark buttons and hero artwork intact */
+.academy-dashboard main :is(div,article,section,aside)[class*="bg-slate-950"]:not(.learner-command-hero),
+.academy-dashboard main :is(div,article,section,aside)[class*="bg-slate-900"],
+.academy-dashboard main :is(div,article,section,aside)[class*="bg-slate-800"],
+.academy-dashboard main :is(div,article,section,aside)[class*="bg-gray-950"],
+.academy-dashboard main :is(div,article,section,aside)[class*="bg-gray-900"],
+.academy-dashboard main :is(div,article,section,aside)[class*="bg-neutral-950"],
+.academy-dashboard main :is(div,article,section,aside)[class*="bg-neutral-900"],
+.academy-dashboard main :is(div,article,section,aside)[class*="bg-black"]:not(.learner-command-hero),
+.academy-dashboard main :is(div,article,section,aside)[class*="bg-[#080B16]"],
+.academy-dashboard main :is(div,article,section,aside)[class*="bg-[#071827]"] {
+  background-color:#f2f6fc !important;
+  background-image:linear-gradient(145deg,#ffffff 0%,#edf3fb 100%) !important;
+  color:#172b49 !important;
+  border-color:#dce6f3 !important;
+  box-shadow:0 10px 28px rgba(20,43,75,.07) !important;
+}
+.academy-dashboard main :is(div,article,section,aside)[class*="bg-slate-950"]:not(.learner-command-hero) :is(h1,h2,h3,h4,h5,p,span,small,strong,em,label,a,li,dt,dd,th,td),
+.academy-dashboard main :is(div,article,section,aside)[class*="bg-slate-900"] :is(h1,h2,h3,h4,h5,p,span,small,strong,em,label,a,li,dt,dd,th,td),
+.academy-dashboard main :is(div,article,section,aside)[class*="bg-slate-800"] :is(h1,h2,h3,h4,h5,p,span,small,strong,em,label,a,li,dt,dd,th,td),
+.academy-dashboard main :is(div,article,section,aside)[class*="bg-gray-950"] :is(h1,h2,h3,h4,h5,p,span,small,strong,em,label,a,li,dt,dd,th,td),
+.academy-dashboard main :is(div,article,section,aside)[class*="bg-gray-900"] :is(h1,h2,h3,h4,h5,p,span,small,strong,em,label,a,li,dt,dd,th,td),
+.academy-dashboard main :is(div,article,section,aside)[class*="bg-neutral-950"] :is(h1,h2,h3,h4,h5,p,span,small,strong,em,label,a,li,dt,dd,th,td),
+.academy-dashboard main :is(div,article,section,aside)[class*="bg-neutral-900"] :is(h1,h2,h3,h4,h5,p,span,small,strong,em,label,a,li,dt,dd,th,td),
+.academy-dashboard main :is(div,article,section,aside)[class*="bg-black"]:not(.learner-command-hero) :is(h1,h2,h3,h4,h5,p,span,small,strong,em,label,a,li,dt,dd,th,td),
+.academy-dashboard main :is(div,article,section,aside)[class*="bg-[#080B16]"] :is(h1,h2,h3,h4,h5,p,span,small,strong,em,label,a,li,dt,dd,th,td),
+.academy-dashboard main :is(div,article,section,aside)[class*="bg-[#071827]"] :is(h1,h2,h3,h4,h5,p,span,small,strong,em,label,a,li,dt,dd,th,td) {
+  color:#203653 !important;
+}
+.academy-dashboard main :is(div,article,section,aside)[class*="bg-slate-950"]:not(.learner-command-hero) :is(button,a[class*="bg-"]),
+.academy-dashboard main :is(div,article,section,aside)[class*="bg-slate-900"] :is(button,a[class*="bg-"]),
+.academy-dashboard main :is(div,article,section,aside)[class*="bg-slate-800"] :is(button,a[class*="bg-"]),
+.academy-dashboard main :is(div,article,section,aside)[class*="bg-[#080B16]"] :is(button,a[class*="bg-"]) {
+  color:#fff !important;
+}
+.academy-dashboard main :is(div,article,section,aside)[class*="bg-slate-950"]:not(.learner-command-hero) :is(button,a[class*="bg-"]) *,
+.academy-dashboard main :is(div,article,section,aside)[class*="bg-slate-900"] :is(button,a[class*="bg-"]) *,
+.academy-dashboard main :is(div,article,section,aside)[class*="bg-slate-800"] :is(button,a[class*="bg-"]),
+.academy-dashboard main :is(div,article,section,aside)[class*="bg-[#080B16]"] :is(button,a[class*="bg-"]) * { color:#fff !important; }
+.academy-dashboard main :is(div,article,section,aside)[class*="bg-slate-950"]:not(.learner-command-hero) svg,
+.academy-dashboard main :is(div,article,section,aside)[class*="bg-slate-900"] svg,
+.academy-dashboard main :is(div,article,section,aside)[class*="bg-slate-800"] svg,
+.academy-dashboard main :is(div,article,section,aside)[class*="bg-gray-900"] svg,
+.academy-dashboard main :is(div,article,section,aside)[class*="bg-[#080B16]"] svg { color:#315fbd !important; }

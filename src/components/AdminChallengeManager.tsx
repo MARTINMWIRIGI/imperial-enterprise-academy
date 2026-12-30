@@ -46,7 +46,6 @@ export function AdminChallengeManager() {
   }
   useEffect(()=>{void load()},[])
 
-  const selectedDay=days.find(day=>day.id===selectedDayId)
   const learnerRows=useMemo(()=>enrollments.map(enrollment=>{
     const completed=new Set(progress.filter(item=>item.user_id===enrollment.user_id&&item.is_correct).map(item=>item.day_id)).size
     const learner=learners.find(item=>item.id===enrollment.user_id)

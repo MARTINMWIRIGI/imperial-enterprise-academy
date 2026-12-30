@@ -2033,3 +2033,15 @@ body > #root [role="dialog"][aria-labelledby="auth-title"] p button { color: #31
   .iea-ai-challenge .challenge-task-card { padding:14px !important; }
   .iea-ai-challenge .challenge-mission-tag { font-size:8px; }
 }
+
+
+/* Keep challenge contrast intact when embedded inside the learner portal shell */
+.academy-dashboard main .iea-ai-challenge > div:first-child { background:linear-gradient(125deg,#102342 0%,#173b69 58%,#2457a0 100%) !important; color:#fff !important; }
+.academy-dashboard main .iea-ai-challenge > div:first-child :is(h2,p,span) { color:#fff !important; }
+.academy-dashboard main .iea-ai-challenge .challenge-score-card,
+.academy-dashboard main .iea-ai-challenge .challenge-score-card :is(p,span,div) { background-color:#fff !important; color:#152b4c !important; }
+.academy-dashboard main .iea-ai-challenge .challenge-task-card,
+.academy-dashboard main .iea-ai-challenge .challenge-task-card :is(p,span,label) { background-color:#fff9e9 !important; color:#243a59 !important; }
+.academy-dashboard main .iea-ai-challenge .challenge-task-card label { background:#fff !important; }
+.academy-dashboard main .iea-ai-challenge .challenge-answer { background:#fff !important; color:#30435e !important; }
+.academy-dashboard main .iea-ai-challenge .challenge-answer.is-selected { background:#eaf2ff !important; color:#163c75 !important; }

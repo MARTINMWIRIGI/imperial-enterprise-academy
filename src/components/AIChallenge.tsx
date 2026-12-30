@@ -43,7 +43,7 @@ export function AIChallenge() {
       const { data: userData, error: userError } = await supabase!.auth.getUser()
       if (userError || !userData.user) { if (active) { setError('Sign in to start your 28-day challenge.'); setLoading(false) }; return }
       const user = userData.user
-      const [dayResult, enrollmentResult, progressResult] = await Promise.all([
+      const [dayResult, enrollmentResult, progressResult, workResult] = await Promise.all([
         supabase!.from('ai_challenge_days').select('id,day_number,title,theme,lesson_content,practical_task,quiz_question,quiz_options,correct_option,explanation').eq('is_published', true).order('day_number'),
         supabase!.from('ai_challenge_enrollments').select('started_at').eq('user_id', user.id).maybeSingle(),
         supabase!.from('ai_challenge_progress').select('day_id,is_correct,completed_at').eq('user_id', user.id).order('completed_at'),

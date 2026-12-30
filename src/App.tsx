@@ -397,7 +397,7 @@ function App() {
             <button onClick={signOut} className="mt-5 flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-xs font-bold text-slate-500 transition hover:bg-red-50 hover:text-red-700"><LogOut size={16}/> Sign out of Academy</button>
           </aside>
           <main className="min-w-0 px-4 pb-28 pt-6 sm:px-6 sm:pt-8 lg:px-9 lg:pb-10">
-            <div className="mb-6 flex items-end justify-between gap-4">
+            <div className={role !== 'admin' && dashboardTab !== 'settings' ? "learner-dashboard-shell-intro mb-6 hidden" : "mb-6 flex items-end justify-between gap-4"}>
               <div className="min-w-0">
                 <p className="text-[10px] font-black tracking-[0.22em] text-blue-700">{role === 'admin' ? 'ACADEMY CONTROL CENTRE' : 'YOUR LEARNING JOURNEY'}</p>
                 <h1 className="mt-2 text-2xl font-black tracking-tight text-slate-950 sm:text-3xl">{role === 'admin' ? (adminTabs.find(t => t.id === dashboardTab)?.label || 'Overview') : (dashboardTab === 'settings' ? 'Your profile' : `Welcome back${profile.full_name ? ', ' + profile.full_name.split(' ')[0] : ''}!`)}</h1>

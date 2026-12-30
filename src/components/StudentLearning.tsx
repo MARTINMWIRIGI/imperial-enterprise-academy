@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { ArrowLeft, ArrowRight, Award, BookOpen, CalendarDays, CheckCircle2, ChevronDown, Clock3, Download, FileText, LibraryBig, PlayCircle, Search, Sparkles, Video, Maximize2, Minimize2, Bookmark, LockKeyhole, WandSparkles, BriefcaseBusiness, Target, Users, Trophy } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Award, BookOpen, CalendarDays, CheckCircle2, ChevronDown, Clock3, Download, FileText, LibraryBig, PlayCircle, Search, Sparkles, Video, Maximize2, Minimize2, Bookmark, LockKeyhole, WandSparkles, BriefcaseBusiness, Target, Users, Trophy, Volume2, Pause, Minus, Plus, Sun, Moon } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 import { AIChallenge } from './AIChallenge'
 import { StkCheckout } from './StkCheckout'
@@ -123,6 +123,9 @@ export function StudentLearning({ section = 'overview', onNavigate }: { section?
   const [activeLesson, setActiveLesson] = useState<string | null>(null)
   const [activeCourseTab, setActiveCourseTab] = useState<'lessons' | 'resources'>('lessons')
   const [immersive, setImmersive] = useState(false)
+  const [readerFontSize, setReaderFontSize] = useState(19)
+  const [readerTheme, setReaderTheme] = useState<'paper'|'night'|'warm'>('paper')
+  const [autoRead, setAutoRead] = useState(false)
   const [bookmarks, setBookmarks] = useState<string[]>([])
   const [openModules, setOpenModules] = useState<string[]>([])
   const [paymentCourse, setPaymentCourse] = useState<string | null>(null)
@@ -224,6 +227,23 @@ export function StudentLearning({ section = 'overview', onNavigate }: { section?
   }
 
   const currentLesson = useMemo(() => lessons.find(item => item.id === activeLesson) ?? null, [lessons, activeLesson])
+
+  useEffect(() => {
+    if (!immersive || !autoRead || !currentLesson || typeof window === 'undefined' || !('speechSynthesis' in window)) return
+    window.speechSynthesis.cancel()
+    const plainText = getLearnerLessonContent(currentLesson.content)
+      .replace(/[#*_\x60]/g, '')
+      .replace(/\\n+/g, '. ')
+      .replace(/\\s+/g, ' ')
+      .trim()
+    if (!plainText) return
+    const utterance = new SpeechSynthesisUtterance(plainText)
+    utterance.rate = 0.92
+    utterance.pitch = 1
+    utterance.lang = 'en-KE'
+    window.speechSynthesis.speak(utterance)
+    return () => window.speechSynthesis.cancel()
+  }, [immersive, autoRead, currentLesson?.id, currentLesson?.content])
   const currentIndex = lessons.findIndex(item => item.id === activeLesson)
   const currentModule = modules.find(item => item.id === currentLesson?.module_id)
   const chapterLessons = lessons.filter(item => item.module_id === currentLesson?.module_id)
@@ -303,6 +323,19 @@ export function StudentLearning({ section = 'overview', onNavigate }: { section?
       <button type="button" onClick={()=>setActiveCourseTab('lessons')} className={`flex min-h-11 items-center justify-center gap-2 rounded-xl px-3 text-xs font-black transition ${activeCourseTab==='lessons'?'bg-slate-950 text-white shadow':'text-slate-600 hover:bg-sky-50'}`}><BookOpen size={15}/> Lessons</button>
       <button type="button" onClick={()=>setActiveCourseTab('resources')} className={`flex min-h-11 items-center justify-center gap-2 rounded-xl px-3 text-xs font-black transition ${activeCourseTab==='resources'?'bg-blue-600 text-white shadow':'text-slate-600 hover:bg-sky-50'}`}><LibraryBig size={15}/> Course Resources</button>
     </nav>}
+    {immersive && <style>{`
+      @keyframes bookPageOpen { from { opacity: .45; transform: perspective(1400px) rotateY(-7deg) translateX(18px); filter: blur(1px); } to { opacity: 1; transform: perspective(1400px) rotateY(0) translateX(0); filter: blur(0); } }
+      .book-page-open { animation: bookPageOpen .58s cubic-bezier(.2,.75,.25,1) both; transform-origin: left center; }
+      @media (prefers-reduced-motion: reduce) { .book-page-open { animation: none; } }
+    `}</style>}
+    {immersive && <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-3 text-white shadow-xl backdrop-blur-xl">
+      <div className="flex items-center gap-2"><span className="grid h-9 w-9 place-items-center rounded-xl bg-yellow-400 text-slate-950"><BookOpen size={18}/></span><div><p className="text-[10px] font-black uppercase tracking-[0.18em] text-sky-200">Reader controls</p><p className="text-xs text-white/70">Make the page comfortable to read</p></div></div>
+      <div className="flex flex-wrap items-center gap-2">
+        <div className="flex items-center gap-1 rounded-full border border-white/10 bg-white/5 p-1"><button type="button" onClick={()=>setReaderFontSize(v=>Math.max(15,v-1))} aria-label="Decrease font size" className="grid h-8 w-8 place-items-center rounded-full hover:bg-white/10"><Minus size={14}/></button><span className="min-w-12 text-center text-xs font-bold">{readerFontSize}px</span><button type="button" onClick={()=>setReaderFontSize(v=>Math.min(27,v+1))} aria-label="Increase font size" className="grid h-8 w-8 place-items-center rounded-full hover:bg-white/10"><Plus size={14}/></button></div>
+        <button type="button" onClick={()=>setReaderTheme(v=>v==='paper'?'warm':v==='warm'?'night':'paper')} className="inline-flex h-10 items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 text-xs font-bold hover:bg-white/10">{readerTheme==='night'?<Moon size={15}/>:<Sun size={15}/>} {readerTheme==='paper'?'Paper':readerTheme==='warm'?'Warm':'Night'}</button>
+        <button type="button" onClick={()=>setAutoRead(v=>!v)} className={`inline-flex h-10 items-center gap-2 rounded-full px-4 text-xs font-black transition ${autoRead?'bg-yellow-400 text-slate-950':'bg-sky-500 text-white hover:bg-sky-400'}`}>{autoRead?<Pause size={15}/>:<Volume2 size={15}/>} {autoRead?'Stop reading':'Read aloud'}</button>
+      </div>
+    </div>}
     <div className={`grid gap-4 ${immersive?'mx-auto max-w-6xl xl:grid-cols-[minmax(0,1fr)_290px]':'xl:grid-cols-[minmax(0,1fr)_320px]'}`}>
       <section className={`min-w-0 overflow-hidden rounded-3xl border shadow-sm ${immersive?'border-white/10 bg-[#f8fbff]':'border-sky-100 bg-white'}`}>
         <div className={`relative overflow-hidden p-5 text-white sm:p-7 ${immersive?'min-h-56 bg-gradient-to-br from-sky-950 via-slate-950 to-[#071827] sm:p-10':'bg-slate-950'}`}><div className="absolute -right-10 -top-16 h-52 w-52 rounded-full border-[24px] border-sky-400/15"/><p className="relative text-[10px] font-black tracking-[0.2em] text-sky-300">{isPreview?'PROGRAMME PREVIEW':immersive?`IMPERIAL LEARNING BOOK · CHAPTER ${currentModule?.position||1}`:'YOUR DIGITAL CLASSROOM'}</p><h2 className="relative mt-2 text-xl font-black sm:text-2xl">{activeCourseInfo?.title || 'Course learning space'}</h2><p className="relative mt-2 text-xs leading-5 text-sky-100/70">{isPreview?'Explore the sample lessons available before enrolling.':immersive?currentModule?.title:'Read, watch, practise and complete each lesson at your own pace.'}</p>{immersive&&<div className="relative mt-5 h-1.5 overflow-hidden rounded-full bg-white/15"><div className="h-full rounded-full bg-yellow-400 transition-all" style={{width:lessons.length?((currentIndex+1)/lessons.length*100)+'%':'0%'}}/></div>}</div>
@@ -317,7 +350,7 @@ export function StudentLearning({ section = 'overview', onNavigate }: { section?
             <div className="mt-3 h-2 overflow-hidden rounded-full bg-sky-50"><div className="h-full rounded-full bg-yellow-400 transition-all duration-500" style={{width:totalLessons?(completedLessons/totalLessons*100)+'%':'0%'}}/></div>
             <div className="mt-6 flex items-center justify-between gap-2"><p className="text-[10px] font-black uppercase tracking-[0.18em] text-sky-700">{currentModule?.title||'Your lesson'}</p><button onClick={()=>setBookmarks(items=>items.includes(currentLesson.id)?items.filter(id=>id!==currentLesson.id):[...items,currentLesson.id])} className={`inline-flex min-h-9 items-center gap-2 rounded-full px-3 text-[10px] font-black ${bookmarks.includes(currentLesson.id)?'bg-yellow-100 text-yellow-800':'bg-slate-100 text-slate-500'}`}><Bookmark size={13} fill={bookmarks.includes(currentLesson.id)?'currentColor':'none'}/>{bookmarks.includes(currentLesson.id)?'Bookmarked':'Bookmark page'}</button></div><h3 className={`mt-3 font-black leading-tight text-slate-950 ${immersive?'text-3xl sm:text-5xl':'text-xl sm:text-3xl'}`}>{currentLesson.title}</h3>
             {currentLesson.video_url&&<div className="mt-5 overflow-hidden rounded-2xl bg-slate-950"><a href={currentLesson.video_url} target="_blank" rel="noreferrer" className="flex min-h-40 items-center justify-center gap-3 bg-gradient-to-br from-slate-950 to-sky-950 p-6 text-sm font-bold text-white"><PlayCircle size={42} className="text-yellow-400"/> Open lesson video <ArrowRight size={16}/></a></div>}
-            <article className={`mt-8 max-w-none break-words text-slate-700 ${immersive?'text-base leading-[2.1]':'text-sm leading-8'}`}><div className="mb-5 flex items-center gap-2 border-b border-sky-100 pb-3 text-[10px] font-black uppercase tracking-[0.18em] text-sky-700"><BookOpen size={15}/> {immersive?'LESSON CONTENT':'WHAT YOU WILL LEARN'}</div><LessonMarkdown content={getLearnerLessonContent(currentLesson.content) || 'This lesson is being prepared. Please check back soon.'}/></article>
+            <article key={immersive?currentLesson.id+'-reader-page':currentLesson.id} className={`mt-8 max-w-none break-words rounded-[28px] border px-5 py-7 shadow-sm sm:px-9 sm:py-10 ${immersive?'book-page-open mx-auto max-w-[820px] border-[#e8dfce] shadow-[0_24px_80px_rgba(0,0,0,.28)] '+(readerTheme==='night'?'bg-[#182333] text-slate-100':readerTheme==='warm'?'bg-[#f4ead8] text-[#463a2b]':'bg-[#fffdf7] text-[#293449]'):'border-transparent bg-transparent text-slate-700'} `} style={immersive?{fontSize:readerFontSize,lineHeight:1.95}:undefined}><div className={`mb-7 flex items-center justify-between gap-3 border-b pb-4 text-[10px] font-black uppercase tracking-[0.18em] ${immersive?'border-current/15 opacity-70':'border-sky-100 text-sky-700'}`}><span className="inline-flex items-center gap-2"><BookOpen size={15}/> {immersive?'Reading page':'What you will learn'}</span>{immersive&&<span className="font-semibold tracking-widest">PAGE {chapterIndex+1} / {chapterLessons.length}</span>}</div><div className={immersive?'reader-prose':''}><LessonMarkdown content={getLearnerLessonContent(currentLesson.content) || 'This lesson is being prepared. Please check back soon.'}/></div>{immersive&&<div className="mt-10 flex items-center justify-between border-t border-current/15 pt-4 text-[10px] font-semibold tracking-widest opacity-55"><span>IMPERIAL ENTERPRISE ACADEMY</span><span>{currentModule?.title||'LESSON'}</span></div>}</article>
             {!isPreview && currentLesson.resource_path&&<button onClick={()=>downloadResource(currentLesson)} className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-xl bg-sky-50 px-4 text-xs font-black text-sky-800"><Download size={16}/> Download lesson resource</button>}
             <div className="sticky bottom-20 z-20 mt-8 flex items-center justify-between gap-2 rounded-2xl border border-sky-100 bg-white/95 p-3 shadow-lg shadow-sky-950/10 backdrop-blur"><button disabled={currentIndex<=0} onClick={()=>setActiveLesson(lessons[currentIndex-1]?.id??null)} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-slate-200 px-3 text-xs font-bold text-slate-600 disabled:opacity-40"><ArrowLeft size={14}/> Previous</button>{isPreview?<span className="rounded-full bg-sky-50 px-3 py-2 text-[10px] font-bold text-sky-700">Preview only · enrol to track progress</span>:<button onClick={markComplete} disabled={busy||completedSet.has(currentLesson.id)} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-yellow-400 px-3 text-xs font-black text-slate-950 disabled:opacity-60">{completedSet.has(currentLesson.id)?<CheckCircle2 size={15}/>:<CheckCircle2 size={15}/>} {completedSet.has(currentLesson.id)?'Completed':'Mark complete'}</button>}<button disabled={currentIndex<0||currentIndex>=lessons.length-1||(!isPreview&&!completedSet.has(currentLesson.id))} title={!isPreview&&!completedSet.has(currentLesson.id)?"Mark this lesson complete to continue":"Next lesson"} onClick={()=>setActiveLesson(lessons[currentIndex+1]?.id??null)} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-slate-950 px-3 text-xs font-bold text-white disabled:opacity-40">Next <ArrowRight size={14}/></button></div>
           </> : <div className="py-10 text-center"><BookOpen size={30} className="mx-auto text-sky-600"/><p className="mt-3 font-bold text-slate-950">Course content is being prepared</p><p className="mt-1 text-xs text-slate-500">Check back soon for your first lesson.</p></div>}

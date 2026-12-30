@@ -13,10 +13,29 @@ export function StkCheckout({ courseId, amount, onPaid, onOpenCourse }: { course
   async function start() {
     if (!supabase || !phone.trim() || busy) return
     setBusy(true); setMessage('')
+    const digits = phone.replace(/[^0-9]/g, '')
+    const normalizedPhone = /^254[17][0-9]{8}$/.test(digits) ? digits
+      : /^0[17][0-9]{8}$/.test(digits) ? '254' + digits.slice(1)
+      : /^[17][0-9]{8}$/.test(digits) ? '254' + digits : ''
+    if (!normalizedPhone) {
+      setMessage('Enter a valid Kenyan number, for example 0712 345 678 or 254712345678.')
+      setBusy(false)
+      return
+    }
     const { data, error } = await supabase.functions.invoke('mpesa-stk-push', {
-      body: { course_id: courseId, phone_number: phone.trim() },
+      body: { course_id: courseId, phone_number: normalizedPhone },
     })
-    if (error || !data?.ok) setMessage(data?.error || error?.message || 'Could not start the payment prompt.')
+    let serverMessage = ''
+    if (error) {
+      try {
+        const response = (error as any).context
+        if (response && typeof response.json === 'function') {
+          const payload = await response.json()
+          serverMessage = payload?.error || payload?.message || ''
+        }
+      } catch { /* Keep the SDK error as a fallback. */ }
+    }
+    if (error || !data?.ok) setMessage(data?.error || serverMessage || error?.message || 'Could not start the payment prompt.')
     else {
       setPaymentId(data.payment_id)
       setMessage(data.message || 'Payment prompt sent. Check your phone and enter your M-Pesa PIN.')

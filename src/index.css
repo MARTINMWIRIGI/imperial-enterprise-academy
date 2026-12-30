@@ -2122,3 +2122,29 @@ body > #root [role="dialog"][aria-labelledby="auth-title"] p button { color: #31
 .academy-dashboard main .learner-dashboard-v2 .iea-ai-challenge .challenge-answer.is-selected { background:#eaf2ff !important;color:#163c75 !important; }
 .academy-dashboard main .learner-dashboard-v2 :is(button,a)[class*="bg-slate-950"] { background:#2859c5 !important;color:#fff !important; }
 .academy-dashboard main .learner-dashboard-v2 :is(button,a)[class*="bg-slate-950"] * { color:#fff !important; }
+
+
+/* Practice pages: light editorial surfaces, including XP, mission and prompt cards */
+.academy-dashboard main .learner-growth-hero {
+  background:linear-gradient(135deg,#fff 0%,#f4f8ff 58%,#e8f1ff 100%) !important;
+  color:#172b49 !important;border-color:#dce6f3 !important;
+}
+.academy-dashboard main .learner-growth-hero :is(p,h1,h2,h3,span,strong) { color:#203653 !important; }
+.academy-dashboard main .learner-growth-hero .learner-growth-xp,
+.academy-dashboard main .learner-growth-hero .learner-growth-stat {
+  background:#fff !important;border:1px solid #dce6f3 !important;color:#203653 !important;
+  box-shadow:0 8px 22px rgba(20,43,75,.045) !important;
+}
+.academy-dashboard main .learner-growth-hero .learner-growth-xp :is(p,span,strong),
+.academy-dashboard main .learner-growth-hero .learner-growth-stat :is(p,span,strong) { color:#203653 !important; }
+.academy-dashboard main .learner-growth-hero .learner-growth-xp p:first-child,
+.academy-dashboard main .learner-growth-hero .learner-growth-stat p:first-child { color:#2859a9 !important; }
+.academy-dashboard main .learner-growth-prompt-card,
+.academy-dashboard main .learner-growth-reward-card {
+  background:#fff !important;color:#203653 !important;border:1px solid #dce6f3 !important;
+}
+.academy-dashboard main .learner-growth-prompt-card :is(p,span,pre),
+.academy-dashboard main .learner-growth-reward-card :is(p,span,strong) { color:#203653 !important; }
+.academy-dashboard main .learner-growth-prompt-card button { background:#2859c5 !important;color:#fff !important; }
+.academy-dashboard main .learner-growth-prompt-card button * { color:#fff !important; }
+.academy-dashboard main .learner-growth-badge-icon { background:#eaf1ff !important;color:#2859c5 !important; }

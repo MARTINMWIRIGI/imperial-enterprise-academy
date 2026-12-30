@@ -25,10 +25,10 @@ function getLearnerLessonContent(raw: string) {
     const parsed = JSON.parse(raw)
     if (parsed?.format === 'academy-lesson-v1') learnerContent = typeof parsed.learner === 'string' ? parsed.learner : ''
   } catch { /* Legacy plain-text lesson content is supported. */ }
-  // Never expose instructor recording notes if they were accidentally included in legacy lesson text.
+  // Strip the full instructor-only section from legacy content before rendering to learners.
   return learnerContent
-    .replace(/(?:^|\\n)\\s*#{0,3}\\s*INSTRUCTOR RECORDING NOTES\\s*[—–-]\\s*CONCEPT EXPLAINER\\s*\\n[\\s\\S]*?(?=\\n#{1,3}\\s|\\n[A-Z][A-Z0-9 &’'-]{2,}\\n|$)/gi, '')
-    .replace(/INSTRUCTOR RECORDING NOTES\\s*[—–-]\\s*CONCEPT EXPLAINER/gi, '')
+    .replace(/^\s*#{0,3}\s*INSTRUCTOR RECORDING NOTES\s*[—–-]\s*CONCEPT EXPLAINER\s*[\s\S]*?(?=^\s*#{1,3}\s+|^[A-Z][A-Z0-9 &’'-]{2,}\s*$|$)/gim, '')
+    .replace(/INSTRUCTOR RECORDING NOTES\s*[—–-]\s*CONCEPT EXPLAINER/gi, '')
     .trim()
 }
 

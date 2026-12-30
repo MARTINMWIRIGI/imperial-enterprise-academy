@@ -64,11 +64,31 @@ function App() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
+  const [recoveryMode, setRecoveryMode] = useState(false)
   const [resetBusy, setResetBusy] = useState(false)
   const [authBusy, setAuthBusy] = useState(false)
   const [profileBusy, setProfileBusy] = useState(false)
   const [notice, setNotice] = useState('')
   const [error, setError] = useState('')
+  const submitNewPassword = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    if (password.length < 8) { setError('Your new password must be at least 8 characters.'); return }
+    setAuthBusy(true)
+    setError('')
+    setNotice('')
+    try {
+      const { error: updateError } = await supabase.auth.updateUser({ password })
+      if (updateError) throw updateError
+      setRecoveryMode(false)
+      setPassword('')
+      setAuthMode(null)
+      setNotice('Your password has been updated. You can now sign in with your new password.')
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'We could not update your password. Please try again.')
+    } finally {
+      setAuthBusy(false)
+    }
+  }
   const sendPasswordReset = async () => {
     if (!email.trim()) {
       setError('Enter your account email address first, then choose Forgot password.')
@@ -131,8 +151,9 @@ function App() {
   useEffect(() => {
     if (!supabase) return
     supabase.auth.getSession().then(({ data }) => setSession(data.session))
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, nextSession) => {
       setSession(nextSession)
+      if (event === 'PASSWORD_RECOVERY') { setRecoveryMode(true); setAuthMode('signin'); setPassword(''); setError(''); setNotice('Choose a new password for your account.') }
       if (!nextSession) {
         setDashboardOpen(false)
         setRole('student')
@@ -639,22 +660,22 @@ function App() {
 
       {authMode && <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#080B16]/75 p-4" role="dialog" aria-modal="true" aria-labelledby="auth-title" onClick={() => setAuthMode(null)}>
         <div className="w-full max-w-md rounded-3xl bg-white p-7 shadow-2xl sm:p-9" onClick={event => event.stopPropagation()}>
-          <div className="flex items-start justify-between"><div><p className="text-xs font-extrabold tracking-[0.2em] text-[#1746D1]">IMPERIAL ENTERPRISE ACADEMY</p><h2 id="auth-title" className="mt-2 text-2xl font-extrabold text-[#080B16]">{authMode === 'signup' ? 'Create your account' : 'Welcome back'}</h2><p className="mt-2 text-sm text-slate-500">{authMode === 'signup' ? 'Join the Academy and prepare your learning space.' : 'Sign in to access your learner dashboard.'}</p></div><button onClick={() => setAuthMode(null)} className="rounded-full p-2 text-slate-400 hover:bg-slate-100" aria-label="Close"><X size={20} /></button></div>
-          <form onSubmit={submitAuth} className="mt-7 space-y-4">
-            {authMode === 'signup' && <label className="block text-xs font-bold text-slate-600">Full name<input required value={fullName} onChange={e => setFullName(e.target.value)} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none focus:border-[#2457E6]" placeholder="Enter your full name" /></label>}
-            <label className="block text-xs font-bold text-slate-600">Email address<input required type="email" value={email} onChange={e => setEmail(e.target.value)} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none focus:border-[#2457E6]" placeholder="you@example.com" autoComplete="email" /></label>
+          <div className="flex items-start justify-between"><div><p className="text-xs font-extrabold tracking-[0.2em] text-[#1746D1]">IMPERIAL ENTERPRISE ACADEMY</p><h2 id="auth-title" className="mt-2 text-2xl font-extrabold text-[#080B16]">{recoveryMode ? 'Choose a new password' : authMode === 'signup' ? 'Create your account' : 'Welcome back'}</h2><p className="mt-2 text-sm text-slate-500">{recoveryMode ? 'Set a new password to regain access to your learner account.' : authMode === 'signup' ? 'Join the Academy and prepare your learning space.' : 'Sign in to access your learner dashboard.'}</p></div><button onClick={() => setAuthMode(null)} className="rounded-full p-2 text-slate-400 hover:bg-slate-100" aria-label="Close"><X size={20} /></button></div>
+          <form onSubmit={recoveryMode ? submitNewPassword : submitAuth} className="mt-7 space-y-4">
+            {!recoveryMode && authMode === 'signup' && <label className="block text-xs font-bold text-slate-600">Full name<input required value={fullName} onChange={e => setFullName(e.target.value)} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none focus:border-[#2457E6]" placeholder="Enter your full name" /></label>}
+            {!recoveryMode && <label className="block text-xs font-bold text-slate-600">Email address<input required type="email" value={email} onChange={e => setEmail(e.target.value)} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none focus:border-[#2457E6]" placeholder="you@example.com" autoComplete="email" /></label>
             <div>
               <label htmlFor="academy-auth-password" className="block text-xs font-bold text-slate-600">Password</label>
               <div className="relative mt-2">
                 <input id="academy-auth-password" required type={showPassword ? 'text' : 'password'} minLength={8} value={password} onChange={e => setPassword(e.target.value)} className="w-full rounded-xl border border-slate-200 px-4 py-3 pr-12 text-sm outline-none focus:border-[#2457E6]" placeholder="At least 8 characters" autoComplete={authMode === 'signup' ? 'new-password' : 'current-password'} />
                 <button type="button" onClick={() => setShowPassword(value => !value)} className="absolute inset-y-0 right-2 flex w-10 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-900" aria-label={showPassword ? 'Hide password' : 'Show password'} aria-pressed={showPassword}><span className="sr-only">{showPassword ? 'Hide password' : 'Show password'}</span>{showPassword ? <EyeOff size={18}/> : <Eye size={18}/>}</button>
               </div>
-              {authMode === 'signin' && <div className="mt-2 text-right"><button type="button" onClick={sendPasswordReset} disabled={resetBusy} className="text-xs font-bold text-[#1746D1] underline-offset-4 hover:underline disabled:opacity-50">{resetBusy ? 'Sending reset link…' : 'Forgot password?'}</button></div>}
+              {authMode === 'signin' && !recoveryMode && <div className="mt-2 text-right"><button type="button" onClick={sendPasswordReset} disabled={resetBusy} className="text-xs font-bold text-[#1746D1] underline-offset-4 hover:underline disabled:opacity-50">{resetBusy ? 'Sending reset link…' : 'Forgot password?'}</button></div>}
             </div>
             {error && <p className="rounded-xl bg-red-50 p-3 text-xs leading-5 text-red-700">{error}</p>}{notice && <p className="rounded-xl bg-emerald-50 p-3 text-xs leading-5 text-emerald-700">{notice}</p>}
             <button disabled={authBusy} className="w-full rounded-full bg-[#080B16] px-6 py-4 text-sm font-bold text-white disabled:opacity-50">{authBusy ? 'Please wait…' : authMode === 'signup' ? 'Create account' : 'Sign in'}</button>
           </form>
-          <p className="mt-6 text-center text-sm text-slate-500">{authMode === 'signup' ? 'Already have an account?' : 'New to the Academy?'} <button onClick={() => { setAuthMode(authMode === 'signup' ? 'signin' : 'signup'); setError(''); setNotice(''); setShowPassword(false) }} className="font-bold text-[#eab308]">{authMode === 'signup' ? 'Sign in' : 'Create an account'}</button></p>
+          <p className="mt-6 text-center text-sm text-slate-500">{recoveryMode ? 'Remembered your password?' : authMode === 'signup' ? 'Already have an account?' : 'New to the Academy?'} <button onClick={() => { setRecoveryMode(false); setAuthMode(authMode === 'signup' ? 'signin' : 'signup'); setError(''); setNotice(''); setShowPassword(false) }} className="font-bold text-[#eab308]">{recoveryMode ? 'Return to sign in' : authMode === 'signup' ? 'Sign in' : 'Create an account'}</button></p>
         </div>
       </div>}
 

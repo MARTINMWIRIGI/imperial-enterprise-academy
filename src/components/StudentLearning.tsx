@@ -17,7 +17,7 @@ type LiveSession = { id: string; course_id: string; title: string; description: 
 type Certificate = { id: string; course_id: string; certificate_code: string; issued_at: string }
 type CertificateEligibility = { course_id:string; lessons_total:number; lessons_completed:number; lessons_complete:boolean; quizzes_required:number; quizzes_passed:number; quizzes_complete:boolean; project_required:boolean; project_passed:boolean; eligible:boolean }
 
-export function StudentLearning() {
+export function StudentLearning({ section = 'overview' }: { section?: string }) {
   const [enrollments, setEnrollments] = useState<Enrollment[]>([])
   const [availableCourses, setAvailableCourses] = useState<{id:string;title:string;description:string;price_kes:number;category:string}[]>([])
   const [modules, setModules] = useState<Module[]>([])
@@ -212,6 +212,8 @@ export function StudentLearning() {
   const completedInProgrammes = progress.filter(item=>libraryLessons.some(lesson=>lesson.id===item.lesson_id)).length
   const totalProgrammeLessons = libraryLessons.length
   const overallProgress = totalProgrammeLessons ? Math.round(completedInProgrammes/totalProgrammeLessons*100) : 0
+  const growthSections: Record<string, 'studio' | 'portfolio' | 'challenge' | 'peer' | 'badges'> = { practice:'studio', portfolio:'portfolio', mission:'challenge', peer:'peer', badges:'badges' }
+  if (growthSections[section]) return <div className="learner-dashboard-v2 mt-4 space-y-5"><LearnerGrowthHub learnerName={learnerName} completedLessons={completedInProgrammes} totalLessons={totalProgrammeLessons} userId={userId} canParticipate={enrollments.length > 0} activeTab={growthSections[section]} showTabs={false}/></div>
   return <div className="learner-dashboard-v2 mt-4 space-y-7">
     <section className="learner-command-hero relative isolate overflow-hidden rounded-[30px] text-white">
       <img src="/images/Gemini_Generated_Image.jpeg" alt="African professionals learning and collaborating in a modern workspace" className="absolute inset-0 -z-20 h-full w-full object-cover" onError={(event)=>{event.currentTarget.onerror=null;event.currentTarget.src="/images/Gemini_Generated_Image%20(1).jpeg"}}/>

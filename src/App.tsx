@@ -317,22 +317,36 @@ function App() {
     )
     return (
       <div className="academy-dashboard min-h-screen bg-blue-50 text-slate-950">
-        <header className="academy-site-header sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 text-slate-950 shadow-sm backdrop-blur">
-          <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-4 lg:px-8">
-            <a href="/" className="flex min-w-0 items-center gap-3" aria-label="Imperial Enterprise Academy home">
-              <div className="academy-logo-mark flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#1746D1]/10 bg-white text-[#1746D1]"><GraduationCap size={25}/></div>
-              <div className="min-w-0"><div className="text-sm font-extrabold tracking-tight text-[#080B16]">IMPERIAL</div><div className="text-[10px] font-semibold tracking-[0.22em] text-slate-500">ENTERPRISE ACADEMY</div></div>
+        <header className="academy-site-header sticky top-0 z-30 border-b border-slate-200/70 bg-white/95 backdrop-blur">
+          <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
+            <a href="/" className="flex items-center gap-3" aria-label="Imperial Enterprise Academy home">
+              <div className="academy-logo-mark flex h-11 w-11 items-center justify-center rounded-2xl border border-[#1746D1]/10 bg-white text-[#1746D1]"><GraduationCap size={25} /></div>
+              <div className="academy-brand-wordmark"><div className="academy-brand-primary">IMPERIAL<span className="academy-brand-accent">.</span></div><div className="academy-brand-secondary">ENTERPRISE <span>ACADEMY</span></div></div>
             </a>
-            <nav className="academy-main-nav hidden items-center gap-8 text-sm font-semibold text-slate-600 md:flex">
-              <a className="transition hover:text-[#1746D1]" href="/#programmes">Programmes</a><a className="transition hover:text-[#1746D1]" href="/#how-it-works">How it works</a><a className="transition hover:text-[#1746D1]" href="/#about">About us</a>
+            <nav className="academy-main-nav hidden items-center gap-2 text-sm font-semibold text-slate-600 md:flex" aria-label="Main navigation">
+              <a className="academy-nav-link" href="/">Home</a>
+              <div className="academy-nav-group"><a className="academy-nav-link academy-nav-trigger" href="/programmes">Learn <span aria-hidden="true">⌄</span></a>
+                <div className="academy-nav-dropdown">
+                  <a href="/programmes"><strong>All programmes</strong><small>Explore practical courses and learning paths</small></a>
+                  <a href="/how-it-works"><strong>How learning works</strong><small>Your journey from start to progress</small></a>
+                  <a href="/ai-challenge"><strong>28-Day AI Challenge</strong><small>Build confidence with AI, one day at a time</small></a>
+                </div>
+              </div>
+              <div className="academy-nav-group"><a className="academy-nav-link academy-nav-trigger" href="/about">Academy <span aria-hidden="true">⌄</span></a>
+                <div className="academy-nav-dropdown academy-nav-dropdown-right">
+                  <a href="/about"><strong>About us</strong><small>Our purpose and learning philosophy</small></a>
+                  <a href="/how-it-works"><strong>Our approach</strong><small>Practical, guided and accessible learning</small></a>
+                </div>
+              </div>
             </nav>
-            <div className="flex items-center gap-2">
-              <button onClick={() => setAdminMenuOpen(true)} className="academy-mobile-menu flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[#1746D1]/20 bg-white text-[#1746D1] shadow-sm transition hover:border-[#FFD400] hover:bg-[#F1F4FF] active:scale-95 lg:hidden" aria-label="Open workspace navigation" aria-expanded={adminMenuOpen}><Menu size={21}/></button>
-              <button onClick={signOut} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#1746D1]/20 bg-white px-4 text-xs font-bold text-[#1746D1] transition hover:border-[#FFD400] hover:bg-[#F1F4FF]"><LogOut size={15}/><span className="hidden sm:inline">Sign out</span></button>
+            <div className="hidden items-center gap-3 md:flex">
+              <button onClick={signOut} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#1746D1]/20 bg-white px-4 text-xs font-bold text-[#1746D1] transition hover:border-[#FFD400] hover:bg-[#F1F4FF]"><LogOut size={15}/><span>Sign out</span></button>
+              <a href="/programmes" className="rounded-full bg-[#2457E6] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#facc15] hover:text-[#080B16]">Explore learning <ArrowRight className="ml-1 inline" size={16} /></a>
             </div>
+            <button type="button" className="academy-mobile-menu flex h-11 w-11 items-center justify-center rounded-2xl border border-[#2457E6]/25 bg-white text-[#1746D1] shadow-sm transition hover:bg-[#EAF0FC] md:hidden" onClick={() => setAdminMenuOpen(true)} aria-label="Open workspace navigation" aria-controls="academy-portal-navigation" aria-expanded={adminMenuOpen}><Menu size={21}/></button>
           </div>
         </header>
-        {adminMenuOpen && <div className="academy-portal-drawer fixed inset-0 z-[70] lg:hidden" role="dialog" aria-modal="true" aria-label="Workspace navigation">
+        {adminMenuOpen && <div id="academy-portal-navigation" className="academy-portal-drawer fixed inset-0 z-[70] md:hidden" role="dialog" aria-modal="true" aria-label="Workspace navigation">
           <button className="academy-drawer-scrim absolute inset-0 h-full w-full bg-[#080B16]/35 backdrop-blur-sm" onClick={() => setAdminMenuOpen(false)} aria-label="Close navigation menu"/>
           <aside className="academy-portal-panel absolute inset-y-0 left-0 flex w-[min(88vw,390px)] flex-col overflow-y-auto border-r border-[#1746D1]/10 bg-white text-slate-950 shadow-2xl">
             <div className="relative overflow-hidden border-b border-slate-100 px-5 pb-6 pt-6">

@@ -1,12 +1,13 @@
 import { BookOpen, Download, ExternalLink, ClipboardCheck, Target, FileCheck2 } from 'lucide-react'
 
 type Assignment = { module: string; title: string; brief: string; deliverable: string }
-type CoursePack = { match: string[]; workbook: string; assignments: Assignment[] }
+type CoursePack = { match: string[]; workbook: string; resource: string; assignments: Assignment[] }
 
 const packs: CoursePack[] = [
   {
     match: ['AI Skills for Everyday Life', 'AI Skills for Everyday Life, Work & Business'],
     workbook: 'https://canva.link/cmdkyx2jd3hncoj',
+    resource: '/resources/ai-skills-everyday-life.html',
     assignments: [
       {module:'01 · Understanding Artificial Intelligence',title:'AI spot-check',brief:'Identify five apps or phone features you used recently that may use AI. Explain what each does and whether it is AI, rule-based or uncertain.',deliverable:'A five-row table with the feature, what it does, your classification and reason.'},
       {module:'02 · Getting Started with AI Tools',title:'Set up and first conversation',brief:'Choose an AI assistant, review its privacy and history settings, then ask three questions about a topic you know well. Compare its answers with what you know.',deliverable:'A settings checklist and a three-question accuracy log.'},
@@ -117,9 +118,9 @@ export function CourseResourceHub({ courseTitle }: { courseTitle: string }) {
             <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-sky-100 text-sky-800"><BookOpen size={23}/></span>
             <div><p className="text-[10px] font-black tracking-[0.18em] text-sky-700">YOUR COURSE COMPANION</p><h3 className="mt-1 text-lg font-black text-slate-950">Downloadable learning workbook</h3><p className="mt-1 max-w-xl text-xs leading-5 text-slate-600">Use the workbook alongside your lessons. It includes guided practice, worksheets, templates and a portfolio-ready capstone.</p></div>
           </div>
-          {workbookLink ? <a href={workbookLink} target="_blank" rel="noreferrer" className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-slate-950 px-5 text-xs font-black text-white transition hover:bg-sky-800"><Download size={15}/> Open workbook <ExternalLink size={13}/></a> : <span className="rounded-full bg-amber-100 px-4 py-2 text-xs font-bold text-amber-900">Workbook is being finalised</span>}
+          <div className="flex flex-wrap gap-2">{workbookLink && <a href={workbookLink} target="_blank" rel="noreferrer" className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-slate-950 px-5 text-xs font-black text-white transition hover:bg-sky-800"><BookOpen size={15}/> Canva workbook <ExternalLink size={13}/></a>}<a href={pack.resource} target="_blank" rel="noreferrer" className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full border border-sky-200 bg-white px-5 text-xs font-black text-sky-900 transition hover:bg-sky-50"><Download size={15}/> Website workbook</a></div>
         </div>
-        <div className="flex flex-wrap items-center gap-2 border-t border-slate-100 px-5 py-3 text-[10px] leading-5 text-slate-500 sm:px-6"><FileCheck2 size={14} className="text-emerald-600"/> Open the workbook in Canva, then choose Download → PDF Standard to save a copy for offline study or printing.</div>
+        <div className="flex flex-wrap items-center gap-2 border-t border-slate-100 px-5 py-3 text-[10px] leading-5 text-slate-500 sm:px-6"><FileCheck2 size={14} className="text-emerald-600"/> The website workbook is hosted with the Academy. Open it to edit your reflection notes, or use Print / Save as PDF to keep an offline copy. The Canva version remains available for full design editing.</div>
       </div>
 
       <div className="rounded-3xl border border-sky-100 bg-white p-5 sm:p-6">

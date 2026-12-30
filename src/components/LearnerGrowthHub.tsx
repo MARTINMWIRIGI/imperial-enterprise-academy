@@ -19,8 +19,8 @@ const missions = [
   { title: 'Create a useful learning guide', context: 'A beginner needs a simple explanation, examples and a way to check understanding.', intent: 'Teach me one topic in simple steps and test my understanding.' },
 ]
 
-export function LearnerGrowthHub({ learnerName, completedLessons, totalLessons, userId, canParticipate }: { learnerName: string; completedLessons: number; totalLessons: number; userId: string | null; canParticipate: boolean }) {
-  const [tab, setTab] = useState<'studio' | 'portfolio' | 'challenge' | 'peer' | 'badges'>('studio')
+export function LearnerGrowthHub({ learnerName, completedLessons, totalLessons, userId, canParticipate, activeTab, showTabs = true }: { learnerName: string; completedLessons: number; totalLessons: number; userId: string | null; canParticipate: boolean; activeTab?: 'studio' | 'portfolio' | 'challenge' | 'peer' | 'badges'; showTabs?: boolean }) {
+  const [tab, setTab] = useState<'studio' | 'portfolio' | 'challenge' | 'peer' | 'badges'>(activeTab || 'studio')
   const [missionIndex, setMissionIndex] = useState(0)
   const [intent, setIntent] = useState(missions[0].intent)
   const [context, setContext] = useState(missions[0].context)
@@ -144,9 +144,9 @@ export function LearnerGrowthHub({ learnerName, completedLessons, totalLessons, 
       </div>
     </div>
 
-    <div className="flex gap-2 overflow-x-auto rounded-2xl border border-sky-100 bg-white p-2">
+    {showTabs && <div className="flex gap-2 overflow-x-auto rounded-2xl border border-sky-100 bg-white p-2">
       {tabs.map(item => { const Icon = item.icon; return <button key={item.id} onClick={() => { setTab(item.id); setNotice('') }} className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-xl px-3 text-[11px] font-black transition ${tab === item.id ? 'bg-slate-950 text-white' : 'text-slate-600 hover:bg-sky-50'}`}><Icon size={15}/>{item.label}</button> })}
-    </div>
+    </div>}
 
     {notice && <p className="rounded-xl border border-sky-100 bg-sky-50 p-3 text-xs text-sky-900">{notice}</p>}
 

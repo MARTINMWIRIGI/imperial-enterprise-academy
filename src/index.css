@@ -2095,3 +2095,30 @@ body > #root [role="dialog"][aria-labelledby="auth-title"] p button { color: #31
 .academy-dashboard main :is(div,article,section,aside)[class*="bg-slate-800"] svg,
 .academy-dashboard main :is(div,article,section,aside)[class*="bg-gray-900"] svg,
 .academy-dashboard main :is(div,article,section,aside)[class*="bg-[#080B16]"] svg { color:#315fbd !important; }
+
+
+/* Learner portal: consistent light cards across every practice and learning page */
+.academy-dashboard main .learner-dashboard-v2 :is(article, .challenge-score-card, .challenge-task-card, .challenge-answer, .challenge-achievement-strip) {
+  background-color:#fff !important;
+  color:#203653 !important;
+  border-color:#dce6f3 !important;
+  box-shadow:0 10px 28px rgba(20,43,75,.055) !important;
+}
+.academy-dashboard main .learner-dashboard-v2 :is(article, .challenge-score-card, .challenge-task-card, .challenge-achievement-strip) :is(h1,h2,h3,h4,h5,p,span,strong,label,small,li) {
+  color:#203653 !important;
+}
+.academy-dashboard main .learner-dashboard-v2 :is(article, .challenge-score-card, .challenge-task-card, .challenge-answer, .challenge-achievement-strip) :is(input,textarea,select) {
+  background:#fff !important;color:#203653 !important;border-color:#d8e2ef !important;
+}
+.academy-dashboard main .learner-dashboard-v2 .learner-command-hero,
+.academy-dashboard main .learner-dashboard-v2 .learner-command-hero :is(.learner-command-overlay,.learner-hero-progress,.learner-hero-footer) {
+  color:#fff !important;
+}
+.academy-dashboard main .learner-dashboard-v2 .learner-command-hero :is(h1,h2,h3,p,span,strong) { color:inherit; }
+.academy-dashboard main .learner-dashboard-v2 .learner-command-hero .learner-hero-progress { background-color:rgba(7,24,39,.72) !important; }
+.academy-dashboard main .learner-dashboard-v2 .iea-ai-challenge > div:first-child { color:#fff !important; }
+.academy-dashboard main .learner-dashboard-v2 .iea-ai-challenge > div:first-child :is(h2,p,span) { color:#fff !important; }
+.academy-dashboard main .learner-dashboard-v2 .iea-ai-challenge .challenge-task-card :is(p,span,label) { color:#243a59 !important; }
+.academy-dashboard main .learner-dashboard-v2 .iea-ai-challenge .challenge-answer.is-selected { background:#eaf2ff !important;color:#163c75 !important; }
+.academy-dashboard main .learner-dashboard-v2 :is(button,a)[class*="bg-slate-950"] { background:#2859c5 !important;color:#fff !important; }
+.academy-dashboard main .learner-dashboard-v2 :is(button,a)[class*="bg-slate-950"] * { color:#fff !important; }

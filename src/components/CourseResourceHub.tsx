@@ -111,14 +111,14 @@ export function CourseResourceHub({ courseTitle }: { courseTitle: string }) {
   return (
     <section className="mt-8 space-y-5" aria-label="Course resources and practical assignments">
       <div className="overflow-hidden rounded-3xl border border-sky-100 bg-white shadow-sm">
-        <div className="flex flex-col gap-4 bg-gradient-to-br from-[#eff8ff] via-white to-[#fefce8] p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+        <div className="flex flex-col gap-4 bg-gradient-to-br from-[#eff8ff] via-white to-[#eaf2ff] p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
           <div className="flex items-start gap-3">
             <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-sky-100 text-sky-800"><BookOpen size={23}/></span>
             <div><p className="text-[10px] font-black tracking-[0.18em] text-sky-700">YOUR COURSE COMPANION</p><h3 className="mt-1 text-lg font-black text-slate-950">Downloadable learning workbook</h3><p className="mt-1 max-w-xl text-xs leading-5 text-slate-600">Use the workbook alongside your lessons. It includes guided practice, worksheets, templates and a portfolio-ready capstone.</p></div>
           </div>
           <div className="flex flex-wrap gap-2"><a href={pack.resource} className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-[#2457E6] px-5 text-xs font-black text-white transition hover:bg-[#1746D1]"><BookOpen size={15}/> Open workbook</a><a href={pack.resource} download className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full border border-blue-200 bg-white px-5 text-xs font-black text-blue-800 transition hover:bg-blue-50"><Download size={15}/> Download from Academy</a></div>
         </div>
-        <div className="flex flex-wrap items-center gap-2 border-t border-slate-100 px-5 py-3 text-[10px] leading-5 text-slate-500 sm:px-6"><FileCheck2 size={14} className="text-emerald-600"/> Your workbook is hosted on the Academy website. Open it to edit your reflection notes, or use Print / Save as PDF to keep an offline copy. The Canva version remains available for full design editing.</div>
+        <div className="flex flex-wrap items-center gap-2 border-t border-slate-100 px-5 py-3 text-[10px] leading-5 text-slate-500 sm:px-6"><FileCheck2 size={14} className="text-emerald-600"/> Your workbook is hosted on the Academy website. Open it to complete your reflection notes, or use Print / Save as PDF to keep an offline copy.</div>
       </div>
 
       <div className="rounded-3xl border border-sky-100 bg-white p-5 sm:p-6">
@@ -141,7 +141,7 @@ export function CourseResourceHub({ courseTitle }: { courseTitle: string }) {
             </details>
           ))}
         </div>
-        <div className="mt-4 rounded-2xl bg-amber-50 p-4 text-[11px] leading-5 text-amber-950"><strong>Submission guidance:</strong> Keep your completed tasks together. When you reach the final module, use the capstone submission form in the classroom to submit your project for Academy review. Never include passwords, PINs, OTPs, identity numbers or confidential customer information.</div>
+        <div className="mt-4 rounded-2xl bg-blue-50 p-4 text-[11px] leading-5 text-blue-950"><strong>Submission guidance:</strong> Keep your completed tasks together. When you reach the final module, use the capstone submission form in the classroom to submit your project for Academy review. Never include passwords, PINs, OTPs, identity numbers or confidential customer information.</div>
       </div>
     </section>
   )

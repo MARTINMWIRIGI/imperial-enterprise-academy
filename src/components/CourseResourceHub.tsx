@@ -7,7 +7,6 @@ const packs: CoursePack[] = [
   {
     match: ['AI Skills for Everyday Life', 'AI Skills for Everyday Life, Work & Business'],
     resource: '/resources/ai-skills-everyday-life.html',
-    resource: '/resources/ai-skills-everyday-life.html',
     assignments: [
       {module:'01 · Understanding Artificial Intelligence',title:'AI spot-check',brief:'Identify five apps or phone features you used recently that may use AI. Explain what each does and whether it is AI, rule-based or uncertain.',deliverable:'A five-row table with the feature, what it does, your classification and reason.'},
       {module:'02 · Getting Started with AI Tools',title:'Set up and first conversation',brief:'Choose an AI assistant, review its privacy and history settings, then ask three questions about a topic you know well. Compare its answers with what you know.',deliverable:'A settings checklist and a three-question accuracy log.'},

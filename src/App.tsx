@@ -9,6 +9,7 @@ const AssessmentManager = lazy(() => import('./components/AssessmentManager').th
 const StudentLearning = lazy(() => import('./components/StudentLearning').then(m => ({ default: m.StudentLearning })))
 const EnrollmentManager = lazy(() => import('./components/EnrollmentManager').then(m => ({ default: m.EnrollmentManager })))
 const AdminWorkspace = lazy(() => import('./components/AdminWorkspace').then(m => ({ default: m.AdminWorkspace })))
+const AdminChallengeManager = lazy(() => import('./components/AdminChallengeManager').then(m => ({ default: m.AdminChallengeManager })))
 const LearningPathFinder = lazy(() => import('./components/LearningPathFinder').then(m => ({ default: m.LearningPathFinder })))
 const AIChallenge = lazy(() => import('./components/AIChallenge').then(m => ({ default: m.AIChallenge })))
 const ProjectReviewManager = lazy(() => import('./components/ProjectReviewManager').then(m => ({ default: m.ProjectReviewManager })))
@@ -302,7 +303,7 @@ function App() {
       { id: 'projects', label: 'Project Reviews', icon: BookOpenCheck },
       { id: 'payments', label: 'Payments', icon: CreditCard },
       { id: 'reports', label: 'Reports', icon: BarChart3 },
-      { id: 'challenge', label: 'AI Challenge', icon: Sparkles },
+      { id: 'challenge', label: 'Challenge & Certificates', icon: Sparkles },
       { id: 'community', label: 'Community', icon: Users },
       { id: 'settings', label: 'My profile', icon: Settings },
     ]
@@ -432,7 +433,7 @@ function App() {
               {dashboardTab === 'projects' && <Suspense fallback={<FeatureFallback />}><ProjectReviewManager/></Suspense>}
               {dashboardTab === 'payments' && <Suspense fallback={<FeatureFallback />}><AdminWorkspace section="payments" courses={managedCourses} learners={learners}/></Suspense>}
               {dashboardTab === 'reports' && <Suspense fallback={<FeatureFallback />}><AdminWorkspace section="reports" courses={managedCourses} learners={learners}/></Suspense>}
-              {dashboardTab === 'challenge' && <Suspense fallback={<FeatureFallback />}><AIChallenge/></Suspense>}
+              {dashboardTab === 'challenge' && <Suspense fallback={<FeatureFallback />}><AdminChallengeManager/></Suspense>}
               {dashboardTab === 'community' && <Suspense fallback={<FeatureFallback />}><CommunityHub userId={session.user.id} isAdmin/></Suspense>}
               {dashboardTab === 'settings' && <section className="max-w-2xl rounded-3xl border border-blue-100 bg-white p-5 sm:p-7"><h2 className="text-lg font-black text-slate-950">Your profile</h2><p className="mt-1 text-xs text-slate-500">Signed in as {session.user.email}</p><form onSubmit={saveProfile} className="mt-6 space-y-4"><label className="block text-xs font-bold text-slate-600">Full name<input value={profile.full_name} onChange={e => setProfile(p => ({ ...p, full_name: e.target.value }))} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm" placeholder="Your full name"/></label><label className="block text-xs font-bold text-slate-600">Phone number<input value={profile.phone ?? ''} onChange={e => setProfile(p => ({ ...p, phone: e.target.value }))} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm" placeholder="e.g. 07xx xxx xxx"/></label><button disabled={profileBusy} className="min-h-11 rounded-full bg-slate-950 px-6 text-sm font-bold text-white">{profileBusy?'Saving…':'Save profile'}</button></form></section>}
             </> : dashboardTab === 'settings' ? <section className="max-w-2xl rounded-3xl border border-blue-100 bg-white p-5 sm:p-7"><h2 className="text-lg font-black text-slate-950">Your profile</h2><p className="mt-1 text-xs text-slate-500">Signed in as {session.user.email}</p><form onSubmit={saveProfile} className="mt-6 space-y-4"><label className="block text-xs font-bold text-slate-600">Full name<input value={profile.full_name} onChange={e => setProfile(p => ({ ...p, full_name: e.target.value }))} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm" placeholder="Your full name"/></label><label className="block text-xs font-bold text-slate-600">Phone number<input value={profile.phone ?? ''} onChange={e => setProfile(p => ({ ...p, phone: e.target.value }))} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm" placeholder="e.g. 07xx xxx xxx"/></label><button disabled={profileBusy} className="min-h-11 rounded-full bg-slate-950 px-6 text-sm font-bold text-white">{profileBusy?'Saving…':'Save profile'}</button></form></section> : <Suspense fallback={<FeatureFallback />}><StudentLearning section={dashboardTab} onNavigate={setDashboardTab}/></Suspense>}

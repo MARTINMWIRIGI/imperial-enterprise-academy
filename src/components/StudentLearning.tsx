@@ -28,7 +28,7 @@ function getLearnerLessonContent(raw: string) {
 }
 
 function renderLessonInline(value: string, prefix: string) {
-  return value.split(/(\\*\\*[^*]+\\*\\*|\\*[^*]+\\*|\x60[^\x60]+\x60)/g).map((part, index) => {
+  return value.split(/(\*\*[^*]+\*\*|\*[^*]+\*|\x60[^\x60]+\x60)/g).map((part, index) => {
     if (part.startsWith('**') && part.endsWith('**')) return <strong key={prefix + index} className="font-extrabold text-slate-950">{part.slice(2, -2)}</strong>
     if (part.startsWith('*') && part.endsWith('*')) return <em key={prefix + index}>{part.slice(1, -1)}</em>
     if (part.startsWith('`') && part.endsWith('`')) return <code key={prefix + index} className="rounded bg-slate-100 px-1.5 py-0.5 text-[0.9em] font-semibold text-sky-900">{part.slice(1, -1)}</code>
@@ -37,31 +37,31 @@ function renderLessonInline(value: string, prefix: string) {
 }
 
 function LessonMarkdown({ content }: { content: string }) {
-  const lines = content.replace(/\\r/g, '').split('\\n')
+  const lines = content.replace(/\r/g, '').split('\n')
   const blocks: JSX.Element[] = []
   let index = 0
   while (index < lines.length) {
     const line = lines[index].trim()
     if (!line) { index++; continue }
     const key = 'lesson-block-' + index
-    const heading = line.match(/^(#{1,3})\\s+(.+)$/)
+    const heading = line.match(/^(#{1,3})\s+(.+)$/)
     if (heading) {
       const level = heading[1].length
       const classes = level === 1 ? 'mt-8 mb-4 text-2xl font-black tracking-tight text-slate-950' : level === 2 ? 'mt-7 mb-3 text-xl font-extrabold text-slate-950' : 'mt-5 mb-2 text-base font-extrabold text-sky-950'
       blocks.push(<h4 key={key} className={classes}>{renderLessonInline(heading[2], key)}</h4>)
       index++; continue
     }
-    if (/^(---|\\*\\*\\*)$/.test(line)) { blocks.push(<hr key={key} className="my-6 border-slate-200"/>); index++; continue }
+    if (/^(---|\*\*\*)$/.test(line)) { blocks.push(<hr key={key} className="my-6 border-slate-200"/>); index++; continue }
     if (line.startsWith('> ')) { blocks.push(<blockquote key={key} className="my-4 border-l-4 border-yellow-400 bg-yellow-50 px-4 py-3 text-slate-700">{renderLessonInline(line.slice(2), key)}</blockquote>); index++; continue }
-    if (/^[-*]\\s+/.test(line)) {
+    if (/^[-*]\s+/.test(line)) {
       const list: string[] = []
-      while (index < lines.length && /^\\s*[-*]\\s+/.test(lines[index])) { list.push(lines[index].trim().replace(/^[-*]\\s+/, '')); index++ }
+      while (index < lines.length && /^\s*[-*]\s+/.test(lines[index])) { list.push(lines[index].trim().replace(/^[-*]\s+/, '')); index++ }
       blocks.push(<ul key={key} className="my-3 list-disc space-y-2 pl-6 marker:text-sky-600">{list.map((item,i)=><li key={key+'-'+i} className="pl-1">{renderLessonInline(item,key+'-'+i)}</li>)}</ul>)
       continue
     }
-    if (/^\\d+[.)]\\s+/.test(line)) {
+    if (/^\d+[.)]\s+/.test(line)) {
       const list: string[] = []
-      while (index < lines.length && /^\\s*\\d+[.)]\\s+/.test(lines[index])) { list.push(lines[index].trim().replace(/^\\d+[.)]\\s+/, '')); index++ }
+      while (index < lines.length && /^\s*\d+[.)]\s+/.test(lines[index])) { list.push(lines[index].trim().replace(/^\d+[.)]\s+/, '')); index++ }
       blocks.push(<ol key={key} className="my-3 list-decimal space-y-2 pl-6 marker:font-bold marker:text-sky-700">{list.map((item,i)=><li key={key+'-'+i} className="pl-1">{renderLessonInline(item,key+'-'+i)}</li>)}</ol>)
       continue
     }

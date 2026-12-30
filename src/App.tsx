@@ -11,7 +11,6 @@ const EnrollmentManager = lazy(() => import('./components/EnrollmentManager').th
 const AdminWorkspace = lazy(() => import('./components/AdminWorkspace').then(m => ({ default: m.AdminWorkspace })))
 const AdminChallengeManager = lazy(() => import('./components/AdminChallengeManager').then(m => ({ default: m.AdminChallengeManager })))
 const LearningPathFinder = lazy(() => import('./components/LearningPathFinder').then(m => ({ default: m.LearningPathFinder })))
-const AIChallenge = lazy(() => import('./components/AIChallenge').then(m => ({ default: m.AIChallenge })))
 const ProjectReviewManager = lazy(() => import('./components/ProjectReviewManager').then(m => ({ default: m.ProjectReviewManager })))
 const CertificateVerification = lazy(() => import('./components/CertificateVerification').then(m => ({ default: m.CertificateVerification })))
 const CommunityHub = lazy(() => import('./components/CommunityHub').then(m => ({ default: m.CommunityHub })))

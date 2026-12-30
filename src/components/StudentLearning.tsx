@@ -138,6 +138,7 @@ export function StudentLearning({ section = 'overview', onNavigate }: { section?
   const [readerDataReady, setReaderDataReady] = useState(false)
   const [isFullscreen, setIsFullscreen] = useState(false)
   const readerSaveTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const readerPageRef = useRef<HTMLElement | null>(null)
   const [openModules, setOpenModules] = useState<string[]>([])
   const [paymentCourse, setPaymentCourse] = useState<string | null>(null)
   const [search, setSearch] = useState('')
@@ -276,6 +277,42 @@ export function StudentLearning({ section = 'overview', onNavigate }: { section?
     return () => { if (readerSaveTimer.current) clearTimeout(readerSaveTimer.current) }
   }, [userId, readerDataReady, readerFontSize, readerTheme, readerProgress, bookmarks, readerNotes])
 
+  useEffect(() => {
+    const update = () => setIsFullscreen(Boolean(document.fullscreenElement))
+    document.addEventListener('fullscreenchange', update)
+    return () => document.removeEventListener('fullscreenchange', update)
+  }, [])
+
+  useEffect(() => {
+    if (!immersive || !currentLesson || !readerProgress[currentLesson.id]) return
+    const timer = setTimeout(() => {
+      const page = document.querySelector('[data-reader-page="true"]') as HTMLElement | null
+      if (!page) return
+      const top = page.getBoundingClientRect().top + window.scrollY
+      const range = Math.max(0, page.offsetHeight - window.innerHeight)
+      window.scrollTo({ top: top + range * (readerProgress[currentLesson.id] / 100), behavior: 'auto' })
+    }, 300)
+    return () => clearTimeout(timer)
+  }, [immersive, currentLesson?.id])
+
+  useEffect(() => {
+    if (!immersive || !currentLesson || isPreview) return
+    let lastSaved = 0
+    const savePosition = () => {
+      const now = Date.now()
+      if (now - lastSaved < 700) return
+      const page = document.querySelector('[data-reader-page="true"]') as HTMLElement | null
+      if (!page) return
+      const top = page.getBoundingClientRect().top + window.scrollY
+      const range = Math.max(1, page.offsetHeight - window.innerHeight)
+      const percent = Math.max(0, Math.min(100, Math.round(((window.scrollY - top) / range) * 100)))
+      lastSaved = now
+      setReaderProgress(previous => previous[currentLesson.id] === percent ? previous : { ...previous, [currentLesson.id]: percent })
+    }
+    window.addEventListener('scroll', savePosition, { passive: true })
+    return () => window.removeEventListener('scroll', savePosition)
+  }, [immersive, currentLesson?.id, isPreview])
+
   async function toggleReaderFullscreen() {
     try {
       if (!document.fullscreenElement) await document.documentElement.requestFullscreen()
@@ -401,6 +438,13 @@ export function StudentLearning({ section = 'overview', onNavigate }: { section?
         <div className="flex items-center gap-1 rounded-full border border-white/10 bg-white/5 p-1"><button type="button" onClick={()=>setReaderFontSize(v=>Math.max(15,v-1))} aria-label="Decrease font size" className="grid h-8 w-8 place-items-center rounded-full hover:bg-white/10"><Minus size={14}/></button><span className="min-w-12 text-center text-xs font-bold">{readerFontSize}px</span><button type="button" onClick={()=>setReaderFontSize(v=>Math.min(27,v+1))} aria-label="Increase font size" className="grid h-8 w-8 place-items-center rounded-full hover:bg-white/10"><Plus size={14}/></button></div>
         <button type="button" onClick={()=>setReaderTheme(v=>v==='paper'?'warm':v==='warm'?'night':'paper')} className="inline-flex h-10 items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 text-xs font-bold hover:bg-white/10">{readerTheme==='night'?<Moon size={15}/>:<Sun size={15}/>} {readerTheme==='paper'?'Paper':readerTheme==='warm'?'Warm':'Night'}</button>
         <button type="button" onClick={()=>setAutoRead(v=>!v)} className={`inline-flex h-10 items-center gap-2 rounded-full px-4 text-xs font-black transition ${autoRead?'bg-yellow-400 text-slate-950':'bg-sky-500 text-white hover:bg-sky-400'}`}>{autoRead?<Pause size={15}/>:<Volume2 size={15}/>} {autoRead?'Stop reading':'Read aloud'}</button>
+        <button type="button" onClick={toggleReaderFullscreen} className="inline-flex h-10 items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 text-xs font-bold hover:bg-white/10">{isFullscreen?<Minimize2 size={15}/>:<Maximize2 size={15}/>} {isFullscreen?'Exit full screen':'Full screen'}</button>
+        <button type="button" onClick={()=>setShowReaderNotes(v=>!v)} className="inline-flex h-10 items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 text-xs font-bold hover:bg-white/10"><Bookmark size={15}/> Notes & highlights ({readerNotes.length})</button>
+      </div>
+      <div className="flex w-full flex-wrap items-center gap-2 border-t border-white/10 pt-3">
+        <label className="text-[10px] font-bold uppercase tracking-wider text-sky-200">Chapter</label>
+        <select aria-label="Jump to chapter" value={currentModule?.id || ''} onChange={event=>{const next=lessons.find(item=>item.module_id===event.target.value);if(next)setActiveLesson(next.id)}} className="min-h-10 min-w-0 flex-1 rounded-xl border border-white/10 bg-slate-900 px-3 text-xs font-bold text-white">{modules.map((module,index)=><option key={module.id} value={module.id}>{index+1}. {module.title}</option>)}</select>
+        <span className="text-[10px] text-white/60">Saved progress: {currentLesson ? Math.round(readerProgress[currentLesson.id] || 0) : 0}%</span>
       </div>
     </div>}
     <div className={`grid gap-4 ${immersive?'mx-auto max-w-6xl xl:grid-cols-[minmax(0,1fr)_290px]':'xl:grid-cols-[minmax(0,1fr)_320px]'}`}>
@@ -417,7 +461,8 @@ export function StudentLearning({ section = 'overview', onNavigate }: { section?
             <div className="mt-3 h-2 overflow-hidden rounded-full bg-sky-50"><div className="h-full rounded-full bg-yellow-400 transition-all duration-500" style={{width:totalLessons?(completedLessons/totalLessons*100)+'%':'0%'}}/></div>
             <div className="mt-6 flex items-center justify-between gap-2"><p className="text-[10px] font-black uppercase tracking-[0.18em] text-sky-700">{currentModule?.title||'Your lesson'}</p><button onClick={()=>setBookmarks(items=>items.includes(currentLesson.id)?items.filter(id=>id!==currentLesson.id):[...items,currentLesson.id])} className={`inline-flex min-h-9 items-center gap-2 rounded-full px-3 text-[10px] font-black ${bookmarks.includes(currentLesson.id)?'bg-yellow-100 text-yellow-800':'bg-slate-100 text-slate-500'}`}><Bookmark size={13} fill={bookmarks.includes(currentLesson.id)?'currentColor':'none'}/>{bookmarks.includes(currentLesson.id)?'Bookmarked':'Bookmark page'}</button></div><h3 className={`mt-3 font-black leading-tight text-slate-950 ${immersive?'text-3xl sm:text-5xl':'text-xl sm:text-3xl'}`}>{currentLesson.title}</h3>
             {currentLesson.video_url&&<div className="mt-5 overflow-hidden rounded-2xl bg-slate-950"><a href={currentLesson.video_url} target="_blank" rel="noreferrer" className="flex min-h-40 items-center justify-center gap-3 bg-gradient-to-br from-slate-950 to-sky-950 p-6 text-sm font-bold text-white"><PlayCircle size={42} className="text-yellow-400"/> Open lesson video <ArrowRight size={16}/></a></div>}
-            <article key={immersive?currentLesson.id+'-reader-page':currentLesson.id} className={`mt-8 max-w-none break-words rounded-[28px] border px-5 py-7 shadow-sm sm:px-9 sm:py-10 ${immersive?'book-page-open mx-auto max-w-[820px] border-[#e8dfce] shadow-[0_24px_80px_rgba(0,0,0,.28)] '+(readerTheme==='night'?'bg-[#182333] text-slate-100':readerTheme==='warm'?'bg-[#f4ead8] text-[#463a2b]':'bg-[#fffdf7] text-[#293449]'):'border-transparent bg-transparent text-slate-700'} `} style={immersive?{fontSize:readerFontSize,lineHeight:1.95}:undefined}><div className={`mb-7 flex items-center justify-between gap-3 border-b pb-4 text-[10px] font-black uppercase tracking-[0.18em] ${immersive?'border-current/15 opacity-70':'border-sky-100 text-sky-700'}`}><span className="inline-flex items-center gap-2"><BookOpen size={15}/> {immersive?'Reading page':'What you will learn'}</span>{immersive&&<span className="font-semibold tracking-widest">PAGE {chapterIndex+1} / {chapterLessons.length}</span>}</div><div className={immersive?'reader-prose':''}><LessonMarkdown content={getLearnerLessonContent(currentLesson.content) || 'This lesson is being prepared. Please check back soon.'}/></div>{immersive&&<div className="mt-10 flex items-center justify-between border-t border-current/15 pt-4 text-[10px] font-semibold tracking-widest opacity-55"><span>IMPERIAL ENTERPRISE ACADEMY</span><span>{currentModule?.title||'LESSON'}</span></div>}</article>
+            <article ref={readerPageRef} data-reader-page="true" onMouseUp={()=>{const quote=window.getSelection()?.toString().trim()||'';if(quote)setSelectedQuote(quote)}} key={immersive?currentLesson.id+'-reader-page':currentLesson.id} className={`mt-8 max-w-none break-words rounded-[28px] border px-5 py-7 shadow-sm sm:px-9 sm:py-10 ${immersive?'book-page-open mx-auto max-w-[820px] border-[#e8dfce] shadow-[0_24px_80px_rgba(0,0,0,.28)] '+(readerTheme==='night'?'bg-[#182333] text-slate-100':readerTheme==='warm'?'bg-[#f4ead8] text-[#463a2b]':'bg-[#fffdf7] text-[#293449]'):'border-transparent bg-transparent text-slate-700'} `} style={immersive?{fontSize:readerFontSize,lineHeight:1.95}:undefined}><div className={`mb-7 flex items-center justify-between gap-3 border-b pb-4 text-[10px] font-black uppercase tracking-[0.18em] ${immersive?'border-current/15 opacity-70':'border-sky-100 text-sky-700'}`}><span className="inline-flex items-center gap-2"><BookOpen size={15}/> {immersive?'Reading page':'What you will learn'}</span>{immersive&&<span className="font-semibold tracking-widest">PAGE {chapterIndex+1} / {chapterLessons.length}</span>}</div><div className={immersive?'reader-prose':''}><LessonMarkdown content={getLearnerLessonContent(currentLesson.content) || 'This lesson is being prepared. Please check back soon.'}/></div>{immersive&&<div className="mt-10 flex items-center justify-between border-t border-current/15 pt-4 text-[10px] font-semibold tracking-widest opacity-55"><span>IMPERIAL ENTERPRISE ACADEMY</span><span>{currentModule?.title||'LESSON'}</span></div>}</article>
+            {immersive&&<section className="mx-auto mt-5 w-full max-w-[820px] rounded-2xl border border-white/10 bg-white/[0.06] p-4 text-white"><div className="flex flex-wrap items-center justify-between gap-2"><div><p className="text-[10px] font-black uppercase tracking-widest text-sky-200">Your reading desk</p><p className="mt-1 text-xs text-white/70">Select a passage in the book to highlight it or attach a private note.</p></div><button type="button" onClick={()=>setShowReaderNotes(v=>!v)} className="rounded-full bg-white/10 px-3 py-2 text-[10px] font-bold">{showReaderNotes?'Hide saved items':'Show saved items'}</button></div>{selectedQuote&&<div className="mt-3 rounded-xl border border-yellow-300/30 bg-yellow-300/10 p-3"><p className="text-xs italic leading-6 text-yellow-50">“{selectedQuote}”</p><div className="mt-3 flex flex-wrap gap-2"><button type="button" onClick={()=>saveReaderAnnotation('highlight')} className="rounded-full bg-yellow-400 px-4 py-2 text-[10px] font-black text-slate-950">Highlight passage</button><button type="button" onClick={()=>setShowReaderNotes(true)} className="rounded-full bg-white/10 px-4 py-2 text-[10px] font-bold">Add personal note</button></div><textarea value={noteDraft} onChange={event=>setNoteDraft(event.target.value)} placeholder="Write your own note about this passage…" rows={2} className="mt-3 w-full rounded-xl border border-white/10 bg-slate-900/70 p-3 text-xs text-white placeholder:text-slate-400"/></div>}{showReaderNotes&&<div className="mt-3 space-y-2">{readerNotes.filter(item=>item.lesson_id===currentLesson.id).map(item=><div key={item.id} className="rounded-xl bg-white/10 p-3"><div className="flex items-center justify-between gap-2"><span className="text-[9px] font-black uppercase tracking-wider text-yellow-300">{item.kind==='highlight'?'Highlighted passage':'Personal note'}</span><button type="button" onClick={()=>setReaderNotes(items=>items.filter(note=>note.id!==item.id))} className="text-[10px] text-white/60 underline">Remove</button></div><p className="mt-2 text-xs italic leading-5 text-white/90">“{item.quote}”</p>{item.body&&<p className="mt-2 border-l-2 border-sky-300 pl-3 text-xs leading-5 text-sky-100">{item.body}</p>}</div>)}{readerNotes.filter(item=>item.lesson_id===currentLesson.id).length===0&&<p className="rounded-xl bg-white/5 p-3 text-xs text-white/60">No saved highlights or notes for this lesson yet.</p>}</div>}</section>}
             {!isPreview && currentLesson.resource_path&&<button onClick={()=>downloadResource(currentLesson)} className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-xl bg-sky-50 px-4 text-xs font-black text-sky-800"><Download size={16}/> Download lesson resource</button>}
             <div className="sticky bottom-20 z-20 mt-8 flex items-center justify-between gap-2 rounded-2xl border border-sky-100 bg-white/95 p-3 shadow-lg shadow-sky-950/10 backdrop-blur"><button disabled={currentIndex<=0} onClick={()=>setActiveLesson(lessons[currentIndex-1]?.id??null)} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-slate-200 px-3 text-xs font-bold text-slate-600 disabled:opacity-40"><ArrowLeft size={14}/> Previous</button>{isPreview?<span className="rounded-full bg-sky-50 px-3 py-2 text-[10px] font-bold text-sky-700">Preview only · enrol to track progress</span>:<button onClick={markComplete} disabled={busy||completedSet.has(currentLesson.id)} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-yellow-400 px-3 text-xs font-black text-slate-950 disabled:opacity-60">{completedSet.has(currentLesson.id)?<CheckCircle2 size={15}/>:<CheckCircle2 size={15}/>} {completedSet.has(currentLesson.id)?'Completed':'Mark complete'}</button>}<button disabled={currentIndex<0||currentIndex>=lessons.length-1||(!isPreview&&!completedSet.has(currentLesson.id))} title={!isPreview&&!completedSet.has(currentLesson.id)?"Mark this lesson complete to continue":"Next lesson"} onClick={()=>setActiveLesson(lessons[currentIndex+1]?.id??null)} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-slate-950 px-3 text-xs font-bold text-white disabled:opacity-40">Next <ArrowRight size={14}/></button></div>
           </> : <div className="py-10 text-center"><BookOpen size={30} className="mx-auto text-sky-600"/><p className="mt-3 font-bold text-slate-950">Course content is being prepared</p><p className="mt-1 text-xs text-slate-500">Check back soon for your first lesson.</p></div>}

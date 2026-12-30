@@ -239,8 +239,22 @@ export function StudentLearning({ section = 'overview', onNavigate }: { section?
   const completedInProgrammes = progress.filter(item=>libraryLessons.some(lesson=>lesson.id===item.lesson_id)).length
   const totalProgrammeLessons = libraryLessons.length
   const overallProgress = totalProgrammeLessons ? Math.round(completedInProgrammes/totalProgrammeLessons*100) : 0
-  const growthSections: Record<string, 'studio' | 'portfolio' | 'challenge' | 'peer' | 'badges'> = { practice:'studio', portfolio:'portfolio', mission:'challenge', peer:'peer', badges:'badges' }
-  if (growthSections[section]) return <div className="learner-dashboard-v2 mt-4 space-y-5"><LearnerGrowthHub learnerName={learnerName} completedLessons={completedInProgrammes} totalLessons={totalProgrammeLessons} userId={userId} canParticipate={enrollments.length > 0} activeTab={growthSections[section]} showTabs={false}/></div>
+  const growthSections: Record<string, { tab: 'studio' | 'portfolio' | 'challenge' | 'peer' | 'badges'; title: string; description: string }> = {
+    practice: { tab: 'studio', title: 'Practice Studio', description: 'Build confidence by applying what you learn to realistic everyday, work and business tasks.' },
+    portfolio: { tab: 'portfolio', title: 'Practice Portfolio', description: 'Save examples of your work, the skills you used and the outcomes you achieved. Your evidence stays linked to your learner account.' },
+    mission: { tab: 'challenge', title: 'Weekly Mission', description: 'Choose one focused task, complete it in the real world and record your progress for this week.' },
+    peer: { tab: 'peer', title: 'Peer Circle', description: 'Share ideas, ask questions and learn with other Academy learners in a respectful community.' },
+    badges: { tab: 'badges', title: 'Skill Badges', description: 'See the milestones you have earned through lessons, practice, portfolio work and weekly missions.' },
+  }
+  const growthPage = growthSections[section]
+  if (growthPage) return <div className="learner-dashboard-v2 mt-4 space-y-5">
+    <header className="rounded-3xl border border-blue-100 bg-white p-5 shadow-sm sm:p-7">
+      <p className="text-[10px] font-black tracking-[0.2em] text-blue-700">IMPERIAL ENTERPRISE ACADEMY · LEARNER SPACE</p>
+      <h2 className="mt-2 text-2xl font-black tracking-tight text-slate-950 sm:text-3xl">{growthPage.title}</h2>
+      <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">{growthPage.description}</p>
+    </header>
+    <LearnerGrowthHub key={section} learnerName={learnerName} completedLessons={completedInProgrammes} totalLessons={totalProgrammeLessons} userId={userId} canParticipate={enrollments.length > 0} activeTab={growthPage.tab} showTabs={false}/>
+  </div>
   return <div className="learner-dashboard-v2 mt-4 space-y-7">
     <section className="learner-command-hero relative isolate overflow-hidden rounded-[30px] text-white">
       <img src="/images/Gemini_Generated_Image.jpeg" alt="African professionals learning and collaborating in a modern workspace" className="absolute inset-0 -z-20 h-full w-full object-cover" onError={(event)=>{event.currentTarget.onerror=null;event.currentTarget.src="/images/Gemini_Generated_Image%20(1).jpeg"}}/>

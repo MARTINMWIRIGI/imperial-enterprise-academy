@@ -29,6 +29,7 @@ export function LearningManager({ courses }: { courses: Course[] }) {
   const [moduleDescription, setModuleDescription] = useState('')
   const [lessonTitle, setLessonTitle] = useState('')
   const [lessonContent, setLessonContent] = useState('')
+  const [instructorNotes, setInstructorNotes] = useState('')
   const [videoUrl, setVideoUrl] = useState('')
   const [duration, setDuration] = useState('10')
   const [preview, setPreview] = useState(false)
@@ -59,7 +60,7 @@ export function LearningManager({ courses }: { courses: Course[] }) {
   }, [courseId])
 
   function resetLessonForm() {
-    setLessonTitle(''); setLessonContent(''); setVideoUrl(''); setDuration('10'); setPreview(false)
+    setLessonTitle(''); setLessonContent(''); setInstructorNotes(''); setVideoUrl(''); setDuration('10'); setPreview(false)
     setEditingLesson(null); setAddingLessonTo('')
   }
 
@@ -70,7 +71,16 @@ export function LearningManager({ courses }: { courses: Course[] }) {
 
   function beginEditLesson(lesson: Lesson) {
     setEditingLesson(lesson.id); setAddingLessonTo(lesson.module_id); setLessonTitle(lesson.title)
-    setLessonContent(lesson.content); setVideoUrl(lesson.video_url || '')
+    let learnerText = lesson.content || ''
+    let instructorText = ''
+    try {
+      const parsed = JSON.parse(lesson.content || '')
+      if (parsed?.format === 'academy-lesson-v1') {
+        learnerText = typeof parsed.learner === 'string' ? parsed.learner : ''
+        instructorText = typeof parsed.instructor === 'string' ? parsed.instructor : ''
+      }
+    } catch { /* Existing plain-text lessons remain learner-facing. */ }
+    setLessonContent(learnerText); setInstructorNotes(instructorText); setVideoUrl(lesson.video_url || '')
     setDuration(String(lesson.duration_minutes || 10)); setPreview(lesson.is_preview)
     setExpanded(items => items.includes(lesson.module_id) ? items : [...items, lesson.module_id])
   }
@@ -101,7 +111,7 @@ export function LearningManager({ courses }: { courses: Course[] }) {
     if (!supabase || !addingLessonTo || !lessonTitle.trim() || !lessonContent.trim()) return
     setBusy(true); setError(''); setMessage('')
     const values = {
-      title: lessonTitle.trim(), content: lessonContent.trim(), video_url: videoUrl.trim() || null,
+      title: lessonTitle.trim(), content: JSON.stringify({ format: 'academy-lesson-v1', learner: lessonContent.trim(), instructor: instructorNotes.trim() }), video_url: videoUrl.trim() || null,
       duration_minutes: Math.max(1, Number(duration) || 10), is_preview: preview,
       updated_at: new Date().toISOString(),
     }
@@ -251,7 +261,16 @@ export function LearningManager({ courses }: { courses: Course[] }) {
                 {addingLessonTo===module.id && <form onSubmit={saveLesson} className="space-y-3 rounded-2xl border border-sky-200 bg-sky-50/50 p-4">
                   <div className="flex items-center justify-between"><p className="text-xs font-black text-slate-900">{editingLesson ? 'Edit lesson' : 'New lesson'}</p><button type="button" onClick={resetLessonForm} aria-label="Close lesson form"><X size={17}/></button></div>
                   <input required value={lessonTitle} onChange={event=>setLessonTitle(event.target.value)} placeholder="Lesson title" className={fieldClass}/>
-                  <textarea required rows={7} value={lessonContent} onChange={event=>setLessonContent(event.target.value)} placeholder="Write lesson content, explanations, examples and activities…" className={fieldClass}/>
+                  <div className="rounded-2xl border border-sky-200 bg-white p-3">
+                    <p className="text-xs font-black text-slate-950">Learner-facing lesson</p>
+                    <p className="mt-1 text-[11px] leading-5 text-slate-500">This is what enrolled learners will read. Use Markdown formatting: # Heading, ## Subheading, **bold**, - bullet, and 1. numbered steps.</p>
+                    <textarea required rows={12} value={lessonContent} onChange={event=>setLessonContent(event.target.value)} placeholder={"# Lesson title\n\n## What you will learn\nWrite the lesson explanation in clear, learner-friendly language.\n\n## Example\nAdd a practical example.\n\n## Try it yourself\n- Step one\n- Step two"} className={fieldClass+' mt-3 font-mono text-xs leading-6'}/>
+                  </div>
+                  <div className="rounded-2xl border border-amber-200 bg-amber-50/70 p-3">
+                    <p className="text-xs font-black text-amber-950">Instructor-only notes</p>
+                    <p className="mt-1 text-[11px] leading-5 text-amber-900/80">Private delivery guidance for instructors. This field is not displayed in the learner classroom.</p>
+                    <textarea rows={5} value={instructorNotes} onChange={event=>setInstructorNotes(event.target.value)} placeholder="Teaching approach, facilitation tips, timing, likely misconceptions, discussion prompts and assessment guidance…" className={fieldClass+' mt-3'}/>
+                  </div>
                   <input type="url" value={videoUrl} onChange={event=>setVideoUrl(event.target.value)} placeholder="Optional video URL (YouTube, Vimeo, etc.)" className={fieldClass}/>
                   <div className="grid grid-cols-2 gap-2"><label className="text-[10px] font-bold text-slate-600">ESTIMATED MINUTES<input type="number" min="1" value={duration} onChange={event=>setDuration(event.target.value)} className={fieldClass+' mt-1'}/></label><label className="flex items-center gap-2 self-end rounded-xl border border-slate-200 bg-white px-3 py-3 text-xs font-bold text-slate-700"><input type="checkbox" checked={preview} onChange={event=>setPreview(event.target.checked)} className="accent-emerald-600"/> Free preview</label></div>
                   <div className="flex flex-wrap gap-2"><button disabled={busy} className="inline-flex min-h-10 items-center gap-2 rounded-full bg-slate-950 px-4 text-xs font-black text-white disabled:opacity-50"><Save size={14}/>{busy?'Saving…':editingLesson?'Update lesson':'Save lesson'}</button><button type="button" onClick={resetLessonForm} className={actionClass}>Cancel</button></div>

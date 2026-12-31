@@ -13,10 +13,10 @@ const images = {
 }
 
 const pageMeta: Record<string, { title: string; description: string }> = {
-  '/programmes': { title: 'AI, Digital & Business Skills Courses in Kenya | Imperial Enterprise Academy', description: 'Explore practical AI training, digital skills courses and business skills programmes in Kenya. Compare published courses, review the curriculum and start learning online.' },
-  '/how-it-works': { title: 'How Our Online Courses Work | Imperial Enterprise Academy Kenya', description: 'See how Imperial Enterprise Academy courses work: choose a programme, follow guided lessons, complete practical activities and apply your new digital skills.' },
-  '/about': { title: 'About Imperial Enterprise Academy | Practical Skills in Kenya', description: 'Discover Imperial Enterprise Academy, a learning initiative by Imperial Enterprise Kenya focused on practical AI, digital and business skills for learners and growing businesses.' },
-  '/ai-challenge': { title: '28-Day AI Challenge in Kenya | Learn AI Step by Step', description: 'Build confidence using artificial intelligence in 28 days with bite-sized AI lessons, prompt-writing practice, everyday productivity tasks and responsible-use guidance.' },
+  '/programmes': { title: 'AI & Digital Skills Courses in Kenya | Imperial Enterprise Academy', description: 'Explore practical AI training, digital skills courses and business skills programmes in Kenya. Compare published courses, review the curriculum and start learning online.' },
+  '/how-it-works': { title: 'How Online Courses Work | Imperial Enterprise Academy', description: 'See how Imperial Enterprise Academy courses work: choose a programme, follow guided lessons, complete practical activities and apply your new digital skills.' },
+  '/about': { title: 'About Imperial Enterprise Academy | Kenya', description: 'Discover Imperial Enterprise Academy, a learning initiative by Imperial Enterprise Kenya focused on practical AI, digital and business skills for learners and growing businesses.' },
+  '/ai-challenge': { title: '28-Day AI Challenge in Kenya | Imperial Enterprise Academy', description: 'Build confidence using artificial intelligence in 28 days with bite-sized AI lessons, prompt-writing practice, everyday productivity tasks and responsible-use guidance.' },
 }
 
 export function MarketingPages({ page, courses, onSignup }: Props) {

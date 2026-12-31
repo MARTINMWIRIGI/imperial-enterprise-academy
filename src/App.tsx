@@ -440,7 +440,7 @@ function App() {
               <button onClick={signOut} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#1746D1]/20 bg-white px-4 text-xs font-bold text-[#1746D1] transition hover:border-[#FFD400] hover:bg-[#F1F4FF]"><LogOut size={15}/><span>Sign out</span></button>
               <a href="/programmes" className="rounded-full bg-[#2457E6] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#facc15] hover:text-[#080B16]">Explore learning <ArrowRight className="ml-1 inline" size={16} /></a>
             </div>
-            <button type="button" className="academy-mobile-menu flex h-11 w-11 items-center justify-center rounded-2xl border border-[#2457E6]/25 bg-white text-[#1746D1] shadow-sm transition hover:bg-[#EAF0FC] lg:hidden" onClick={() => setAdminMenuOpen(true)} aria-label="Open workspace navigation" aria-controls="academy-portal-navigation" aria-expanded={adminMenuOpen}><Menu size={21}/></button>
+            <button type="button" className="academy-mobile-menu flex h-11 w-11 items-center justify-center rounded-2xl border border-[#2457E6]/25 bg-white text-[#1746D1] shadow-sm transition hover:bg-[#EAF0FC] md:hidden" onClick={() => setAdminMenuOpen(true)} aria-label="Open workspace navigation" aria-controls="academy-portal-navigation" aria-expanded={adminMenuOpen}><Menu size={21}/></button>
           </div>
         </header>
         {adminMenuOpen && <div id="academy-portal-navigation" className="academy-portal-drawer fixed inset-0 z-[9999] isolate lg:hidden" role="dialog" aria-modal="true" aria-label="Workspace navigation">

@@ -70,3 +70,56 @@
 @media(prefers-reduced-motion:reduce){
  .academy-dashboard .learner-growth-hub *{animation:none!important;transition:none!important}
 }
+
+/* Full-screen learner page introductions and refreshed overview experience. */
+.academy-dashboard .academy-learner-page-intro{
+  min-height:calc(100svh - 88px);
+  border:0;
+  border-radius:0 0 34px 34px;
+  padding:clamp(36px,7vw,92px);
+  background:
+    radial-gradient(ellipse at 78% 24%,rgba(75,130,220,.34),transparent 28rem),
+    radial-gradient(ellipse at 12% 88%,rgba(255,214,107,.13),transparent 24rem),
+    linear-gradient(125deg,#0b1730 0%,#132b52 54%,#2457a4 100%);
+  box-shadow:0 24px 60px rgba(16,29,54,.16);
+}
+.academy-dashboard .academy-learner-page-intro:before{
+  right:-5%;top:-38%;width:min(62vw,760px);height:min(62vw,760px);
+  border-width:1px;box-shadow:0 0 0 42px rgba(255,255,255,.035),0 0 0 92px rgba(255,255,255,.022),0 0 0 148px rgba(255,255,255,.014);
+}
+.academy-dashboard .academy-learner-page-intro:after{
+  content:"";position:absolute;right:12%;bottom:-24%;width:clamp(180px,25vw,360px);height:clamp(180px,25vw,360px);
+  border-radius:50%;background:radial-gradient(circle,rgba(255,214,107,.18),transparent 68%);pointer-events:none;
+}
+.academy-dashboard .academy-learner-page-intro h1{font-size:clamp(2.8rem,6.5vw,5.8rem);max-width:980px;line-height:1.02}
+.academy-dashboard .academy-learner-page-intro p:last-child{max-width:720px;font-size:clamp(14px,1.25vw,18px);line-height:1.85}
+.academy-dashboard .learner-dashboard-v2{margin-top:0!important}
+.academy-dashboard .learner-command-hero{
+  min-height:clamp(480px,72svh,760px);
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:34px;
+  box-shadow:0 28px 70px rgba(16,29,54,.2);
+}
+.academy-dashboard .learner-command-hero .learner-command-overlay{
+  background:linear-gradient(90deg,rgba(7,18,39,.96) 0%,rgba(9,27,57,.86) 48%,rgba(13,39,78,.34) 100%);
+}
+.academy-dashboard .learner-command-hero .relative.grid{min-height:clamp(400px,64svh,660px);padding:clamp(28px,5vw,64px)}
+.academy-dashboard .learner-command-hero h2{font-size:clamp(2.4rem,5.4vw,4.8rem);max-width:780px}
+.academy-dashboard .learner-command-hero .learner-hero-progress{
+  border-radius:28px;background:rgba(7,18,39,.76);border-color:rgba(255,255,255,.24);
+  box-shadow:0 24px 60px rgba(0,0,0,.25);backdrop-filter:blur(18px)
+}
+.academy-dashboard .learner-command-hero .learner-hero-footer strong{display:block;color:#ffd66b;font-size:clamp(1.5rem,2.5vw,2.2rem);font-weight:900}
+.academy-dashboard .learner-command-hero .learner-hero-footer span{display:block;margin-top:4px;color:rgba(239,246,255,.76);font-size:10px;font-weight:700;letter-spacing:.06em}
+.academy-dashboard .learner-quick-launch{border-radius:30px;box-shadow:0 16px 44px rgba(16,29,54,.06)}
+.academy-dashboard .learner-quick-card{min-height:174px;border-radius:22px;padding:20px}
+@media(max-width:640px){
+ .academy-dashboard .academy-learner-page-intro{min-height:calc(82svh - 64px);padding:30px 22px;border-radius:0 0 26px 26px}
+ .academy-dashboard .academy-learner-page-intro h1{font-size:clamp(2.35rem,11vw,3.5rem)}
+ .academy-dashboard .academy-learner-page-intro p:last-child{font-size:13px;line-height:1.75}
+ .academy-dashboard .learner-command-hero{min-height:unset;border-radius:26px}
+ .academy-dashboard .learner-command-hero .relative.grid{min-height:unset;gap:26px;padding:26px 20px}
+ .academy-dashboard .learner-command-hero h2{font-size:clamp(2.3rem,10vw,3.3rem)}
+ .academy-dashboard .learner-command-hero .learner-hero-footer{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .academy-dashboard .learner-command-hero .learner-hero-footer>div:nth-child(3){border-left:0}
+}

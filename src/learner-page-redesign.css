@@ -160,3 +160,14 @@
 .academy-dashboard .academy-course-learning-hero:after,.academy-dashboard .academy-resource-library-hero:after{content:"";position:absolute;z-index:-1;right:-95px;top:-155px;width:350px;height:350px;border:1px solid rgba(255,255,255,.22);border-radius:50%;box-shadow:0 0 0 32px rgba(255,255,255,.045),0 0 0 72px rgba(255,255,255,.025)}
 .academy-dashboard .academy-resource-library-hero{min-height:clamp(220px,34svh,310px);padding:clamp(24px,4vw,42px)}
 @media(max-width:640px){.academy-dashboard .academy-course-learning-hero{min-height:260px}.academy-dashboard .academy-resource-library-hero{min-height:245px;padding:24px}}
+
+
+/* Learner portal: remove the large opening hero/banner panels across learner sections.
+   Keep the shared site header, page content, course controls and learning actions intact. */
+.academy-dashboard .learner-dashboard-v2 > .academy-learner-page-intro,
+.academy-dashboard .learner-dashboard-v2 > .learner-command-hero,
+.academy-dashboard .academy-course-learning-hero,
+.academy-dashboard .academy-resource-library-hero,
+.academy-dashboard .learner-dashboard-v2[aria-busy="true"] > div:first-child {
+  display: none !important;
+}

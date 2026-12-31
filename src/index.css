@@ -2305,3 +2305,10 @@ body > #root [role="dialog"][aria-labelledby="auth-title"] p button { color: #31
 .academy-public .academy-site-header .academy-nav-dropdown a,
 .academy-public .academy-site-header .academy-nav-dropdown a strong,
 .academy-public .academy-site-header .academy-nav-dropdown a small { color: #17243b !important; }
+
+/* Higher-specificity guard: prevent legacy shared-header rules from whitening the public bar. */
+.academy-public header.academy-site-header {
+  background-color: #1746D1 !important;
+  background-image: none !important;
+  border-bottom-color: rgba(255,255,255,.18) !important;
+}

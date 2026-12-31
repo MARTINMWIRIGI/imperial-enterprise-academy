@@ -169,10 +169,10 @@
 .academy-dashboard .academy-resource-library-hero {
   display:flex!important;
   position:relative;
-  left:50%;
+  left:auto;
   width:100vw;
   max-width:100vw;
-  margin-left:calc(-50vw + 0px);
+  margin-left:calc(50% - 50vw);
   border-radius:0!important;
   min-height:max(400px,56svh);
   overflow:hidden;

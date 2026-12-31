@@ -183,10 +183,12 @@ export function LearnerResourceLibrary() {
     window.setTimeout(()=>URL.revokeObjectURL(url),60000)
   }
   return <section className="overflow-hidden rounded-[28px] border border-slate-200 bg-white shadow-sm">
-    <div className="relative overflow-hidden bg-[#080B16] p-5 text-white sm:p-7">
+    <div className="academy-resource-library-hero relative overflow-hidden p-5 text-white sm:p-7">
+      <img src="/images/Gemini_Generated_Image (2).jpeg" alt="" aria-hidden="true" className="academy-course-learning-image"/>
+      <div className="academy-course-learning-shade"/>
       <div className="absolute -right-10 -top-20 h-56 w-56 rounded-full border-[28px] border-white/10"/>
-      <div className="relative flex items-center gap-2 text-[10px] font-black tracking-[.2em] text-blue-300"><BookOpen size={15}/> YOUR LEARNER TOOLKIT</div>
-      <div className="relative mt-3 flex flex-col justify-between gap-3 sm:flex-row sm:items-end"><div><h3 className="text-2xl font-black sm:text-3xl">The Resource Library</h3><p className="mt-2 max-w-xl text-xs leading-6 text-slate-200">Keep your most useful learning tools close. Open a guide, download it for offline reference or print it as a PDF.</p></div><span className="inline-flex w-fit items-center gap-2 rounded-full border border-blue-300/40 bg-[#2457E6] text-white px-3 py-2 text-[10px] font-black text-slate-950"><Sparkles size={13}/> 4 DOWNLOADABLE GUIDES</span></div>
+      <div className="relative flex items-center gap-2 text-[10px] font-black tracking-[.2em] text-blue-200"><BookOpen size={15}/> YOUR LEARNER TOOLKIT</div>
+      <div className="relative mt-3 flex flex-col justify-between gap-3 sm:flex-row sm:items-end"><div><h3 className="text-2xl font-black sm:text-3xl">The Resource Library</h3><p className="mt-2 max-w-xl text-xs leading-6 text-slate-100">Keep your most useful learning tools close. Open a guide, download it for offline reference or print it as a PDF.</p></div><span className="inline-flex w-fit items-center gap-2 rounded-full border border-blue-300/40 bg-[#2457E6] px-3 py-2 text-[10px] font-black text-white"><Sparkles size={13}/> 4 DOWNLOADABLE GUIDES</span></div>
     </div>
     <div className="grid gap-3 p-4 sm:grid-cols-2 sm:p-5">
       {resources.map((r,i)=><article key={r.id} className="group overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:-translate-y-0.5 hover:shadow-lg">

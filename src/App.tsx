@@ -189,10 +189,10 @@ function App() {
   useEffect(() => {
     if (!authReady) return
     const syncWorkspaceRoute = () => {
-      const match = window.location.pathname.match(/^\/(learner|admin)(?:\/([^/]+))?\/?$/)
-      if (!match) { setDashboardOpen(false); return }
+      const parts = window.location.pathname.split('/').filter(Boolean)
+      if (!['learner', 'admin'].includes(parts[0] || '')) { setDashboardOpen(false); return }
       if (!session) { window.history.replaceState({}, '', '/'); setDashboardOpen(false); setAuthMode('signin'); setNotice('Sign in to continue to your learning space.'); return }
-      setDashboardTab(match[2] || 'overview')
+      setDashboardTab(parts[1] === 'course' ? 'overview' : (parts[1] || 'overview'))
       setDashboardOpen(true)
     }
     syncWorkspaceRoute()
@@ -203,6 +203,7 @@ function App() {
   useEffect(() => {
     if (!dashboardOpen || !session) return
     const expectedPath = `${workspaceBasePath}/${dashboardTab}`
+    if (window.location.pathname.startsWith(`${workspaceBasePath}/course/`)) return
     if (window.location.pathname !== expectedPath) window.history.replaceState({ academyWorkspace: true }, '', expectedPath)
   }, [dashboardOpen, dashboardTab, role, session])
 
@@ -526,7 +527,7 @@ function App() {
               {dashboardTab === 'challenge' && <Suspense fallback={<FeatureFallback />}><AdminChallengeManager/></Suspense>}
               {dashboardTab === 'community' && <Suspense fallback={<FeatureFallback />}><CommunityHub userId={session.user.id} isAdmin/></Suspense>}
               {dashboardTab === 'settings' && <section className="max-w-2xl rounded-3xl border border-blue-100 bg-white p-5 sm:p-7"><h2 className="text-lg font-black text-slate-950">Your profile</h2><p className="mt-1 text-xs text-slate-500">Signed in as {session.user.email}</p><form onSubmit={saveProfile} className="mt-6 space-y-4"><label className="block text-xs font-bold text-slate-600">Full name<input value={profile.full_name} onChange={e => setProfile(p => ({ ...p, full_name: e.target.value }))} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm" placeholder="Your full name"/></label><label className="block text-xs font-bold text-slate-600">Phone number<input value={profile.phone ?? ''} onChange={e => setProfile(p => ({ ...p, phone: e.target.value }))} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm" placeholder="e.g. 07xx xxx xxx"/></label><button disabled={profileBusy} className="min-h-11 rounded-full bg-slate-950 px-6 text-sm font-bold text-white">{profileBusy?'Saving…':'Save profile'}</button></form></section>}
-            </> : dashboardTab === 'settings' ? <section className="max-w-2xl rounded-3xl border border-blue-100 bg-white p-5 sm:p-7"><h2 className="text-lg font-black text-slate-950">Your profile</h2><p className="mt-1 text-xs text-slate-500">Signed in as {session.user.email}</p><form onSubmit={saveProfile} className="mt-6 space-y-4"><label className="block text-xs font-bold text-slate-600">Full name<input value={profile.full_name} onChange={e => setProfile(p => ({ ...p, full_name: e.target.value }))} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm" placeholder="Your full name"/></label><label className="block text-xs font-bold text-slate-600">Phone number<input value={profile.phone ?? ''} onChange={e => setProfile(p => ({ ...p, phone: e.target.value }))} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm" placeholder="e.g. 07xx xxx xxx"/></label><button disabled={profileBusy} className="min-h-11 rounded-full bg-slate-950 px-6 text-sm font-bold text-white">{profileBusy?'Saving…':'Save profile'}</button></form></section> : <Suspense fallback={<FeatureFallback />}><StudentLearning section={dashboardTab} onNavigate={navigateWorkspace}/></Suspense>}
+            </> : dashboardTab === 'settings' ? <section className="max-w-2xl rounded-3xl border border-blue-100 bg-white p-5 sm:p-7"><h2 className="text-lg font-black text-slate-950">Your profile</h2><p className="mt-1 text-xs text-slate-500">Signed in as {session.user.email}</p><form onSubmit={saveProfile} className="mt-6 space-y-4"><label className="block text-xs font-bold text-slate-600">Full name<input value={profile.full_name} onChange={e => setProfile(p => ({ ...p, full_name: e.target.value }))} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm" placeholder="Your full name"/></label><label className="block text-xs font-bold text-slate-600">Phone number<input value={profile.phone ?? ''} onChange={e => setProfile(p => ({ ...p, phone: e.target.value }))} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm" placeholder="e.g. 07xx xxx xxx"/></label><button disabled={profileBusy} className="min-h-11 rounded-full bg-slate-950 px-6 text-sm font-bold text-white">{profileBusy?'Saving…':'Save profile'}</button></form></section> : <Suspense fallback={<FeatureFallback />}><StudentLearning section={dashboardTab} onNavigate={navigateWorkspace} basePath={workspaceBasePath}/></Suspense>}
             <p className="mt-8 hidden text-[10px] text-slate-400 sm:block">Your account details are kept private and secure.</p>
           </main>
         </div>

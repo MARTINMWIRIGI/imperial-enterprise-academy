@@ -160,15 +160,72 @@ const resources: Resource[] = [
 ]
 
 function htmlToPdfBlob(html: string) {
-  const plain = html.replace(/<style[\s\S]*?<\/style>/gi,' ').replace(/<script[\s\S]*?<\/script>/gi,' ').replace(/<button[\s\S]*?<\/button>/gi,' ').replace(/<h1[^>]*>/gi,'\n# ').replace(/<h2[^>]*>/gi,'\n## ').replace(/<strong[^>]*>/gi,'\n* ').replace(/<\/p>|<\/li>|<\/div>|<\/section>/gi,'\n').replace(/<[^>]+>/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'\"').replace(/&#39;/g,\"'\").replace(/\s+/g,' ').trim()
-  const words=plain.replace(/\s*##\s*/g,'\n## ').replace(/\s*#\s*/g,'\n# ').replace(/\s*\*\s*/g,'\n* ').split(/\s+/)
-  const lines: {text:string;kind:string}[]=[]; let current=''; let kind='body'
-  for(const word of words){if(word==='#'||word==='##'||word==='*'){if(current)lines.push({text:current,kind});current='';kind=word==='#'?'title':word==='##'?'heading':'item';continue}const next=current?current+' '+word:word;if(next.length>88&&current){lines.push({text:current,kind});current=word}else current=next}if(current)lines.push({text:current,kind})
-  const pages: typeof lines[]=[];let page:typeof lines=[];let y=748
-  for(const line of lines){const size=line.kind==='title'?22:line.kind==='heading'?12:line.kind==='item'?10:9;const step=size+8;if(y-step<48){pages.push(page);page=[];y=748}page.push(line);y-=step}if(page.length)pages.push(page)
-  const objects:string[]=[];const add=(s:string)=>{objects.push(s);return objects.length};const catalog=add('');const pagesRef=add('');const regular=add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>');const bold=add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>');const pageRefs:number[]=[]
-  for(const p of pages){let stream='';let y=748;for(const line of p){const size=line.kind==='title'?22:line.kind==='heading'?12:line.kind==='item'?10:9;const txt=line.text.normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').replace(/[–—]/g,'-').replace(/[’‘]/g,\"'\").replace(/[^\\x20-\\x7E]/g,'?').replace(/\\\\/g,'\\\\\\\\').replace(/\\(/g,'\\\\(').replace(/\\)/g,'\\\\)');if(line.kind==='heading')stream+='0.98 0.82 0.28 rg 42 '+(y-4)+' 511 21 re f\\n';const color=line.kind==='heading'?'0.08 0.12 0.22':line.kind==='title'?'0.08 0.27 0.72':'0.10 0.14 0.22';stream+=color+' rg BT /'+(line.kind==='title'||line.kind==='heading'||line.kind==='item'?'F2':'F1')+' '+size+' Tf 48 '+y+' Td ('+txt+') Tj ET\\n';y-=size+8}const content=add('<< /Length '+stream.length+' >>\\nstream\\n'+stream+'endstream');pageRefs.push(add('<< /Type /Page /Parent '+pagesRef+' 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 '+regular+' 0 R /F2 '+bold+' 0 R >> >> /Contents '+content+' 0 R >>'))}
-  objects[catalog-1]='<< /Type /Catalog /Pages '+pagesRef+' 0 R >>';objects[pagesRef-1]='<< /Type /Pages /Kids ['+pageRefs.map(n=>n+' 0 R').join(' ')+'] /Count '+pageRefs.length+' >>';let pdf='%PDF-1.4\\n%IEA\\n';const offsets=[0];objects.forEach((o,i)=>{offsets.push(pdf.length);pdf+=(i+1)+' 0 obj\\n'+o+'\\nendobj\\n'});const xref=pdf.length;pdf+='xref\\n0 '+(objects.length+1)+'\\n0000000000 65535 f \\n';for(let i=1;i<offsets.length;i++)pdf+=String(offsets[i]).padStart(10,'0')+' 00000 n \\n';pdf+='trailer\\n<< /Size '+(objects.length+1)+' /Root '+catalog+' 0 R >>\\nstartxref\\n'+xref+'\\n%%EOF';return new Blob([pdf],{type:'application/pdf'})
+  const plain = html
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<button[\s\S]*?<\/button>/gi, ' ')
+    .replace(/<h1[^>]*>/gi, '\n# ')
+    .replace(/<h2[^>]*>/gi, '\n## ')
+    .replace(/<strong[^>]*>/gi, '\n* ')
+    .replace(/<\/p>|<\/li>|<\/div>|<\/section>/gi, '\n')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+  const lines: { text: string; kind: string }[] = []
+  for (const raw of plain.split(/\n+/)) {
+    const text = raw.replace(/\s+/g, ' ').trim()
+    if (!text) continue
+    const kind = text.startsWith('##') ? 'heading' : text.startsWith('#') ? 'title' : text.startsWith('*') ? 'item' : 'body'
+    const clean = text.replace(/^#{1,2}\s*|^\*\s*/, '')
+    const words = clean.split(/\s+/)
+    let current = ''
+    for (const word of words) {
+      const next = current ? current + ' ' + word : word
+      if (next.length > 88 && current) { lines.push({ text: current, kind }); current = word }
+      else current = next
+    }
+    if (current) lines.push({ text: current, kind })
+  }
+  const pages: typeof lines[] = []
+  let page: typeof lines = []
+  let y = 748
+  for (const line of lines) {
+    const size = line.kind === 'title' ? 22 : line.kind === 'heading' ? 12 : line.kind === 'item' ? 10 : 9
+    if (y - size - 8 < 48) { pages.push(page); page = []; y = 748 }
+    page.push(line); y -= size + 8
+  }
+  if (page.length) pages.push(page)
+  const objects: string[] = []
+  const add = (value: string) => { objects.push(value); return objects.length }
+  const catalog = add('')
+  const pagesRef = add('')
+  const regular = add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>')
+  const bold = add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>')
+  const pageRefs: number[] = []
+  for (const currentPage of pages) {
+    let stream = ''
+    let y = 748
+    for (const line of currentPage) {
+      const size = line.kind === 'title' ? 22 : line.kind === 'heading' ? 12 : line.kind === 'item' ? 10 : 9
+      const safe = line.text.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[–—]/g, '-').replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/[^ -~]/g, '?').replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)')
+      if (line.kind === 'heading') stream += '0.98 0.82 0.28 rg 42 ' + (y - 4) + ' 511 21 re f\n'
+      const color = line.kind === 'heading' ? '0.08 0.12 0.22' : line.kind === 'title' ? '0.08 0.27 0.72' : '0.10 0.14 0.22'
+      stream += color + ' rg BT /' + (line.kind === 'title' || line.kind === 'heading' || line.kind === 'item' ? 'F2' : 'F1') + ' ' + size + ' Tf 48 ' + y + ' Td (' + safe + ') Tj ET\n'
+      y -= size + 8
+    }
+    const content = add('<< /Length ' + stream.length + ' >>\nstream\n' + stream + 'endstream')
+    pageRefs.push(add('<< /Type /Page /Parent ' + pagesRef + ' 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 ' + regular + ' 0 R /F2 ' + bold + ' 0 R >> >> /Contents ' + content + ' 0 R >>'))
+  }
+  objects[catalog - 1] = '<< /Type /Catalog /Pages ' + pagesRef + ' 0 R >>'
+  objects[pagesRef - 1] = '<< /Type /Pages /Kids [' + pageRefs.map(n => n + ' 0 R').join(' ') + '] /Count ' + pageRefs.length + ' >>'
+  let pdf = '%PDF-1.4\n%IEA\n'
+  const offsets = [0]
+  objects.forEach((value, index) => { offsets.push(pdf.length); pdf += (index + 1) + ' 0 obj\n' + value + '\nendobj\n' })
+  const xref = pdf.length
+  pdf += 'xref\n0 ' + (objects.length + 1) + '\n0000000000 65535 f \n'
+  for (let i = 1; i < offsets.length; i++) pdf += String(offsets[i]).padStart(10, '0') + ' 00000 n \n'
+  pdf += 'trailer\n<< /Size ' + (objects.length + 1) + ' /Root ' + catalog + ' 0 R >>\nstartxref\n' + xref + '\n%%EOF'
+  return new Blob([pdf], { type: 'application/pdf' })
 }
 export function LearnerResourceLibrary() {
   function download(id: string) {

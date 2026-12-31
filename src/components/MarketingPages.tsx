@@ -32,7 +32,13 @@ const pageMeta: Record<string, { title: string; description: string }> = {
 
 export function MarketingPages({ page, courses, onSignup }: Props) {
   const [selectedCourse, setSelectedCourse] = useState<PublicCourse | null>(null)
-  const meta = pageMeta[page]
+  const programmeSlug = page.startsWith('/programmes/') ? page.slice('/programmes/'.length) : ''
+  const programmeCourse = programmeSlug ? courses.find(course => course.slug === programmeSlug) : undefined
+  const programmeCurriculum = programmeSlug ? publicCurriculum[programmeSlug] : undefined
+  const meta = pageMeta[page] ?? (programmeCourse ? {
+    title: `${programmeCourse.title} Course in Kenya | Imperial Enterprise Academy`,
+    description: programmeCourse.description.slice(0, 155).trimEnd() + (programmeCourse.description.length > 155 ? '…' : '')
+  } : undefined)
   useEffect(() => {
     const origin = 'https://academy.imperialenterprise.co.ke'
     const canonicalUrl = origin + (page === '/' ? '/' : page)
@@ -57,11 +63,11 @@ export function MarketingPages({ page, courses, onSignup }: Props) {
     setMeta('meta[property="og:title"]', 'property', 'og:title', title)
     setMeta('meta[property="og:description"]', 'property', 'og:description', description)
     setMeta('meta[property="og:url"]', 'property', 'og:url', canonicalUrl)
-    setMeta('meta[property="og:image"]', 'property', 'og:image', origin + '/images/Gemini_Generated_Image_c60a30e809febccc.jpeg')
+    setMeta('meta[property="og:image"]', 'property', 'og:image', origin + (programmeCourse ? getProgrammeImage(programmeCourse.slug) : '/images/Gemini_Generated_Image_c60a30e809febccc.jpeg'))
     setMeta('meta[name="twitter:card"]', 'name', 'twitter:card', 'summary_large_image')
     setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', title)
     setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', description)
-    setMeta('meta[name="twitter:image"]', 'name', 'twitter:image', origin + '/images/Gemini_Generated_Image_c60a30e809febccc.jpeg')
+    setMeta('meta[name="twitter:image"]', 'name', 'twitter:image', origin + (programmeCourse ? getProgrammeImage(programmeCourse.slug) : '/images/Gemini_Generated_Image_c60a30e809febccc.jpeg'))
 
     let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]')
     if (!canonical) {
@@ -72,6 +78,32 @@ export function MarketingPages({ page, courses, onSignup }: Props) {
     canonical.href = canonicalUrl
 
     document.getElementById('academy-page-schema')?.remove()
+    if (meta && programmeCourse) {
+      const schema = document.createElement('script')
+      schema.id = 'academy-page-schema'
+      schema.type = 'application/ld+json'
+      schema.textContent = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'Course',
+            '@id': canonicalUrl + '#course',
+            name: programmeCourse.title,
+            description: programmeCourse.description,
+            url: canonicalUrl,
+            inLanguage: 'en-KE',
+            provider: { '@type': 'EducationalOrganization', name: 'Imperial Enterprise Academy', url: origin },
+            offers: { '@type': 'Offer', price: programmeCourse.price_kes, priceCurrency: 'KES', availability: 'https://schema.org/InStock', url: canonicalUrl }
+          },
+          { '@type': 'BreadcrumbList', itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: origin + '/' },
+            { '@type': 'ListItem', position: 2, name: 'Programmes', item: origin + '/programmes' },
+            { '@type': 'ListItem', position: 3, name: programmeCourse.title, item: canonicalUrl }
+          ]}
+        ]
+      })
+      document.head.appendChild(schema)
+    }
     if (meta && page === '/programmes' && courses.length) {
       const schema = document.createElement('script')
       schema.id = 'academy-page-schema'
@@ -122,9 +154,11 @@ export function MarketingPages({ page, courses, onSignup }: Props) {
     }
   }, [selectedCourse])
 
-  if (!meta) return null
+  if (!meta) return <main className="mx-auto max-w-3xl px-5 py-24 text-center"><h1 className="text-3xl font-black text-[#132744]">Programme not found</h1><p className="mt-4 text-slate-600">This programme may no longer be published. Browse the current Academy catalogue instead.</p><a href="/programmes" className="mt-6 inline-flex min-h-11 items-center rounded-full bg-[#2859C5] px-6 text-sm font-bold text-white">Explore programmes</a></main>
 
-  const intro = page === '/programmes'
+  const intro = programmeCourse
+    ? ['PRACTICAL ONLINE COURSE IN KENYA', programmeCourse.title, programmeCourse.description]
+    : page === '/programmes'
     ? ['AI & DIGITAL SKILLS COURSES IN KENYA', 'Practical programmes for real-world progress.', 'Explore practical AI training, digital skills and business learning programmes. Review published course details, understand the curriculum and build skills you can apply at work, in your studies or in your business.']
     : page === '/how-it-works'
       ? ['ONLINE LEARNING IN KENYA', 'A simple path from curiosity to capability.', 'Choose an online programme, follow guided lessons, complete practical activities and apply your new AI, digital and business skills with confidence.']
@@ -143,6 +177,35 @@ export function MarketingPages({ page, courses, onSignup }: Props) {
     { icon: Lightbulb, title: 'Apply your new skills', copy: 'Take the ideas and techniques into your studies, work or business and continue developing your ability.' },
   ]
 
+  if (programmeCourse) {
+    const modules = programmeCurriculum?.modules ?? []
+    const lessonCount = modules.reduce((sum, module) => sum + module.lessons, 0)
+    const lessonMinutes = modules.reduce((sum, module) => sum + module.minutes, 0)
+    return <main className="min-h-[65vh] bg-[#F1F4FF]">
+      <nav aria-label="Breadcrumb" className="mx-auto max-w-7xl px-5 pt-5 text-xs font-semibold text-slate-500 lg:px-8"><a href="/" className="hover:text-[#2859C5]">Home</a><span className="mx-2">/</span><a href="/programmes" className="hover:text-[#2859C5]">Programmes</a><span className="mx-2">/</span><span aria-current="page" className="text-slate-700">{programmeCourse.title}</span></nav>
+      <section className="relative mt-4 overflow-hidden bg-[#101D36] text-white">
+        <div className="absolute inset-0 opacity-25"><img src={getProgrammeImage(programmeCourse.slug)} alt="" className="h-full w-full object-cover"/></div>
+        <div className="absolute inset-0 bg-gradient-to-r from-[#101D36] via-[#101D36]/90 to-[#101D36]/35"/>
+        <div className="relative mx-auto max-w-7xl px-5 py-16 sm:py-20 lg:px-8">
+          <p className="text-xs font-extrabold tracking-[.2em] text-[#AFC9FF]">{programmeCourse.category} · ONLINE LEARNING IN KENYA</p>
+          <h1 className="mt-4 max-w-4xl text-4xl font-black leading-tight sm:text-5xl">{programmeCourse.title}</h1>
+          <p className="mt-5 max-w-3xl text-sm leading-7 text-blue-50/90 sm:text-base">{programmeCourse.description}</p>
+          <div className="mt-6 flex flex-wrap gap-3 text-xs font-bold"><span className="rounded-full border border-white/20 bg-white/10 px-4 py-2">Self-paced learning</span><span className="rounded-full border border-white/20 bg-white/10 px-4 py-2">{programmeCourse.price_kes === 0 ? 'Free' : 'KSh ' + programmeCourse.price_kes.toLocaleString('en-KE')}</span>{modules.length > 0 && <span className="rounded-full border border-white/20 bg-white/10 px-4 py-2">{modules.length} modules · {lessonCount} lessons</span>}</div>
+          <button onClick={onSignup} className="mt-8 inline-flex min-h-12 items-center gap-2 rounded-full bg-[#2859C5] px-6 text-sm font-bold text-white hover:bg-[#3C70E2]">Create an account to get started <ArrowRight size={17}/></button>
+        </div>
+      </section>
+      <section className="mx-auto grid max-w-7xl gap-8 px-5 py-12 lg:grid-cols-[minmax(0,1fr)_320px] lg:px-8">
+        <div className="space-y-8">
+          <article className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8"><p className="text-xs font-black tracking-[.18em] text-[#2859C5]">COURSE OVERVIEW</p><h2 className="mt-2 text-2xl font-black text-[#132744]">What you will learn</h2><p className="mt-4 text-sm leading-7 text-slate-600">{programmeCourse.description} The course is designed around practical learning, guided lessons and activities you can apply in everyday work, study or business.</p><h3 className="mt-7 text-lg font-extrabold text-[#132744]">Who this course is for</h3><p className="mt-2 text-sm leading-7 text-slate-600">Learners, professionals and business owners who want to build useful skills in this subject area. Review the module outline below to decide whether the programme matches your current goals.</p></article>
+          {modules.length > 0 && <article className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8"><p className="text-xs font-black tracking-[.18em] text-[#2859C5]">PUBLISHED COURSE OUTLINE</p><h2 className="mt-2 text-2xl font-black text-[#132744]">Modules and topics</h2><p className="mt-2 text-sm text-slate-500">{modules.length} modules · {lessonCount} lessons · about {Math.floor(lessonMinutes/60)}h {lessonMinutes%60}m of recorded lesson time</p><div className="mt-6 space-y-3">{modules.map((module,index)=><section key={module.title} className="rounded-2xl border border-slate-200 p-4"><div className="flex items-start gap-3"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#E8F0FF] text-xs font-black text-[#2859C5]">{String(index+1).padStart(2,'0')}</span><div><h3 className="text-sm font-extrabold text-[#132744]">{module.title}</h3><p className="mt-2 text-xs leading-6 text-slate-600">{module.description}</p><p className="mt-2 text-[10px] font-bold text-slate-500">{module.lessons} lessons · {module.minutes} minutes</p></div></div></section>)}</div>{programmeCurriculum?.note && <p className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs leading-6 text-amber-900">{programmeCurriculum.note}</p>}</article>}
+          <article className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8"><h2 className="text-xl font-black text-[#132744]">How learning works</h2><ol className="mt-4 list-decimal space-y-3 pl-5 text-sm leading-7 text-slate-600"><li>Create your Academy account and access your learner space.</li><li>Follow the published course lessons in sequence and work through the activities.</li><li>Complete the required assessments and practical work.</li><li>Track your progress and meet the published course completion requirements.</li></ol></article>
+        </div>
+        <aside className="h-fit rounded-3xl border border-slate-200 bg-white p-6 lg:sticky lg:top-6"><p className="text-xs font-black tracking-[.18em] text-[#2859C5]">GET STARTED</p><h2 className="mt-2 text-xl font-black text-[#132744]">Build a practical new skill</h2><p className="mt-3 text-sm leading-6 text-slate-600">Create an account to access the learner portal and continue with this programme.</p><p className="mt-5 text-2xl font-black text-[#132744]">{programmeCourse.price_kes === 0 ? 'Free' : 'KSh '+programmeCourse.price_kes.toLocaleString('en-KE')}</p><button onClick={onSignup} className="mt-4 flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#2859C5] px-5 text-sm font-extrabold text-white">Create account <ArrowRight size={16}/></button><a href="/programmes" className="mt-4 block text-center text-xs font-bold text-[#2859C5]">Browse all programmes</a></aside>
+      </section>
+      <section className="mx-auto max-w-7xl px-5 pb-14 lg:px-8"><h2 className="text-xl font-black text-[#132744]">Explore more programmes</h2><div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{courses.filter(course=>course.slug!==programmeCourse.slug).slice(0,3).map(course=><a key={course.id} href={'/programmes/'+course.slug} className="rounded-2xl border border-slate-200 bg-white p-4 hover:border-blue-300"><h3 className="text-sm font-extrabold text-[#132744]">{course.title}</h3><p className="mt-2 line-clamp-2 text-xs leading-5 text-slate-500">{course.description}</p><span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#2859C5]">View programme <ArrowRight size={13}/></span></a>)}</div></section>
+    </main>
+  }
+
   return <main className="min-h-[65vh] bg-[#F1F4FF]">
     <section className="relative overflow-hidden bg-[#101D36] text-white">
       <div className="absolute inset-0 opacity-25"><img src={page === '/programmes' ? images.programmes : page === '/how-it-works' ? images.journey : page === '/about' ? images.about : images.challenge} alt="" className="h-full w-full object-cover"/></div>
@@ -157,7 +220,7 @@ export function MarketingPages({ page, courses, onSignup }: Props) {
 
     {page === '/programmes' && <section className="mx-auto max-w-7xl px-5 py-14 sm:py-16 lg:px-8">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4"><div><p className="text-xs font-black tracking-[0.18em] text-[#2859C5]">THE LEARNING CATALOGUE</p><h2 className="mt-2 text-3xl font-black text-[#132744]">Explore available programmes</h2><p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">Open any programme to understand what it covers, how the learning journey works and what to expect before you get started.</p></div><span className="rounded-full bg-white px-4 py-2 text-xs font-bold text-slate-600">{courses.length} published programmes</span></div>
-      {courses.length ? <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{courses.map((course) => <article key={course.id} className="group flex h-full flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl"><div className="relative h-48 shrink-0 overflow-hidden"><img src={getProgrammeImage(course.slug)} alt={course.title} className="h-full w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy" onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = "/images/Gemini_Generated_Image.jpeg" }}/><div className="absolute inset-0 bg-gradient-to-t from-[#101D36]/65 via-transparent to-transparent"/><span className="absolute bottom-3 left-3 max-w-[85%] truncate rounded-full bg-white/95 px-3 py-1.5 text-[10px] font-black text-[#2859C5]">{course.category}</span></div><div className="flex flex-1 flex-col p-5"><h3 className="text-lg font-extrabold leading-snug text-[#132744]">{course.title}</h3><p className="mt-2 line-clamp-3 text-sm leading-6 text-slate-600">{course.description || 'Explore the programme overview and learning journey to see how this course can support your goals.'}</p><div className="mt-4 flex flex-wrap gap-2 text-[10px] font-semibold text-slate-500"><span className="rounded-full bg-slate-100 px-3 py-1.5">{deliveryLabel(course.delivery_type)}</span><span className="rounded-full bg-slate-100 px-3 py-1.5">Structured modules</span></div><div className="mt-auto flex items-center justify-between gap-3 border-t border-slate-100 pt-5 mt-5"><span className="text-base font-black text-[#132744]">{course.price_kes === 0 ? 'Free' : 'KSh '+course.price_kes.toLocaleString('en-KE')}</span><button onClick={() => setSelectedCourse(course)} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#2859C5] px-4 text-xs font-extrabold text-white transition hover:bg-[#1d478f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">View programme <ArrowRight size={15}/></button></div></div></article>)}</div> : <div className="rounded-3xl border border-dashed border-slate-300 bg-white p-10 text-center"><BookOpen className="mx-auto text-[#2859C5]" size={30}/><h3 className="mt-3 font-bold text-[#132744]">Programmes are being prepared</h3><p className="mt-2 text-sm text-slate-500">Please check back soon for the published course catalogue.</p></div>}
+      {courses.length ? <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{courses.map((course) => <article key={course.id} className="group flex h-full flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl"><div className="relative h-48 shrink-0 overflow-hidden"><img src={getProgrammeImage(course.slug)} alt={course.title} className="h-full w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy" onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = "/images/Gemini_Generated_Image.jpeg" }}/><div className="absolute inset-0 bg-gradient-to-t from-[#101D36]/65 via-transparent to-transparent"/><span className="absolute bottom-3 left-3 max-w-[85%] truncate rounded-full bg-white/95 px-3 py-1.5 text-[10px] font-black text-[#2859C5]">{course.category}</span></div><div className="flex flex-1 flex-col p-5"><h3 className="text-lg font-extrabold leading-snug text-[#132744]">{course.title}</h3><p className="mt-2 line-clamp-3 text-sm leading-6 text-slate-600">{course.description || 'Explore the programme overview and learning journey to see how this course can support your goals.'}</p><div className="mt-4 flex flex-wrap gap-2 text-[10px] font-semibold text-slate-500"><span className="rounded-full bg-slate-100 px-3 py-1.5">{deliveryLabel(course.delivery_type)}</span><span className="rounded-full bg-slate-100 px-3 py-1.5">Structured modules</span></div><div className="mt-auto flex items-center justify-between gap-3 border-t border-slate-100 pt-5 mt-5"><span className="text-base font-black text-[#132744]">{course.price_kes === 0 ? 'Free' : 'KSh '+course.price_kes.toLocaleString('en-KE')}</span><a href={'/programmes/'+course.slug} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#2859C5] px-4 text-xs font-extrabold text-white transition hover:bg-[#1d478f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">View programme <ArrowRight size={15}/></a></div></div></article>)}</div> : <div className="rounded-3xl border border-dashed border-slate-300 bg-white p-10 text-center"><BookOpen className="mx-auto text-[#2859C5]" size={30}/><h3 className="mt-3 font-bold text-[#132744]">Programmes are being prepared</h3><p className="mt-2 text-sm text-slate-500">Please check back soon for the published course catalogue.</p></div>}
     </section>}
 
     {page === '/programmes' && <section className="mx-auto max-w-5xl px-5 pb-16 lg:px-8" aria-labelledby="programme-faq-heading">

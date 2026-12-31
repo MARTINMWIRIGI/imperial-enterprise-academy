@@ -60,15 +60,21 @@ function App() {
   const [selectedCourse, setSelectedCourse] = useState<Course | null>(null)
   const [authMode, setAuthMode] = useState<'signin' | 'signup' | null>(null)
   const [session, setSession] = useState<Session | null>(null)
+  const [authReady, setAuthReady] = useState(false)
   const [profile, setProfile] = useState<Profile>({ full_name: '', phone: '' })
   const [role, setRole] = useState<Role>('student')
   const [dashboardOpen, setDashboardOpen] = useState(false)
   const [dashboardTab, setDashboardTab] = useState('overview')
-  const navigateWorkspace = (section: string) => {
+  const workspaceBasePath = role === 'admin' ? '/admin' : '/learner'
+  const openWorkspace = (section = 'overview') => {
     setDashboardTab(section)
+    setDashboardOpen(true)
     setAdminMenuOpen(false)
-    if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' })
+    const nextPath = `${workspaceBasePath}/${section}`
+    if (window.location.pathname !== nextPath) window.history.pushState({ academyWorkspace: true }, '', nextPath)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
+  const navigateWorkspace = (section: string) => openWorkspace(section)
   const [sidebarCollapsed] = useState(false)
   const [adminMenuOpen, setAdminMenuOpen] = useState(false)
   const [courseSearch, setCourseSearch] = useState('')
@@ -164,19 +170,41 @@ function App() {
   }, [])
 
   useEffect(() => {
-    if (!supabase) return
-    supabase.auth.getSession().then(({ data }) => setSession(data.session))
+    if (!supabase) { setAuthReady(true); return }
+    supabase.auth.getSession().then(({ data }) => { setSession(data.session); setAuthReady(true) })
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, nextSession) => {
       setSession(nextSession)
+      setAuthReady(true)
       if (event === 'PASSWORD_RECOVERY') { setRecoveryMode(true); setAuthMode('signin'); setPassword(''); setError(''); setNotice('Choose a new password for your account.') }
       if (!nextSession) {
         setDashboardOpen(false)
+        if (window.location.pathname.startsWith('/learner') || window.location.pathname.startsWith('/admin')) window.history.replaceState({}, '', '/')
         setRole('student')
         setProfile({ full_name: '', phone: '' })
       }
     })
     return () => subscription.unsubscribe()
   }, [])
+
+  useEffect(() => {
+    if (!authReady) return
+    const syncWorkspaceRoute = () => {
+      const match = window.location.pathname.match(/^\/(learner|admin)(?:\/([^/]+))?\/?$/)
+      if (!match) { setDashboardOpen(false); return }
+      if (!session) { window.history.replaceState({}, '', '/'); setDashboardOpen(false); setAuthMode('signin'); setNotice('Sign in to continue to your learning space.'); return }
+      setDashboardTab(match[2] || 'overview')
+      setDashboardOpen(true)
+    }
+    syncWorkspaceRoute()
+    window.addEventListener('popstate', syncWorkspaceRoute)
+    return () => window.removeEventListener('popstate', syncWorkspaceRoute)
+  }, [session, role, authReady])
+
+  useEffect(() => {
+    if (!dashboardOpen || !session) return
+    const expectedPath = `${workspaceBasePath}/${dashboardTab}`
+    if (window.location.pathname !== expectedPath) window.history.replaceState({ academyWorkspace: true }, '', expectedPath)
+  }, [dashboardOpen, dashboardTab, role, session])
 
   useEffect(() => {
     if (!supabase || !session?.user) return
@@ -306,7 +334,7 @@ function App() {
         if (signupError) throw signupError
         if (data.session) {
           setAuthMode(null)
-          setDashboardOpen(true)
+          openWorkspace()
           setNotice('Your account is ready. Welcome to the Academy.')
         } else {
           setNotice('Account created. Check your email to confirm your address, then sign in.')
@@ -315,7 +343,7 @@ function App() {
         const { error: signinError } = await supabase.auth.signInWithPassword({ email: email.trim(), password })
         if (signinError) throw signinError
         setAuthMode(null)
-        setDashboardOpen(true)
+        openWorkspace()
         setNotice('You are signed in.')
       }
     } catch (caught) {
@@ -352,7 +380,8 @@ function App() {
 
   const catalogueCourses: Course[] = [...courses,...publishedCourses.filter(item=>!courses.some(existing=>existing.title===item.title)).map(item=>({category:item.category,title:item.title,description:item.description,price:item.price_kes===0?'Free':'KSh '+item.price_kes.toLocaleString('en-KE'),format:item.delivery_type==='self_paced'?'Self-paced learning':item.delivery_type.replace('_',' '),duration:'Structured modules',tag:'ACADEMY PROGRAMME',icon:(item.category.toLowerCase().includes('marketing')?'marketing':'sparkles') as Course['icon']}))]
   const currentPath = window.location.pathname
-  const currentPage = currentPath.length > 1 && currentPath.endsWith('/') ? currentPath.slice(0, -1) : currentPath
+  const normalizedCurrentPath = currentPath.length > 1 && currentPath.endsWith('/') ? currentPath.slice(0, -1) : currentPath
+  const currentPage = !session && /^\/(learner|admin)(?:\/|$)/.test(normalizedCurrentPath) ? '/' : normalizedCurrentPath
 
   if (dashboardOpen && session) {
     const adminTabs = [
@@ -453,7 +482,7 @@ function App() {
             <nav className="mt-4 space-y-1">
               {workspaceTabs.map(item => {
                 const Icon = item.icon
-                return <button key={item.id} onClick={() => setDashboardTab(item.id)} className={`flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-left text-sm font-semibold transition ${dashboardTab === item.id ? 'bg-[#2457E6] text-white shadow-md shadow-[#2457E6]/25' : 'text-slate-600 hover:bg-blue-50 hover:text-slate-950'}`}><Icon size={17}/>{!sidebarCollapsed && item.label}{dashboardTab === item.id && <span className="ml-auto h-1.5 w-1.5 rounded-full bg-yellow-400"/>}</button>
+                return <button key={item.id} onClick={() => navigateWorkspace(item.id)} aria-current={dashboardTab === item.id ? 'page' : undefined} className={`flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-left text-sm font-semibold transition ${dashboardTab === item.id ? 'bg-[#2457E6] text-white shadow-md shadow-[#2457E6]/25' : 'text-slate-600 hover:bg-blue-50 hover:text-slate-950'}`}><Icon size={17}/>{!sidebarCollapsed && item.label}{dashboardTab === item.id && <span className="ml-auto h-1.5 w-1.5 rounded-full bg-yellow-400"/>}</button>
               })}
             </nav>
             <div className={sidebarCollapsed ? "mt-8 flex justify-center" : "mt-10 overflow-hidden rounded-2xl bg-slate-950 p-4 text-white"}>
@@ -497,7 +526,7 @@ function App() {
               {dashboardTab === 'challenge' && <Suspense fallback={<FeatureFallback />}><AdminChallengeManager/></Suspense>}
               {dashboardTab === 'community' && <Suspense fallback={<FeatureFallback />}><CommunityHub userId={session.user.id} isAdmin/></Suspense>}
               {dashboardTab === 'settings' && <section className="max-w-2xl rounded-3xl border border-blue-100 bg-white p-5 sm:p-7"><h2 className="text-lg font-black text-slate-950">Your profile</h2><p className="mt-1 text-xs text-slate-500">Signed in as {session.user.email}</p><form onSubmit={saveProfile} className="mt-6 space-y-4"><label className="block text-xs font-bold text-slate-600">Full name<input value={profile.full_name} onChange={e => setProfile(p => ({ ...p, full_name: e.target.value }))} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm" placeholder="Your full name"/></label><label className="block text-xs font-bold text-slate-600">Phone number<input value={profile.phone ?? ''} onChange={e => setProfile(p => ({ ...p, phone: e.target.value }))} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm" placeholder="e.g. 07xx xxx xxx"/></label><button disabled={profileBusy} className="min-h-11 rounded-full bg-slate-950 px-6 text-sm font-bold text-white">{profileBusy?'Saving…':'Save profile'}</button></form></section>}
-            </> : dashboardTab === 'settings' ? <section className="max-w-2xl rounded-3xl border border-blue-100 bg-white p-5 sm:p-7"><h2 className="text-lg font-black text-slate-950">Your profile</h2><p className="mt-1 text-xs text-slate-500">Signed in as {session.user.email}</p><form onSubmit={saveProfile} className="mt-6 space-y-4"><label className="block text-xs font-bold text-slate-600">Full name<input value={profile.full_name} onChange={e => setProfile(p => ({ ...p, full_name: e.target.value }))} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm" placeholder="Your full name"/></label><label className="block text-xs font-bold text-slate-600">Phone number<input value={profile.phone ?? ''} onChange={e => setProfile(p => ({ ...p, phone: e.target.value }))} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm" placeholder="e.g. 07xx xxx xxx"/></label><button disabled={profileBusy} className="min-h-11 rounded-full bg-slate-950 px-6 text-sm font-bold text-white">{profileBusy?'Saving…':'Save profile'}</button></form></section> : <Suspense fallback={<FeatureFallback />}><StudentLearning key={dashboardTab} section={dashboardTab} onNavigate={navigateWorkspace}/></Suspense>}
+            </> : dashboardTab === 'settings' ? <section className="max-w-2xl rounded-3xl border border-blue-100 bg-white p-5 sm:p-7"><h2 className="text-lg font-black text-slate-950">Your profile</h2><p className="mt-1 text-xs text-slate-500">Signed in as {session.user.email}</p><form onSubmit={saveProfile} className="mt-6 space-y-4"><label className="block text-xs font-bold text-slate-600">Full name<input value={profile.full_name} onChange={e => setProfile(p => ({ ...p, full_name: e.target.value }))} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm" placeholder="Your full name"/></label><label className="block text-xs font-bold text-slate-600">Phone number<input value={profile.phone ?? ''} onChange={e => setProfile(p => ({ ...p, phone: e.target.value }))} className="mt-2 w-full rounded-xl border border-slate-200 px-4 py-3 text-sm" placeholder="e.g. 07xx xxx xxx"/></label><button disabled={profileBusy} className="min-h-11 rounded-full bg-slate-950 px-6 text-sm font-bold text-white">{profileBusy?'Saving…':'Save profile'}</button></form></section> : <Suspense fallback={<FeatureFallback />}><StudentLearning section={dashboardTab} onNavigate={navigateWorkspace}/></Suspense>}
             <p className="mt-8 hidden text-[10px] text-slate-400 sm:block">Your account details are kept private and secure.</p>
           </main>
         </div>
@@ -531,7 +560,7 @@ function App() {
             </div>
           </nav>
           <div className="hidden items-center gap-3 md:flex">
-            {session ? <button onClick={() => { setDashboardOpen(true); setNotice('') }} className="rounded-full bg-[#1746D1] px-5 py-3 text-sm font-bold text-white"><UserRound className="mr-1 inline" size={15} /> My dashboard</button> : <button onClick={() => { setAuthMode('signin'); setError(''); setNotice('') }} className="rounded-full border border-[#080B16]/20 px-5 py-3 text-sm font-bold text-[#080B16]"><LogIn className="mr-1 inline" size={15} /> Sign in</button>}
+            {session ? <button onClick={() => { openWorkspace(); setNotice('') }} className="rounded-full bg-[#1746D1] px-5 py-3 text-sm font-bold text-white"><UserRound className="mr-1 inline" size={15} /> My dashboard</button> : <button onClick={() => { setAuthMode('signin'); setError(''); setNotice('') }} className="rounded-full border border-[#080B16]/20 px-5 py-3 text-sm font-bold text-[#080B16]"><LogIn className="mr-1 inline" size={15} /> Sign in</button>}
             <a href="/programmes" className="rounded-full bg-[#2457E6] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#facc15] hover:text-[#080B16]">Explore learning <ArrowRight className="ml-1 inline" size={16} /></a>
           </div>
           <button type="button" className="academy-mobile-menu flex h-11 w-11 items-center justify-center rounded-2xl border border-[#2457E6]/25 bg-white text-[#1746D1] shadow-sm transition hover:bg-[#EAF0FC] md:hidden" onClick={() => setMenuOpen(open => !open)} aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-controls="academy-mobile-navigation" aria-expanded={menuOpen}>{menuOpen ? <X size={21} /> : <Menu size={21} />}</button>
@@ -570,7 +599,7 @@ function App() {
               </div>
             </nav>
             <div className="mt-auto border-t border-white/10 p-5">
-              {session ? <button onClick={() => { setDashboardOpen(true); closeMenu() }} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-[#FFD400] px-5 text-sm font-extrabold text-[#080B16] shadow-lg shadow-[#FFD400]/10 transition hover:bg-white"><UserRound size={17}/> Open my dashboard <ArrowRight size={16}/></button> : <button onClick={() => { setAuthMode('signin'); setError(''); setNotice(''); closeMenu() }} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-[#2457E6] px-5 text-sm font-extrabold text-white shadow-lg shadow-[#2457E6]/20 transition hover:bg-[#FFD400] hover:text-[#080B16]"><LogIn size={17}/> Sign in / Create account <ArrowRight size={16}/></button>}
+              {session ? <button onClick={() => { openWorkspace(); closeMenu() }} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-[#FFD400] px-5 text-sm font-extrabold text-[#080B16] shadow-lg shadow-[#FFD400]/10 transition hover:bg-white"><UserRound size={17}/> Open my dashboard <ArrowRight size={16}/></button> : <button onClick={() => { setAuthMode('signin'); setError(''); setNotice(''); closeMenu() }} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-[#2457E6] px-5 text-sm font-extrabold text-white shadow-lg shadow-[#2457E6]/20 transition hover:bg-[#FFD400] hover:text-[#080B16]"><LogIn size={17}/> Sign in / Create account <ArrowRight size={16}/></button>}
               <p className="mt-4 text-center text-[9px] font-semibold tracking-[0.18em] text-white/30">IMPERIAL ENTERPRISE KENYA</p>
             </div>
           </aside>
@@ -590,7 +619,7 @@ function App() {
               <p className="academy-v4-intro">Explore online AI training, digital skills courses and practical business learning from anywhere in Kenya. Build skills you can put to work — whether you're starting out, growing a business or preparing for what's next.</p>
               <div className="academy-v4-actions">
                 <a href="/programmes" className="academy-v4-primary">Explore programmes <ArrowRight size={18}/></a>
-                {session ? <button onClick={() => setDashboardOpen(true)} className="academy-v4-secondary">Open my dashboard</button> : <button onClick={() => setAuthMode('signup')} className="academy-v4-secondary">Create a free account</button>}
+                {session ? <button onClick={() => openWorkspace()} className="academy-v4-secondary">Open my dashboard</button> : <button onClick={() => setAuthMode('signup')} className="academy-v4-secondary">Create a free account</button>}
               </div>
               <div className="academy-v4-trust">
                 <span><CheckCircle2 size={17}/> Practical, guided learning</span>
@@ -609,7 +638,7 @@ function App() {
 
         <section className="mx-auto grid max-w-7xl gap-4 px-5 py-8 sm:grid-cols-3 lg:px-8">{[['Learn with purpose','Focused lessons built around real tasks.'],['Apply immediately','Exercises and resources you can use.'],['Grow at your pace','Join live sessions or learn independently.']].map(([title, copy]) => <div key={title} className="flex gap-4 rounded-2xl border border-slate-200 bg-white p-5"><div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#fef9c3] text-[#eab308]"><CheckCircle2 size={20} /></div><div><h3 className="font-bold text-[#080B16]">{title}</h3><p className="mt-1 text-sm leading-6 text-slate-500">{copy}</p></div></div>)}</section>
 
-        <Suspense fallback={<div className="mx-auto max-w-7xl px-5 py-8 text-center text-xs text-slate-500">Loading learning paths…</div>}><LearningPathFinder onJoin={() => { if (!session) setAuthMode('signup'); else setDashboardOpen(true) }} /></Suspense>
+        <Suspense fallback={<div className="mx-auto max-w-7xl px-5 py-8 text-center text-xs text-slate-500">Loading learning paths…</div>}><LearningPathFinder onJoin={() => { if (!session) setAuthMode('signup'); else openWorkspace() }} /></Suspense>
 
         <section id="challenge-intro" className="mx-auto max-w-7xl px-5 py-12 lg:px-8">
           <div className="relative overflow-hidden rounded-[28px] bg-slate-950 p-6 text-white sm:p-9"><img src="/images/Gemini_Generated_Image_c60a30e809febccc.jpeg" alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover opacity-20" loading="lazy" decoding="async"/>

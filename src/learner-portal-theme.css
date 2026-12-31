@@ -56,7 +56,7 @@
 .academy-dashboard header.academy-site-header .academy-logo-mark {background:#fff!important;color:#1746D1!important;border-color:#fff!important}
 .academy-dashboard header.academy-site-header .academy-mobile-menu {background:transparent!important;color:#fff!important;border:1px solid rgba(255,255,255,.6)!important;box-shadow:none!important;min-width:44px;min-height:44px}
 .academy-dashboard header.academy-site-header .academy-mobile-menu svg {color:#fff!important;stroke:currentColor!important}
-.academy-dashboard .academy-portal-panel {background:#101D36!important;color:#fff!important;border-right:1px solid rgba(255,255,255,.14)!important}
+.academy-dashboard .academy-portal-drawer .academy-portal-panel {background:#101D36!important;color:#fff!important;border-right:1px solid rgba(255,255,255,.14)!important}
 .academy-dashboard .academy-portal-panel > div:first-child {background:linear-gradient(145deg,#101D36 0%,#17345D 100%)!important;border-bottom-color:rgba(255,255,255,.12)!important}
 .academy-dashboard .academy-portal-panel > div:first-child p:first-child {color:#fff!important}
 .academy-dashboard .academy-portal-panel > div:first-child p:first-child span {color:#FFD400!important}

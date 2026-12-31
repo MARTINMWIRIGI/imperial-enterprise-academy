@@ -261,7 +261,7 @@ function App() {
       const moduleIds = (moduleRows ?? []).map(row=>row.id)
       if (moduleIds.length) {
         const {error:unpublishQuizError} = await supabase.from('course_quizzes').update({is_published:false,updated_at:new Date().toISOString()}).in('module_id',moduleIds)
-        if (unpublishQuizError) { setError(un'We could not update the quiz. Please try again.'); return }
+        if (unpublishQuizError) { setError('We could not update the quiz. Please try again.'); return }
       }
     }
     const { error: updateError } = await supabase.from('courses').update({status:next,updated_at:new Date().toISOString()}).eq('id',course.id)

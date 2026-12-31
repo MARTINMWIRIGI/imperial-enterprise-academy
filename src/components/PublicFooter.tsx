@@ -27,6 +27,13 @@ export function PublicFooter({ onSignup }: Props) {
         <h2>Ready to move forward?</h2>
         <p>Create your free account and find a programme that fits your goals.</p>
         <button type="button" onClick={onSignup}>Create a free account <ArrowRight size={16}/></button>
+        <div className="mt-5 border-t border-white/15 pt-5">
+          <h3 className="text-sm font-bold text-white">Need help or have a question?</h3>
+          <p className="mt-2 text-sm text-blue-100">Get in touch with the Imperial Enterprise team.</p>
+          <a href="mailto:info@imperialenterprise.co.ke" className="mt-3 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#1746D1] px-5 py-3 text-xs font-extrabold text-white transition hover:bg-[#2457E6]">
+            Email info@imperialenterprise.co.ke <ArrowRight size={15}/>
+          </a>
+        </div>
       </div>
     </div>
     <div className="academy-footer-bottom">

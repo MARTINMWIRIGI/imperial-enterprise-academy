@@ -109,7 +109,7 @@ function LessonMarkdown({ content }: { content: string }) {
   return <div className="lesson-rich-content">{blocks}</div>
 }
 
-export function StudentLearning({ section = 'overview', onNavigate }: { section?: string; onNavigate?: (section: string) => void }) {
+export function StudentLearning({ section = 'overview', onNavigate, basePath = '/learner' }: { section?: string; onNavigate?: (section: string) => void; basePath?: string }) {
   const [enrollments, setEnrollments] = useState<Enrollment[]>([])
   const [availableCourses, setAvailableCourses] = useState<{id:string;title:string;description:string;price_kes:number;category:string}[]>([])
   const [modules, setModules] = useState<Module[]>([])
@@ -226,9 +226,9 @@ export function StudentLearning({ section = 'overview', onNavigate }: { section?
     return () => { active = false }
   }, [])
 
-  async function openCourse(courseId: string, resume = false) {
+  async function openCourse(courseId: string, resume = false, lessonId?: string) {
     if (!supabase) return
-    setBusy(true); setError(''); setNotice(''); setIsPreview(false); setPreviewCourseInfo(null); setActiveCourse(courseId); setActiveLesson(null); setActiveCourseTab('lessons')
+    setBusy(true); setError(''); setNotice(''); setIsPreview(false); setPreviewCourseInfo(null); setActiveCourse(courseId); setActiveLesson(null); setActiveCourseTab('lessons'); if (!lessonId) { const coursePath = `${basePath}/course/${courseId}`; if (window.location.pathname !== coursePath) window.history.pushState({ academyWorkspace: true }, '', coursePath) }
     const { data, error: loadError } = await supabase.from('course_modules')
       .select('id,title,description,position,course_lessons(id,module_id,title,content,video_url,resource_path,position,duration_minutes,is_preview)')
       .eq('course_id', courseId).order('position')
@@ -242,11 +242,37 @@ export function StudentLearning({ section = 'overview', onNavigate }: { section?
       const completed = new Set(progress.map(item=>item.lesson_id))
       const inProgressLesson = orderedLessons.find(item => (readerProgress[item.id] || 0) > 0 && (readerProgress[item.id] || 0) < 100)
       const nextLesson = resume ? (inProgressLesson ?? orderedLessons.find(item=>!completed.has(item.id)) ?? orderedLessons[orderedLessons.length - 1]) : orderedLessons[0]
-      setActiveLesson((nextLesson ?? orderedLessons[0])?.id ?? null)
+      setActiveLesson(lessonId && orderedLessons.some(item => item.id === lessonId) ? lessonId : (nextLesson ?? orderedLessons[0])?.id ?? null)
       setOpenModules(orderedModules.map(item=>item.id))
     }
     setBusy(false)
   }
+
+  function selectLesson(lessonId: string | null) {
+    setActiveLesson(lessonId)
+    if (activeCourse && !isPreview && lessonId) {
+      const lessonPath = `${basePath}/course/${activeCourse}/lesson/${lessonId}`
+      if (window.location.pathname !== lessonPath) window.history.pushState({ academyWorkspace: true }, '', lessonPath)
+    }
+  }
+
+  useEffect(() => {
+    if (!userId) return
+    const syncCourseRoute = () => {
+      const parts = window.location.pathname.split('/').filter(Boolean)
+      if (parts[0] === basePath.split('/').filter(Boolean)[0] && parts[1] === 'course' && parts[2]) {
+        void openCourse(decodeURIComponent(parts[2]), true, parts[4] === 'lesson' && parts[5] ? decodeURIComponent(parts[5]) : undefined)
+      } else {
+        setActiveCourse(null)
+        setActiveLesson(null)
+        setIsPreview(false)
+        setPreviewCourseInfo(null)
+      }
+    }
+    syncCourseRoute()
+    window.addEventListener('popstate', syncCourseRoute)
+    return () => window.removeEventListener('popstate', syncCourseRoute)
+  }, [userId, basePath])
 
   async function showCourseDetails(course: {id:string;title:string;description:string;price_kes:number;category:string}) {
     setDetailsCourse(course); setCourseOutline([]); setDetailsLoading(true)
@@ -469,7 +495,7 @@ export function StudentLearning({ section = 'overview', onNavigate }: { section?
       </div>
       <div className="flex w-full flex-wrap items-center gap-2 border-t border-white/10 pt-3">
         <label className="text-[10px] font-bold uppercase tracking-wider text-sky-200">Chapter</label>
-        <select aria-label="Jump to chapter" value={currentModule?.id || ''} onChange={event=>{const next=lessons.find(item=>item.module_id===event.target.value);if(next)setActiveLesson(next.id)}} className="min-h-10 min-w-0 flex-1 rounded-xl border border-white/10 bg-slate-900 px-3 text-xs font-bold text-white">{modules.map((module,index)=><option key={module.id} value={module.id}>{index+1}. {module.title}</option>)}</select>
+        <select aria-label="Jump to chapter" value={currentModule?.id || ''} onChange={event=>{const next=lessons.find(item=>item.module_id===event.target.value);if(next)selectLesson(next.id)}} className="min-h-10 min-w-0 flex-1 rounded-xl border border-white/10 bg-slate-900 px-3 text-xs font-bold text-white">{modules.map((module,index)=><option key={module.id} value={module.id}>{index+1}. {module.title}</option>)}</select>
         <span className="text-[10px] text-white/60">Saved progress: {currentLesson ? Math.round(readerProgress[currentLesson.id] || 0) : 0}%</span>
       </div>
     </div>}
@@ -513,7 +539,7 @@ export function StudentLearning({ section = 'overview', onNavigate }: { section?
                     <div>
                       <p className="mb-2 text-[9px] font-black uppercase tracking-wider text-sky-200">Bookmarks in this course</p>
                       <div className="flex flex-wrap gap-2">
-                        {lessons.filter(lesson => bookmarks.includes(lesson.id)).map(lesson => <button key={lesson.id} type="button" onClick={() => setActiveLesson(lesson.id)} className={`rounded-full px-3 py-2 text-[10px] font-bold ${lesson.id === currentLesson.id ? 'bg-yellow-400 text-slate-950' : 'bg-white/10 text-white'}`}>{lesson.title}</button>)}
+                        {lessons.filter(lesson => bookmarks.includes(lesson.id)).map(lesson => <button key={lesson.id} type="button" onClick={() => selectLesson(lesson.id)} className={`rounded-full px-3 py-2 text-[10px] font-bold ${lesson.id === currentLesson.id ? 'bg-yellow-400 text-slate-950' : 'bg-white/10 text-white'}`}>{lesson.title}</button>)}
                         {!lessons.some(lesson => bookmarks.includes(lesson.id)) && <span className="text-[10px] text-white/50">No bookmarks in this course yet.</span>}
                       </div>
                     </div>
@@ -535,11 +561,11 @@ export function StudentLearning({ section = 'overview', onNavigate }: { section?
               </section>
             )}
             {!isPreview && currentLesson.resource_path&&<button onClick={()=>downloadResource(currentLesson)} className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-xl bg-sky-50 px-4 text-xs font-black text-sky-800"><Download size={16}/> Download lesson resource</button>}
-            <div className="sticky bottom-20 z-20 mt-8 flex items-center justify-between gap-2 rounded-2xl border border-sky-100 bg-white/95 p-3 shadow-lg shadow-sky-950/10 backdrop-blur"><button disabled={currentIndex<=0} onClick={()=>setActiveLesson(lessons[currentIndex-1]?.id??null)} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-slate-200 px-3 text-xs font-bold text-slate-600 disabled:opacity-40"><ArrowLeft size={14}/> Previous</button>{isPreview?<span className="rounded-full bg-sky-50 px-3 py-2 text-[10px] font-bold text-sky-700">Preview only · enrol to track progress</span>:<button onClick={markComplete} disabled={busy||completedSet.has(currentLesson.id)} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-yellow-400 px-3 text-xs font-black text-slate-950 disabled:opacity-60">{completedSet.has(currentLesson.id)?<CheckCircle2 size={15}/>:<CheckCircle2 size={15}/>} {completedSet.has(currentLesson.id)?'Completed':'Mark complete'}</button>}<button disabled={currentIndex<0||currentIndex>=lessons.length-1||(!isPreview&&!completedSet.has(currentLesson.id))} title={!isPreview&&!completedSet.has(currentLesson.id)?"Mark this lesson complete to continue":"Next lesson"} onClick={()=>setActiveLesson(lessons[currentIndex+1]?.id??null)} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-slate-950 px-3 text-xs font-bold text-white disabled:opacity-40">Next <ArrowRight size={14}/></button></div>
+            <div className="sticky bottom-20 z-20 mt-8 flex items-center justify-between gap-2 rounded-2xl border border-sky-100 bg-white/95 p-3 shadow-lg shadow-sky-950/10 backdrop-blur"><button disabled={currentIndex<=0} onClick={()=>selectLesson(lessons[currentIndex-1]?.id??null)} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-slate-200 px-3 text-xs font-bold text-slate-600 disabled:opacity-40"><ArrowLeft size={14}/> Previous</button>{isPreview?<span className="rounded-full bg-sky-50 px-3 py-2 text-[10px] font-bold text-sky-700">Preview only · enrol to track progress</span>:<button onClick={markComplete} disabled={busy||completedSet.has(currentLesson.id)} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-yellow-400 px-3 text-xs font-black text-slate-950 disabled:opacity-60">{completedSet.has(currentLesson.id)?<CheckCircle2 size={15}/>:<CheckCircle2 size={15}/>} {completedSet.has(currentLesson.id)?'Completed':'Mark complete'}</button>}<button disabled={currentIndex<0||currentIndex>=lessons.length-1||(!isPreview&&!completedSet.has(currentLesson.id))} title={!isPreview&&!completedSet.has(currentLesson.id)?"Mark this lesson complete to continue":"Next lesson"} onClick={()=>selectLesson(lessons[currentIndex+1]?.id??null)} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-slate-950 px-3 text-xs font-bold text-white disabled:opacity-40">Next <ArrowRight size={14}/></button></div>
           </> : <div className="py-10 text-center"><BookOpen size={30} className="mx-auto text-sky-600"/><p className="mt-3 font-bold text-slate-950">Course content is being prepared</p><p className="mt-1 text-xs text-slate-500">Check back soon for your first lesson.</p></div>}
         </div>
       </section>
-      <aside className={`min-w-0 rounded-3xl border border-sky-100 bg-white p-4 sm:p-5 ${immersive?'hidden':''}`}><div className="flex items-center justify-between"><div><h3 className="font-black text-slate-950">Course curriculum</h3><p className="mt-1 text-[10px] text-slate-400">{modules.length} modules · {lessons.length} lessons</p></div><LibraryBig className="text-sky-600"/></div><div className="mt-4 space-y-3">{modules.map(module=><div key={module.id} className="overflow-hidden rounded-2xl border border-slate-100"><button onClick={()=>setOpenModules(items=>items.includes(module.id)?items.filter(id=>id!==module.id):[...items,module.id])} className="flex min-h-12 w-full items-center justify-between gap-2 bg-sky-50 px-3 text-left"><span className="text-xs font-black text-slate-900">{module.position}. {module.title}</span><ChevronDown size={16} className={`shrink-0 transition ${openModules.includes(module.id)?'rotate-180':''}`}/></button>{openModules.includes(module.id)&&<div className="space-y-1 p-2">{lessons.filter(l=>l.module_id===module.id).map(lesson=><button key={lesson.id} onClick={()=>{if(!isLessonLocked(lesson))setActiveLesson(lesson.id)}} disabled={isLessonLocked(lesson)} title={isLessonLocked(lesson)?"Complete earlier lessons to unlock this lesson":lesson.title} className={"flex min-h-11 w-full items-start gap-2 rounded-xl p-2.5 text-left text-xs transition disabled:cursor-not-allowed disabled:opacity-40 "+(activeLesson===lesson.id?"bg-yellow-100 font-black text-slate-950":"text-slate-600 hover:bg-sky-50")}><span className="mt-0.5 shrink-0">{isLessonLocked(lesson)?<LockKeyhole size={15} className="text-slate-400"/>:completedSet.has(lesson.id)?<CheckCircle2 size={15} className="text-emerald-600"/>:<PlayCircle size={15} className="text-sky-600"/>}</span><span className="min-w-0 leading-5">{lesson.title}</span></button>)}</div>}</div>)}</div></aside>
+      <aside className={`min-w-0 rounded-3xl border border-sky-100 bg-white p-4 sm:p-5 ${immersive?'hidden':''}`}><div className="flex items-center justify-between"><div><h3 className="font-black text-slate-950">Course curriculum</h3><p className="mt-1 text-[10px] text-slate-400">{modules.length} modules · {lessons.length} lessons</p></div><LibraryBig className="text-sky-600"/></div><div className="mt-4 space-y-3">{modules.map(module=><div key={module.id} className="overflow-hidden rounded-2xl border border-slate-100"><button onClick={()=>setOpenModules(items=>items.includes(module.id)?items.filter(id=>id!==module.id):[...items,module.id])} className="flex min-h-12 w-full items-center justify-between gap-2 bg-sky-50 px-3 text-left"><span className="text-xs font-black text-slate-900">{module.position}. {module.title}</span><ChevronDown size={16} className={`shrink-0 transition ${openModules.includes(module.id)?'rotate-180':''}`}/></button>{openModules.includes(module.id)&&<div className="space-y-1 p-2">{lessons.filter(l=>l.module_id===module.id).map(lesson=><button key={lesson.id} onClick={()=>{if(!isLessonLocked(lesson))selectLesson(lesson.id)}} disabled={isLessonLocked(lesson)} title={isLessonLocked(lesson)?"Complete earlier lessons to unlock this lesson":lesson.title} className={"flex min-h-11 w-full items-start gap-2 rounded-xl p-2.5 text-left text-xs transition disabled:cursor-not-allowed disabled:opacity-40 "+(activeLesson===lesson.id?"bg-yellow-100 font-black text-slate-950":"text-slate-600 hover:bg-sky-50")}><span className="mt-0.5 shrink-0">{isLessonLocked(lesson)?<LockKeyhole size={15} className="text-slate-400"/>:completedSet.has(lesson.id)?<CheckCircle2 size={15} className="text-emerald-600"/>:<PlayCircle size={15} className="text-sky-600"/>}</span><span className="min-w-0 leading-5">{lesson.title}</span></button>)}</div>}</div>)}</div></aside>
     </div>
     {!isPreview && <QuizPlayer moduleIds={quizReadyModuleIds}/>}
     {notice&&<p className="rounded-xl bg-emerald-50 p-3 text-xs text-emerald-800">{notice}</p>}

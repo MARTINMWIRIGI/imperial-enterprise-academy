@@ -1,5 +1,4 @@
-import { useState } from 'react'
-import { BookOpen, CheckSquare, Download, FileText, Printer, Sparkles, ShieldCheck, X } from 'lucide-react'
+import { BookOpen, Download, FileText, Sparkles, ShieldCheck } from 'lucide-react'
 
 type Resource = { id: string; title: string; subtitle: string; kind: string; accent: string; pages: string[] }
 
@@ -161,8 +160,6 @@ const resources: Resource[] = [
 ]
 
 export function LearnerResourceLibrary() {
-  const [preview, setPreview] = useState<string | null>(null)
-  const selected = resources.find(r=>r.id===preview)
   function download(id: string) {
     const resource = resources.find(r=>r.id===id)
     if (!resource) return
@@ -173,14 +170,6 @@ export function LearnerResourceLibrary() {
     a.href=url
     a.download=`imperial-academy-${id}-resource.html`
     document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url)
-  }
-  function print(id: string) {
-    const html = resourceHtml(id)
-    const blob = new Blob([html],{type:'text/html;charset=utf-8'})
-    const url=URL.createObjectURL(blob)
-    const w=window.open(url,'_blank')
-    if (!w) { URL.revokeObjectURL(url); return }
-    window.setTimeout(()=>URL.revokeObjectURL(url),60000)
   }
   return <section className="overflow-hidden rounded-[28px] border border-slate-200 bg-white shadow-sm">
     <div className="academy-resource-library-hero relative overflow-hidden p-5 text-white sm:p-7">
@@ -193,10 +182,8 @@ export function LearnerResourceLibrary() {
     <div className="grid gap-3 p-4 sm:grid-cols-2 sm:p-5">
       {resources.map((r,i)=><article key={r.id} className="group overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:-translate-y-0.5 hover:shadow-lg">
         <div className={`relative overflow-hidden bg-gradient-to-br ${r.accent} p-4 text-white`}><div className="absolute -right-4 -top-8 h-24 w-24 rounded-full border-[12px] border-white/15"/><div className="relative flex items-center justify-between"><span className="text-[9px] font-black tracking-[.16em] text-slate-600">{r.kind}</span>{i===0?<Sparkles size={20}/>:i===1?<FileText size={20}/>:i===2?<ShieldCheck size={20}/>:<BookOpen size={20}/>}</div><h4 className="relative mt-5 max-w-[260px] text-lg font-black leading-tight text-slate-950">{r.title}</h4><p className="relative mt-1 text-[10px] text-slate-600">{r.pages.join(' · ')}</p></div>
-        <div className="p-4"><p className="min-h-10 text-xs leading-5 text-slate-600">{r.subtitle}</p><div className="mt-3 grid grid-cols-2 gap-2"><button onClick={()=>setPreview(r.id)} className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-2 text-[10px] font-black text-slate-800"><BookOpen size={14}/> Preview</button><button onClick={()=>print(r.id)} className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-[#080B16] px-2 text-[10px] font-black text-white"><Printer size={14}/> Print / PDF</button></div><button onClick={()=>download(r.id)} className="mt-2 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-xl bg-[#2457E6] text-white px-3 text-[10px] font-black text-slate-950"><Download size={14}/> Download from Academy</button></div>
+        <div className="p-4"><p className="min-h-10 text-xs leading-5 text-slate-600">{r.subtitle}</p><button onClick={()=>download(r.id)} className="mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#1746D1] px-3 text-[11px] font-black text-white"><Download size={14}/> Download</button></div>
       </article>)}
     </div>
-    <div className="mx-4 mb-4 flex items-start gap-3 rounded-2xl bg-[#eef4ff] p-4 text-[10px] leading-5 text-slate-800 sm:mx-5"><CheckSquare size={17} className="mt-0.5 shrink-0 text-[#2457E6]"/><p><strong>Phone tip:</strong> Download the HTML guide to keep an offline, editable copy. To create a PDF, choose “Print / PDF”, then select “Save as PDF” in your browser or device print menu. You can also print only the pages you need.</p></div>
-    {selected&&<div className="fixed inset-0 z-[90] flex items-center justify-center bg-slate-950/75 p-3 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label={selected.title}><div className="max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-3xl bg-white p-5 shadow-2xl sm:p-6"><div className="flex items-start justify-between gap-3"><div><span className="text-[9px] font-black tracking-widest text-[#2457E6]">{selected.kind}</span><h3 className="mt-1 text-xl font-black text-slate-950">{selected.title}</h3><p className="mt-2 text-xs leading-5 text-slate-600">{selected.subtitle}</p></div><button onClick={()=>setPreview(null)} className="rounded-full bg-slate-100 p-2 text-slate-600" aria-label="Close preview"><X size={18}/></button></div><div className="mt-5 space-y-2">{selected.pages.map((p,i)=><div key={p} className="flex items-center gap-3 rounded-xl bg-[#f4f6fb] p-3"><span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#080B16] text-[10px] font-black text-blue-300">{i+1}</span><p className="text-xs font-bold text-slate-800">{p}</p></div>)}</div><div className="mt-5 grid grid-cols-2 gap-2"><button onClick={()=>{print(selected.id);setPreview(null)}} className="flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#080B16] text-xs font-black text-white"><Printer size={15}/> Print / PDF</button><button onClick={()=>download(selected.id)} className="flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#2457E6] text-white text-xs font-black text-slate-950"><Download size={15}/> Download</button></div></div></div>}
   </section>
 }

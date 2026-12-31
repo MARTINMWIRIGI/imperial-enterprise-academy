@@ -573,8 +573,8 @@ function App() {
           <div className="academy-v4-inner mx-auto">
             <div className="academy-v4-copy">
               <div className="academy-v4-kicker"><span/><span>IMPERIAL ENTERPRISE ACADEMY</span><span className="academy-v4-kicker-line"/></div>
-              <h1>Turn curiosity into <em>Real World Skills.</em></h1>
-              <p className="academy-v4-intro">Learn practical AI, digital and business skills you can put to work — whether you're starting out, growing a business or preparing for what's next.</p>
+              <h1>Build practical <em>AI & digital skills</em> for the real world.</h1>
+              <p className="academy-v4-intro">Explore online AI training, digital skills courses and practical business learning from anywhere in Kenya. Build skills you can put to work — whether you're starting out, growing a business or preparing for what's next.</p>
               <div className="academy-v4-actions">
                 <a href="/programmes" className="academy-v4-primary">Explore programmes <ArrowRight size={18}/></a>
                 {session ? <button onClick={() => setDashboardOpen(true)} className="academy-v4-secondary">Open my dashboard</button> : <button onClick={() => setAuthMode('signup')} className="academy-v4-secondary">Create a free account</button>}

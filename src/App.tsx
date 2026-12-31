@@ -58,7 +58,7 @@ function App() {
 
   const [menuOpen, setMenuOpen] = useState(false)
   const [selectedCourse, setSelectedCourse] = useState<Course | null>(null)
-  const [authMode, setAuthMode] = useState<'signin' | 'signup' | null>(null)
+  const [authMode, setAuthMode] = useState<'signin' | 'signup' | null>(() => /^\/(learner|admin)(?:\/|$)/.test(window.location.pathname) ? 'signin' : null)
   const [session, setSession] = useState<Session | null>(null)
   const [authReady, setAuthReady] = useState(false)
   const [profile, setProfile] = useState<Profile>({ full_name: '', phone: '' })

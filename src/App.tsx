@@ -74,7 +74,7 @@ function App() {
     if (window.location.pathname !== nextPath) window.history.pushState({ academyWorkspace: true }, '', nextPath)
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
-  const navigateWorkspace = (section: string) => openWorkspace(section)
+  const navigateWorkspace = (section: string) => { openWorkspace(section); window.dispatchEvent(new CustomEvent('academy-workspace-navigation', { detail: { section } })) }
   const [sidebarCollapsed] = useState(false)
   const [adminMenuOpen, setAdminMenuOpen] = useState(false)
   const [courseSearch, setCourseSearch] = useState('')

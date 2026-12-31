@@ -37,7 +37,7 @@ export function AIChallenge() {
   const [showTip, setShowTip] = useState(false)
 
   useEffect(() => {
-    if (!supabase) { setLoading(false); setError('The learning platform is not connected yet.'); return }
+    if (!supabase) { setLoading(false); setError('The challenge is temporarily unavailable. Please try again shortly.'); return }
     let active = true
     async function load() {
       const { data: userData, error: userError } = await supabase!.auth.getUser()
@@ -50,13 +50,13 @@ export function AIChallenge() {
         supabase!.from('ai_challenge_daily_work').select('day_id,task_completed,reflection,updated_at').eq('user_id', user.id),
       ])
       if (!active) return
-      if (dayResult.error) setError(dayResult.error.message)
+      if (dayResult.error) setError('We could not load the challenge lessons. Please refresh and try again.')
       else setDays((dayResult.data ?? []) as ChallengeDay[])
-      if (enrollmentResult.error) setError(enrollmentResult.error.message)
+      if (enrollmentResult.error) setError('We could not load your challenge details. Please refresh and try again.')
       else setStartedAt(enrollmentResult.data?.started_at ?? null)
-      if (progressResult.error) setError(progressResult.error.message)
+      if (progressResult.error) setError('We could not load your learning progress. Please refresh and try again.')
       else setProgress((progressResult.data ?? []) as DayProgress[])
-      if (workResult.error) setError(workResult.error.message)
+      if (workResult.error) setError('We could not load your saved practical work. Please refresh and try again.')
       else {
         const savedWork = (workResult.data ?? []) as DailyWork[]
         setDailyWork(savedWork)
@@ -91,7 +91,7 @@ export function AIChallenge() {
         user_id: userId, day_id: activeDay.id, task_completed: taskChecked, reflection, updated_at: now,
       }, { onConflict: 'user_id,day_id' })
       if (pendingSaveError) {
-        setError('Save your current practical work before changing days. ' + pendingSaveError.message)
+        setError('Save your current practical work before changing days. ' + 'Please try again.')
         return
       }
       setDailyWork(current => [...current.filter(item => item.day_id !== activeDay.id), {
@@ -125,7 +125,7 @@ export function AIChallenge() {
         user_id: userId, day_id: dayId, task_completed: taskCompleted, reflection: learningNote, updated_at: now,
       }, { onConflict: 'user_id,day_id' })
       if (saveError) {
-        setError('Your practical task or learning note could not be saved. Please try again. ' + saveError.message)
+        setError('Your practical task or learning note could not be saved. Please try again. ' + 'Please try again.')
         setWorkStatus('idle')
       } else {
         setDailyWork(current => [...current.filter(item => item.day_id !== dayId), {
@@ -144,7 +144,7 @@ export function AIChallenge() {
     if (!supabase || !userId) return
     setBusy(true); setError(''); setNotice('')
     const { data, error: startError } = await supabase.from('ai_challenge_enrollments').insert({ user_id: userId }).select('started_at').single()
-    if (startError && startError.code !== '23505') setError(startError.message)
+    if (startError && startError.code !== '23505') setError('We could not start the challenge. Please try again.')
     else {
       const started = data?.started_at ?? new Date().toISOString()
       setStartedAt(started)
@@ -164,13 +164,13 @@ export function AIChallenge() {
     const { error: workSaveError } = await supabase.from('ai_challenge_daily_work').upsert({
       user_id: userId, day_id: activeDay.id, task_completed: true, reflection, updated_at: now,
     }, { onConflict: 'user_id,day_id' })
-    if (workSaveError) { setError('Your practical mission could not be saved. Please try again. ' + workSaveError.message); setBusy(false); return }
+    if (workSaveError) { setError('Your practical mission could not be saved. Please try again. ' + 'Please try again.'); setBusy(false); return }
     setDailyWork(current => [...current.filter(item => item.day_id !== activeDay.id), { day_id: activeDay.id, task_completed: true, reflection, updated_at: now }])
     setWorkDirty(false); setWorkStatus('saved'); workRevision.current += 1
     const { error: saveError } = await supabase.from('ai_challenge_progress').upsert({
       user_id: userId, day_id: activeDay.id, quiz_answer_index: answer, is_correct: true, completed_at: now,
     }, { onConflict: 'user_id,day_id' })
-    if (saveError) setError(saveError.message)
+    if (saveError) setError('Please try again.')
     else {
       const nextProgress = [...progress.filter(item => item.day_id !== activeDay.id), { day_id: activeDay.id, is_correct: true, completed_at: now }]
       setProgress(nextProgress)

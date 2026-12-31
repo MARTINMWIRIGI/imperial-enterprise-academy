@@ -279,7 +279,7 @@ function App() {
   async function submitAuth(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (!supabase) {
-      setError('Authentication is not configured yet. Please try again shortly.')
+      setError('Sign-in is temporarily unavailable. Please try again shortly.')
       return
     }
     setAuthBusy(true)

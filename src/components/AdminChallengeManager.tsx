@@ -77,7 +77,7 @@ export function AdminChallengeManager() {
     if(!supabase)return
     setBusy(true);setError('');setNotice('')
     const {error:e}=await supabase.from('ai_challenge_days').update({is_published:!day.is_published}).eq('id',day.id)
-    if(e)setError(e.message);else{setDays(items=>items.map(item=>item.id===day.id?{...item,is_published:!day.is_published}:item));if(draft?.id===day.id)setDraft({...draft,is_published:!day.is_published});setNotice(day.is_published?'Day unpublished. Learners can no longer open it.':'Day published and available to eligible learners.')}
+    if(e)setError('We could not save this change. Please try again.');else{setDays(items=>items.map(item=>item.id===day.id?{...item,is_published:!day.is_published}:item));if(draft?.id===day.id)setDraft({...draft,is_published:!day.is_published});setNotice(day.is_published?'Day unpublished. Learners can no longer open it.':'Day published and available to eligible learners.')}
     setBusy(false)
   }
   async function saveReview(event:FormEvent<HTMLFormElement>){
@@ -87,7 +87,7 @@ export function AdminChallengeManager() {
     setBusy(true);setError('');setNotice('')
     const user=(await supabase.auth.getUser()).data.user
     const {error:e}=await supabase.from('ai_challenge_certificate_reviews').upsert({user_id:selectedLearner,status:reviewStatus,review_notes:reviewNotes.trim(),reviewed_by:user?.id??null,reviewed_at:new Date().toISOString(),updated_at:new Date().toISOString()},{onConflict:'user_id'})
-    if(e)setError(e.message);else{setNotice(reviewStatus==='approved'?'Challenge completion approved for certificate processing. No certificate has been issued automatically.':reviewStatus==='revision_requested'?'Revision requested and saved.':'Review marked as pending.');await load()}
+    if(e)setError('We could not save this change. Please try again.');else{setNotice(reviewStatus==='approved'?'Challenge completion approved for certificate processing. No certificate has been issued automatically.':reviewStatus==='revision_requested'?'Revision requested and saved.':'Review marked as pending.');await load()}
     setBusy(false)
   }
   const complete=learnerRows.filter(item=>item.completed===28).length

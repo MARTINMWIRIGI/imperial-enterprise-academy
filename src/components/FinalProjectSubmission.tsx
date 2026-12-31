@@ -63,7 +63,7 @@ export function FinalProjectSubmission({ courseId, userId }: Props) {
       course_id: courseId,
     }).select('id,submitted_at').single()
     if (submitError) {
-      setError(submitError.message)
+      setError('We could not submit your project. Please check your details and try again.')
     } else {
       setSubmission(data)
       setReview(null)

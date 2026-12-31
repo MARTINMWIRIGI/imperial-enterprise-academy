@@ -67,19 +67,32 @@ export function MarketingPages({ page, courses, onSignup }: Props) {
       schema.type = 'application/ld+json'
       schema.textContent = JSON.stringify({
         '@context': 'https://schema.org',
-        '@type': 'ItemList',
-        name: 'AI, digital and business skills courses at Imperial Enterprise Academy',
-        itemListElement: courses.map((course, index) => ({
-          '@type': 'ListItem',
-          position: index + 1,
-          item: {
-            '@type': 'Course',
-            name: course.title,
-            description: course.description,
-            provider: { '@type': 'EducationalOrganization', name: 'Imperial Enterprise Academy', url: origin },
-            offers: { '@type': 'Offer', price: course.price_kes, priceCurrency: 'KES' }
+        '@graph': [
+          {
+            '@type': 'ItemList',
+            name: 'AI, digital and business skills courses at Imperial Enterprise Academy',
+            itemListElement: courses.map((course, index) => ({
+              '@type': 'ListItem',
+              position: index + 1,
+              item: {
+                '@type': 'Course',
+                name: course.title,
+                description: course.description,
+                provider: { '@type': 'EducationalOrganization', name: 'Imperial Enterprise Academy', url: origin },
+                offers: { '@type': 'Offer', price: course.price_kes, priceCurrency: 'KES' }
+              }
+            }))
+          },
+          {
+            '@type': 'FAQPage',
+            mainEntity: [
+              { '@type': 'Question', name: 'What can I learn at Imperial Enterprise Academy?', acceptedAnswer: { '@type': 'Answer', text: 'Explore published programmes covering practical artificial intelligence, digital skills and business skills. Open a programme to review its description and available curriculum before you enrol.' } },
+              { '@type': 'Question', name: 'Can I study online from anywhere in Kenya?', acceptedAnswer: { '@type': 'Answer', text: 'The Academy learner space is accessible online. Depending on the programme, learning may be self-paced or delivered through scheduled live learning.' } },
+              { '@type': 'Question', name: 'How do I enrol and pay for a course?', acceptedAnswer: { '@type': 'Answer', text: 'Create an Academy account or sign in, choose a published programme and continue to checkout from your learner dashboard. M-Pesa checkout is available for course payments.' } },
+              { '@type': 'Question', name: 'Can I see what a course covers before paying?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Open the programme details to review the course description and, where a curriculum is published, its modules, lessons and estimated lesson time.' } }
+            ]
           }
-        }))
+        ]
       })
       document.head.appendChild(schema)
     }

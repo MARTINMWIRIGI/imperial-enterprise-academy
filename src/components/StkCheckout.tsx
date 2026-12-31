@@ -35,10 +35,10 @@ export function StkCheckout({ courseId, amount, bundleCode, onPaid, onOpenCourse
         }
       } catch { /* Keep the SDK error as a fallback. */ }
     }
-    if (error || !data?.ok) setMessage(data?.error || serverMessage || error?.message || 'Could not start the payment prompt.')
+    if (error || !data?.ok) setMessage('We could not send the payment request. Please check your number and try again.')
     else {
       setPaymentId(data.payment_id)
-      setMessage(data.message || 'Payment prompt sent. Check your phone and enter your M-Pesa PIN.')
+      setMessage('Payment request sent. Check your phone and follow the M-Pesa instructions to complete payment.')
     }
     setBusy(false)
   }
@@ -49,13 +49,13 @@ export function StkCheckout({ courseId, amount, bundleCode, onPaid, onOpenCourse
     const { data, error } = await supabase.from('payments')
       .select('status,mpesa_receipt_number,mpesa_result_desc')
       .eq('id', paymentId).maybeSingle()
-    if (error) setMessage(error.message)
+    if (error) setMessage('We could not check your payment yet. Please try again in a moment.')
     else if (data?.status === 'verified') {
       setReceipt(data.mpesa_receipt_number || '')
       await onPaid()
       setPaid(true)
-    } else if (data?.status === 'rejected') setMessage(data.mpesa_result_desc || 'Payment was not completed. You can try again.')
-    else setMessage('Payment is still processing. Complete the M-Pesa prompt, then check again.')
+    } else if (data?.status === 'rejected') setMessage('Payment was not completed. Please try again or use another M-Pesa number.')
+    else setMessage('Your payment is still being confirmed. Please wait a moment, then check again.')
     setBusy(false)
   }
 
@@ -71,10 +71,10 @@ export function StkCheckout({ courseId, amount, bundleCode, onPaid, onOpenCourse
   </section>
 
   return <section className="mt-5 rounded-3xl border border-sky-100 bg-gradient-to-br from-sky-50 to-white p-4 sm:p-5">
-    <div className="flex items-center gap-3"><div className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-500 text-slate-950"><Smartphone size={19}/></div><div><p className="text-[10px] font-black tracking-wider text-sky-900">PAY SECURELY WITH M-PESA</p><p className="mt-0.5 text-xs text-slate-600">Pay KSh {amount.toLocaleString("en-KE")} · A PIN prompt will appear on your phone.</p></div></div>
-    <label className="mt-4 block text-[10px] font-black tracking-wider text-slate-600">M-PESA PHONE NUMBER<input value={phone} onChange={e=>setPhone(e.target.value)} placeholder="07XX XXX XXX" inputMode="tel" autoComplete="tel" className="mt-2 min-h-12 w-full rounded-xl border border-slate-200 bg-white px-4 text-base font-semibold text-slate-950 outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-100"/></label>
-    <button type="button" disabled={busy || !phone.trim()} onClick={paymentId ? check : start} className="mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-slate-950 px-5 text-xs font-black text-white transition hover:bg-sky-900 disabled:opacity-50">{busy?<><LoaderCircle size={16} className="animate-spin"/> Processing…</>:paymentId ? "I have paid — check status" : "Send M-Pesa payment prompt"}</button>
+    <div className="flex items-center gap-3"><div className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-500 text-slate-950"><Smartphone size={19}/></div><div><p className="text-[10px] font-black tracking-wider text-sky-900">M-PESA PAYMENT</p><p className="mt-0.5 text-xs text-slate-600">Pay KSh {amount.toLocaleString("en-KE")} using your M-Pesa number.</p></div></div>
+    <label className="mt-4 block text-[10px] font-black tracking-wider text-slate-600">YOUR M-PESA NUMBER<input value={phone} onChange={e=>setPhone(e.target.value)} placeholder="07XX XXX XXX" inputMode="tel" autoComplete="tel" className="mt-2 min-h-12 w-full rounded-xl border border-slate-200 bg-white px-4 text-base font-semibold text-slate-950 outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-100"/></label>
+    <button type="button" disabled={busy || !phone.trim()} onClick={paymentId ? check : start} className="mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-slate-950 px-5 text-xs font-black text-white transition hover:bg-sky-900 disabled:opacity-50">{busy?<><LoaderCircle size={16} className="animate-spin"/> Please wait…</>:paymentId ? "Check payment" : "Continue to M-Pesa"}</button>
     {message && <p className={`mt-3 flex items-start gap-2 rounded-xl p-3 text-xs leading-5 ${messageIsError ? 'bg-rose-50 text-rose-700' : 'bg-white text-slate-700'}`}><CircleAlert size={15} className="mt-0.5 shrink-0"/>{message}</p>}
-    <p className="mt-3 text-center text-[10px] leading-5 text-slate-500">Your course unlocks automatically after Safaricom confirms your payment. Never share your M-Pesa PIN.</p>
+    <p className="mt-3 text-center text-[10px] leading-5 text-slate-500">Your access will be ready once your payment is confirmed. Never share your M-Pesa PIN.</p>
   </section>
 }

@@ -26,19 +26,19 @@ export function CommunityHub({ userId, isAdmin = false, canParticipate = false }
     setError('')
     const postQuery = supabase.from('academy_community_posts').select('*').order('created_at', { ascending: false }).limit(100)
     const { data: postRows, error: postError } = isAdmin ? await postQuery : await postQuery.eq('status', 'approved')
-    if (postError) { setError(postError.message); return }
+    if (postError) { setError('We could not load community posts. Please refresh and try again.'); return }
     const nextPosts = (postRows ?? []) as Post[]
     setPosts(nextPosts)
     const ids = nextPosts.map(post => post.id)
     if (ids.length) {
       const replyQuery = supabase.from('academy_community_replies').select('*').in('post_id', ids).order('created_at', { ascending: true })
       const { data: replyRows, error: replyError } = isAdmin ? await replyQuery : await replyQuery.eq('status', 'approved')
-      if (replyError) setError(replyError.message)
+      if (replyError) setError('We could not load replies. Please try again.')
       setReplies((replyRows ?? []) as Reply[])
     } else setReplies([])
     if (isAdmin) {
       const { data: reportRows, error: reportError } = await supabase.from('academy_community_reports').select('*').order('created_at', { ascending: false }).limit(100)
-      if (reportError) setError(reportError.message)
+      if (reportError) setError('We could not complete this action. Please try again.')
       setReports((reportRows ?? []) as Report[])
     }
   }, [userId, isAdmin])
@@ -58,7 +58,7 @@ export function CommunityHub({ userId, isAdmin = false, canParticipate = false }
     if (!supabase || !draft.trim()) return
     setBusy(true); setError(''); setNotice('')
     const { error: saveError } = await supabase.from('academy_community_posts').insert({ user_id: userId, body: draft.trim(), status: 'pending' })
-    if (saveError) setError(saveError.message)
+    if (saveError) setError('Your message could not be sent. Please try again.')
     else { setDraft(''); setNotice('Your post has been sent to the moderators. It will appear after approval.'); await load() }
     setBusy(false)
   }
@@ -69,7 +69,7 @@ export function CommunityHub({ userId, isAdmin = false, canParticipate = false }
     if (!supabase || !body) return
     setBusy(true); setError(''); setNotice('')
     const { error: saveError } = await supabase.from('academy_community_replies').insert({ post_id: postId, user_id: userId, body, status: 'pending' })
-    if (saveError) setError(saveError.message)
+    if (saveError) setError('Your message could not be sent. Please try again.')
     else { setReplyDrafts(current => ({ ...current, [postId]: '' })); setNotice('Your reply is awaiting moderator approval.'); await load() }
     setBusy(false)
   }
@@ -78,7 +78,7 @@ export function CommunityHub({ userId, isAdmin = false, canParticipate = false }
     if (!supabase || !isAdmin) return
     setBusy(true); setError('')
     const { error: updateError } = await supabase.from(table).update({ status, ...(table === 'academy_community_posts' ? { updated_at: new Date().toISOString() } : {}) }).eq('id', id)
-    if (updateError) setError(updateError.message)
+    if (updateError) setError('We could not update this item. Please try again.')
     else { setNotice('Moderation decision saved.'); await load() }
     setBusy(false)
   }
@@ -91,7 +91,7 @@ export function CommunityHub({ userId, isAdmin = false, canParticipate = false }
       reporter_id: userId, post_id: reportTarget.postId ?? null, reply_id: reportTarget.replyId ?? null,
       reason: reportReason, details: reportDetails.trim(),
     })
-    if (reportError) setError(reportError.message)
+    if (reportError) setError('We could not complete this action. Please try again.')
     else { setNotice('Thank you. The moderation team has received your report.'); setReportTarget(null); setReportDetails('') }
     setBusy(false)
   }
@@ -100,7 +100,7 @@ export function CommunityHub({ userId, isAdmin = false, canParticipate = false }
     if (!supabase || !isAdmin) return
     setBusy(true)
     const { error: updateError } = await supabase.from('academy_community_reports').update({ status }).eq('id', id)
-    if (updateError) setError(updateError.message)
+    if (updateError) setError('We could not update this item. Please try again.')
     else { setNotice('Report status updated.'); await load() }
     setBusy(false)
   }

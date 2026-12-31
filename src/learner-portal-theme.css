@@ -38,3 +38,40 @@
 .academy-dashboard .academy-site-header .academy-logo-mark { background:#fff!important;color:#1746D1!important;border-color:#fff!important; }
 .academy-dashboard .academy-site-header .academy-mobile-menu { background:transparent!important;color:#fff!important;border:1px solid rgba(255,255,255,.55)!important;box-shadow:none!important; }
 .academy-dashboard .academy-site-header .academy-mobile-menu svg { color:#fff!important;stroke:currentColor!important; }
+
+
+/* Final portal header and drawer overrides: mirror the homepage royal-blue and navy/gold mobile navigation. */
+.academy-dashboard header.academy-site-header {
+  background:#1746D1!important;
+  background-image:none!important;
+  color:#fff!important;
+  border-bottom:1px solid rgba(255,255,255,.18)!important;
+  box-shadow:0 5px 22px rgba(12,42,122,.22)!important;
+  backdrop-filter:none!important;
+}
+.academy-dashboard header.academy-site-header .academy-brand-primary,
+.academy-dashboard header.academy-site-header .academy-brand-secondary,
+.academy-dashboard header.academy-site-header .academy-main-nav a {color:#fff!important}
+.academy-dashboard header.academy-site-header .academy-brand-accent {color:#FFD400!important}
+.academy-dashboard header.academy-site-header .academy-logo-mark {background:#fff!important;color:#1746D1!important;border-color:#fff!important}
+.academy-dashboard header.academy-site-header .academy-mobile-menu {background:transparent!important;color:#fff!important;border:1px solid rgba(255,255,255,.6)!important;box-shadow:none!important;min-width:44px;min-height:44px}
+.academy-dashboard header.academy-site-header .academy-mobile-menu svg {color:#fff!important;stroke:currentColor!important}
+.academy-dashboard .academy-portal-panel {background:#101D36!important;color:#fff!important;border-right:1px solid rgba(255,255,255,.14)!important}
+.academy-dashboard .academy-portal-panel > div:first-child {background:linear-gradient(145deg,#101D36 0%,#17345D 100%)!important;border-bottom-color:rgba(255,255,255,.12)!important}
+.academy-dashboard .academy-portal-panel > div:first-child p:first-child {color:#fff!important}
+.academy-dashboard .academy-portal-panel > div:first-child p:first-child span {color:#FFD400!important}
+.academy-dashboard .academy-portal-panel > div:first-child p:nth-child(2) {color:rgba(219,234,254,.62)!important}
+.academy-dashboard .academy-portal-panel > div:first-child button {background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.18)!important;color:#fff!important}
+.academy-dashboard .academy-portal-panel > div:first-child > div:last-child {background:rgba(255,255,255,.07)!important;border-color:rgba(255,255,255,.15)!important}
+.academy-dashboard .academy-portal-panel > div:first-child > div:last-child span {color:#dbeafe!important}
+.academy-dashboard .academy-portal-panel > div:nth-child(2) > p {color:#9db7df!important}
+.academy-dashboard .academy-portal-panel .academy-portal-navitem {color:#dbeafe!important}
+.academy-dashboard .academy-portal-panel .academy-portal-navitem:hover {background:rgba(255,255,255,.08)!important;color:#fff!important}
+.academy-dashboard .academy-portal-panel .academy-portal-navitem.is-active {background:rgba(49,95,189,.35)!important;color:#fff!important;border-color:rgba(255,212,0,.22)!important}
+.academy-dashboard .academy-portal-panel .academy-portal-navitem.is-active > span:first-child {background:#FFD400!important;color:#101D36!important}
+.academy-dashboard .academy-portal-panel .academy-portal-navitem > span:last-child {color:#9db7df!important}
+.academy-dashboard .academy-portal-panel > div:last-child {border-top:1px solid rgba(255,255,255,.12)!important}
+.academy-dashboard .academy-portal-panel > div:last-child > div {background:linear-gradient(135deg,rgba(49,95,189,.22),rgba(255,255,255,.04))!important;border-color:rgba(255,255,255,.14)!important}
+.academy-dashboard .academy-portal-panel > div:last-child > div p:first-of-type {color:#fff!important}
+.academy-dashboard .academy-portal-panel > div:last-child > div p:last-of-type {color:#b8c9e2!important}
+.academy-dashboard .academy-portal-panel > div:last-child > button {color:#dbeafe!important}

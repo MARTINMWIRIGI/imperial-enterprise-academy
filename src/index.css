@@ -2312,3 +2312,11 @@ body > #root [role="dialog"][aria-labelledby="auth-title"] p button { color: #31
   background-image: none !important;
   border-bottom-color: rgba(255,255,255,.18) !important;
 }
+
+
+/* Homepage classroom hero: preserve the full wide photograph on every screen. */
+.academy-v4-image-wrap{height:auto;aspect-ratio:1536/830}
+.academy-v4-image-wrap img{object-fit:cover;object-position:center}
+@media(max-width:900px){.academy-v4-image-wrap{height:auto;aspect-ratio:1536/830}}
+@media(max-width:600px){.academy-v4-image-wrap{height:auto;aspect-ratio:1536/830}}
+@media(max-width:360px){.academy-v4-image-wrap{height:auto;aspect-ratio:1536/830}}

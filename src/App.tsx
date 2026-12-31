@@ -600,13 +600,9 @@ function App() {
             </div>
             <div className="academy-v4-visual">
               <div className="academy-v4-image-wrap">
-                <img src="/images/Gemini_Generated_Image.jpeg" alt="Imperial Enterprise Academy learners holding laptops and tablets" loading="eager" fetchPriority="high" decoding="async" onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = "/images/Gemini_Generated_Image.jpeg" }} />
+                <img src="/images/homepage-classroom-hero.webp" alt="Learners working together on laptops in a bright classroom" loading="eager" fetchPriority="high" decoding="async" />
                 <div className="academy-v4-image-wash"/>
-                <div className="academy-v4-image-label"><span className="academy-v4-cap"><GraduationCap size={20}/></span><span><strong>Learn by doing</strong><small>Skills built for everyday opportunities</small></span></div>
               </div>
-              <div className="academy-v4-float academy-v4-float-top"><span className="academy-v4-float-icon"><Sparkles size={18}/></span><span><strong>Build confidence</strong><small>One skill at a time</small></span></div>
-              <div className="academy-v4-float academy-v4-float-bottom"><span className="academy-v4-check"><CheckCircle2 size={18}/></span><span><strong>Make progress that matters</strong><small>Learn · Practise · Grow</small></span></div>
-              <div className="academy-v4-image-index">LEARN <b>•</b> APPLY <b>•</b> GROW</div>
             </div>
           </div>
         </section>

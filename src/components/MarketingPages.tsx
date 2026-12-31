@@ -13,21 +13,78 @@ const images = {
 }
 
 const pageMeta: Record<string, { title: string; description: string }> = {
-  '/programmes': { title: 'Programmes | Imperial Enterprise Academy', description: 'Explore practical AI, digital and business skills programmes at Imperial Enterprise Academy.' },
-  '/how-it-works': { title: 'How Learning Works | Imperial Enterprise Academy', description: 'Discover how to choose a programme, learn through practical activities and apply your new skills.' },
-  '/about': { title: 'About Us | Imperial Enterprise Academy', description: 'Learn about Imperial Enterprise Academy and our mission to make practical digital knowledge accessible.' },
-  '/ai-challenge': { title: '28-Day AI Challenge | Imperial Enterprise Academy', description: 'Build a practical AI habit with bite-sized lessons, hands-on activities and knowledge checks.' },
+  '/programmes': { title: 'AI, Digital & Business Skills Courses in Kenya | Imperial Enterprise Academy', description: 'Explore practical AI training, digital skills courses and business skills programmes in Kenya. Compare published courses, review the curriculum and start learning online.' },
+  '/how-it-works': { title: 'How Our Online Courses Work | Imperial Enterprise Academy Kenya', description: 'See how Imperial Enterprise Academy courses work: choose a programme, follow guided lessons, complete practical activities and apply your new digital skills.' },
+  '/about': { title: 'About Imperial Enterprise Academy | Practical Skills in Kenya', description: 'Discover Imperial Enterprise Academy, a learning initiative by Imperial Enterprise Kenya focused on practical AI, digital and business skills for learners and growing businesses.' },
+  '/ai-challenge': { title: '28-Day AI Challenge in Kenya | Learn AI Step by Step', description: 'Build confidence using artificial intelligence in 28 days with bite-sized AI lessons, prompt-writing practice, everyday productivity tasks and responsible-use guidance.' },
 }
 
 export function MarketingPages({ page, courses, onSignup }: Props) {
   const [selectedCourse, setSelectedCourse] = useState<PublicCourse | null>(null)
   const meta = pageMeta[page]
   useEffect(() => {
-    if (!meta) return
-    document.title = meta.title
-    const description = document.querySelector('meta[name="description"]')
-    if (description) description.setAttribute('content', meta.description)
-  }, [meta?.title, meta?.description])
+    const origin = 'https://academy.imperialenterprise.co.ke'
+    const canonicalUrl = origin + (page === '/' ? '/' : page)
+    const title = meta?.title ?? 'Page not found | Imperial Enterprise Academy'
+    const description = meta?.description ?? 'The page you are looking for could not be found.'
+    document.title = title
+    document.documentElement.lang = 'en-KE'
+
+    const setMeta = (selector: string, attribute: 'name' | 'property', key: string, content: string) => {
+      let element = document.head.querySelector<HTMLMetaElement>(selector)
+      if (!element) {
+        element = document.createElement('meta')
+        element.setAttribute(attribute, key)
+        document.head.appendChild(element)
+      }
+      element.content = content
+    }
+    setMeta('meta[name="description"]', 'name', 'description', description)
+    setMeta('meta[name="robots"]', 'name', 'robots', meta ? 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1' : 'noindex,follow')
+    setMeta('meta[property="og:type"]', 'property', 'og:type', 'website')
+    setMeta('meta[property="og:site_name"]', 'property', 'og:site_name', 'Imperial Enterprise Academy')
+    setMeta('meta[property="og:title"]', 'property', 'og:title', title)
+    setMeta('meta[property="og:description"]', 'property', 'og:description', description)
+    setMeta('meta[property="og:url"]', 'property', 'og:url', canonicalUrl)
+    setMeta('meta[property="og:image"]', 'property', 'og:image', origin + '/images/Gemini_Generated_Image_c60a30e809febccc.jpeg')
+    setMeta('meta[name="twitter:card"]', 'name', 'twitter:card', 'summary_large_image')
+    setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', title)
+    setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', description)
+    setMeta('meta[name="twitter:image"]', 'name', 'twitter:image', origin + '/images/Gemini_Generated_Image_c60a30e809febccc.jpeg')
+
+    let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]')
+    if (!canonical) {
+      canonical = document.createElement('link')
+      canonical.rel = 'canonical'
+      document.head.appendChild(canonical)
+    }
+    canonical.href = canonicalUrl
+
+    document.getElementById('academy-page-schema')?.remove()
+    if (meta && page === '/programmes' && courses.length) {
+      const schema = document.createElement('script')
+      schema.id = 'academy-page-schema'
+      schema.type = 'application/ld+json'
+      schema.textContent = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'ItemList',
+        name: 'AI, digital and business skills courses at Imperial Enterprise Academy',
+        itemListElement: courses.map((course, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          item: {
+            '@type': 'Course',
+            name: course.title,
+            description: course.description,
+            provider: { '@type': 'EducationalOrganization', name: 'Imperial Enterprise Academy', url: origin },
+            offers: { '@type': 'Offer', price: course.price_kes, priceCurrency: 'KES' }
+          }
+        }))
+      })
+      document.head.appendChild(schema)
+    }
+    return () => { document.getElementById('academy-page-schema')?.remove() }
+  }, [page, meta?.title, meta?.description, courses])
 
   useEffect(() => {
     if (!selectedCourse) return

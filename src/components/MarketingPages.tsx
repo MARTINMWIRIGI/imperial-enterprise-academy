@@ -103,7 +103,7 @@ export function MarketingPages({ page, courses, onSignup }: Props) {
             url: canonicalUrl,
             inLanguage: 'en-KE',
             provider: { '@type': 'EducationalOrganization', name: 'Imperial Enterprise Academy', url: origin },
-            offers: { '@type': 'Offer', price: programmeCourse.price_kes, priceCurrency: 'KES', availability: 'https://schema.org/InStock', url: canonicalUrl }
+            ...(programmeCourse.slug !== 'chatgpt-mastery-kenyan-small-business-owners' ? { offers: { '@type': 'Offer', price: programmeCourse.price_kes, priceCurrency: 'KES', availability: 'https://schema.org/InStock', url: canonicalUrl } } : {})
           },
           { '@type': 'BreadcrumbList', itemListElement: [
             { '@type': 'ListItem', position: 1, name: 'Home', item: origin + '/' },

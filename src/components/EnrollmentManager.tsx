@@ -16,7 +16,7 @@ export function EnrollmentManager({ courses, learners }: { courses: Course[]; le
     setBusy(true); setMessage('')
     const { error } = await supabase.from('course_enrollments')
       .upsert({ course_id: courseId, user_id: userId, status: 'active' }, { onConflict: 'course_id,user_id' })
-    if (error) setMessage(error.message)
+    if (error) setMessage('We could not update course access. Please try again.')
     else { setMessage('Access granted. The learner can now open this course from their dashboard.'); setUserId('') }
     setBusy(false)
   }

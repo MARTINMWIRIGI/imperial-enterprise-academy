@@ -2375,3 +2375,44 @@ body > #root [role="dialog"][aria-labelledby="auth-title"] p button { color: #31
 .academy-dashboard .academy-portal-panel > div:last-child > button:hover {
   background:rgba(244,63,94,.12) !important; color:#fecdd3 !important;
 }
+
+
+/* Academy brand colour unification: replace green UI accents with the header royal blue. */
+:root {
+  --iea-brand-blue: #1746D1;
+}
+:is(.academy-public,.academy-dashboard) :is(button,a,[role="button"],input[type="submit"],input[type="button"])[class*="bg-green-"],
+:is(.academy-public,.academy-dashboard) :is(button,a,[role="button"],input[type="submit"],input[type="button"])[class*="bg-emerald-"],
+:is(.academy-public,.academy-dashboard) :is(button,a,[role="button"],input[type="submit"],input[type="button"])[class*="bg-lime-"],
+:is(.academy-public,.academy-dashboard) :is(button,a,[role="button"],input[type="submit"],input[type="button"])[class*="bg-[#"][class*="green"] {
+  background: #1746D1 !important;
+  background-image: none !important;
+  color: #fff !important;
+  border-color: #1746D1 !important;
+}
+:is(.academy-public,.academy-dashboard) :is(button,a,[role="button"],input[type="submit"],input[type="button"]):is([class*="bg-green-"],[class*="bg-emerald-"],[class*="bg-lime-"]) :is(*,svg),
+:is(.academy-public,.academy-dashboard) :is(button,a,[role="button"],input[type="submit"],input[type="button"]):is([class*="bg-green-"],[class*="bg-emerald-"],[class*="bg-lime-"]) {
+  color: #fff !important;
+}
+:is(.academy-public,.academy-dashboard) :is(button,a,[role="button"]):is(:hover,:focus-visible):is([class*="bg-green-"],[class*="bg-emerald-"],[class*="bg-lime-"]) {
+  background: #1239AD !important;
+  border-color: #1239AD !important;
+  color: #fff !important;
+}
+/* Green utility colours used for labels, icons, borders and decorative accents. */
+:is(.academy-public,.academy-dashboard) :is([class*="text-green-"],[class*="text-emerald-"],[class*="text-lime-"]) {
+  color: #1746D1 !important;
+}
+:is(.academy-public,.academy-dashboard) :is([class*="border-green-"],[class*="border-emerald-"],[class*="border-lime-"]) {
+  border-color: #1746D1 !important;
+}
+:is(.academy-public,.academy-dashboard) :is([class*="bg-green-"],[class*="bg-emerald-"],[class*="bg-lime-"]):not(button):not(a):not([role="button"]) {
+  background-color: #EAF0FF !important;
+  background-image: none !important;
+}
+:is(.academy-public,.academy-dashboard) :is([class*="ring-green-"],[class*="ring-emerald-"],[class*="ring-lime-"]) {
+  --tw-ring-color: rgba(23,70,209,.25) !important;
+}
+:is(.academy-public,.academy-dashboard) :is([class*="decoration-green-"],[class*="decoration-emerald-"],[class*="decoration-lime-"]) {
+  text-decoration-color: #1746D1 !important;
+}

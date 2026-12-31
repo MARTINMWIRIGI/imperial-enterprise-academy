@@ -2212,3 +2212,61 @@ body > #root [role="dialog"][aria-labelledby="auth-title"] p button { color: #31
   .academy-dashboard main .learner-dashboard-v2 .iea-ai-challenge .challenge-score-card { min-width:0 !important; }
   .academy-dashboard main .learner-dashboard-v2 .iea-ai-challenge .grid-cols-7 { gap:5px !important; }
 }
+
+
+/* Restore the original Imperial blue top bar and white hamburger control. */
+.academy-public .academy-site-header,
+.academy-dashboard .academy-site-header {
+  background: #1746D1 !important;
+  color: #fff !important;
+  border-bottom: 1px solid rgba(255,255,255,.18) !important;
+  box-shadow: 0 5px 22px rgba(12,42,122,.22) !important;
+  backdrop-filter: none !important;
+}
+.academy-public .academy-site-header .academy-brand-primary,
+.academy-public .academy-site-header .academy-brand-secondary,
+.academy-dashboard .academy-site-header .academy-brand-primary,
+.academy-dashboard .academy-site-header .academy-brand-secondary { color: #fff !important; }
+.academy-public .academy-site-header .academy-brand-accent,
+.academy-dashboard .academy-site-header .academy-brand-accent { color: #FFD400 !important; }
+.academy-public .academy-site-header .academy-logo-mark,
+.academy-dashboard .academy-site-header .academy-logo-mark {
+  background: #fff !important; color: #1746D1 !important;
+  border: 1px solid rgba(255,255,255,.65) !important; box-shadow: none !important;
+}
+.academy-public .academy-site-header .academy-main-nav > a,
+.academy-public .academy-site-header .academy-main-nav .academy-nav-trigger,
+.academy-dashboard .academy-site-header .academy-main-nav > a,
+.academy-dashboard .academy-site-header .academy-main-nav .academy-nav-trigger {
+  color: #fff !important;
+}
+.academy-public .academy-site-header .academy-main-nav a:hover,
+.academy-dashboard .academy-site-header .academy-main-nav a:hover { color: #FFD400 !important; }
+.academy-public .academy-site-header .academy-main-nav a:after,
+.academy-dashboard .academy-site-header .academy-main-nav a:after { background: #FFD400 !important; }
+.academy-public .academy-site-header .academy-nav-dropdown,
+.academy-dashboard .academy-site-header .academy-nav-dropdown {
+  background: #fff !important; border: 1px solid #dce5f2 !important;
+}
+.academy-public .academy-site-header .academy-nav-dropdown a,
+.academy-dashboard .academy-site-header .academy-nav-dropdown a { color: #17243b !important; }
+.academy-public .academy-site-header .academy-nav-dropdown small,
+.academy-dashboard .academy-site-header .academy-nav-dropdown small { color: #68758a !important; }
+.academy-public .academy-site-header .academy-mobile-menu,
+.academy-dashboard .academy-site-header .academy-mobile-menu {
+  background: transparent !important; color: #fff !important;
+  border: 1px solid rgba(255,255,255,.55) !important; box-shadow: none !important;
+}
+.academy-public .academy-site-header .academy-mobile-menu svg,
+.academy-dashboard .academy-site-header .academy-mobile-menu svg { color: #fff !important; stroke: currentColor !important; }
+.academy-public .academy-site-header > div > div:last-child button,
+.academy-dashboard .academy-site-header > div > div:last-child button {
+  background: #fff !important; color: #1746D1 !important; border-color: #fff !important;
+}
+.academy-public .academy-site-header > div > div:last-child a,
+.academy-dashboard .academy-site-header > div > div:last-child a {
+  background: #FFD400 !important; color: #101d36 !important; border-color: #FFD400 !important;
+}
+.academy-public .academy-site-header > div > div:last-child a *,
+.academy-dashboard .academy-site-header > div > div:last-child a * { color: #101d36 !important; }
+.academy-public .academy-site-header .academy-mobile-menu { min-width: 44px; min-height: 44px; }

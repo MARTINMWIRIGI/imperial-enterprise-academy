@@ -28,7 +28,7 @@ export function ProjectReviewManager() {
     if (!supabase) return
     setLoading(true); setError('')
     const { data, error: loadError } = await supabase.from('project_submissions').select('*').order('submitted_at', { ascending: false })
-    if (loadError) { setError(loadError.message); setLoading(false); return }
+    if (loadError) { setError('We could not load learner submissions. Please refresh and try again.'); setLoading(false); return }
     const rows = data ?? []
     const userIds = [...new Set(rows.map(row => row.user_id))]
     const courseIds = [...new Set(rows.map(row => row.course_id))]
@@ -70,7 +70,7 @@ export function ProjectReviewManager() {
     const {error: saveError} = await supabase.from('project_reviews').upsert({
       submission_id:selected, reviewer_id:userData.user.id, ...scores,
     }, {onConflict:'submission_id'})
-    if (saveError) setError(saveError.message)
+    if (saveError) setError('We could not save this review. Please try again.')
     else { setNotice('Assessment saved. Pass status is calculated from the total and safety threshold.'); await load() }
     setSaving(false)
   }

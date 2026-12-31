@@ -47,9 +47,9 @@ export function LearnerGrowthHub({ learnerName, completedLessons, totalLessons, 
         supabase!.from('learner_weekly_missions').select('user_id,week_start,completed_at').eq('user_id', userId),
       ])
       if (!active) return
-      if (portfolioResult.error) setNotice('Could not load your portfolio: ' + portfolioResult.error.message)
+      if (portfolioResult.error) setNotice('We could not load your portfolio. Please refresh and try again.')
       else setItems((portfolioResult.data ?? []).map(row => ({ id: row.id, title: row.title, skill: row.skill, outcome: row.outcome, createdAt: row.created_at })))
-      if (missionResult.error) setNotice('Could not load your weekly missions: ' + missionResult.error.message)
+      if (missionResult.error) setNotice('We could not load your weekly missions. Please refresh and try again.')
       else {
         const missions = missionResult.data ?? []
         setCompletedMissions(missions.length)
@@ -88,7 +88,7 @@ export function LearnerGrowthHub({ learnerName, completedLessons, totalLessons, 
     event.preventDefault()
     if (!supabase || !userId || !title.trim() || !outcome.trim()) return
     const { data, error: saveError } = await supabase.from('learner_portfolio_items').insert({ user_id: userId, title: title.trim(), skill, outcome: outcome.trim() }).select('id,title,skill,outcome,created_at').single()
-    if (saveError) { setNotice('Could not save your portfolio item: ' + saveError.message); return }
+    if (saveError) { setNotice('We could not save this portfolio item. Please try again.'); return }
     if (data) setItems(current => [{ id: data.id, title: data.title, skill: data.skill, outcome: data.outcome, createdAt: data.created_at }, ...current])
     setTitle(''); setOutcome('')
     setNotice('Your evidence card has been saved to your Academy account and will be available on your other devices.')
@@ -98,14 +98,14 @@ export function LearnerGrowthHub({ learnerName, completedLessons, totalLessons, 
   async function completeMission() {
     if (!supabase || !userId || challengeDone) return
     const { error: saveError } = await supabase.from('learner_weekly_missions').upsert({ user_id: userId, week_start: currentWeekStart(), completed_at: new Date().toISOString() }, { onConflict: 'user_id,week_start' })
-    if (saveError) setNotice('Could not save the mission: ' + saveError.message)
+    if (saveError) setNotice('We could not save your weekly mission. Please try again.')
     else { setChallengeDone(true); setCompletedMissions(count => count + 1); setNotice('Weekly mission saved to your Academy account. You earned 25 XP.') }
   }
 
   async function removePortfolioItem(id: string) {
     if (!supabase || !userId) return
     const { error: removeError } = await supabase.from('learner_portfolio_items').delete().eq('id', id).eq('user_id', userId)
-    if (removeError) setNotice('Could not remove this item: ' + removeError.message)
+    if (removeError) setNotice('We could not remove this item. Please try again.')
     else setItems(current => current.filter(item => item.id !== id))
   }
 

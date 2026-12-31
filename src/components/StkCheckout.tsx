@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { CheckCircle2, CircleAlert, LoaderCircle, Smartphone } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 
@@ -13,41 +13,71 @@ export function StkCheckout({ courseId, amount, bundleCode, onPaid, onOpenCourse
   async function start() {
     if (!supabase || !phone.trim() || busy) return
     setBusy(true); setMessage('')
-    const digits = phone.replace(/[^0-9]/g, '')
-    const normalizedPhone = /^254[17][0-9]{8}$/.test(digits) ? digits
-      : /^0[17][0-9]{8}$/.test(digits) ? '254' + digits.slice(1)
-      : /^[17][0-9]{8}$/.test(digits) ? '254' + digits : ''
-    if (!normalizedPhone) {
-      setMessage('Enter a valid Kenyan number, for example 0712 345 678 or 254712345678.')
-      setBusy(false)
-      return
-    }
-    const { data, error } = await supabase.functions.invoke('mpesa-stk-push', {
-      body: { course_id: courseId, phone_number: normalizedPhone, ...(bundleCode ? { bundle_code: bundleCode } : {}) },
-    })
-    if (error || !data?.ok) setMessage('We could not send the payment request. Please check your number and try again.')
-    else {
-      setPaymentId(data.payment_id)
-      setMessage('Payment request sent. Check your phone and follow the M-Pesa instructions to complete payment.')
-    }
-    setBusy(false)
+    try {
+      const digits = phone.replace(/[^0-9]/g, '')
+      const normalizedPhone = /^254[17][0-9]{8}$/.test(digits) ? digits
+        : /^0[17][0-9]{8}$/.test(digits) ? '254' + digits.slice(1)
+        : /^[17][0-9]{8}$/.test(digits) ? '254' + digits : ''
+      if (!normalizedPhone) {
+        setMessage('Enter a valid Kenyan number, for example 0712 345 678 or 254712345678.')
+        return
+      }
+      const { data, error } = await supabase.functions.invoke('mpesa-stk-push', {
+        body: { course_id: courseId, phone_number: normalizedPhone, ...(bundleCode ? { bundle_code: bundleCode } : {}) },
+      })
+      if (error || !data?.ok || !data?.payment_id) setMessage('We could not send the payment request. Please check your number and try again.')
+      else {
+        setPaymentId(data.payment_id)
+        setMessage('Payment request sent. Check your phone and follow the M-Pesa instructions to complete payment.')
+      }
+    } catch {
+      setMessage('The payment request could not be sent because of a connection problem. Please try again.')
+    } finally { setBusy(false) }
   }
 
-  async function check() {
-    if (!supabase || !paymentId || busy) return
+  async function check(): Promise<'verified' | 'rejected' | 'pending' | 'error' | 'busy'> {
+    if (!supabase || !paymentId || busy) return 'busy'
     setBusy(true); setMessage('')
-    const { data, error } = await supabase.from('payments')
-      .select('status,mpesa_receipt_number,mpesa_result_desc')
-      .eq('id', paymentId).maybeSingle()
-    if (error) setMessage('We could not check your payment yet. Please try again in a moment.')
-    else if (data?.status === 'verified') {
-      setReceipt(data.mpesa_receipt_number || '')
-      await onPaid()
-      setPaid(true)
-    } else if (data?.status === 'rejected') setMessage('Payment was not completed. Please try again or use another M-Pesa number.')
-    else setMessage('Your payment is still being confirmed. Please wait a moment, then check again.')
-    setBusy(false)
+    try {
+      const { data, error } = await supabase.from('payments')
+        .select('status,mpesa_receipt_number,mpesa_result_desc')
+        .eq('id', paymentId).maybeSingle()
+      if (error) { setMessage('We could not check your payment yet. We will try again shortly.'); return 'error' }
+      if (data?.status === 'verified') {
+        setReceipt(data.mpesa_receipt_number || '')
+        await onPaid()
+        setPaid(true)
+        setMessage('')
+        return 'verified'
+      }
+      if (data?.status === 'rejected') {
+        setMessage('Payment was not completed. Please try again or use another M-Pesa number.')
+        return 'rejected'
+      }
+      setMessage('Your payment is still being confirmed. Keep this window open; we are checking automatically.')
+      return 'pending'
+    } catch {
+      setMessage('We could not check your payment yet. We will try again shortly.')
+      return 'error'
+    } finally { setBusy(false) }
   }
+
+  useEffect(() => {
+    if (!paymentId || paid) return
+    let cancelled = false
+    let timer: ReturnType<typeof setTimeout> | undefined
+    let attempts = 0
+    const poll = async () => {
+      if (cancelled || attempts >= 12) return
+      attempts += 1
+      const result = await check()
+      if (cancelled || result === 'verified' || result === 'rejected') return
+      if (attempts < 12) timer = setTimeout(poll, 5000)
+      else setMessage('We are still waiting for Safaricom to confirm. You can safely use Check payment again; do not pay twice.')
+    }
+    timer = setTimeout(poll, 4000)
+    return () => { cancelled = true; if (timer) clearTimeout(timer) }
+  }, [paymentId, paid])
 
   const messageIsError = /could not|not completed|error/i.test(message)
 

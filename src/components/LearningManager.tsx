@@ -46,9 +46,9 @@ export function LearningManager({ courses }: { courses: Course[] }) {
       supabase.from('course_modules').select('*').eq('course_id', id).order('position'),
       supabase.from('course_lessons').select('*,course_modules!inner(course_id)').eq('course_modules.course_id', id).order('position'),
     ])
-    if (moduleResult.error) setError(moduleResult.error.message)
+    if (moduleResult.error) setError('We could not load the course sections. Please try again.')
     else setModules((moduleResult.data ?? []) as Module[])
-    if (lessonResult.error) setError(lessonResult.error.message)
+    if (lessonResult.error) setError('We could not load the course lessons. Please try again.')
     else setLessons((lessonResult.data ?? []) as unknown as Lesson[])
     setExpanded((moduleResult.data ?? []).map((item: any) => item.id))
     setBusy(false)
@@ -93,14 +93,14 @@ export function LearningManager({ courses }: { courses: Course[] }) {
       const { data, error: saveError } = await supabase.from('course_modules')
         .update({ title: moduleTitle.trim(), description: moduleDescription.trim(), updated_at: new Date().toISOString() })
         .eq('id', editingModule).select('*').single()
-      if (saveError) setError(saveError.message)
+      if (saveError) setError('We could not save these changes. Please try again.')
       else { setModules(items => items.map(item => item.id === editingModule ? data as Module : item)); setMessage('Section updated.') }
     } else {
       const position = Math.max(0, ...modules.map(item => item.position)) + 1
       const { data, error: saveError } = await supabase.from('course_modules')
         .insert({ course_id: courseId, title: moduleTitle.trim(), description: moduleDescription.trim(), position })
         .select('*').single()
-      if (saveError) setError(saveError.message)
+      if (saveError) setError('We could not save these changes. Please try again.')
       else { setModules(items => [...items, data as Module]); setExpanded(items => [...items, data.id]); setMessage('Section added to the curriculum.') }
     }
     setModuleTitle(''); setModuleDescription(''); setEditingModule(null); setShowModuleForm(false); setBusy(false)
@@ -118,13 +118,13 @@ export function LearningManager({ courses }: { courses: Course[] }) {
     if (editingLesson) {
       const { data, error: saveError } = await supabase.from('course_lessons')
         .update(values).eq('id', editingLesson).select('*').single()
-      if (saveError) setError(saveError.message)
+      if (saveError) setError('We could not save these changes. Please try again.')
       else { setLessons(items => items.map(item => item.id === editingLesson ? data as Lesson : item)); setMessage('Lesson updated.') }
     } else {
       const position = Math.max(0, ...lessons.filter(item => item.module_id === addingLessonTo).map(item => item.position)) + 1
       const { data, error: saveError } = await supabase.from('course_lessons')
         .insert({ ...values, module_id: addingLessonTo, position }).select('*').single()
-      if (saveError) setError(saveError.message)
+      if (saveError) setError('We could not save these changes. Please try again.')
       else { setLessons(items => [...items, data as Lesson]); setMessage('Lesson added to the section.') }
     }
     resetLessonForm(); setBusy(false)
@@ -135,11 +135,11 @@ export function LearningManager({ courses }: { courses: Course[] }) {
     setResourceBusy(true); setError(''); setMessage('')
     const path = selectedLessonId + '/' + Date.now() + '-' + file.name.replace(/[^a-zA-Z0-9._-]/g, '-')
     const { error: uploadError } = await supabase.storage.from('academy-private').upload(path, file, { upsert: false })
-    if (uploadError) setError(uploadError.message)
+    if (uploadError) setError('We could not upload this file. Please try again.')
     else {
       const { error: updateError } = await supabase.from('course_lessons')
         .update({ resource_path: path, updated_at: new Date().toISOString() }).eq('id', selectedLessonId)
-      if (updateError) setError('File uploaded but lesson link failed: ' + updateError.message)
+      if (updateError) setError('File uploaded but lesson link failed: ' + 'The file was uploaded, but could not be attached to the lesson. Please try again.')
       else { setLessons(items => items.map(item => item.id === selectedLessonId ? { ...item, resource_path: path } : item)); setMessage('Downloadable resource attached to lesson.') }
     }
     setResourceBusy(false)
@@ -156,7 +156,7 @@ export function LearningManager({ courses }: { courses: Course[] }) {
     const first = await supabase.from('course_modules').update({ position: temporary }).eq('id', module.id)
     const second = first.error ? null : await supabase.from('course_modules').update({ position: module.position }).eq('id', target.id)
     const third = second?.error ? null : await supabase.from('course_modules').update({ position: target.position }).eq('id', module.id)
-    if (first.error || second?.error || third?.error) { setError(first.error?.message || second?.error?.message || third?.error?.message || 'Could not reorder sections.'); await loadCurriculum(courseId) }
+    if (first.error || second?.error || third?.error) { setError('We could not reorder the sections. Please try again.'); await loadCurriculum(courseId) }
     else { setModules(items => items.map(item => item.id === module.id ? {...item,position:target.position} : item.id === target.id ? {...item,position:module.position} : item).sort((a,b)=>a.position-b.position)) }
     setBusy(false)
   }
@@ -172,7 +172,7 @@ export function LearningManager({ courses }: { courses: Course[] }) {
     const first = await supabase.from('course_lessons').update({ position: temporary }).eq('id', lesson.id)
     const second = first.error ? null : await supabase.from('course_lessons').update({ position: lesson.position }).eq('id', target.id)
     const third = second?.error ? null : await supabase.from('course_lessons').update({ position: target.position }).eq('id', lesson.id)
-    if (first.error || second?.error || third?.error) { setError(first.error?.message || second?.error?.message || third?.error?.message || 'Could not reorder lessons.'); await loadCurriculum(courseId) }
+    if (first.error || second?.error || third?.error) { setError('We could not reorder the lessons. Please try again.'); await loadCurriculum(courseId) }
     else { setLessons(items => items.map(item => item.id === lesson.id ? {...item,position:target.position} : item.id === target.id ? {...item,position:lesson.position} : item)) }
     setBusy(false)
   }
@@ -185,7 +185,7 @@ export function LearningManager({ courses }: { courses: Course[] }) {
     if (!window.confirm('Delete this empty section?')) return
     setBusy(true); setError('')
     const { error: deleteError } = await supabase.from('course_modules').delete().eq('id', module.id)
-    if (deleteError) setError(deleteError.message)
+    if (deleteError) setError('We could not delete this section. Please try again.')
     else { setModules(items => items.filter(item => item.id !== module.id)); setMessage('Empty section deleted.') }
     setBusy(false)
   }

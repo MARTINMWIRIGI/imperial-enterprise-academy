@@ -87,7 +87,7 @@ function App() {
       setAuthMode(null)
       setNotice('Your password has been updated. You can now sign in with your new password.')
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'We could not update your password. Please try again.')
+      setError('We could not update your password. Please check the link and try again.')
     } finally {
       setAuthBusy(false)
     }
@@ -107,7 +107,7 @@ function App() {
       if (resetError) throw resetError
       setNotice('If an account exists for this email, a password reset link has been sent. Check your inbox and spam folder.')
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'We could not send the reset email. Please try again.')
+      setError('We could not send the password reset email. Check the address and try again.')
     } finally {
       setResetBusy(false)
     }
@@ -308,7 +308,7 @@ function App() {
         setNotice('You are signed in.')
       }
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'Something went wrong. Please try again.')
+      setError(authMode === 'signup' ? 'We could not create your account. Check your details and try again.' : 'We could not sign you in. Check your email and password, then try again.')
     } finally {
       setAuthBusy(false)
     }

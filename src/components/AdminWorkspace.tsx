@@ -112,7 +112,7 @@ export function AdminWorkspace({ section, courses, learners }: { section: string
       setStkMessage('The payment was not completed. Please ask the learner to try again.')
       await load()
     } else {
-      setStkMessage('Payment is still pending. Wait for the Safaricom callback, then check again.')
+      setStkMessage('Payment is still being confirmed. Please wait a moment and check again.')
     }
     setStkBusy(false)
   }

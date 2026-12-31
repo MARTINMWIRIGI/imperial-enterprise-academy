@@ -2270,3 +2270,38 @@ body > #root [role="dialog"][aria-labelledby="auth-title"] p button { color: #31
 .academy-public .academy-site-header > div > div:last-child a *,
 .academy-dashboard .academy-site-header > div > div:last-child a * { color: #101d36 !important; }
 .academy-public .academy-site-header .academy-mobile-menu { min-width: 44px; min-height: 44px; }
+
+/* Restore the original royal-blue public Academy header without changing navigation behaviour. */
+.academy-public .academy-site-header {
+  background: #1746D1 !important;
+  color: #fff !important;
+  border-bottom: 1px solid rgba(255,255,255,.18) !important;
+  box-shadow: 0 5px 22px rgba(12,42,122,.22) !important;
+  backdrop-filter: none !important;
+}
+.academy-public .academy-site-header .academy-brand-primary,
+.academy-public .academy-site-header .academy-brand-secondary,
+.academy-public .academy-site-header .academy-brand-secondary span,
+.academy-public .academy-site-header .academy-main-nav a {
+  color: #fff !important;
+}
+.academy-public .academy-site-header .academy-brand-accent { color: #FFD400 !important; }
+.academy-public .academy-site-header .academy-logo-mark {
+  background: #fff !important;
+  color: #1746D1 !important;
+  border-color: #fff !important;
+}
+.academy-public .academy-site-header .academy-mobile-menu {
+  background: transparent !important;
+  color: #fff !important;
+  border: 1px solid rgba(255,255,255,.6) !important;
+  box-shadow: none !important;
+}
+.academy-public .academy-site-header .academy-mobile-menu svg {
+  color: #fff !important;
+  stroke: currentColor !important;
+}
+.academy-public .academy-site-header .academy-main-nav a:hover { color: #FFD400 !important; }
+.academy-public .academy-site-header .academy-nav-dropdown a,
+.academy-public .academy-site-header .academy-nav-dropdown a strong,
+.academy-public .academy-site-header .academy-nav-dropdown a small { color: #17243b !important; }

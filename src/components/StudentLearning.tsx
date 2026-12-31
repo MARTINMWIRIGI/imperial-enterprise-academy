@@ -274,6 +274,18 @@ export function StudentLearning({ section = 'overview', onNavigate, basePath = '
     return () => window.removeEventListener('popstate', syncCourseRoute)
   }, [userId, basePath])
 
+  useEffect(() => {
+    const leaveCourseForWorkspace = () => {
+      setActiveCourse(null)
+      setActiveLesson(null)
+      setPreviewCourseInfo(null)
+      setIsPreview(false)
+      setImmersive(false)
+    }
+    window.addEventListener('academy-workspace-navigation', leaveCourseForWorkspace)
+    return () => window.removeEventListener('academy-workspace-navigation', leaveCourseForWorkspace)
+  }, [])
+
   async function showCourseDetails(course: {id:string;title:string;description:string;price_kes:number;category:string}) {
     setDetailsCourse(course); setCourseOutline([]); setDetailsLoading(true)
     if (supabase) {

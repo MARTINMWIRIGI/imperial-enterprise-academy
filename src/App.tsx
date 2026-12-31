@@ -35,17 +35,16 @@ type ManagedCourse = { id: string; title: string; slug: string; description: str
 
 const courses: Course[] = []
 
-const programmeImageBySlug: Record<string, string> = {
-  'ai-skills-everyday-life-work-business': '/images/Gemini_Generated_Image.jpeg',
-  'ai-productivity-professional-work': '/images/Gemini_Generated_Image%20(1).jpeg',
-  'prompt-engineering-masterclass': '/images/Gemini_Generated_Image%20(2).jpeg',
-  'ai-for-entrepreneurs-smes': '/images/Gemini_Generated_Image%20(3).jpeg',
-  'build-websites-with-ai': '/images/Gemini_Generated_Image_26a70ace4d50e0fc.jpeg',
-  'ai-powered-digital-marketing-small-business': '/images/Gemini_Generated_Image_c60a30e809febccc.jpeg',
-  'chatgpt-mastery-kenyan-small-business-owners': '/images/business-skills-shop-owner.jpg',
+const programmeImageByTitle: Record<string, string> = {
+  'AI Skills for Everyday Life, Work & Business': '/images/Gemini_Generated_Image.jpeg',
+  'AI Productivity for Professional Work': '/images/Gemini_Generated_Image%20(1).jpeg',
+  'Prompt Engineering Masterclass': '/images/Gemini_Generated_Image%20(2).jpeg',
+  'AI for Entrepreneurs & SMEs': '/images/Gemini_Generated_Image%20(3).jpeg',
+  'Build Websites with AI': '/images/Gemini_Generated_Image_26a70ace4d50e0fc.jpeg',
+  'AI-Powered Digital Marketing for Small Business': '/images/Gemini_Generated_Image_c60a30e809febccc.jpeg',
+  'ChatGPT Mastery for Kenyan Small Business Owners': '/images/business-skills-shop-owner.jpg',
 }
-const getProgrammeImage = (slug: string) => programmeImageBySlug[slug] ?? '/images/courses-hands-on-class.jpg'
-
+const getProgrammeImage = (title: string) => programmeImageByTitle[title] ?? '/images/courses-hands-on-class.jpg'
 
 function CourseIcon({ type }: { type: Course['icon'] }) {
   if (type === 'book') return <BookOpen size={21} />
@@ -642,7 +641,7 @@ function App() {
           <div id="academy-programme-track" ref={programmeTrackRef} className="academy-programme-track" role="region" aria-label="Available programmes" tabIndex={0} onMouseEnter={() => { programmePauseRef.current = true }} onMouseLeave={() => { programmePauseRef.current = false }} onFocusCapture={() => { programmePauseRef.current = true }} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) programmePauseRef.current = false }} onTouchStart={() => { programmePauseRef.current = true }} onTouchEnd={() => { window.setTimeout(() => { programmePauseRef.current = false }, 1800) }}>
             {catalogueCourses.length === 0 ? <p className="w-full rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">Our programme catalogue is being updated. Please check back soon.</p> : catalogueCourses.map((course,index) => <article key={course.title} className="academy-programme-card group">
               <div className="academy-programme-art">
-                <img src={getProgrammeImage(course.slug)} alt={`Learners building practical skills in ${course.title}`} loading="lazy" decoding="async"/>
+                <img src={getProgrammeImage(course.title)} alt={`Learners building practical skills in ${course.title}`} loading="lazy" decoding="async"/>
                 <div className="academy-programme-art-shade"/>
                 <span className="academy-programme-number">0{index+1}<i> / IEA</i></span>
                 <span className="academy-programme-category">{course.category}</span>

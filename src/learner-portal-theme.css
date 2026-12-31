@@ -1,0 +1,26 @@
+/* Academy learner portal — shared public-site visual language */
+.academy-dashboard{--portal-ink:#101d36;--portal-blue:#2859c5;--portal-gold:#ffd400;background:linear-gradient(180deg,#f1f4ff 0%,#f8faff 48%,#f4f7fc 100%)!important;color:#132744}
+.academy-dashboard .academy-site-header{border-color:#e4eaf5!important;background:rgba(255,255,255,.95)!important;box-shadow:0 8px 28px rgba(16,29,54,.045)}
+.academy-dashboard .academy-logo-mark{border-color:#dce6ff!important;background:#f1f4ff!important;color:#2859c5!important}
+.academy-dashboard aside:not(.academy-portal-panel){background:#fff!important;border-color:#e5eaf3!important}
+.academy-dashboard aside:not(.academy-portal-panel) nav button{border:1px solid transparent;border-radius:15px;min-height:48px}
+.academy-dashboard aside:not(.academy-portal-panel) nav button.bg-\\[\\#2457E6\\]{background:linear-gradient(110deg,#173d91,#2859c5)!important;box-shadow:0 9px 22px rgba(40,89,197,.18)!important}
+.academy-dashboard .academy-learner-page-intro{position:relative;isolation:isolate;display:block!important;overflow:hidden;min-height:230px;padding:30px;border:1px solid rgba(255,255,255,.14);border-radius:30px;background:linear-gradient(105deg,rgba(16,29,54,.98),rgba(20,43,82,.96) 55%,rgba(40,89,197,.78));box-shadow:0 18px 48px rgba(16,29,54,.13);color:white}
+.academy-dashboard .academy-learner-page-intro:before{content:'';position:absolute;z-index:-1;right:-65px;top:-150px;width:390px;height:390px;border-radius:50%;border:48px solid rgba(255,255,255,.055);box-shadow:0 0 0 38px rgba(255,255,255,.025),0 0 0 78px rgba(255,255,255,.018)}
+.academy-dashboard .academy-learner-page-intro:after{content:'';position:absolute;z-index:-1;right:8%;bottom:-115px;width:210px;height:210px;border-radius:50%;background:radial-gradient(circle,rgba(255,212,0,.2),transparent 68%)}
+.academy-dashboard .academy-learner-page-intro>div{position:relative;z-index:1}
+.academy-dashboard .academy-learner-page-intro p:first-child{color:#a9c5ff!important;letter-spacing:.2em}
+.academy-dashboard .academy-learner-page-intro h1{max-width:760px;color:#fff!important;font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.12;letter-spacing:-.035em}
+.academy-dashboard .academy-learner-page-intro p:last-child{max-width:680px;color:rgba(239,246,255,.82)!important;font-size:14px;line-height:1.8}
+.academy-dashboard main .bg-slate-950{background-color:#101d36!important}
+.academy-dashboard main .bg-blue-50{background-color:#f1f4ff!important}
+.academy-dashboard main .text-blue-700,.academy-dashboard main .text-sky-700{color:#2859c5!important}
+.academy-dashboard main .bg-blue-600,.academy-dashboard main .bg-sky-600{background-color:#2859c5!important}
+.academy-dashboard main .bg-yellow-400{background-color:#ffd400!important}
+.academy-dashboard main .rounded-2xl.border,.academy-dashboard main .rounded-3xl.border{border-color:#e3eaf5!important;box-shadow:0 8px 26px rgba(16,29,54,.045)}
+.academy-dashboard main button:focus-visible,.academy-dashboard main a:focus-visible{outline:3px solid rgba(40,89,197,.45);outline-offset:3px}
+.academy-dashboard .academy-portal-navitem.is-active{background:#f1f4ff!important;color:#1746d1!important}
+.academy-dashboard .academy-portal-navitem.is-active>span:first-child{background:#1746d1!important;color:white!important}
+.academy-dashboard .academy-portal-panel{background:#fff!important}
+@media(max-width:640px){.academy-dashboard main{padding-left:14px!important;padding-right:14px!important}.academy-dashboard .academy-learner-page-intro{min-height:210px;padding:24px 20px;border-radius:24px}.academy-dashboard .academy-learner-page-intro h1{font-size:1.85rem}.academy-dashboard .academy-learner-page-intro p:last-child{font-size:12px;line-height:1.7}}
+@media(prefers-reduced-motion:reduce){.academy-dashboard *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}

@@ -184,7 +184,7 @@ export function StudentLearning({ section = 'overview', onNavigate }: { section?
         supabase!.from('profiles').select('full_name').eq('id',user.id).maybeSingle(),
       ])
       if (!active) return
-      if (e.error) setError(e.error.message)
+      if (e.error) setError('We could not load your learning details. Please refresh and try again.')
       setEnrollments((e.data ?? []) as unknown as Enrollment[])
       setAvailableCourses((c.data ?? []) as typeof availableCourses)
       const publishedCourseIds = (c.data ?? []).map((course:any) => course.id)
@@ -221,7 +221,7 @@ export function StudentLearning({ section = 'overview', onNavigate }: { section?
     const { data, error: loadError } = await supabase.from('course_modules')
       .select('id,title,description,position,course_lessons(id,module_id,title,content,video_url,resource_path,position,duration_minutes,is_preview)')
       .eq('course_id', courseId).order('position')
-    if (loadError) setError(loadError.message)
+    if (loadError) setError('We could not load this course content. Please try again.')
     else {
       const rows = (data ?? []) as unknown as (Module & {course_lessons: Lesson[]})[]
       const orderedModules = rows.sort((a,b) => a.position-b.position)
@@ -261,7 +261,7 @@ export function StudentLearning({ section = 'overview', onNavigate }: { section?
       .select('id,title,description,position,course_lessons!inner(id,module_id,title,content,video_url,resource_path,position,duration_minutes,is_preview)')
       .eq('course_id', courseId).eq('course_lessons.is_preview', true).order('position')
     if (loadError) {
-      setError(loadError.message); setActiveCourse(null); setPreviewCourseInfo(null); setIsPreview(false)
+      setError('We could not load this course content. Please try again.'); setActiveCourse(null); setPreviewCourseInfo(null); setIsPreview(false)
     } else {
       const rows = (data ?? []) as unknown as (Module & {course_lessons: Lesson[]})[]
       const orderedModules = rows.sort((a,b) => a.position-b.position)
@@ -403,7 +403,7 @@ export function StudentLearning({ section = 'overview', onNavigate }: { section?
     if (!supabase || !activeLesson || !userId || isPreview) return
     setBusy(true); setError('')
     const { error: saveError } = await supabase.from('lesson_progress').upsert({user_id:userId,lesson_id:activeLesson,completed_at:new Date().toISOString()},{onConflict:'user_id,lesson_id'})
-    if (saveError) setError(saveError.message)
+    if (saveError) setError('Your progress could not be saved right now. Please try again.')
     else {
       setProgress(items=>[...items.filter(p=>p.lesson_id!==activeLesson),{lesson_id:activeLesson,completed_at:new Date().toISOString()}])
       setNotice('Lesson marked complete. Great progress!')
@@ -414,7 +414,7 @@ export function StudentLearning({ section = 'overview', onNavigate }: { section?
   async function downloadResource(lesson: Lesson) {
     if (!supabase || !lesson.resource_path) return
     const { data, error: fileError } = await supabase.storage.from('academy-private').createSignedUrl(lesson.resource_path,300)
-    if (fileError) setError(fileError.message)
+    if (fileError) setError('This learning resource could not be opened. Please try again.')
     else if (data?.signedUrl) window.open(data.signedUrl,'_blank','noopener,noreferrer')
   }
 

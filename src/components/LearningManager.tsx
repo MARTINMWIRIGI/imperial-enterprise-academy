@@ -197,9 +197,9 @@ export function LearningManager({ courses }: { courses: Course[] }) {
     <div className="bg-slate-950 p-5 text-white sm:p-6">
       <div className="flex items-center gap-3">
         <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-yellow-400 text-slate-950"><Layers3 size={22}/></div>
-        <div><p className="text-[10px] font-black tracking-[0.2em] text-yellow-300">ACADEMY LMS</p><h3 className="mt-1 text-lg font-black">Course curriculum builder</h3></div>
+        <div><p className="text-[10px] font-black tracking-[0.2em] text-yellow-300">COURSE CONTENT</p><h3 className="mt-1 text-lg font-black">Course curriculum builder</h3></div>
       </div>
-      <p className="mt-3 max-w-2xl text-xs leading-5 text-slate-300">Build your course like a professional LMS: organise sections, add lessons, attach videos and downloads, set free previews, and arrange the learning path.</p>
+      <p className="mt-3 max-w-2xl text-xs leading-5 text-slate-300">Build your course like a clear course structure: organise sections, add lessons, attach videos and downloads, set free previews, and arrange the learning path.</p>
     </div>
 
     <div className="space-y-4 p-4 sm:p-6">

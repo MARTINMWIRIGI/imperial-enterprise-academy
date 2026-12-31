@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { CheckCircle2, CircleAlert, LoaderCircle, Smartphone } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 
-export function StkCheckout({ courseId, amount, onPaid, onOpenCourse }: { courseId: string; amount: number; onPaid: () => Promise<void>; onOpenCourse: () => void }) {
+export function StkCheckout({ courseId, amount, bundleCode, onPaid, onOpenCourse }: { courseId: string; amount: number; bundleCode?: string; onPaid: () => Promise<void>; onOpenCourse: () => void }) {
   const [phone, setPhone] = useState('')
   const [paymentId, setPaymentId] = useState<string | null>(null)
   const [message, setMessage] = useState('')
@@ -23,7 +23,7 @@ export function StkCheckout({ courseId, amount, onPaid, onOpenCourse }: { course
       return
     }
     const { data, error } = await supabase.functions.invoke('mpesa-stk-push', {
-      body: { course_id: courseId, phone_number: normalizedPhone },
+      body: { course_id: courseId, phone_number: normalizedPhone, ...(bundleCode ? { bundle_code: bundleCode } : {}) },
     })
     let serverMessage = ''
     if (error) {
@@ -64,8 +64,8 @@ export function StkCheckout({ courseId, amount, onPaid, onOpenCourse }: { course
   if (paid) return <section className="mt-5 rounded-3xl border border-emerald-200 bg-emerald-50 p-5 text-center">
     <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500 text-white"><CheckCircle2 size={30}/></div>
     <p className="mt-4 text-[10px] font-black tracking-[0.2em] text-emerald-800">PAYMENT SUCCESSFUL</p>
-    <h4 className="mt-2 text-xl font-black text-slate-950">You're officially enrolled!</h4>
-    <p className="mt-2 text-xs leading-6 text-slate-600">Your payment is confirmed and your course is ready. Welcome to Imperial Enterprise Academy.</p>
+    <h4 className="mt-2 text-xl font-black text-slate-950">{bundleCode ? 'Your 7-course bundle is unlocked!' : "You're officially enrolled!"}</h4>
+    <p className="mt-2 text-xs leading-6 text-slate-600">{bundleCode ? 'Your payment is confirmed and all seven courses have been added to your learner space.' : 'Your payment is confirmed and your course is ready.'} Welcome to Imperial Enterprise Academy.</p>
     {receipt && <p className="mt-3 text-[10px] font-bold text-emerald-800">M-Pesa receipt: {receipt}</p>}
     <button type="button" onClick={onOpenCourse} className="mt-5 min-h-12 w-full rounded-full bg-slate-950 px-5 text-sm font-black text-white">Start learning now</button>
   </section>

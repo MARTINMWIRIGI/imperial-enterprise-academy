@@ -25,16 +25,6 @@ export function StkCheckout({ courseId, amount, bundleCode, onPaid, onOpenCourse
     const { data, error } = await supabase.functions.invoke('mpesa-stk-push', {
       body: { course_id: courseId, phone_number: normalizedPhone, ...(bundleCode ? { bundle_code: bundleCode } : {}) },
     })
-    let serverMessage = ''
-    if (error) {
-      try {
-        const response = (error as any).context
-        if (response && typeof response.json === 'function') {
-          const payload = await response.json()
-          serverMessage = payload?.error || payload?.message || ''
-        }
-      } catch { /* Keep the SDK error as a fallback. */ }
-    }
     if (error || !data?.ok) setMessage('We could not send the payment request. Please check your number and try again.')
     else {
       setPaymentId(data.payment_id)

@@ -34,7 +34,7 @@ export function AdminWorkspace({ section, courses, learners }: { section: string
       supabase.from('live_sessions').select('*').order('starts_at', {ascending:true}),
       supabase.from('certificates').select('*').order('issued_at', {ascending:false}),
     ])
-    if (p.error || s.error || c.error) setMessage(p.error?.message || s.error?.message || c.error?.message || 'Could not load workspace data.')
+    if (p.error || s.error || c.error) setMessage('We could not load the administrator workspace. Please refresh and try again.')
     setPayments((p.data ?? []) as Payment[])
     setSessions((s.data ?? []) as LiveSession[])
     setCertificates((c.data ?? []) as Certificate[])
@@ -47,7 +47,7 @@ export function AdminWorkspace({ section, courses, learners }: { section: string
     let active = true
     setEligibilityLoading(true)
     supabase.rpc('get_certificate_eligibility', { p_course_id: issueDraft.course_id, p_user_id: issueDraft.user_id })
-      .then(({ data, error }) => { if (!active) return; setEligibility(error ? null : data as CertificateEligibility); if (error) setMessage(error.message); setEligibilityLoading(false) })
+      .then(({ data, error }) => { if (!active) return; setEligibility(error ? null : data as CertificateEligibility); if (error) setMessage('We could not check certificate eligibility. Please try again.'); setEligibilityLoading(false) })
     return () => { active = false }
   }, [issueDraft.course_id, issueDraft.user_id])
 
@@ -60,7 +60,7 @@ export function AdminWorkspace({ section, courses, learners }: { section: string
       description: sessionDraft.description.trim(), starts_at: new Date(sessionDraft.starts_at).toISOString(),
       meeting_url: sessionDraft.meeting_url.trim() || null, created_by: (await supabase.auth.getUser()).data.user?.id,
     })
-    setMessage(error?.message ?? 'Live session scheduled. Enrolled learners can now see it.')
+    setMessage(error ? 'We could not schedule this session. Please check the details and try again.' : 'Live session scheduled. Enrolled learners can now see it.')
     if (!error) { setSessionDraft({course_id:'',title:'',description:'',starts_at:'',meeting_url:''}); await load() }
     setBusy(false)
   }
@@ -76,9 +76,9 @@ export function AdminWorkspace({ section, courses, learners }: { section: string
     const { error } = await supabase.from('payments').update({ status, verified_at: new Date().toISOString(), verified_by: user?.id }).eq('id', payment.id)
     if (!error && status === 'verified') {
       const { error: enrolError } = await supabase.from('course_enrollments').upsert({course_id:payment.course_id,user_id:payment.user_id,status:'active'},{onConflict:'course_id,user_id'})
-      if (enrolError) setMessage('Payment verified, but enrolment needs attention: '+enrolError.message)
+      if (enrolError) setMessage('Payment was verified, but course access could not be activated. Please review this learner’s enrolment.')
       else setMessage('Payment verified and course access activated.')
-    } else setMessage(error?.message ?? 'Payment marked as rejected.')
+    } else setMessage(error ? 'We could not update this payment. Please try again.' : 'Payment marked as rejected.')
     await load(); setBusy(false)
   }
 
@@ -89,10 +89,10 @@ export function AdminWorkspace({ section, courses, learners }: { section: string
       body: { course_id: stkCourseId, phone_number: stkPhone.trim() },
     })
     if (error || !data?.ok) {
-      setStkMessage(data?.error || error?.message || 'Could not start the live payment request.')
+      setStkMessage('We could not start the payment request. Please check the number and try again.')
     } else {
       setStkPaymentId(data.payment_id)
-      setStkMessage(data.message || 'Live STK request accepted. Check the learner’s phone and complete the PIN prompt.')
+      setStkMessage(data.message || 'Payment request sent. Ask the learner to follow the instructions on their phone.')
       await load()
     }
     setStkBusy(false)
@@ -104,7 +104,7 @@ export function AdminWorkspace({ section, courses, learners }: { section: string
     const { data, error } = await supabase.from('payments')
       .select('status,mpesa_receipt_number,mpesa_result_desc')
       .eq('id', stkPaymentId).maybeSingle()
-    if (error) setStkMessage(error.message)
+    if (error) setStkMessage('We could not check the payment. Please try again.')
     else if (data?.status === 'verified') {
       setStkMessage('Payment verified' + (data.mpesa_receipt_number ? ' · Receipt: ' + data.mpesa_receipt_number : '') + '. The enrolment is active.')
       await load()
@@ -123,7 +123,7 @@ export function AdminWorkspace({ section, courses, learners }: { section: string
     const { data, error } = await supabase.rpc('issue_course_certificate', {
       p_course_id: issueDraft.course_id, p_user_id: issueDraft.user_id,
     })
-    if (error) setMessage(error.message)
+    if (error) setMessage('We could not issue the certificate. Please check eligibility and try again.')
     else {
       setMessage(data?.status === 'already_issued' ? 'This learner already has a certificate for this programme.' : 'Certificate issued successfully and added to the learner’s certificate library.')
       setIssueDraft({course_id:'',user_id:''})
@@ -136,7 +136,7 @@ export function AdminWorkspace({ section, courses, learners }: { section: string
   async function setSessionStatus(item: LiveSession, status: string) {
     if (!supabase) return
     const { error } = await supabase.from('live_sessions').update({status,updated_at:new Date().toISOString()}).eq('id',item.id)
-    setMessage(error?.message ?? 'Session updated.')
+    setMessage(error ? 'We could not update this session. Please try again.' : 'Session updated.')
     if (!error) await load()
   }
 
@@ -147,13 +147,13 @@ export function AdminWorkspace({ section, courses, learners }: { section: string
 
   if (section === 'payments') return <div className="space-y-5">
     <section className="rounded-3xl border border-sky-200 bg-sky-50 p-4 sm:p-6">
-      <div className="flex flex-wrap items-center justify-between gap-2"><div><p className="text-[10px] font-black tracking-[0.18em] text-sky-800">DARAJA INTEGRATION</p><h3 className="mt-1 text-lg font-black text-slate-950">Live M-PESA Express</h3></div><span className="rounded-full bg-yellow-300 px-3 py-1 text-[9px] font-black text-slate-950">PRODUCTION</span></div>
-      <p className="mt-2 max-w-2xl text-xs leading-5 text-slate-600">Live Safaricom payment prompt. This sends a real charge request to the selected phone number. Use only when the learner has explicitly agreed to pay. Select a published course and enter their M-Pesa number.</p>
+      <div className="flex flex-wrap items-center justify-between gap-2"><div><p className="text-[10px] font-black tracking-[0.18em] text-sky-800">M-PESA PAYMENTS</p><h3 className="mt-1 text-lg font-black text-slate-950">Send an M-Pesa payment request</h3></div><span className="rounded-full bg-yellow-300 px-3 py-1 text-[9px] font-black text-slate-950">PRODUCTION</span></div>
+      <p className="mt-2 max-w-2xl text-xs leading-5 text-slate-600">This sends a real M-Pesa payment request to the selected phone number. Only use it when the learner has agreed to pay. Use only when the learner has explicitly agreed to pay. Select a published course and enter their M-Pesa number.</p>
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
         <select value={stkCourseId} onChange={e=>{setStkCourseId(e.target.value);setStkPaymentId(null);setStkMessage('')}} className="w-full rounded-xl border border-sky-200 bg-white px-3 py-3 text-sm"><option value="">Select course</option>{courses.filter(c=>c.status==='published').map(c=><option key={c.id} value={c.id}>{c.title} · {currency(c.price_kes)}</option>)}</select>
         <input value={stkPhone} onChange={e=>setStkPhone(e.target.value)} placeholder="2547XXXXXXXX or 07XXXXXXXX" className="w-full rounded-xl border border-sky-200 bg-white px-3 py-3 text-sm"/>
       </div>
-      <div className="mt-3 flex flex-wrap gap-2"><button type="button" disabled={stkBusy||!stkCourseId||!stkPhone.trim()} onClick={startLiveStkPush} className="min-h-11 rounded-full bg-slate-950 px-5 text-xs font-black text-white disabled:opacity-50">{stkBusy?'Starting…':'Send live STK request'}</button>{stkPaymentId&&<button type="button" disabled={stkBusy} onClick={checkLivePayment} className="min-h-11 rounded-full border border-sky-300 bg-white px-5 text-xs font-black text-sky-900 disabled:opacity-50">{stkBusy?'Checking…':'Check payment status'}</button>}</div>
+      <div className="mt-3 flex flex-wrap gap-2"><button type="button" disabled={stkBusy||!stkCourseId||!stkPhone.trim()} onClick={startLiveStkPush} className="min-h-11 rounded-full bg-slate-950 px-5 text-xs font-black text-white disabled:opacity-50">{stkBusy?'Starting…':'Send payment request'}</button>{stkPaymentId&&<button type="button" disabled={stkBusy} onClick={checkLivePayment} className="min-h-11 rounded-full border border-sky-300 bg-white px-5 text-xs font-black text-sky-900 disabled:opacity-50">{stkBusy?'Checking…':'Check payment'}</button>}</div>
       {stkMessage&&<p className="mt-3 rounded-xl border border-sky-100 bg-white p-3 text-xs leading-5 text-slate-700">{stkMessage}</p>}
     </section>
     <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">{[{label:'Total submissions',value:payments.length},{label:'Awaiting review',value:payments.filter(p=>p.status==='pending').length},{label:'Verified',value:payments.filter(p=>p.status==='verified').length},{label:'Verified value',value:currency(payments.filter(p=>p.status==='verified').reduce((a,p)=>a+p.amount_kes,0))}].map(item=><div key={item.label} className="rounded-2xl border border-sky-100 bg-white p-4"><p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">{item.label}</p><p className="mt-2 text-xl font-black text-slate-950">{item.value}</p></div>)}</div>

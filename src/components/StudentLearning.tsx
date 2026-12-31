@@ -547,11 +547,24 @@ export function StudentLearning({ section = 'overview', onNavigate }: { section?
     badges: { tab: 'badges', title: 'Skill Badges', description: 'See the milestones you have earned through lessons, practice, portfolio work and weekly missions.' },
   }
   const growthPage = growthSections[section]
+  const learnerPageImages: Record<string, string> = {
+    practice: '/images/Gemini_Generated_Image (1).jpeg',
+    portfolio: '/images/Gemini_Generated_Image (2).jpeg',
+    mission: '/images/Gemini_Generated_Image (3).jpeg',
+    peer: '/images/Gemini_Generated_Image_26a70ace4d50e0fc.jpeg',
+    badges: '/images/Gemini_Generated_Image_c60a30e809febccc.jpeg',
+  }
   if (growthPage) return <div className="learner-dashboard-v2 mt-4 space-y-5">
-    <header className="rounded-3xl border border-blue-100 bg-white p-5 shadow-sm sm:p-7">
-      <p className="text-[10px] font-black tracking-[0.2em] text-blue-700">IMPERIAL ENTERPRISE ACADEMY · LEARNER SPACE</p>
-      <h2 className="mt-2 text-2xl font-black tracking-tight text-slate-950 sm:text-3xl">{growthPage.title}</h2>
-      <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">{growthPage.description}</p>
+    <header className="academy-learner-page-intro">
+      <img src={learnerPageImages[section] || '/images/Gemini_Generated_Image (2).jpeg'} alt="" aria-hidden="true" className="academy-learner-page-image"/>
+      <div className="academy-learner-page-shade" aria-hidden="true"/>
+      <div className="academy-learner-page-copy">
+        <p className="text-[10px] font-black tracking-[0.2em]">IMPERIAL ENTERPRISE ACADEMY · LEARNER SPACE</p>
+        <h1>{growthPage.title}</h1>
+        <p>{growthPage.description}</p>
+        <div className="academy-learner-page-points"><span><CheckCircle2 size={15}/> Practical learning</span><span><Sparkles size={15}/> Progress at your pace</span></div>
+      </div>
+      <span className="academy-learner-page-index">LEARN <i>•</i> APPLY <i>•</i> GROW</span>
     </header>
     <LearnerGrowthHub key={section} learnerName={learnerName} completedLessons={completedInProgrammes} totalLessons={totalProgrammeLessons} userId={userId} canParticipate={enrollments.length > 0} activeTab={growthPage.tab} showTabs={false}/>
   </div>

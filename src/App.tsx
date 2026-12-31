@@ -178,8 +178,8 @@ function App() {
       if (profileResult.data) setProfile({ full_name: profileResult.data.full_name ?? '', phone: profileResult.data.phone ?? '' })
       if (roleResult.data?.role === 'admin') setRole('admin')
       else setRole('student')
-      if (profileResult.error) setError(profileResult.error.message)
-      if (roleResult.error) setError(roleResult.error.message)
+      if (profileResult.error) setError('We could not load your account details. Please refresh and try again.')
+      if (roleResult.error) setError('We could not load your account access. Please refresh and try again.')
     })
     return () => { active = false }
   }, [session])
@@ -193,9 +193,9 @@ function App() {
       supabase.from('profiles').select('id, full_name, phone').order('created_at', { ascending: false }),
     ]).then(([courseResult, learnerResult]) => {
       if (!active) return
-      if (courseResult.error) setError(courseResult.error.message)
+      if (courseResult.error) setError('We could not load the course list. Please try again.')
       else setManagedCourses((courseResult.data ?? []) as ManagedCourse[])
-      if (learnerResult.error) setError(learnerResult.error.message)
+      if (learnerResult.error) setError('We could not load learner details. Please try again.')
       else setLearners(learnerResult.data ?? [])
     })
     return () => { active = false }
@@ -211,7 +211,7 @@ function App() {
       category: courseDraft.category.trim(), price_kes: Number(courseDraft.price_kes),
       delivery_type: courseDraft.delivery_type, status: 'draft',
     }).select('*').single()
-    if (createError) setError(createError.message)
+    if (createError) setError('We could not save this course. Please try again.')
     else {
       setManagedCourses(items => [data as ManagedCourse, ...items])
       setCourseDraft({title:'',description:'',category:'AI & DIGITAL SKILLS',price_kes:'500',delivery_type:'live'})
@@ -227,7 +227,7 @@ function App() {
     if (!Number.isInteger(amount) || amount < 0) { setError('Enter a valid whole-number price in KES.'); return }
     setCourseBusy(true); setError(''); setNotice('')
     const {error:saveError} = await supabase.from('courses').update({price_kes:amount,updated_at:new Date().toISOString()}).eq('id',course.id)
-    if (saveError) setError(saveError.message)
+    if (saveError) setError('Your changes could not be saved. Please try again.')
     else { setManagedCourses(items=>items.map(item=>item.id===course.id?{...item,price_kes:amount}:item)); setPriceDrafts(items=>({...items,[course.id]:String(amount)})); setNotice('Course price saved. The programme remains in its current publishing status.') }
     setCourseBusy(false)
   }
@@ -238,34 +238,34 @@ function App() {
     if (next === 'published') {
       if (course.price_kes === 0 && !window.confirm('This course is priced at KSh 0. Publish it as a free programme?')) return
       const {data:moduleRows,error:moduleError} = await supabase.from('course_modules').select('id').eq('course_id',course.id)
-      if (moduleError) { setError(moduleError.message); return }
+      if (moduleError) { setError('We could not load the course content. Please try again.'); return }
       const moduleIds = (moduleRows ?? []).map(row=>row.id)
       if (!moduleIds.length) { setError('Add course modules and lessons before publishing.'); return }
       const {data:lessonRows,error:lessonError} = await supabase.from('course_lessons').select('id,module_id').in('module_id',moduleIds)
-      if (lessonError) { setError(lessonError.message); return }
+      if (lessonError) { setError('We could not load the lessons. Please try again.'); return }
       if (!lessonRows?.length || moduleIds.some(id=>!lessonRows.some(lesson=>lesson.module_id===id))) { setError('Every module needs at least one completed teaching lesson before publishing.'); return }
       const {data:quizRows,error:quizError} = await supabase.from('course_quizzes').select('id,module_id').in('module_id',moduleIds)
-      if (quizError) { setError(quizError.message); return }
+      if (quizError) { setError('We could not load the quiz. Please try again.'); return }
       if (!quizRows?.length) { setError('Add at least one assessment before publishing this course.'); return }
       const {data:questionRows,error:questionError} = await supabase.from('quiz_questions').select('id,quiz_id').in('quiz_id',quizRows.map(row=>row.id))
-      if (questionError) { setError(questionError.message); return }
+      if (questionError) { setError('We could not load the quiz questions. Please try again.'); return }
       if (quizRows.some(quiz=>!questionRows?.some(question=>question.quiz_id===quiz.id))) { setError('Every assessment needs at least one question before publishing.'); return }
       const questionIds = (questionRows ?? []).map(question=>question.id)
       const {data:answerRows,error:answerError} = await supabase.from('quiz_answer_keys').select('question_id').in('question_id',questionIds)
-      if (answerError) { setError(answerError.message); return }
+      if (answerError) { setError('We could not load the quiz answers. Please try again.'); return }
       if (questionIds.some(id=>!answerRows?.some(answer=>answer.question_id===id))) { setError('Every assessment question needs a verified answer key before publishing.'); return }
       const {error:publishQuizError} = await supabase.from('course_quizzes').update({is_published:true,updated_at:new Date().toISOString()}).in('module_id',moduleIds)
-      if (publishQuizError) { setError(publishQuizError.message); return }
+      if (publishQuizError) { setError('We could not update the quiz. Please try again.'); return }
     } else {
       const {data:moduleRows} = await supabase.from('course_modules').select('id').eq('course_id',course.id)
       const moduleIds = (moduleRows ?? []).map(row=>row.id)
       if (moduleIds.length) {
         const {error:unpublishQuizError} = await supabase.from('course_quizzes').update({is_published:false,updated_at:new Date().toISOString()}).in('module_id',moduleIds)
-        if (unpublishQuizError) { setError(unpublishQuizError.message); return }
+        if (unpublishQuizError) { setError(un'We could not update the quiz. Please try again.'); return }
       }
     }
     const { error: updateError } = await supabase.from('courses').update({status:next,updated_at:new Date().toISOString()}).eq('id',course.id)
-    if (updateError) setError(updateError.message)
+    if (updateError) setError('We could not update this course. Please try again.')
     else {
       setManagedCourses(items => items.map(item => item.id === course.id ? {...item,status:next} : item))
       setNotice(next==='published'?'Course published. Its assessments are now available to eligible learners.':'Course moved back to draft and its assessments were unpublished.')
@@ -325,7 +325,7 @@ function App() {
       phone: profile.phone?.trim() || null,
       updated_at: new Date().toISOString(),
     }).eq('id', session.user.id)
-    if (saveError) setError(saveError.message)
+    if (saveError) setError('Your changes could not be saved. Please try again.')
     else setNotice('Your profile has been updated.')
     setProfileBusy(false)
   }
@@ -333,7 +333,7 @@ function App() {
   async function signOut() {
     if (!supabase) return
     const { error: signoutError } = await supabase.auth.signOut()
-    if (signoutError) setError(signoutError.message)
+    if (signoutError) setError('We could not sign you out. Please try again.')
     else setNotice('You have signed out.')
   }
 

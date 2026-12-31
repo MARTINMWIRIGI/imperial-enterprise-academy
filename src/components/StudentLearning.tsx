@@ -634,15 +634,15 @@ export function StudentLearning({ section = 'overview', onNavigate }: { section?
           <div className="flex items-start justify-between gap-3">
             <div>
               <span className="inline-flex rounded-full bg-emerald-100 px-3 py-1 text-[9px] font-black tracking-wider text-emerald-800">SECURE CHECKOUT</span>
-              <h3 className="mt-3 text-xl font-black text-slate-950">{'{'}isBundlePayment ? 'Unlock your complete Academy bundle' : "You're one step away."{'}'}</h3>
-              <p className="mt-1 text-xs leading-5 text-slate-500">{'{'}isBundlePayment ? 'All 7 published self-paced courses' : availableCourses.find(c => c.id === paymentCourse)?.title{'}'}</p>
+              <h3 className="mt-3 text-xl font-black text-slate-950">{isBundlePayment ? 'Unlock your complete Academy bundle' : "You're one step away."}</h3>
+              <p className="mt-1 text-xs leading-5 text-slate-500">{isBundlePayment ? 'All 7 published self-paced courses' : availableCourses.find(c => c.id === paymentCourse)?.title}</p>
             </div>
             <button type="button" onClick={() => setPaymentCourse(null)} className="rounded-full bg-slate-100 p-2 text-slate-600" aria-label="Close checkout">×</button>
           </div>
           <div className="mt-4 flex items-center justify-between rounded-2xl bg-slate-950 p-4 text-white">
             <div>
-              <p className="text-[9px] font-black tracking-widest text-sky-200">{'{'}isBundlePayment ? 'COMPLETE BUNDLE PRICE' : "TODAY'S COURSE PRICE"{'}'}</p>
-              <p className="mt-1 text-2xl font-black text-yellow-300">KSh {'{'}(isBundlePayment ? ALL_COURSE_BUNDLE_PRICE : (availableCourses.find(c => c.id === paymentCourse)?.price_kes ?? 0)).toLocaleString('en-KE'){'}'}</p>
+              <p className="text-[9px] font-black tracking-widest text-sky-200">{isBundlePayment ? 'COMPLETE BUNDLE PRICE' : "TODAY'S COURSE PRICE"}</p>
+              <p className="mt-1 text-2xl font-black text-yellow-300">KSh {(isBundlePayment ? ALL_COURSE_BUNDLE_PRICE : (availableCourses.find(c => c.id === paymentCourse)?.price_kes ?? 0)).toLocaleString('en-KE')}</p>
             </div>
           </div>
           <StkCheckout

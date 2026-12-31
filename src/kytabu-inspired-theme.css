@@ -1,0 +1,102 @@
+/* Kytabu-inspired visual system for Imperial Enterprise Academy.
+   Original implementation: editorial layouts, image-led storytelling and calm blue/green palette. */
+:root {
+  --iea-navy:#142b4a;
+  --iea-navy-soft:#1d3c60;
+  --iea-blue:#2877a8;
+  --iea-blue-hover:#1e628f;
+  --iea-blue-pale:#eaf2f8;
+  --iea-paper:#f5f8f7;
+  --iea-white:#fff;
+  --iea-ink:#172d43;
+  --iea-muted:#66798a;
+  --iea-line:#dce7e7;
+  --iea-green:#25a77b;
+  --iea-green-dark:#167d61;
+  --iea-mint:#e8f5ef;
+  --iea-shadow:0 18px 48px rgba(20,43,74,.09);
+}
+body{background:#f5f8f7;color:#172d43}
+.academy-public{background:#f5f8f7!important;color:#172d43!important}
+.academy-public .academy-site-header,.academy-dashboard .academy-site-header{background:rgba(255,255,255,.94)!important;border-color:#dce7e7!important;box-shadow:0 6px 28px rgba(20,43,74,.055)!important}
+.academy-public .academy-logo-mark,.academy-dashboard .academy-logo-mark{background:#142b4a!important;color:#fff!important;border-radius:16px!important}
+.academy-public .academy-main-nav a{color:#38536b!important}
+.academy-public .academy-main-nav a:hover{color:#168767!important}
+.academy-public .academy-main-nav a:after{background:#25a77b!important}
+.academy-public .academy-hero-v4{background:#142b4a!important;color:#fff!important;isolation:isolate}
+.academy-public .academy-hero-v4:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 78% 20%,rgba(37,167,123,.23),transparent 42%),linear-gradient(115deg,#142b4a 0%,#19395a 58%,#174b55 100%)}
+.academy-public .academy-v4-inner{max-width:1280px!important;min-height:650px!important;padding:86px 34px 76px!important;gap:58px!important;align-items:center!important}
+.academy-public .academy-v4-copy{max-width:590px!important}
+.academy-public .academy-v4-kicker{color:#a8e4ca!important;letter-spacing:.19em!important}
+.academy-public .academy-v4-kicker>span:first-child{background:#36c18d!important;box-shadow:0 0 0 6px rgba(54,193,141,.13)}
+.academy-public .academy-v4-copy h1{font-size:clamp(2.9rem,5.1vw,5.2rem)!important;line-height:1.04!important;letter-spacing:-.055em!important;color:#fff!important}
+.academy-public .academy-v4-copy h1 em{color:#6dd4aa!important}
+.academy-public .academy-v4-intro{max-width:540px!important;color:#d6e5ed!important;font-size:16px!important;line-height:1.9!important}
+.academy-public .academy-v4-primary{background:#25a77b!important;color:#092c2a!important;border:1px solid #25a77b!important;border-radius:999px!important;box-shadow:0 12px 26px rgba(37,167,123,.2)!important}
+.academy-public .academy-v4-primary:hover{background:#55c99a!important}
+.academy-public .academy-v4-secondary{border:1px solid rgba(255,255,255,.32)!important;background:rgba(255,255,255,.08)!important;color:#fff!important;border-radius:999px!important}
+.academy-public .academy-v4-trust{color:#c5d8e1!important}
+.academy-public .academy-v4-trust svg{color:#63d0a2!important}
+.academy-public .academy-v4-image-wrap{border-radius:34px!important;box-shadow:0 35px 85px rgba(0,0,0,.3)!important;border:1px solid rgba(255,255,255,.18)!important;transform:rotate(1deg)}
+.academy-public .academy-v4-image-wrap>img{object-position:center!important}
+.academy-public .academy-v4-image-wash{background:linear-gradient(0deg,rgba(12,34,52,.56),transparent 52%)!important}
+.academy-public .academy-v4-image-label{background:rgba(255,255,255,.94)!important;color:#142b4a!important;border-radius:18px!important;backdrop-filter:blur(12px)}
+.academy-public .academy-v4-image-label strong,.academy-public .academy-v4-image-label small{color:#142b4a!important}
+.academy-public .academy-v4-cap{background:#e5f5ed!important;color:#168767!important}
+.academy-public .academy-v4-float{border:1px solid rgba(255,255,255,.28)!important;background:rgba(255,255,255,.94)!important;color:#142b4a!important;border-radius:18px!important;box-shadow:0 18px 45px rgba(0,0,0,.2)!important}
+.academy-public .academy-v4-float strong,.academy-public .academy-v4-float small{color:#142b4a!important}
+.academy-public .academy-v4-float-icon,.academy-public .academy-v4-check{background:#e5f5ed!important;color:#168767!important}
+.academy-public .academy-v4-image-index{color:#d2e7e1!important}
+.academy-public main>section:not(.academy-hero-v4){background:#f5f8f7}
+.academy-public .academy-programme-card,.academy-public #programmes article{border:1px solid #dce7e7!important;border-radius:24px!important;background:#fff!important;box-shadow:0 8px 26px rgba(20,43,74,.045)!important}
+.academy-public .academy-programme-card:hover,.academy-public #programmes article:hover{transform:translateY(-5px);border-color:#8bd5b6!important;box-shadow:0 24px 55px rgba(20,43,74,.12)!important}
+.academy-public .academy-programme-card button,.academy-public #programmes article button{background:#25a77b!important;color:#0e3029!important;border-radius:999px!important}
+.academy-public .academy-programme-card button:hover,.academy-public #programmes article button:hover{background:#55c99a!important}
+.academy-public .academy-programme-card img,.academy-public #programmes article img{object-fit:cover!important}
+.academy-public .academy-public-footer,.academy-public footer{background:#10243d!important;color:#d7e4e9!important;border-top:1px solid rgba(255,255,255,.1)!important}
+.academy-public footer a:hover{color:#72d6ae!important}
+.academy-public .academy-public-footer button{background:#25a77b!important;color:#0b3028!important;border-radius:999px!important}
+.academy-public main>section[class*=bg-slate-950],.academy-public main>section[class*=bg-\[\#080B16\]]{background:#142b4a!important}
+.academy-public main button:not(.academy-v4-secondary){transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+.academy-public main button:hover{box-shadow:0 8px 22px rgba(20,43,74,.12)}
+.academy-public main :is(.bg-yellow-300,.bg-yellow-400,.bg-\[\#fef9c3\]){background:#dff2e9!important;color:#167d61!important}
+.academy-public main :is(.text-\[\#2859C5\],.text-blue-700,.text-blue-600){color:#168767!important}
+.academy-public main :is(.bg-\[\#2859C5\],.bg-blue-600){background:#25a77b!important;color:#0d3028!important}
+.academy-public main :is(.border-blue-100,.border-slate-200){border-color:#dce7e7!important}
+.academy-public main :is(.bg-\[\#F1F4FF\],.bg-\[\#F7F9FD\],.bg-blue-50){background:#edf5f2!important}
+.academy-public .academy-course-detail{backdrop-filter:blur(8px)}
+.academy-dashboard{background:#f3f7f5!important;color:#172d43!important}
+.academy-dashboard .academy-portal-panel{background:#142b4a!important;color:#fff!important;border-color:rgba(255,255,255,.12)!important}
+.academy-dashboard .academy-portal-panel :is(a,p,span,small,strong){color:inherit}
+.academy-dashboard .academy-portal-navitem{border-radius:14px!important}
+.academy-dashboard .academy-portal-navitem.is-active{background:rgba(37,167,123,.16)!important;color:#b5f0d5!important;border-color:rgba(76,205,151,.25)!important}
+.academy-dashboard .academy-portal-navitem.is-active:before{background:#45c794!important}
+.academy-dashboard main{background:#f3f7f5!important}
+.academy-dashboard main section[class*=bg-white],.academy-dashboard main [class*=rounded-3xl][class*=bg-white],.academy-dashboard main [class*=rounded-2xl][class*=bg-white]{border-color:#dce7e7!important;box-shadow:0 10px 30px rgba(20,43,74,.055)!important;border-radius:22px!important}
+.academy-dashboard main [class*=bg-blue-50],.academy-dashboard main [class*=bg-indigo-50],.academy-dashboard main [class*=bg-sky-50]{background:#edf5f2!important;border-color:#d7e9e1!important}
+.academy-dashboard main [class*=text-blue-700],.academy-dashboard main [class*=text-blue-600],.academy-dashboard main [class*=text-indigo-700]{color:#168767!important}
+.academy-dashboard main [class*=border-blue-],.academy-dashboard main [class*=border-indigo-]{border-color:#d7e9e1!important}
+.academy-dashboard main [class*=bg-slate-950],.academy-dashboard main [class*=bg-black]{background:#142b4a!important;color:#fff!important}
+.academy-dashboard main [class*=bg-yellow-400],.academy-dashboard main [class*=bg-yellow-300]{background:#25a77b!important;color:#092d27!important}
+.academy-dashboard main button.bg-slate-950,.academy-dashboard main button[class*=bg-\[\#080B16\]]{background:#142b4a!important;color:#fff!important}
+.academy-dashboard .academy-learner-page-intro{position:relative;isolation:isolate;overflow:hidden;min-height:280px!important;padding:36px!important;border-radius:28px!important;background:#142b4a!important;color:#fff!important;display:flex;align-items:flex-end;box-shadow:0 22px 55px rgba(20,43,74,.16)!important}
+.academy-dashboard .academy-learner-page-intro:before{content:"";position:absolute;inset:0;z-index:-2;background:url('/images/how-it-works-mobile-learning.jpg') center 42%/cover no-repeat;opacity:.38}
+.academy-dashboard .academy-learner-page-intro:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(15,38,64,.97),rgba(15,38,64,.72) 58%,rgba(15,38,64,.22))}
+.academy-dashboard .academy-learner-page-intro :is(h1,p){color:#fff!important}
+.academy-dashboard .academy-learner-page-intro p:first-child{color:#83dfb9!important}
+.academy-dashboard main>div>section:first-child img{border-radius:20px}
+.academy-dashboard main input,.academy-dashboard main textarea,.academy-dashboard main select{border-color:#d3e1df!important;border-radius:12px!important}
+.academy-dashboard main input:focus,.academy-dashboard main textarea:focus,.academy-dashboard main select:focus{border-color:#25a77b!important;box-shadow:0 0 0 4px rgba(37,167,123,.12)!important}
+.academy-dashboard .academy-mobile-menu{border-color:#d7e9e1!important;color:#168767!important}
+.academy-dashboard .academy-drawer-scrim{background:rgba(8,22,38,.65)!important;backdrop-filter:blur(6px)}
+.academy-dashboard main .academy-learner-page-intro+div{margin-top:0}
+.academy-dashboard main a:focus-visible,.academy-dashboard main button:focus-visible{outline:3px solid rgba(37,167,123,.45);outline-offset:3px}
+@media(max-width:760px){
+ .academy-public .academy-v4-inner{min-height:auto!important;padding:54px 20px 62px!important;gap:42px!important}
+ .academy-public .academy-v4-copy h1{font-size:clamp(2.45rem,11vw,3.7rem)!important}
+ .academy-public .academy-v4-visual{margin:0 5px 10px!important}
+ .academy-public .academy-v4-image-wrap{border-radius:24px!important;transform:none}
+ .academy-public .academy-v4-float{max-width:220px!important}
+ .academy-dashboard .academy-learner-page-intro{min-height:250px!important;padding:25px 22px!important;border-radius:22px!important}
+}
+@media(prefers-reduced-motion:reduce){.academy-public *,.academy-dashboard *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}

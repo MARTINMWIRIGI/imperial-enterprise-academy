@@ -61,6 +61,9 @@ Consider dependencies: a design cannot be approved before the content is ready; 
 
 Check available capacity. A plan that assigns 20 hours of work to a person who has only 8 hours available is not realistic. Include time for reviews, delays and unexpected work.
 
+### Privacy and safety
+Classify information before choosing a tool. Use fictional or authorised, minimised inputs for practice. Never paste passwords, PINs, one-time codes, private customer messages or confidential employee records into a general AI chat.
+
 ### 4. Make meetings produce useful records
 
 A meeting record should separate:

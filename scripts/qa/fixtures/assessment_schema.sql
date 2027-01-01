@@ -75,8 +75,10 @@ create table public.user_roles(
  role text not null
 );
 
--- Exact current production submit_course_quiz implementation, copied into this
--- disposable fixture for regression testing. Do not simplify its behavior here.
+-- Production submit_course_quiz logic reproduced from the read-only inspection
+-- for disposable regression testing. The regex end anchor is expressed with
+-- chr(36) to keep the equivalent pattern safe inside this fixture. Do not
+-- simplify the production behavior here.
 create or replace function public.submit_course_quiz(p_quiz_id uuid,p_answers jsonb)
 returns jsonb
 language plpgsql

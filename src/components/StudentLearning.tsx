@@ -482,7 +482,7 @@ export function StudentLearning({ section = 'overview', onNavigate, basePath = '
     w.document.close()
   }
 
-  if (activeCourse) return <div className={immersive ? 'fixed inset-0 z-[80] overflow-y-auto bg-[#071827] px-3 pb-8 pt-2 sm:px-8' : 'mt-4 space-y-4'}>
+  if (activeCourse) return <div className={immersive ? 'fixed inset-0 z-[80] overflow-y-auto bg-[#071827] px-3 pb-8 pt-2 sm:px-8' : 'learner-course-workspace mt-4 space-y-4'}>
     <div className="sticky top-0 z-40 flex items-center justify-between gap-3 bg-inherit py-2"><button onClick={()=>{setActiveCourse(null);setActiveLesson(null);setPreviewCourseInfo(null);setIsPreview(false);setNotice('');onNavigate?.('overview')}} className="inline-flex min-h-10 items-center gap-2 text-xs font-black text-sky-700"><ArrowLeft size={15}/> Exit classroom</button></div>
     {!immersive && !isPreview && <nav aria-label="Course sections" className="grid grid-cols-2 gap-2 rounded-2xl border border-sky-100 bg-white p-2 shadow-sm">
       <button type="button" onClick={()=>setActiveCourseTab('lessons')} className={`flex min-h-11 items-center justify-center gap-2 rounded-xl px-3 text-xs font-black transition ${activeCourseTab==='lessons'?'bg-slate-950 text-white shadow':'text-slate-600 hover:bg-sky-50'}`}><BookOpen size={15}/> Lessons</button>
@@ -511,7 +511,7 @@ export function StudentLearning({ section = 'overview', onNavigate, basePath = '
         <span className="text-[10px] text-white/60">Saved progress: {currentLesson ? Math.round(readerProgress[currentLesson.id] || 0) : 0}%</span>
       </div>
     </div>}
-    <div className={`grid gap-4 ${immersive?'mx-auto max-w-4xl grid-cols-1':'xl:grid-cols-[minmax(0,1fr)_320px]'}`}>
+    <div className={`learner-course-layout grid min-w-0 w-full gap-4 ${immersive?'mx-auto max-w-4xl grid-cols-1':'xl:grid-cols-[minmax(0,1fr)_minmax(280px,340px)]'}`}>
       <section className={`min-w-0 overflow-hidden rounded-3xl border shadow-sm ${immersive?'border-white/10 bg-[#f8fbff]':'border-sky-100 bg-white'}`}>
         <div className={`relative overflow-hidden p-5 text-white sm:p-7 ${immersive?'min-h-56 bg-gradient-to-br from-sky-950 via-slate-950 to-[#071827] sm:p-10':'academy-course-learning-hero'}`}>{!immersive&&<><img src="/images/Gemini_Generated_Image (1).jpeg" alt="" aria-hidden="true" className="academy-course-learning-image"/><div className="academy-course-learning-shade"/></>}<div className="absolute -right-10 -top-16 h-52 w-52 rounded-full border-[24px] border-sky-400/15"/><div className="relative max-w-3xl"><p className="text-[10px] font-black tracking-[0.2em] text-sky-200">{isPreview?'PROGRAMME PREVIEW':immersive?`IMPERIAL LEARNING BOOK · CHAPTER ${currentModule?.position||1}`:'YOUR DIGITAL CLASSROOM'}</p><h2 className="mt-2 text-xl font-black sm:text-3xl">{activeCourseInfo?.title || 'Course learning space'}</h2><p className="mt-2 max-w-2xl text-xs leading-6 text-sky-100/85 sm:text-sm">{isPreview?'Explore the sample lessons available before enrolling.':immersive?currentModule?.title:'Read, watch, practise and complete each lesson at your own pace.'}</p></div>{immersive&&<div className="relative mt-5 h-1.5 overflow-hidden rounded-full bg-white/15"><div className="h-full rounded-full bg-yellow-400 transition-all" style={{width:lessons.length?((currentIndex+1)/lessons.length*100)+'%':'0%'}}/></div>}</div>
         <div className={immersive?'px-5 py-8 sm:px-12 sm:py-12 lg:px-20':'p-4 sm:p-7'}>

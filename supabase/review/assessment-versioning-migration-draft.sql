@@ -224,6 +224,11 @@ as $
 declare
   v_parent public.course_quizzes%rowtype;
 begin
+  if tg_op = 'INSERT' and new.supersedes_quiz_id is null and new.version_number = 1 then
+    -- A new root quiz starts its own family; UUID defaults are independent.
+    new.assessment_family_id := new.id;
+  end if;
+
   if new.supersedes_quiz_id is null then
     if new.version_number <> 1 or new.assessment_family_id <> new.id then
       raise exception 'A root assessment must be version 1 with its own ID as family ID.';
@@ -398,6 +403,10 @@ begin
     raise exception 'Questions can only be added to an active draft with no attempts.';
   end if;
   if nullif(btrim(p_prompt),'') is null
+     or p_options is null
+     or p_correct_option is null
+     or p_position is null
+     or p_position < 1
      or jsonb_typeof(p_options) <> 'array'
      or jsonb_array_length(p_options) < 2
      or p_correct_option < 0

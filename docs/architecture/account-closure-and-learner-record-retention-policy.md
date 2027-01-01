@@ -261,3 +261,19 @@ The matrix is a proposed handling classification, not a statement that every tex
 - ai_challenge_certificate_reviews.user_id is NOT NULL and UNIQUE. It needs a retained-subject relation or a carefully designed nullable/partial unique strategy.
 - academy_community_reports.reporter_id is NOT NULL; moderation evidence needs an anonymised reporter reference without making reports public.
 - project_reviews.reviewer_id is a staff attribution, not a learner author FK. It must not be cleared as part of a learner closure unless the same account is explicitly being processed through staff offboarding.
+
+
+### RLS, grants and trigger inventory (read-only follow-up)
+
+The follow-up catalog review confirmed that RLS is enabled on the 19 inspected application tables in the account-closure scope. RLS is not forced on those tables. Existing learner policies predominantly authorise rows by comparing `user_id` (or `reporter_id`) to `auth.uid()`; admin policies commonly consult `user_roles`. The retained-subject migration must replace or supplement those ownership predicates without allowing anonymised rows to become visible to ordinary learners. Because RLS is not forced, table-owner and privileged service-role behaviour must be assessed separately; RLS alone is not a complete control for the closure function.
+
+The role-grant inventory shows broad table-level grants for API roles on a number of exposed tables, with row access intended to be controlled by RLS. The final migration must preserve the existing least-privilege boundary, explicitly review anon/authenticated/service_role grants, and ensure no retained finance or answer-key data becomes accessible through a grant or policy change. In particular, the private answer-key table must remain inaccessible to learner-facing API roles.
+
+The catalog review also confirmed these business-rule triggers:
+- `lesson_progress` has an AFTER INSERT/UPDATE certificate-eligibility trigger.
+- `quiz_attempts` has an AFTER INSERT certificate-eligibility trigger.
+- `project_submissions` and `project_reviews` have certificate-eligibility triggers.
+- `certificates` has a BEFORE INSERT eligibility enforcement trigger.
+- `payments` has a BEFORE INSERT/UPDATE status/payment-method/M-Pesa verification trigger.
+
+The closure workflow must avoid unnecessary updates to these tables and must explicitly test that any permitted redaction/detachment does not accidentally issue a certificate, recalculate a learner's eligibility, or bypass M-Pesa verification. Trigger behaviour is part of the disposable regression suite and a release gate.

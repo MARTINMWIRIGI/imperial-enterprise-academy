@@ -246,6 +246,12 @@ Which prompt changed the most during testing? What evidence explains why the fin
 ### Learning outcomes
 Learners can check portfolio completeness, reflect on evidence and limitations, and plan a measured next step for maintaining their prompt library.
 
+### Why this matters
+A portfolio should remain useful after grading. Clear ownership, scope and maintenance rules prevent an old prompt from being reused after its sources, tools or requirements have changed.
+
+### Worked example
+A fictional learner's portfolio includes five tested prompts. Four meet their criteria; one still invents a missing date in an edge case. The learner marks that prompt as restricted, documents the failure and does not recommend it for reuse until it passes a revised test.
+
 ### Final submission checklist
 
 Before submitting, confirm:

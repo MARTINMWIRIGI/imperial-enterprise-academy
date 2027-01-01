@@ -246,6 +246,9 @@ Write a staged prompt that:
 
 Run only the first stage and review it before continuing.
 
+### Verification and privacy
+Check every extracted fact against the original source and confirm that source locators, dates and figures are traceable. Use public or synthetic inputs only; do not include confidential documents or personal data. If a stage output cannot be verified, stop before using it in a later stage.
+
 ### Part D — Check and improve
 Record omissions, unsupported claims and source errors. Revise one instruction and rerun the same stage. Compare the results against the same criteria.
 

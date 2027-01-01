@@ -34,6 +34,30 @@ begin
  if not exists (select 1 from public.quiz_attempt_snapshots where snapshot @> '{"questions":[{"correct_option":1}]}'::jsonb) then raise exception 'Snapshot does not contain answer key'; end if;
  if (select count(*) from public.quiz_attempts where quiz_id='30000000-0000-4000-8000-000000000001') <> 2 then raise exception 'Legacy attempt rows changed'; end if;
 end $snapshot$;
+-- Snapshot table access: learner gets no rows; admin can read the captured answer-bearing snapshot.
+select has_table_privilege('anon','public.quiz_attempt_snapshots','SELECT') as anon_can_select \gset
+\if :anon_can_select
+  \echo 'FAIL: anon unexpectedly has snapshot SELECT privilege'
+  \quit 1
+\endif
+set role authenticated;
+select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000002',false);
+do $learner_snapshot$
+begin
+ if (select count(*) from public.quiz_attempt_snapshots) <> 0 then
+   raise exception 'Learner can read an answer-bearing attempt snapshot';
+ end if;
+end $learner_snapshot$;
+reset role;
+set role authenticated;
+select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000001',false);
+do $admin_snapshot$
+begin
+ if (select count(*) from public.quiz_attempt_snapshots) <> 1 then
+   raise exception 'Admin cannot read the attempt snapshot';
+ end if;
+end $admin_snapshot$;
+reset role;
 do $immutability$
 begin
  begin

@@ -18,6 +18,12 @@ The capstone is a working, responsive business website with a tested visitor jou
 ### Learning outcomes
 Learners can choose a bounded website project, define scope and acceptance criteria, plan implementation and prepare a testable capstone.
 
+### Why this matters
+The capstone demonstrates that the learner can deliver a usable business outcome—not merely a visually appealing page or an untested AI-generated prototype.
+
+### Worked example
+A fictional Nairobi home-repair service needs visitors to understand confirmed services and send an enquiry. The learner builds a small responsive site, uses only owner-approved facts, tests the form with synthetic data and documents the remaining hosting and maintenance tasks. No live client or deployment is implied.
+
 ### Capstone outcome
 
 Build a responsive website for a real business with permission or a clearly labelled fictional business. The final site must help a defined audience complete a clear task. It should contain accurate approved content, a logical page structure, responsive layouts and a working contact or enquiry route.
@@ -27,6 +33,8 @@ A visual mock-up alone is not sufficient. The project must include a running web
 ### Choose a suitable project
 
 Select a project small enough to complete within the course. A five-page service website may be more appropriate than a full ecommerce platform with accounts, payments and inventory.
+
+Verification, privacy and safety: maintain a source-of-truth register for business name, services, contact details, prices, testimonials and qualifications. Obtain owner approval before publishing claims. Use authorised or licensed images and obtain consent for identifiable people. Forms must collect only necessary information and have an approved recipient and handling owner. Never expose API keys, passwords, payment credentials or private customer records. Check accessibility with keyboard, mobile and relevant assistive-technology tests.
 
 Define:
 - business and intended audience;
@@ -83,6 +91,12 @@ Total: 100 points. A critical issue such as exposed credentials, a broken primar
 - Ignoring mobile and keyboard use.
 - No maintenance owner.
 
+### Independent task
+Ask a second person to complete the key visitor journey without guidance. Record one point of confusion, the change made and the retest result, then add the evidence to the handover.
+
+### References
+W3C WCAG 2.2 Quick Reference: https://www.w3.org/WAI/WCAG22/quickref/; OWASP Web Security Testing Guide: https://owasp.org/www-project-web-security-testing-guide/; ODPC Data Protection Laws in Kenya: https://www.odpc.go.ke/data-protection-laws-kenya/. Check current versions and apply only the requirements relevant to the actual project.
+
 ### Knowledge check
 
 **1. What is required for the website capstone?**  
@@ -125,6 +139,12 @@ Guide the learner through building the agreed website scope and collecting evide
 ### Learning outcomes
 Learners can implement the agreed pages, test key interactions, fix defects and document a release candidate.
 
+### Why this matters
+A deployment can appear successful while the actual domain, forms, redirects or access controls are still wrong. Final checks must target the real release environment.
+
+### Worked example
+A fictional training provider has a preview deployment and a production domain. The team confirms the production project, checks DNS records against provider instructions, tests the enquiry route on the live domain and records a rollback contact before launch approval.
+
 ### Build in a controlled sequence
 
 1. Create the project structure and shared layout.
@@ -151,7 +171,10 @@ For an enquiry website:
 7. Confirm the visitor receives a clear success message.
 8. Test missing required fields and error handling.
 
-Use test data and an approved recipient. Do not submit real personal information during the exercise.
+Use synthetic test data and an approved recipient. Do not submit real personal information during the exercise.
+
+### Verification, privacy and safety
+Confirm the correct production project and domain. Test the actual form recipient and confirmation state with synthetic data. Do not expose credentials in prompts, screenshots, source control or handover notes. Public repositories must not contain secrets; forms must collect only necessary information and have an approved handling owner.
 
 ### Test responsive and accessibility behaviour
 
@@ -189,6 +212,12 @@ AI can explain code, suggest components and help diagnose errors. It may also in
 - Using real customer data in form tests.
 - Ignoring console errors and failed network requests.
 - Forgetting to retest after fixes.
+
+### Independent task
+Ask a reviewer to complete one key journey using only your test notes. Record what they could not complete independently, improve the instructions and retest.
+
+### References
+Use the selected provider's current official deployment and DNS documentation. For security testing, consult OWASP Web Security Testing Guide: https://owasp.org/www-project-web-security-testing-guide/.
 
 ### Knowledge check
 
@@ -229,6 +258,12 @@ Which test uncovered the most important defect in your project, and how did you 
 ### Learning outcomes
 Learners can prepare a complete website handover, explain project limitations, present launch evidence and plan maintenance.
 
+### Why this matters
+A website remains a business asset after launch. Clear evidence, ownership and maintenance instructions help prevent broken contact routes, outdated information and avoidable security problems.
+
+### Worked example
+A fictional repair service tests its contact form with synthetic details, confirms the message reaches the approved inbox, checks the mobile layout and records one unresolved DNS question for its hosting provider before launch approval.
+
 ### Final submission checklist
 
 Include:
@@ -245,6 +280,9 @@ Include:
 - maintenance owner and schedule.
 
 Do not include secret values, private user information or credentials in the submission. If the project is not publicly deployed, explain the test environment and how the reviewer can verify the functionality.
+
+### Verification, privacy and safety
+Use synthetic data for form tests. Confirm the correct environment and approved recipient. Do not expose credentials or include private customer records in the handover. Identify who is responsible for data access, updates, backups and incident escalation.
 
 ### Reflect on the result
 
@@ -295,6 +333,12 @@ A basic handover should identify:
 - Including secret values in project documentation.
 - No maintenance owner.
 - Claiming guaranteed search performance or complete security.
+
+### Independent task
+Ask a reviewer to use the handover checklist to complete the main visitor journey. Record one gap, correct the handover and confirm that the reviewer can now complete the task independently.
+
+### References
+W3C WCAG 2.2 Quick Reference: https://www.w3.org/WAI/WCAG22/quickref/; OWASP Web Security Testing Guide: https://owasp.org/www-project-web-security-testing-guide/; ODPC Data Protection Laws in Kenya: https://www.odpc.go.ke/data-protection-laws-kenya. Check the current guidance before publication.
 
 ### Knowledge check
 

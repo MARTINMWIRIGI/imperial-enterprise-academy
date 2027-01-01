@@ -2419,3 +2419,33 @@ body > #root [role="dialog"][aria-labelledby="auth-title"] p button { color: #31
 :is(.academy-public,.academy-dashboard) :is([class*="decoration-green-"],[class*="decoration-emerald-"],[class*="decoration-lime-"]) {
   text-decoration-color: #1746D1 !important;
 }
+
+
+/* Accessibility QA corrections: maintain readable contrast on public Academy pages. */
+.academy-public main :is(.text-slate-400,.text-slate-500,.text-slate-600) {
+  color:#52647d!important;
+}
+.academy-public main .academy-programme-title-row,
+.academy-public main .academy-programme-description,
+.academy-public main .academy-programme-meta,
+.academy-public main .academy-programme-price-label,
+.academy-public main .academy-programmes-bottom {
+  color:#52647d!important;
+}
+.academy-public main .academy-programme-meta svg,
+.academy-public main .academy-programmes-bottom > span:first-child {
+  color:#315b9b!important;
+}
+.academy-public #how-it-works article span.text-xs {
+  color:#315fbd!important;
+}
+/* The sign-in control sits on the blue public header; give its dark label a white surface. */
+.academy-public .academy-site-header button[class*="border-[#080B16]/20"] {
+  background:#fff!important;
+  color:#101d36!important;
+  border-color:rgba(255,255,255,.72)!important;
+}
+.academy-public .academy-site-header button[class*="border-[#080B16]/20"] svg {
+  color:#101d36!important;
+  stroke:currentColor!important;
+}

@@ -114,7 +114,7 @@ This is a tested draft implementation only. The migration remains in `supabase/r
 
 ## Exact production `submit_course_quiz` regression coverage added — 1 January 2027
 
-Read-only inspection retrieved the current production definition of `public.submit_course_quiz(uuid,jsonb)` and its effective privileges. The fixture now includes that function body verbatim as inspected, with the production function's `SECURITY DEFINER`, `search_path=public`, and authenticated/service-role execute grants; anon execution is absent in production. The live project was queried read-only only.
+Read-only inspection retrieved the current production definition of `public.submit_course_quiz(uuid,jsonb)` and its effective privileges. The fixture reproduces the inspected production function logic, with the production function's `SECURITY DEFINER`, `search_path=public`, and authenticated/service-role execute grants; anon execution is absent in production. The fixture uses `chr(36)` to express the equivalent regex end anchor safely. The live project was queried read-only only.
 
 A new CI test, `scripts/qa/tests/submit_course_quiz_regression.sql`, exercises:
 
@@ -129,3 +129,19 @@ A new CI test, `scripts/qa/tests/submit_course_quiz_regression.sql`, exercises:
 The disposable PostgreSQL workflow now runs this test after the versioning/snapshot smoke suite. Static safety check [#53197647177](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53197647177) passed on commit `117cb50f9aa367247a0a2e85f0ed626e8d33df2b`. The PostgreSQL run [#53197647131](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53197647131) was still initializing its disposable PostgreSQL service at the time of this report update; the new regression assertions are therefore **added but not yet verified as passing**.
 
 No production function, grant, table, policy or learner record was changed. This remains a disposable GitHub Actions test on Supabase Free, not a staging or production migration. Concurrent-submission behavior still requires a two-session regression test; the production function's row lock on the published quiz serializes submissions before the attempt count is read, but the concurrency property is not yet independently exercised by CI.
+
+
+## Isolated quiz RPC and concurrent-attempt regression — 2 January 2027
+
+The GitHub Actions workflow now separates three disposable PostgreSQL databases/contexts so fixture data cannot contaminate another test: versioning migration smoke tests, quiz RPC regression tests, and concurrent-submission tests.
+
+- Workflow run [#53199607738](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53199607738): **success**.
+- Tested head commit: `aa2bdc98b5530dda0ced5a42ebc8e4aac23016a4`.
+- The quiz RPC regression suite passed, including scoring/rounding, malformed/missing/NULL payloads, pass threshold, attempt limits, unlimited attempts, enrolment checks, published/empty quiz guards and rejection without creating an attempt.
+- The concurrency test coordinates two independent PostgreSQL sessions against the same quiz row. With `attempts_allowed=1`, exactly one concurrent submission succeeds, the other is rejected, and exactly one attempt row remains.
+- The review-only versioning migration and its version/history safeguards passed in the same workflow run.
+- The workflow's static safety checks also completed successfully on the corrected revision.
+
+This verifies the concurrency property in the disposable PostgreSQL fixture. It does not establish full production schema fidelity, full RLS/grant coverage, or correctness of the complete certificate eligibility implementation.
+
+No production Supabase writes, migrations, learner data changes, deployments or PR merges were made. The migration remains in `supabase/review/`; PR #31 remains open, draft and unmerged. Supabase Free remains the target and no additional hosted database was provisioned.

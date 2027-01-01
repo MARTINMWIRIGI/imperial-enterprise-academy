@@ -149,3 +149,16 @@ The fresh workflow run `53214791559` completed successfully on both PostgreSQL v
 The passing run completed the least-privilege grant assertions, preview-module RLS checks, authenticated/anonymous role access checks, exact quiz-submission RPC regression, concurrent quiz attempt-limit checks, certificate eligibility and duplicate-issuance concurrency checks, production-shaped certificate migration tests, and assessment-versioning/history safeguards in disposable databases.
 
 The separate assessment-bank static validator on the corrected fixture commit also passed. These are CI/disposable-database results only; they do not constitute a live Supabase migration or authenticated browser QA.
+## 11. Learner/admin code-path review
+
+A source-level review of `src/components/QuizPlayer.tsx` and `src/components/AssessmentManager.tsx` confirms:
+- Learner quiz rendering is data-driven and does not hard-code a three-question layout; the five-question proposal is structurally compatible with the current component.
+- The learner submits the displayed option array index, which matches the database's zero-based `correct_option` convention.
+- The learner component reads questions and attempts but does not query the private answer-key table. This boundary must be preserved.
+- The submission RPC returns score, correct count, total count, pass state and attempt counts. The current learner UI displays these results and attempt history.
+- The current UI does not display per-question explanations after submission. A future feedback enhancement must return only safe post-submission feedback through a protected RPC, not grant learner access to answer-key rows.
+- Assessment Studio currently marks the explanation field optional, while the Academy's replacement-bank standard requires an explanation for every item. This is a consistency gap to close before Assessment Studio is used to author new production assessments; the review-only migration RPC also currently defaults an omitted explanation to an empty string.
+- The exact production scoring function rounds to an integer before applying the pass mark. This confirms 2/3 = 67% (fail at 70%), 3/5 = 60% (fail), and 4/5 = 80% (pass).
+
+### Browser QA still required
+These source checks do not verify the rendered experience, responsive behaviour, focus/keyboard operation, network/RLS outcomes or real learner/admin account permissions. Those checks require the fresh feature-branch preview, which is currently blocked by the Vercel deployment quota.

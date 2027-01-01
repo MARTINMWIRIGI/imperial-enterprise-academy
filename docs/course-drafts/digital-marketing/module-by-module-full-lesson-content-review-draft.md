@@ -102,7 +102,9 @@ Use real marketing principles, not generic AI enthusiasm. AI can assist with res
 ### Lesson 4 — Understand: Plan Content Around Real Customer Needs
 **ID:** `458c2afb-b735-440c-8cef-a85cf0ab835f` · 15 minutes
 
-**Outcomes:** Explain content pillars and customer journey stages; match content to intent; distinguish useful content from filler.
+**Learning outcomes:** Explain content pillars and customer journey stages; match content to intent; distinguish useful content from filler.
+
+**Why it matters:** Content works best when it answers a real question at the right point in the customer's decision, rather than publishing for volume alone.
 
 **Teach:** Content should help a customer understand a problem, evaluate an option, trust a provider or take the next step. Common pillars include education, product/service proof, process, customer questions and offer information. Map content to discovery, consideration, decision and retention. Do not invent testimonials or claim outcomes without evidence.
 
@@ -112,31 +114,69 @@ Use real marketing principles, not generic AI enthusiasm. AI can assist with res
 
 **Prompt:** “Organise these anonymised customer questions [questions] by journey stage. Recommend a useful content format and next step for each. Identify claims that require proof; do not invent testimonials or results.”
 
-**Practice:** Create three content pillars and two customer questions under each.
+**Guided practice:** Create three content pillars and two customer questions under each. Match every question to a journey stage, proof source and useful next step.
 
-**Check:** Why should a post answer a real customer question rather than exist only to fill a calendar?
+**Verification and privacy:** Confirm product specifications, installation claims, qualifications and outcomes with approved records or the responsible owner. Use anonymised customer questions and obtain permission for identifiable stories, photos or reviews.
+
+**Common mistakes:** Inventing testimonials, repeating the same offer in every post, using content pillars as a substitute for customer evidence and creating a CTA the business cannot fulfil.
+
+**Independent task:** Build a content-pillar map for a second fictional SME, including two questions, proof sources and one format per pillar.
+
+**Knowledge check:** Why should a post answer a real customer question rather than exist only to fill a calendar? **Answer:** It gives the audience useful information and connects the content to a genuine need and next step.
+
+**Recap:** Use real questions; map intent; support claims; plan content that helps the customer.
+
+**Reflection:** Which content pillar is weakest because it lacks proof or customer evidence?
 
 ### Lesson 5 — Apply: Plan Content Around Real Customer Needs
 **ID:** `9bef4c75-5d3c-46bb-aa30-5b86d45155ba` · 15 minutes
 
-**Outcomes:** Build a balanced content plan; select formats by channel and intent; write useful briefs for content production.
+**Learning outcomes:** Build a balanced content plan; select formats by channel and intent; write useful briefs for content production.
+
+**Why it matters:** A content plan becomes actionable when each item has a purpose, evidence, owner and approval path—not just a topic and date.
+
+**Worked example:** A fictional water-treatment supplier plans a maintenance explainer, a verified product-specification post and a service FAQ. The product claim links to an approved specification; the FAQ uses anonymised questions.
 
 **Teach:** A content brief should specify audience, purpose, key point, evidence, format, CTA, channel, owner and approval. A calendar is a production and consistency tool, not a guarantee of reach. Reuse a core idea only after adapting it to the channel's audience and behaviour.
+
+**Verification and privacy:** Check all claims against approved product or service information and confirm the owner can deliver the CTA. Anonymise customer questions and obtain permission before using names, photos, reviews or private messages.
 
 **Demonstration:** Ask AI to convert six customer questions into a two-week content outline, then remove duplicate or weak ideas.
 
 **Prompt:** “Create a two-week content outline from these customer questions [list]. For each item provide audience stage, useful answer, format, proof needed, CTA, channel and owner. Avoid repetitive topics and invented claims.”
 
-**Practice:** Draft a seven-item calendar with a deliberate balance of education, proof, offer and service information.
+**Guided practice:** Draft a seven-item calendar with a deliberate balance of education, proof, offer and service information. Add audience stage, proof, CTA, channel, owner and approval to each item.
 
-**Check:** What must be added to a calendar entry before it is ready to publish?
+**Common mistakes:** Treating the calendar as a reach guarantee, reusing content without adapting it, scheduling an unapproved offer and leaving no owner for fact-checking.
+
+**Independent task:** Create a two-week calendar for a different fictional business and write three briefs that specify evidence and approval requirements.
+
+**Knowledge check:** What must be added to a calendar entry before it is ready to publish? **Answer:** Verified facts, a suitable CTA, an owner and the required approval.
+
+**Recap:** Plan around customer intent; adapt by channel; verify proof; assign owners and approval.
+
+**Reflection:** Which planned item should be removed if the business cannot verify its claim?
 
 ### Lesson 6 — Guided practice: Plan Content Around Real Customer Needs
 **ID:** `fd57807d-0ce3-4a62-a816-6e84fcaf9161` · 15 minutes
 
-**Outcomes:** Audit content relevance; identify gaps; revise a calendar around customer needs.
+**Learning outcomes:** Audit content relevance; identify gaps; revise a calendar around customer needs.
 
-**Activity:** Score a sample calendar for audience relevance, journey coverage, proof, variety, CTA and feasibility. Ask AI to identify gaps, but decide which recommendations fit the actual business.
+**Why it matters:** A calendar audit prevents a team from publishing a full schedule of content that is repetitive, unsupported or disconnected from customer needs.
+
+**Worked example:** A fictional supplier's calendar contains five product promotions and no maintenance guidance or support answers. The learner replaces two promotions with evidence-backed educational content and a service FAQ.
+
+**Guided practice:** Score a sample calendar for audience relevance, journey coverage, proof, variety, CTA and feasibility. Ask AI to identify gaps, but decide which recommendations fit the actual business.
+
+**Verification and privacy:** Check the source for each product claim and confirm permission for customer stories or images. Use anonymised questions and do not place private customer details in the calendar or AI prompt.
+
+**Common mistakes:** Scoring only visual variety, retaining unsupported claims, ignoring production capacity and failing to name an approver.
+
+**Independent task:** Ask a reviewer to audit a second calendar using the same criteria. Record one change and the evidence that supports it.
+
+**Knowledge check:** What should replace a post that has no clear audience need or verified proof? **Answer:** A useful, evidence-backed topic or no post until the business has a valid reason and source.
+
+**Recap:** Audit for relevance, proof, variety and feasibility; revise based on evidence; assign owners.
 
 **Deliverable:** Revised content calendar and three content briefs.
 

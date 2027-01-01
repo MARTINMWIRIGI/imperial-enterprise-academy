@@ -1,0 +1,411 @@
+# AI Skills for Everyday Life, Work & Business — Full Lesson Content Review Draft
+
+**Status:** Editorial review draft only. Do not treat as production lesson content.  
+**Course slug:** `ai-skills-everyday-life-work-business`  
+**Preservation:** All 45 existing lesson IDs, titles, module order and seven-minute durations are retained.  
+**Core method:** IMPACT means **Intent, Material, Perspective, Audience, Constraints, Template**. Verification and iteration are separate follow-up activities, not extra letters in the acronym.  
+**Capstone:** A portfolio of three practical AI-assisted tasks. A 30-day learning plan is an optional extension, not a substitute for the portfolio.
+
+## Lesson design standard
+
+Each seven-minute lesson should include: one measurable outcome; a plain-language explanation; a short Kenyan example; a safe demonstration; a practical learner action; one verification or privacy point; a knowledge check; and a brief recap. Use fictional or anonymised information. Do not ask learners to paste passwords, PINs, one-time codes, identity documents, bank details, private customer records or confidential workplace information into public AI tools.
+
+---
+
+## Module 1 — Understanding Artificial Intelligence
+
+### 1. AI in everyday language
+**ID:** `f1d6643d-7ef9-424b-983f-a7ce95e4914d` · 7 min  
+**Outcome:** Explain AI as software that performs tasks such as recognising patterns, generating language or making predictions, without treating it as a human mind.  
+**Teach:** Many AI systems learn statistical patterns from data and use those patterns to produce outputs. Generative AI can create text, images, audio or code. It can sound confident while being wrong. It does not automatically know the user's situation or verify every statement.  
+**Kenyan example:** A shop owner asks an AI assistant to draft a product description. The owner still checks the product specifications and price.  
+**Try:** Sort five examples into prediction, classification, generation or ordinary automation.  
+**Check:** Does fluent language prove that an AI answer is true? No; evidence and verification are still required.
+
+### 2. AI you already use in Kenya
+**ID:** `ed5238af-53c9-4bac-bb56-4c324189b662` · 7 min  
+**Outcome:** Identify everyday AI-enabled features and recognise when a feature may use automation rather than AI.  
+**Teach:** Examples can include spam filtering, map traffic estimates, recommendations, camera enhancements, speech-to-text and fraud-risk detection. A service may combine AI, rules and human review. Avoid assuming that every digital feature is AI.  
+**Example:** A map estimates a faster route from aggregated traffic patterns; the estimate may be wrong because of a road closure or incomplete data.  
+**Try:** List three features used on a phone and identify their likely input, output and possible error.  
+**Check:** Why should an AI-generated route still be checked against current road conditions?
+
+### 3. How chatbots answer—and why they can be wrong
+**ID:** `32200abe-e03e-414e-9959-30e3cc170d33` · 7 min  
+**Outcome:** Explain that chatbots generate likely responses and identify common error types.  
+**Teach:** A language model predicts text based on patterns and context. It may fabricate sources, mix up dates, misunderstand a question or omit important conditions. It may also reflect outdated or biased information.  
+**Demonstration:** Ask a chatbot for a simple fact and then require a source, date and uncertainty statement. Check the source independently.  
+**Try:** Mark a sample answer's claims as verified, unverified or opinion.  
+**Check:** What is a hallucination? An output that presents unsupported or false information as if it were true.
+
+### 4. AI, jobs and the human advantage
+**ID:** `58df6eb5-df3d-4dd0-b7d3-2c88145655cc` · 7 min  
+**Outcome:** Describe how AI can change tasks and identify human skills that remain essential.  
+**Teach:** AI may automate parts of a task, augment a worker or change how work is organised. People remain responsible for judgement, relationships, accountability, context, ethical decisions and quality.  
+**Example:** A receptionist uses AI to draft a reply but personally checks the booking and handles an upset customer.  
+**Try:** Choose one role and divide its tasks into automate cautiously, assist with AI and human-led.  
+**Check:** Why is it more useful to analyse tasks than to claim that an entire job will disappear?
+
+---
+
+## Module 2 — Getting Started with AI Tools
+
+### 5. Choose an AI assistant for the task
+**ID:** `3ad144c4-e9dc-4588-b845-9bff495ced35` · 7 min  
+**Outcome:** Match a tool to a task using capability, cost, privacy and accessibility criteria.  
+**Teach:** Compare text quality, file handling, voice, image features, language support, citations, limits, data controls and cost. Do not assume one tool is best for every task or that a free plan has unlimited features.  
+**Try:** Compare two available tools for drafting a letter, summarising a public document and analysing a spreadsheet. Record what each can and cannot do.  
+**Check:** Which matters more than popularity when choosing a tool? Fit for the task, including safety and verification.
+
+### 6. Create an account and understand free plans
+**ID:** `c4867763-d5b5-46bb-85c7-0f76f7e417a9` · 7 min  
+**Outcome:** Identify safe account setup practices and understand that plan limits and terms can change.  
+**Teach:** Use a strong unique password, enable multi-factor authentication where available, protect recovery methods and review data settings. Check current plan limits, age requirements, payment terms and renewal conditions before subscribing. Never share verification codes.  
+**Try:** Find the plan, privacy and security settings of a chosen tool without entering payment details.  
+**Check:** Why should learners verify current plan terms rather than rely on an old tutorial?
+
+### 7. Use text, voice, photos and files on a phone
+**ID:** `53c4478c-813e-4971-be3a-d800fdb6de5d` · 7 min  
+**Outcome:** Use common input modes safely and choose the mode that suits the task.  
+**Teach:** Text is useful for precise instructions; voice can be convenient but may mishear names; images can provide context but may expose private information; files can be summarised but may contain sensitive data or hidden instructions. Review permissions and redact private content.  
+**Try:** Use a public flyer or fictional sample to ask for a summary, then check names, dates and contact details.  
+**Check:** What should be removed before uploading a photo of a document? Personal and confidential details not needed for the task.
+
+### 8. Build better conversations and compare tools
+**ID:** `a3bc0b99-fcd6-43bb-834d-10bc852a0f32` · 7 min  
+**Outcome:** Improve a conversation through context, clarification and comparison.  
+**Teach:** Start with the goal and relevant context, ask for a format, then refine based on what is missing. For important work, compare outputs against the source and, where appropriate, another tool. Do not treat agreement between models as proof.  
+**Try:** Ask two tools to summarise the same public text and compare omissions and factual accuracy.  
+**Check:** Why is a second model's agreement not enough to verify a claim?
+
+---
+
+## Module 3 — Mastering Prompt Engineering: The IMPACT Method
+
+### 9. The IMPACT formula
+**ID:** `06d6eaa3-d8f5-4352-a298-86e5a1225651` · 7 min  
+**Outcome:** Use all six IMPACT elements correctly.  
+**Teach:** **Intent** states the task and desired outcome. **Material** supplies source information. **Perspective** gives a useful role or viewpoint. **Audience** identifies who the result is for. **Constraints** set limits, tone, length and exclusions. **Template** specifies the output structure. These elements make instructions clearer; they do not guarantee correctness.  
+**Example:** A market trader asks for a short customer notice based on supplied opening hours and product details, for customers, in friendly language, as a WhatsApp message.  
+**Try:** Annotate a prompt with the six labels.  
+**Check:** Which IMPACT element tells the model what information to use? Material.
+
+### 10. Give context, examples and a useful role
+**ID:** `c4891911-678f-407e-b4be-df13b0e410ae` · 7 min  
+**Outcome:** Add relevant context and examples without overloading a prompt.  
+**Teach:** Context should change the answer: audience, situation, available resources and source facts. A role such as “proofreader” or “tutor” can guide perspective but does not grant real credentials. Examples demonstrate desired style or structure; they should not be mistaken for evidence.  
+**Try:** Rewrite a vague request by adding a real audience, source material and one short example of the desired output.  
+**Check:** Why should a role prompt not be treated as proof that the AI is a qualified professional?
+
+### 11. Break complex tasks into stages
+**ID:** `184b84ea-445e-44fa-9d5d-ea06912bf20a` · 7 min  
+**Outcome:** Decompose a large task into manageable, reviewable steps.  
+**Teach:** Separate planning, drafting, checking and final formatting. Confirm important assumptions before moving to the next stage. For high-impact tasks, keep human review between stages rather than asking for one giant final answer.  
+**Try:** Break “prepare a job application” into role analysis, evidence selection, draft, accuracy check and final edit.  
+**Check:** What is the benefit of staged prompting? Errors and assumptions become easier to detect and correct.
+
+### 12. Ask clarifying questions before drafting
+**ID:** `2623768c-c627-4964-a813-a351441cf9af` · 7 min  
+**Outcome:** Instruct AI to ask for missing information instead of guessing.  
+**Teach:** Missing audience, dates, prices, location, policy or source details can materially change an answer. Ask the model to list unknowns and request only necessary clarification. If a fact is unavailable, use a clear placeholder.  
+**Try:** Give AI an incomplete event announcement and ask it to identify what must be confirmed before drafting.  
+**Check:** What should happen when a key date is missing? Ask for clarification or leave a visible placeholder.
+
+### 13. Fix weak answers and build a prompt library
+**ID:** `a9993545-de3d-46df-bd28-d55b5ca982f7` · 7 min  
+**Outcome:** Diagnose a weak output and save reusable prompts with notes.  
+**Teach:** Identify whether the problem is unclear intent, missing material, wrong audience, loose constraints or unsuitable format. Improve one element at a time. A prompt library should record task, version, inputs, expected output, test case and limitations.  
+**Try:** Improve a weak prompt and test it with two different examples.  
+**Check:** Why should a saved prompt include limitations and a last-tested date?
+
+---
+
+## Module 4 — AI for Everyday Life
+
+### 14. Plan meals and shopping on a budget
+**ID:** `8c2fd538-f884-4416-b2e7-5c344fe73f35` · 7 min  
+**Outcome:** Use AI to organise a meal plan around a budget and available ingredients without treating estimates as current prices.  
+**Teach:** Provide household size, preferences, available ingredients and a spending ceiling. Ask for a shopping list grouped by category and substitutions. Check local prices, quantities, allergies and food safety yourself.  
+**Try:** Create a three-day plan using fictional prices and clearly label them as assumptions.  
+**Check:** Why must current prices and dietary needs be checked outside the generated plan?
+
+### 15. Household budgeting and savings goals
+**ID:** `c7a75d59-2e00-45f3-92e5-ff172761a6e3` · 7 min  
+**Outcome:** Use AI to organise a simple budget while protecting financial information.  
+**Teach:** A budget compares income, essential expenses, flexible spending, debt commitments and savings goals. Use rounded or fictional figures where possible. Do not upload account numbers, PINs, passwords or unredacted statements. AI calculations must be checked.  
+**Try:** Use a fictional monthly budget to group expenses and identify questions for the household.  
+**Check:** What should never be pasted into an AI chat? PINs, passwords, one-time codes and unnecessary identifiable financial details.
+
+### 16. Study support and helping children learn
+**ID:** `6f079455-33b1-417d-b25c-2d5fe574ed95` · 7 min  
+**Outcome:** Use AI as a learning aid without outsourcing the learner's thinking.  
+**Teach:** Ask for explanations at a suitable level, practice questions, hints and feedback. Verify syllabus alignment and age suitability. Do not submit generated work as one's own where academic rules prohibit it. Avoid sharing children's identifying information.  
+**Try:** Ask AI to explain a science concept in simple language and then generate three practice questions.  
+**Check:** How can AI support learning without doing all the learning for the student?
+
+### 17. Letters, travel and personal schedules
+**ID:** `2484825d-080c-4b27-b35b-88cc62de6fbf` · 7 min  
+**Outcome:** Draft everyday communications and organise schedules while checking current details.  
+**Teach:** AI can structure a letter, checklist or itinerary. Verify opening hours, transport, fares, deadlines, addresses and booking conditions from current authoritative sources. Avoid including private travel details unnecessarily.  
+**Try:** Draft a polite appointment-rescheduling message with placeholders for missing facts.  
+**Check:** Why should an AI itinerary not be treated as a live transport timetable?
+
+### 18. Health and legal questions: use AI carefully
+**ID:** `e5e89b74-2544-4336-834b-ea0da6cb590b` · 7 min  
+**Outcome:** Recognise high-stakes boundaries and use AI only for general orientation and question preparation.  
+**Teach:** AI can help explain general terms or prepare questions, but it cannot diagnose, prescribe, determine legal rights for a specific case or replace a qualified professional. Urgent symptoms or immediate danger require appropriate local emergency support. Do not share identifiable medical or legal documents with unapproved services.  
+**Try:** Ask AI to turn a general health or legal topic into questions to discuss with a qualified professional, without entering personal details.  
+**Check:** What should a learner do with a high-stakes answer that may affect health or legal rights? Verify with an appropriate qualified professional.
+
+---
+
+## Module 5 — AI for Productivity and Work
+
+### 19. Write clear emails and difficult messages
+**ID:** `4d7e7716-fad5-43bc-a9d0-afaf34ca0739` · 7 min  
+**Outcome:** Draft professional messages with clear purpose, tone and next action.  
+**Teach:** Supply the audience, objective, facts, desired tone and action. Remove confidential details. Check names, dates, commitments and attachments before sending. AI should not invent apologies, approvals or promises on behalf of the user.  
+**Try:** Turn a fictional rough note into a concise professional email and check every commitment.  
+**Check:** Who is accountable for the final message? The human sender.
+
+### 20. Turn meeting notes into minutes and actions
+**ID:** `af0fad55-4949-465e-a51b-0234ce280015` · 7 min  
+**Outcome:** Convert notes into structured minutes without inventing decisions or owners.  
+**Teach:** Separate discussion, decisions, actions, owners and deadlines. Mark unclear items as “to confirm”. Meeting notes may contain confidential information, so use approved tools and redaction.  
+**Try:** Use fictional notes to create an action register and identify missing owners or dates.  
+**Check:** Should AI infer that a suggestion was an approved decision? No; only recorded decisions should be labelled as such.
+
+### 21. Summarise documents and check the summary
+**ID:** `21323a0e-0044-4a54-aab3-e1b834ec2082` · 7 min  
+**Outcome:** Request a source-grounded summary and verify it against the original.  
+**Teach:** Specify the purpose, audience, length and sections. Ask for key claims, dates, obligations and uncertainties. Check quotations and figures in the source. A summary can omit exceptions or context even when the wording sounds plausible.  
+**Try:** Summarise a public one-page document and compare each key point with the original.  
+**Check:** What is the safest way to verify a summary? Trace each important claim back to the source.
+
+### 22. Use AI with spreadsheets and simple data
+**ID:** `f9ddf2a7-1296-4bcf-9f54-4f290e52e722` · 7 min  
+**Outcome:** Use AI to explain formulas or explore small datasets while checking calculations.  
+**Teach:** Remove personal data and use a copy. Ask for formula explanations, column definitions and checks for missing or unusual values. Confirm formulas on known examples. Do not accept a chart or conclusion without inspecting the underlying data.  
+**Try:** Ask for a spreadsheet formula to calculate a total and test it on three values manually.  
+**Check:** Why should a formula be tested on known inputs before use in a live workbook?
+
+### 23. Create reports and presentations
+**ID:** `e45adf87-2fa8-4c03-9fe9-b6d321d0a9bf` · 7 min  
+**Outcome:** Turn verified source material into a structured report or presentation outline.  
+**Teach:** Define the audience, decision needed, evidence and narrative. Ask AI to structure content, not invent data. Label estimates and cite sources. Check slide readability and whether the conclusion follows from the evidence.  
+**Try:** Turn a fictional weekly activity table into a five-slide outline with a clearly stated limitation.  
+**Check:** What must be done before a generated statistic is presented as fact?
+
+### 24. Improve CVs, cover letters and interviews
+**ID:** `f19e25a5-b5b4-4004-999d-3535477ad9ec` · 7 min  
+**Outcome:** Tailor job materials truthfully and practise interview responses.  
+**Teach:** Use the actual job description and the candidate's real experience. AI can improve clarity and structure but must not fabricate qualifications, employers, dates or achievements. Remove unnecessary identity details from shared drafts.  
+**Try:** Match three real skills to requirements in a fictional job advert and draft one evidence-based achievement statement.  
+**Check:** Why is an invented achievement harmful even if it makes a CV sound stronger?
+
+---
+
+## Module 6 — AI for Business and Entrepreneurship
+
+### 25. Test a business idea and challenge assumptions
+**ID:** `60c9f446-4159-41f3-bcab-dee171ec4ecd` · 7 min  
+**Outcome:** Use AI to organise a business hypothesis and identify ways to disprove it.  
+**Teach:** Define customer, problem, offer, channel and evidence. Ask AI for counterarguments and validation questions, not invented market proof.  
+**Try:** Write one business hypothesis and three low-cost tests.  
+**Check:** Why should a founder actively seek evidence that could disprove an idea?
+
+### 26. Understand customers and competitors
+**ID:** `01800560-47f8-4ac4-a6b7-8a03dd66f629` · 7 min  
+**Outcome:** Structure ethical customer and competitor research.  
+**Teach:** AI can organise public information and anonymised notes, but current competitor claims must be sourced and checked. Avoid copying protected content or making unsupported comparisons.  
+**Try:** Build a competitor comparison template with criteria such as offer, audience, service area, proof and public pricing where available.  
+**Check:** Why should competitor pricing be dated and source-linked?
+
+### 27. Costing, pricing and break-even
+**ID:** `8e48583b-6dd2-494b-9cfc-628a430cfe59` · 7 min  
+**Outcome:** Understand basic cost categories and use AI to check a simple break-even calculation.  
+**Teach:** Separate fixed and variable costs, contribution per unit and assumptions about volume. AI may assist with arithmetic, but the owner must verify costs, taxes and local requirements. Do not treat a generated price as market research.  
+**Try:** Calculate break-even using a fictional product with supplied costs and price; verify manually.  
+**Check:** What happens to break-even volume when contribution per unit falls?
+
+### 28. Write a one-page business plan
+**ID:** `5e3c3792-ae60-4be7-8edd-faadda3d9536` · 7 min  
+**Outcome:** Prepare a concise plan with evidence, assumptions and next steps.  
+**Teach:** Include customer problem, offer, target segment, delivery, channels, resources, costs, risks and first milestone. Mark what is known versus assumed.  
+**Try:** Draft a one-page plan for a fictional microbusiness and identify three facts to verify.  
+**Check:** Why should assumptions be visible in a business plan?
+
+### 29. Customer replies, sales follow-up and records
+**ID:** `6aa12d1a-de9f-45eb-a834-c9bf811aafd6` · 7 min  
+**Outcome:** Draft consistent customer replies and safe follow-up steps.  
+**Teach:** Use approved product facts and policies. Never invent availability, warranties, prices or delivery dates. Respect consent and opt-outs. Escalate complaints, payment disputes and sensitive requests. Keep customer records in approved systems, not public AI chats.  
+**Try:** Create a response for a fictional enquiry with one missing fact; instruct AI to flag the unknown rather than guess.  
+**Check:** What should happen when the customer asks for a commitment the business has not approved?
+
+---
+
+## Module 7 — Creating Content with AI
+
+### 30. Find your audience and brand voice
+**ID:** `32ce4691-e009-48a9-8fb8-564ee12929b3` · 7 min  
+**Outcome:** Define a simple audience and voice guide based on real business facts.  
+**Teach:** A voice guide describes tone, vocabulary, formality, phrases to use and claims to avoid. Audience assumptions should be tested against real enquiries and behaviour.  
+**Try:** Create a short voice guide for a fictional neighbourhood bakery.  
+**Check:** What is the difference between a brand voice preference and a factual product claim?
+
+### 31. Build a practical 30-day content calendar
+**ID:** `be316937-03a7-410d-b5c6-64ec83cf08ab` · 7 min  
+**Outcome:** Plan a realistic month of content with topics, formats and calls to action.  
+**Teach:** Balance education, proof, product/service information and offers. Plan for actual capacity, events and approvals. Do not invent holidays, promotions or testimonials.  
+**Try:** Draft one week of posts from three real customer questions and extend the pattern to a month.  
+**Check:** Why should every calendar item have a purpose and CTA?
+
+### 32. Write captions, posts and blog outlines
+**ID:** `81231593-7414-467e-943f-bb757891f90c` · 7 min  
+**Outcome:** Draft useful content that is accurate, readable and audience-specific.  
+**Teach:** Give AI the audience, key point, evidence, channel and CTA. Edit for natural language and factual accuracy. Blog outlines should answer real questions and avoid keyword stuffing.  
+**Try:** Draft two captions with different angles from one verified product fact sheet.  
+**Check:** Why is a catchy unsupported claim still a bad caption?
+
+### 33. Create posters and graphics with Canva or image tools
+**ID:** `0a10c0ed-4d84-4843-a014-451abe882c56` · 7 min  
+**Outcome:** Prepare a clear visual brief and check generated/design assets.  
+**Teach:** Specify purpose, audience, dimensions, hierarchy, brand colours, exact copy and CTA. Check spelling, contrast, legibility, image rights, likeness permissions and product accuracy. AI-generated text in images may be misspelled; add final text in a design editor.  
+**Try:** Write a poster brief for a fictional event and list three accessibility checks.  
+**Check:** Why should important poster text be reviewed at phone size?
+
+### 34. Write short video scripts and voice-overs
+**ID:** `5c1cd002-f8ef-416e-9550-5c7c6c8f334b` · 7 min  
+**Outcome:** Create a concise video structure with a hook, useful content and CTA.  
+**Teach:** A short script should identify audience, one message, visual direction, spoken words, captions and next step. Avoid fabricated testimonials, misleading edits or cloned voices without explicit permission.  
+**Try:** Draft a 20-second explainer script for a fictional service and check that the spoken claim is supported.  
+**Check:** What consent is required before using a real person's voice or likeness in generated media?
+
+---
+
+## Module 8 — Building Practical AI Workflows
+
+### 35. Map a task from trigger to verified output
+**ID:** `ca40eda9-1e10-4777-9567-ed18bee17493` · 7 min  
+**Outcome:** Map a simple workflow and locate the human review point.  
+**Teach:** Describe trigger, inputs, steps, decisions, output, owner and exception path. AI should not silently become the source of truth.  
+**Try:** Map a weekly report workflow and mark where figures are checked.  
+**Check:** Why does every workflow need an owner and an exception path?
+
+### 36. Create reusable templates and instructions
+**ID:** `00da0141-761c-4768-990d-fbf2619e93b8` · 7 min  
+**Outcome:** Create a reusable prompt or template with placeholders and safeguards.  
+**Teach:** Templates should specify purpose, required inputs, output format, constraints, source rules and what to do when information is missing. Version and test them.  
+**Try:** Create a reusable template for a meeting action summary using fictional notes.  
+**Check:** Why should templates use placeholders instead of embedding private information?
+
+### 37. Design a safe customer enquiry workflow
+**ID:** `277244da-48ff-43af-bd58-de25f3dc211a` · 7 min  
+**Outcome:** Design a supervised enquiry workflow with safe escalation.  
+**Teach:** Classify the enquiry, retrieve approved facts, draft a response, check it, send through an authorised channel and record the outcome. Escalate complaints, payments, safety, sensitive data and unknown policy questions.  
+**Try:** Test a fictional enquiry with missing stock information.  
+**Check:** Should an assistant guess stock availability? No; it should ask a staff member or approved inventory source.
+
+### 38. Design a content or job-search workflow
+**ID:** `b4ff3d50-6159-467a-a81b-276a30cf7f1c` · 7 min  
+**Outcome:** Build a repeatable workflow with evidence and human review.  
+**Teach:** A content workflow can move from source facts to brief, draft, verification, approval and publishing. A job-search workflow can move from job advert to skills match, truthful CV draft, review and application tracking. Do not fabricate experience or publish unapproved content.  
+**Try:** Choose one workflow and define inputs, output, review and recordkeeping.  
+**Check:** What must be checked before a job application is submitted or a post is published?
+
+---
+
+## Module 9 — Responsible and Safe AI Use in Kenya
+
+### 39. What never to paste into an AI chat
+**ID:** `26643fd8-d81e-4793-a7be-8ea21dc9213e` · 7 min  
+**Outcome:** Recognise sensitive information and apply data minimisation.  
+**Teach:** Never paste passwords, PINs, one-time codes, full payment-card details, private keys or authentication secrets. Avoid uploading identity documents, private customer or employee records, medical records and confidential business information unless the service is explicitly approved and the processing is lawful and necessary. Redact or use synthetic examples.  
+**Try:** Review a fictional document and identify fields to remove before AI use.  
+**Check:** What is data minimisation? Share only the information necessary for a legitimate task.
+
+### 40. Kenya's Data Protection Act and practical AI use
+**ID:** `7bbe585a-29ff-4e07-8cba-c850d19461f4` · 7 min  
+**Outcome:** Recognise practical data-protection responsibilities when using AI.  
+**Teach:** Personal data must be handled lawfully, fairly, transparently and for defined purposes, with appropriate security and retention. Businesses should assess the tool, data flows, lawful basis, notices, access and vendor terms. This lesson is educational, not legal advice; consult current guidance from Kenya's Office of the Data Protection Commissioner or qualified counsel for specific obligations.  
+**Try:** Create a checklist for a fictional business workflow that processes customer details.  
+**Check:** Why is “the AI tool accepts the upload” not proof that the upload is lawful?
+
+### 41. Verify facts, numbers, dates and sources
+**ID:** `60e19a51-7f9c-4a7a-9aa8-9fa440c1a71b` · 7 min  
+**Outcome:** Apply a repeatable verification routine.  
+**Teach:** Check names, dates, arithmetic, quotations, links, source authority and recency. Open cited sources; confirm that they actually support the claim. For important outputs, preserve the source and reviewer record.  
+**Try:** Audit a sample AI answer and mark each claim as supported, contradicted or unverified.  
+**Check:** Is a citation reliable just because it appears in the answer? No; it must be opened and checked.
+
+### 42. Bias, fairness and human accountability
+**ID:** `de7564d4-f685-408c-bfc9-aec6bfba2038` · 7 min  
+**Outcome:** Identify possible bias and explain who remains accountable.  
+**Teach:** Outputs can reflect gaps or stereotypes in training data, instructions and context. Test examples across relevant groups, avoid using AI as the sole decision-maker for hiring, credit, education or other high-impact decisions, and provide human review and appeal.  
+**Try:** Review a fictional hiring summary for unsupported assumptions and missing evidence.  
+**Check:** Who is accountable for a decision made using AI? The organisation and authorised human decision-makers, not the model.
+
+### 43. Deepfakes, cloned voices, M-Pesa fraud and honest use
+**ID:** `9acd52ed-add9-44ce-bb0b-2a3004914871` · 7 min  
+**Outcome:** Recognise synthetic-media and impersonation risks and apply verification habits.  
+**Teach:** Voice and image clones can impersonate people. Treat urgent payment requests and changed payment instructions as high risk. Independently confirm through a known, trusted channel; never disclose PINs or one-time codes. Label synthetic media where appropriate and obtain consent before using a person's likeness or voice.  
+**Try:** Create a fictional verification checklist for a payment-change request.  
+**Check:** What should you do if a familiar voice requests an urgent M-Pesa transfer? Verify through a separate trusted channel before acting.
+
+---
+
+## Module 10 — Final Practical Project and Next Steps
+
+### 44. Choose and scope your real-world AI project
+**ID:** `42f93bc9-add1-44fd-b262-c02a4580d0f8` · 7 min  
+**Outcome:** Select a manageable project and define the task, user, outcome and safeguards.  
+**Teach:** The portfolio must contain three distinct practical AI-assisted tasks. Each task should have a clear purpose, source material, full IMPACT prompt, AI output, human edits, verification, privacy/safety notes and reflection. Choose tasks that are safe and realistic.  
+**Try:** Select three tasks from everyday life, work or business and define a measurable success criterion for each.  
+**Check:** Why must each task include human edits and verification rather than only the raw AI output?
+
+### 45. Build, test, present and reflect
+**ID:** `becb26f6-0f15-46b2-840f-1cc25502fd4c` · 7 min  
+**Outcome:** Assemble and evaluate a three-task portfolio.  
+**Teach:** For each task document: task and intended outcome; Material; complete IMPACT prompt; output; human edits; facts checked and sources; privacy/safety choices; limitations; and what you would improve. Do not include private data or claim that AI output is your independent work where disclosure is required.  
+**Activity:** Compare the first and revised outputs and explain why each change was made.  
+**Deliverable:** Three-task AI skills portfolio. An optional 30-day learning plan may be attached as an extension.  
+**Check:** What demonstrates genuine skill? The ability to frame a task, provide safe context, evaluate the output, correct it and explain limitations.
+
+---
+
+## Shared IMPACT prompt template
+
+- **Intent:** What task should be completed and what outcome is needed?
+- **Material:** What source text, facts or examples may be used?
+- **Perspective:** What useful role or viewpoint should guide the response?
+- **Audience:** Who will use or read the result?
+- **Constraints:** What limits, tone, length, safety rules or exclusions apply?
+- **Template:** What structure or format should the answer follow?
+
+After generation, use a separate review cycle: **Check** claims and fit; **Correct** errors or omissions; **Improve** the prompt and output. This review cycle is not part of the IMPACT acronym.
+
+## Capstone acceptance checklist
+
+Each of the three portfolio tasks includes:
+1. Task, user and intended outcome.
+2. Relevant source material, redacted or synthetic where necessary.
+3. A complete prompt using all six IMPACT elements.
+4. The AI output, labelled as AI-generated.
+5. Human edits and reasons.
+6. Verification steps and source references where relevant.
+7. Privacy, safety, fairness and consent considerations.
+8. Limitations and reflection.
+
+A 30-day plan can support continued practice but cannot replace the three-task portfolio.
+
+## Editorial acceptance checklist
+
+- All 45 lesson IDs, titles, sequence and durations are preserved.
+- Lessons are specific to their actual topics and avoid generic repeated explanations.
+- IMPACT expansion is consistent everywhere: Intent, Material, Perspective, Audience, Constraints, Template.
+- Verification and iteration are taught as a separate follow-up cycle.
+- Kenyan examples are practical and do not invent regulatory claims or current prices.
+- Health/legal/financial examples remain general and direct learners to appropriate qualified help for high-stakes decisions.
+- Privacy and security guidance is repeated at relevant moments without asking learners to upload sensitive data.
+- The capstone consistently requires three practical tasks; the 30-day plan is optional.
+- This document is review-only. No production lesson, quiz, learner or payment record is changed.

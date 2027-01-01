@@ -689,6 +689,14 @@ Each seven-minute lesson should include: one measurable outcome; a plain-languag
 **Teach:** The portfolio must contain three distinct practical AI-assisted tasks. Each task should have a clear purpose, source material, full IMPACT prompt, AI output, human edits, verification, privacy/safety notes and reflection. Choose tasks that are safe and realistic.  
 **Try:** Select three tasks from everyday life, work or business and define a measurable success criterion for each.  
 **Check:** Why must each task include human edits and verification rather than only the raw AI output?
+**Why it matters:** A small, well-defined project makes it possible to test the AI workflow, protect information and show what the learner—not just the tool—contributed.
+**Worked example:** A learner chooses three distinct low-risk tasks: summarising a public notice, drafting a fictional customer reply and organising a public event checklist. Each has a measurable result and a human check.
+**Verification:** Define success before using AI. Choose measures that can be observed, such as factual accuracy, time saved without quality loss, completeness or readability.
+**Privacy & safety:** Do not use real medical, legal, financial, employment or customer records for the portfolio. Use synthetic or properly authorised and redacted material; obtain permission where needed.
+**Common mistake:** Choosing three nearly identical tasks, using sensitive information or measuring success only by whether the output sounds polished.
+**Guided practice:** Select three distinct tasks and define the user, source material, success criterion, risk and human approval point for each.
+**Independent task:** Write a one-page project charter with task, intended outcome, evidence, privacy boundary, verification method and completion measure.
+**Recap:** Choose three distinct tasks; keep them safe and manageable; define success before generating output.
 
 ### 45. Build, test, present and reflect
 **ID:** `becb26f6-0f15-46b2-840f-1cc25502fd4c` · 7 min  
@@ -697,6 +705,14 @@ Each seven-minute lesson should include: one measurable outcome; a plain-languag
 **Activity:** Compare the first and revised outputs and explain why each change was made.  
 **Deliverable:** Three-task AI skills portfolio. An optional 30-day learning plan may be attached as an extension.  
 **Check:** What demonstrates genuine skill? The ability to frame a task, provide safe context, evaluate the output, correct it and explain limitations.
+**Why it matters:** The portfolio should demonstrate judgement: how the learner framed the task, checked the output, corrected errors and recognised limits.
+**Worked example:** A first AI draft contains an unsupported date. The learner opens the source, corrects the date, records the edit and explains why the original output was not safe to publish.
+**Verification:** Trace important facts to sources, record the date checked and show the human edits. If a claim cannot be verified, remove it or label it unverified.
+**Privacy & safety:** Use synthetic or authorised redacted material. Label AI-generated content, obtain consent for voices/images and disclose material AI use where required by the context or platform.
+**Common mistake:** Submitting raw AI output, fabricated citations or private information and describing the result as independently researched.
+**Guided practice:** Assemble one portfolio task, exchange it with a reviewer and check the prompt, evidence, edits, privacy choices and limitations against the acceptance checklist.
+**Independent task:** Submit the complete three-task portfolio with source notes, human edits, verification, safeguards and a reflection on what changed between first and final outputs.
+**Recap:** Show the process; evidence the checks; explain human edits and limitations; protect the people and information involved.
 
 ---
 

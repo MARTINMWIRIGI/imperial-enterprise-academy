@@ -13,6 +13,7 @@ Keep all existing lesson IDs, titles, positions, 15-minute durations and publica
 ## Lesson 10 — Understand: Summarise Documents and Research
 
 **Lesson ID:** `67d07b73-5493-441b-a4b6-d0d000cae34c`
+**Duration:** 15 minutes
 
 ### Learning outcomes
 
@@ -117,9 +118,10 @@ What is one limitation or caveat that could be lost when a long document is shor
 
 ---
 
-## Lesson 11 — Apply: Create an evidence-led research brief
+## Lesson 11 — Apply: Summarise Documents and Research
 
 **Lesson ID:** `bc984812-422a-492b-a77d-b53857f00cbc`
+**Duration:** 15 minutes
 
 ### Demonstration goal
 
@@ -206,9 +208,10 @@ A research brief is only as reliable as its sources and verification. Trace clai
 
 ---
 
-## Lesson 12 — Guided practice: Produce a checked research summary
+## Lesson 12 — Guided practice: Summarise Documents and Research
 
 **Lesson ID:** `e18e6d21-57b3-4228-b31f-00db08b3af46`
+**Duration:** 15 minutes
 
 ### Your challenge
 

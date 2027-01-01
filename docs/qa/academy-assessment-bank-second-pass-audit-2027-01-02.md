@@ -126,3 +126,17 @@ No additional critical answer-key mismatch or unsafe learning instruction was id
 - Final production inventory refresh and explicit production release approval.
 
 **Status remains: REVIEW-ONLY / NOT APPROVED FOR PRODUCTION IMPORT.** No production assessment, learner, payment, progress, certificate or Supabase records were changed.
+
+## 8. PostgreSQL integration harness issue found and corrected
+
+During the latest PostgreSQL 16/17 integration run, both versions stopped at the disposable least-privilege fixture before the actual grant assertions. The job log identified a malformed SQL function body delimiter and a duplicate `has_published_preview_lesson(uuid)` fixture definition.
+
+This was a **test-fixture defect**, not evidence of a production database failure. The fixture was corrected on the feature branch by removing the malformed duplicate stub and retaining the valid `p_module_id` security-definer predicate definition and intended ACL setup.
+
+A fresh PostgreSQL 16/17 workflow was started on commit `9141a9956a3de0936aa30be33b019015b1ab5d76`. At the time this report was updated, both database jobs were still running; their final results must be checked before declaring the integration suite green.
+
+## 9. Preview deployment limitation
+
+A fresh Vercel preview for the latest feature-branch commit could not be created because the Vercel deployment API returned `api-deployments-free-per-day` with a 24-hour retry window. No production deployment was attempted. The older preview must not be treated as validation of the latest commit.
+
+The preview can be retried after the limit resets or through an authorised manual Vercel deployment path, if available. No Vercel plan, billing or project settings were changed.

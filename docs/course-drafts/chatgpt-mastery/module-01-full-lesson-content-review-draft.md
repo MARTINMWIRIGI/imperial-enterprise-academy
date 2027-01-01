@@ -29,6 +29,9 @@ It is not a replacement for knowing your business. It does not automatically kno
 
 The best starting point is one small task where you can check the result.
 
+### Why this matters
+A small, verifiable task helps the owner learn where ChatGPT adds value without handing it control of business decisions or customer commitments.
+
 ### 1. What ChatGPT can help with
 
 Depending on the tool and information you provide, ChatGPT can help you:
@@ -60,7 +63,9 @@ Never let a model invent these facts. Connect the answer to an approved source o
 
 A useful first question is: “What task is taking time, and what would a good result look like?”
 
-For example, a fictional Nairobi stationery shop wants a clear description for a notebook. The owner has confirmed the notebook's size, colour, paper type and price. ChatGPT can help turn those facts into readable copy. It must not invent a warranty, claim that the notebook is waterproof or promise delivery.
+### Worked example: fictional Nairobi stationery shop
+
+A fictional Nairobi stationery shop wants a clear description for a notebook. The owner has confirmed the notebook's size, colour, paper type and price. ChatGPT can help turn those facts into readable copy. It must not invent a warranty, claim that the notebook is waterproof or promise delivery.
 
 A second example is a routine enquiry asking for opening hours. If the business has verified opening hours, ChatGPT can help draft a polite response using those facts. The owner must still ensure the hours are current before sending.
 
@@ -99,6 +104,12 @@ If the answer is uncertain, incomplete or inconsistent with your source, do not 
 - Sharing private customer or payment details.
 - Publishing a draft without checking it.
 - Expecting the same prompt to work perfectly for every business situation.
+
+### Guided practice
+Choose one low-risk task from your business or study routine. Write the intended outcome, approved facts, unknowns, prohibited claims and the human check. Decide whether ChatGPT is appropriate or whether a template or manual method is safer.
+
+### Independent task
+Create a prompt card for a second task. Include audience, confirmed facts, constraints, output format, verification source and approver. Use fictional or anonymised information.
 
 ### Knowledge check
 
@@ -147,6 +158,9 @@ By the end of this lesson, learners can:
 A useful ChatGPT session does not need complicated language. It needs a clear task and enough relevant context to understand what you want.
 
 A vague request such as “Help me with marketing” can produce a broad answer. A more useful request explains the business, the product, the audience, the channel and the result needed.
+
+### Why this matters
+A structured first session saves revision time and helps prevent the model from filling missing business facts with plausible but incorrect details.
 
 ### 1. Prepare the context
 
@@ -203,7 +217,7 @@ For prices, stock, opening hours, delivery, returns and other business policies,
 
 If a fact is missing, use a placeholder such as “[confirm current price]”. Do not let the model fill the gap.
 
-### Demonstration: fictional stationery shop
+### Worked example: fictional stationery shop
 
 Confirmed facts:
 - Product: A5 ruled notebook.
@@ -223,6 +237,9 @@ Review the output:
 - Did the model invent delivery or stock information?
 - Is the invitation appropriate?
 
+### Guided practice
+Use the stationery-shop facts to write a prompt of your own. Compare it with the example and check that it names the audience, task, output length, approved facts, unknowns and prohibited claims.
+
 ### A reusable first-session template
 
 > Business context: [brief description].  
@@ -233,6 +250,9 @@ Review the output:
 > Constraints: Do not invent missing details or make unapproved promises.  
 > Output format: [paragraph/table/checklist/message].  
 > Review: List facts and assumptions I should check.
+
+### Independent task
+Create a reusable first-session prompt for a different low-risk task, such as organising a public event checklist or drafting a generic customer reply. Include a source of truth and a rule for missing information.
 
 ### Common mistakes
 

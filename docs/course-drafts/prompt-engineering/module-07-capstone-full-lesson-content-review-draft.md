@@ -18,6 +18,9 @@ These drafts align with the existing capstone outcome: a portfolio of five teste
 ### Learning outcomes
 Learners can choose five distinct prompt tasks, define measurable success criteria, design a consistent test method and document the portfolio requirements.
 
+### Why this matters
+The capstone demonstrates a repeatable method for designing and improving prompts. It should show the learner's judgement and evidence, not just the model's best-looking responses.
+
 ### Capstone purpose
 
 Build a portfolio of five prompts that solve distinct, practical tasks. For each prompt, show the original version, test input, baseline output, improved prompt, improved output, evaluation evidence and limitations. The goal is not to show five polished responses. It is to demonstrate that you can engineer, test and evaluate prompts systematically.
@@ -85,6 +88,9 @@ Each prompt card must include:
 - No edge cases or critical-failure conditions.
 - Claims of improvement without evidence.
 
+### Independent task
+Prepare a reviewer guide for your five-prompt portfolio. For each prompt, list the task, success criteria, one critical failure, required evidence and the decision rule for accept, revise or reject.
+
 ### Knowledge check
 
 **1. What should the capstone portfolio demonstrate?**  
@@ -123,6 +129,9 @@ Which of your five tasks is hardest to evaluate objectively? What observable evi
 
 ### Demonstration goal
 Show how to build the five-prompt portfolio, run consistent tests, record evidence and refine prompts without hiding failures.
+
+### Why this matters
+A portfolio is credible only when another person can reproduce the tests, inspect the original evidence and understand why a revision was accepted.
 
 ### Learning outcomes
 Learners can execute the portfolio test plan, record prompt versions, compare outputs, verify claims and document limitations.
@@ -166,6 +175,9 @@ Use a record like this:
 | Edge-case result | [evidence] |
 | Verification | [source or test] |
 | Limitations | [known gaps] |
+
+### Independent task
+Exchange one prompt card with a reviewer. Ask them to run the same test input and one edge case, then compare their findings with yours and document any difference.
 
 ### Evaluate the five prompts
 
@@ -297,6 +309,9 @@ Do not connect prompts to live systems or automate external actions without sepa
 - Failing to identify who owns the prompt.
 - Keeping obsolete templates in active use.
 - Expanding to live automation without approvals.
+
+### Independent task
+Choose one prompt from your portfolio and create a 30-day maintenance card with owner, approved use, prohibited use, test cases, success measure, critical stop condition and review date.
 
 ### Knowledge check
 

@@ -189,7 +189,11 @@ Use real marketing principles, not generic AI enthusiasm. AI can assist with res
 ### Lesson 7 — Understand: Create Channel-Specific Content with AI
 **ID:** `d7e8ae89-7864-46db-a444-3a86fade6f4a` · 15 minutes
 
-**Outcomes:** Explain why content must be adapted across channels; identify channel conventions; maintain consistent brand facts and voice.
+**Learning outcomes:** Explain why content must be adapted across channels; identify channel conventions; maintain consistent brand facts and voice.
+
+**Why it matters:** Each channel has a different context and user expectation. Adaptation improves clarity, but the facts, permissions and brand promises must remain consistent.
+
+**Worked example:** A fictional repair service uses the same verified service area and contact route in a WhatsApp reply, an Instagram caption and a Google Business Profile update. The wording changes, but the service promise does not.
 
 **Teach:** WhatsApp is conversational and action-oriented; Instagram is visual and discovery-led; Facebook can support community and local reach; Google Business Profile supports local discovery and factual business information; SMS should be concise and permission-based. Do not paste the same long caption everywhere. Adapt length, context, media, CTA and tracking while keeping claims consistent.
 
@@ -197,14 +201,28 @@ Use real marketing principles, not generic AI enthusiasm. AI can assist with res
 
 **Prompt:** “Adapt this verified offer [offer] for WhatsApp, Instagram, Facebook, Google Business Profile and SMS. Respect each channel's purpose and concise style. Keep all facts unchanged, flag missing information and provide a distinct CTA.”
 
-**Practice:** Choose one offer and map its channel roles.
+**Guided practice:** Choose one offer and map its channel roles. For each channel, state the audience context, format, length, CTA and tracking method.
 
-**Check:** What should remain consistent when wording changes between channels?
+**Verification and privacy:** Confirm channel features, character/format limits and business-profile requirements using current official platform guidance. Use consented contact lists, respect customer preferences and do not publish private customer messages or images without permission.
+
+**Common mistakes:** Copying one long caption everywhere, using a CTA that does not work on the channel, changing the offer between platforms and sending promotional messages without appropriate permission.
+
+**Independent task:** Adapt one verified offer for three different channels and explain what changed and what facts remained fixed.
+
+**Knowledge check:** What should remain consistent when wording changes between channels? **Answer:** Verified facts, offer terms, brand promises, permissions and the intended customer outcome.
+
+**Recap:** Adapt format and tone; keep facts consistent; respect channel rules and customer preferences.
+
+**Reflection:** Which channel needs the greatest change in format or CTA for your chosen offer?
 
 ### Lesson 8 — Apply: Create Channel-Specific Content with AI
 **ID:** `27316cdf-8eb2-4730-925c-f8b02e0311bb` · 15 minutes
 
-**Outcomes:** Draft a set of channel assets; use a brand voice guide; apply a quality and compliance check.
+**Learning outcomes:** Draft a set of channel assets; use a brand voice guide; apply a quality and compliance check.
+
+**Why it matters:** A channel-ready asset must be accurate, accessible and appropriate to the destination—not merely a shortened version of the same caption.
+
+**Worked example:** A fictional water-treatment supplier uses one approved specification to create a short WhatsApp reply, a visual Instagram caption and a factual GBP update. Each points to the approved enquiry route and avoids unverified performance claims.
 
 **Teach:** Supply AI with approved brand voice, audience, product facts, proof, exclusions and CTA. Review factual accuracy, tone, accessibility, image rights, disclosure, spelling and destination links. Do not let AI add fake scarcity, discounts, reviews or unsupported guarantees.
 
@@ -212,16 +230,40 @@ Use real marketing principles, not generic AI enthusiasm. AI can assist with res
 
 **Prompt:** “Create channel-ready drafts from this brief [brief] and voice guide [guide]. Use only approved facts. For each asset include a CTA, proof check, accessibility check and a list of facts requiring human verification.”
 
-**Practice:** Produce three drafts and mark every factual claim with its source.
+**Guided practice:** Produce three drafts and mark every factual claim with its source. Check the CTA destination, spelling, image rights, contrast, alt text and channel fit before approval.
 
-**Check:** Why should every claim about price, availability or performance be checked immediately before posting?
+**Verification and privacy:** Check price, availability, delivery and performance claims against current approved records. Obtain permission for customer images, reviews and user-generated content; use only authorised brand assets and consented contact routes.
+
+**Common mistakes:** Inventing discounts or reviews, omitting required disclosures, using unlicensed images, sending people to broken links and assuming that one approval covers a changed offer.
+
+**Independent task:** Create a fourth channel asset for a different audience and attach its source note, rights/consent check and approval owner.
+
+**Knowledge check:** Why should every claim about price, availability or performance be checked immediately before posting? **Answer:** Those facts can change and can create customer or business commitments if wrong.
+
+**Recap:** Use approved facts; adapt to channel; check rights and accessibility; verify current claims and links.
+
+**Reflection:** Which item in your asset pack is not ready until the owner confirms it?
 
 ### Lesson 9 — Guided practice: Create Channel-Specific Content with AI
 **ID:** `2468669c-1e4e-4b1c-be93-8d9ff532c9ed` · 15 minutes
 
-**Outcomes:** Compare channel fit; revise weak copy; prepare an approved asset pack.
+**Learning outcomes:** Compare channel fit; revise weak copy; prepare an approved asset pack.
 
-**Activity:** Review draft assets for clarity, customer relevance, brand consistency, proof, CTA, length and accessibility. Test whether each CTA leads to a functioning contact route.
+**Why it matters:** A pre-publication review catches errors that can spread quickly once content is shared across several channels.
+
+**Worked example:** A fictional promotion has a confirmed product price but an unconfirmed end date. The asset pack may state the price but must leave out the end date until the owner approves it.
+
+**Guided practice:** Review draft assets for clarity, customer relevance, brand consistency, proof, CTA, length and accessibility. Test whether each CTA leads to a functioning contact route.
+
+**Verification and privacy:** Check every claim against the approved-facts sheet, confirm permission for images and testimonials, and test each CTA. Use anonymised examples and do not include private customer records in the asset pack.
+
+**Common mistakes:** Publishing an unapproved date, changing price terms between channels, forgetting accessibility checks and failing to test the contact route.
+
+**Independent task:** Ask a reviewer to audit a fourth asset and record the changes needed before it can be approved.
+
+**Knowledge check:** What should happen when a promotion's end date is not confirmed? **Answer:** Leave it out or use a visible placeholder until the owner confirms it.
+
+**Recap:** Review facts, rights, accessibility and CTA; obtain approval; publish only what is ready.
 
 **Deliverable:** Three channel-adapted assets, an approved-facts sheet and a pre-publication checklist.
 

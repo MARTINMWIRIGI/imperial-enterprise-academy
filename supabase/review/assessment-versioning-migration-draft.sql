@@ -581,6 +581,18 @@ begin
   end if;
 
   perform pg_advisory_xact_lock(hashtextextended(v_quiz.assessment_family_id::text, 0));
+  -- Serialize publication within the module as well as within the family.
+  perform pg_advisory_xact_lock(hashtextextended(v_quiz.module_id::text, 1));
+
+  if exists (
+    select 1
+    from public.course_quizzes current_q
+    where current_q.module_id = v_quiz.module_id
+      and current_q.is_published = true
+      and current_q.assessment_family_id <> v_quiz.assessment_family_id
+  ) then
+    raise exception 'Another assessment family is already published in this module. Retire it through an approved workflow first.';
+  end if;
 
   select count(*) into v_question_count
   from public.quiz_questions where quiz_id = v_quiz.id;

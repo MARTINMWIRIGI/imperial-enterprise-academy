@@ -2471,3 +2471,19 @@ body > #root [role="dialog"][aria-labelledby="auth-title"] p button { color: #31
 .academy-public #challenge-intro p {
   color:#52647d!important;
 }
+
+
+/* Final homepage contrast corrections identified by the axe browser pass. */
+.academy-public .academy-carousel-count i,
+.academy-public .academy-journey-copy p {
+  color:#52647d!important;
+}
+.academy-public main > section.bg-\[\#080B16\] button[class*="bg-[#2457E6]"] {
+  background:#1746D1!important;
+  background-image:none!important;
+  border-color:#1746D1!important;
+  color:#fff!important;
+}
+.academy-public main > section.bg-\[\#080B16\] button[class*="bg-[#2457E6]"] * {
+  color:#fff!important;
+}

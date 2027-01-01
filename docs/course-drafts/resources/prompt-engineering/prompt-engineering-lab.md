@@ -37,5 +37,9 @@ Revision: [change]
 Human checks: [checks]
 Decision: [keep / revise / retire]
 
-### Capstone rubric (100)
-Problem definition 15; prompt structure 20; context and constraints 15; testing iterations 20; output evaluation 15; safety and documentation 15.
+### Capstone rubric (100 points)
+- Task definition and success criteria — 15
+- Prompt structure, context and constraints — 25
+- Testing, refinement and output evaluation — 25
+- Safety and documentation — 20
+- Reflection and limitations — 15.

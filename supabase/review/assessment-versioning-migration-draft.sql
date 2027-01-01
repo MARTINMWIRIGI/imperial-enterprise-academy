@@ -810,7 +810,7 @@ language plpgsql
 stable
 security definer
 set search_path = ''
-as $
+as $$
 declare
   v_actor uuid := auth.uid();
   v_attempt public.quiz_attempts%rowtype;
@@ -871,7 +871,7 @@ begin
     'questions', v_feedback
   );
 end;
-$;
+$$;
 
 revoke all on function public.get_quiz_attempt_feedback(uuid) from public, anon;
 grant execute on function public.get_quiz_attempt_feedback(uuid) to authenticated;

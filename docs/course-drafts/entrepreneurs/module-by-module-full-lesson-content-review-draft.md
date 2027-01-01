@@ -93,7 +93,9 @@ Each 15-minute lesson should use a short concept explanation, one realistic Keny
 ### Lesson 4 — Understand: Customer Discovery and Business Planning
 **Lesson ID:** `c775d4a0-97e1-40aa-80ad-87402cf6f558` · **15 minutes**
 
-**Outcomes:** Distinguish customer evidence from assumptions; use AI to organise research questions; understand why generated market claims need independent validation.
+**Learning outcomes:** Distinguish customer evidence from assumptions; use AI to organise research questions; understand why generated market claims need independent validation.
+
+**Why it matters:** A business should learn from actual customer behaviour and feedback, not from an AI-generated picture of what customers might want.
 
 **Teach:** AI can help structure interview guides, group feedback and identify unanswered questions. It cannot turn a guess into customer evidence. Do not upload identifiable customer records or confidential conversations without a lawful basis and appropriate safeguards. Research outputs must distinguish source-backed findings, hypotheses and questions.
 
@@ -103,37 +105,77 @@ Each 15-minute lesson should use a short concept explanation, one realistic Keny
 
 **Prompt:** “For this business hypothesis [hypothesis], create 8 neutral customer interview questions, a simple response-coding framework and a list of assumptions to test. Avoid leading questions and do not invent market findings.”
 
-**Practice:** Turn one business assumption into three questions that could disprove it.
+**Guided practice:** Turn one business assumption into three neutral questions that could disprove it. Test each question for leading wording and identify what evidence would count as an answer.
 
-**Check:** Why should AI-generated market-size numbers never be presented as verified research without checking their source?
+**Verification:** Record the actual source, date, sample and method for each finding. Separate what respondents said from the learner's interpretation; note who was not represented.
+
+**Privacy & safety:** Obtain appropriate consent, minimise personal data and anonymise notes before using an AI tool. Do not upload identifiable customer conversations or contact lists to an unapproved service.
+
+**Common mistakes:** Asking leading questions, interviewing only supportive friends, treating a small sample as representative and presenting generated market-size figures as research.
+
+**Independent task:** Prepare an interview guide with eight neutral questions, a consent/privacy note and a simple evidence log for a low-risk hypothesis.
+
+**Knowledge check:** Why should AI-generated market-size numbers never be presented as verified research without checking their source? **Answer:** They are hypotheses until traced to a reliable, current source and validated for the intended market.
+
+**Recap:** Ask neutral questions; collect real evidence; protect respondents; label assumptions and sample limits.
+
+**Reflection:** What answer would make you change or abandon your original hypothesis?
 
 ### Lesson 5 — Apply: Customer Discovery and Business Planning
 **Lesson ID:** `07acf4e1-175d-49ee-8abc-effac4920240` · **15 minutes**
 
-**Outcomes:** Build a concise business-model hypothesis; use AI to compare options; create a validation plan.
+**Learning outcomes:** Build a concise business-model hypothesis; use AI to compare options; create a validation plan.
+
+**Why it matters:** A business model must connect customer value with a delivery method and economics that the business can actually support.
 
 **Teach:** A useful business plan links a customer problem, target segment, offer, channel, delivery model, cost structure and revenue logic. AI can help compare alternatives, but the owner must verify supplier costs, regulations, customer demand and operational capacity.
+
+**Worked example:** A fictional home bakery considers one-off orders, weekly subscriptions and event catering. The learner compares delivery complexity and cost drivers but does not assume customers will subscribe until a real test supports it.
+
+**Verification and privacy:** Confirm supplier quotations, operating capacity, applicable requirements and cost assumptions with current sources or qualified advisers. Use fictional or approved data; do not paste customer lists, private sales records or confidential contracts into a general AI tool.
 
 **Demonstration:** Give AI a fictional business concept and ask for three business-model options with assumptions, advantages, risks and evidence needed. Then challenge the output with a “what would make this fail?” prompt.
 
 **Prompt:** “Assess this fictional SME concept: [concept]. Compare three business-model options across customer value, delivery complexity, cost drivers, revenue logic, risks and evidence required. Label all assumptions and avoid invented market statistics.”
 
-**Practice:** Complete a one-page business-model hypothesis and list five validation actions, each with an owner and date.
+**Guided practice:** Compare three business-model options against customer value, delivery, cost, revenue logic, risks and evidence required. Mark each statement as fact, estimate or assumption.
 
-**Check:** Which is stronger evidence of demand: AI-generated personas or documented customer behaviour? Documented behaviour, while still requiring careful interpretation.
+**Common mistakes:** Treating an AI persona as a real customer, inventing market size, ignoring delivery capacity, omitting costs or assuming revenue before testing demand.
+
+**Independent task:** Complete a one-page business-model hypothesis and list five validation actions, each with an owner, evidence source and realistic date.
+
+**Knowledge check:** Which is stronger evidence of demand: AI-generated personas or documented customer behaviour? **Answer:** Documented behaviour, while still requiring careful interpretation and attention to sample limits.
+
+**Recap:** Connect customer value to delivery and economics; label assumptions; validate demand and costs before committing.
+
+**Reflection:** Which assumption in your business model would be most expensive if it were wrong?
 
 ### Lesson 6 — Guided practice: Customer Discovery and Business Planning
 **Lesson ID:** `262f2595-3fb0-4a44-883f-0eaf55462b09` · **15 minutes**
 
 **Outcomes:** Produce a customer-discovery mini-plan; prioritise assumptions by uncertainty and impact; prepare a low-cost validation experiment.
 
-**Activity:** Create an assumption register with columns: assumption, why it matters, confidence, impact if wrong, evidence source, test, owner and deadline. Use AI to suggest possible counterarguments, then decide which assumptions deserve real-world testing.
+**Why it matters:** Testing the most important assumptions early can prevent a business from investing in a product or workflow that customers do not need.
+
+**Worked example:** A fictional home-food business tests repeat-purchase interest with a small opt-in group. It records actual responses and limitations rather than using AI-generated personas as proof of demand.
+
+**Guided practice:** Create an assumption register with columns: assumption, why it matters, confidence, impact if wrong, evidence source, test, owner and deadline. Use AI to suggest possible counterarguments, then decide which assumptions deserve real-world testing.
 
 **Example:** A home-food business tests repeat purchase interest with a small opt-in customer group rather than relying on generated personas.
 
-**Deliverable:** One-page validation plan containing interview/sample approach, consent/privacy considerations, questions, success criteria and next decision.
+**Verification:** Record the real sample, date, method, response and limitations. Check that the result supports the conclusion and do not remove contradictory responses.
 
-**Check:** What should happen when evidence contradicts the original idea? Update the hypothesis rather than editing the evidence to fit it.
+**Privacy & safety:** Obtain consent, collect only necessary details, anonymise feedback and restrict access to records. Use approved storage and do not upload identifiable responses to an unapproved AI service.
+
+**Common mistakes:** Cherry-picking positive responses, treating a small convenience sample as representative, changing success criteria after seeing results and hiding evidence that contradicts the idea.
+
+**Independent task:** Prepare a low-cost validation experiment with hypothesis, sample, consent approach, success/failure criteria, owner and next decision.
+
+**Knowledge check:** What should happen when evidence contradicts the original idea? **Answer:** Update the hypothesis rather than editing the evidence to fit it.
+
+**Recap:** Prioritise risky assumptions; test with real evidence; protect participants; change the plan when the evidence changes.
+
+**Reflection:** What result would make you stop, pivot or run a second test?
 
 ---
 

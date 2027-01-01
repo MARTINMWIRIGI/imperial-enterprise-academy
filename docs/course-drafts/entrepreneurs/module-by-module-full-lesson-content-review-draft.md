@@ -358,7 +358,9 @@ Each 15-minute lesson should use a short concept explanation, one realistic Keny
 ### Lesson 13 — Understand: Costs, Risks and Business Impact
 **Lesson ID:** `f06f4f65-598f-4449-b1a0-60e61fd89dc3` · **15 minutes**
 
-**Outcomes:** Identify total cost categories; explain common AI risks; distinguish measured savings from projected benefits.
+**Learning outcomes:** Identify total cost categories; explain common AI risks; distinguish measured savings from projected benefits.
+
+**Why it matters:** A pilot that appears cheap can become costly when review time, training, security, support and exit costs are included.
 
 **Teach:** Costs can include subscriptions, setup, connectivity, staff time, integration, training, review, security and ongoing maintenance. Benefits may include time saved, fewer errors or improved service, but must be measured. Risks include privacy leakage, inaccurate outputs, bias, vendor dependency, account compromise and over-automation.
 
@@ -368,35 +370,71 @@ Each 15-minute lesson should use a short concept explanation, one realistic Keny
 
 **Prompt:** “Create a total-cost and risk checklist for piloting [AI use case]. Separate known costs, estimates and unknowns. Include people, subscription, setup, training, review, security, data protection, maintenance and exit costs. Do not invent prices.”
 
-**Practice:** Build a cost register and risk register for the chosen opportunity.
+**Guided practice:** Build a cost register and risk register for the chosen opportunity. Label every amount as quoted, measured, estimated or unknown.
 
-**Check:** Why is a free tool not necessarily a zero-cost solution?
+**Verification:** Check subscriptions, setup, connectivity, payment fees, taxes and supplier costs against current provider information, quotations or qualified advice. Measure review and correction time rather than assuming it is negligible.
+
+**Privacy & safety:** Use fictional or approved financial information. Do not upload bank statements, payroll, customer records or confidential contracts to a general AI tool. Restrict access to cost and risk registers.
+
+**Common mistakes:** Treating a free tier as costless, omitting staff review, assuming theoretical time savings become cash savings and ignoring vendor exit or data-export costs.
+
+**Independent task:** Prepare a cost register for a second low-risk pilot with source, owner, date and confidence level for each item.
+
+**Knowledge check:** Why is a free tool not necessarily a zero-cost solution? **Answer:** Staff time, setup, review, security, connectivity, maintenance and exit costs may still apply.
+
+**Recap:** Count total cost; label estimates; include risk controls; measure actual benefits.
+
+**Reflection:** Which hidden cost could make your preferred pilot uneconomic?
 
 ### Lesson 14 — Apply: Costs, Risks and Business Impact
 **Lesson ID:** `b905e608-ce31-4882-bb1e-392929f49427` · **15 minutes**
 
-**Outcomes:** Calculate a simple business case; define guardrail metrics; set a go/no-go rule.
+**Learning outcomes:** Calculate a simple business case; define guardrail metrics; set a go/no-go rule.
+
+**Why it matters:** A transparent business case helps an owner decide whether a pilot is worth testing and prevents optimistic assumptions from being mistaken for results.
 
 **Teach:** Estimate net benefit using transparent assumptions. For time savings, record minutes saved per task, task volume and realistic adoption. Subtract review and administration time. Avoid treating theoretical capacity as cash savings unless staffing or output changes actually create that value. Add guardrails such as error rate, complaint rate and privacy incidents.
 
 **Worked example:** If a workflow saves 8 minutes on 20 tasks per week, gross time saved is 160 minutes weekly. That is not automatically 160 minutes of cash savings; review time and actual use must be subtracted.
 
+**Verification and privacy:** Recalculate all formulas independently and verify inputs against approved timesheets, quotations or measured records. Use fictional or anonymised data; do not upload payroll, customer or bank information to an unapproved service.
+
 **Demonstration:** Have AI check arithmetic and identify missing assumptions in a simple spreadsheet model.
 
 **Prompt:** “Review this pilot business case [figures]. Check arithmetic, list assumptions, calculate gross and net time effects, identify costs not included and propose one primary metric plus three guardrails. Do not fill missing numbers with guesses.”
 
-**Practice:** Prepare low, expected and high scenarios with clearly labelled assumptions.
+**Guided practice:** Prepare low, expected and high scenarios with clearly labelled assumptions. Include review time, adoption, recurring costs and a sensitivity check for the largest unknown.
 
-**Check:** What is the difference between gross time saved and net time saved?
+**Common mistakes:** Counting all saved time as cash savings, omitting correction time, using a single optimistic scenario and choosing a metric that ignores error or customer impact.
+
+**Independent task:** Create a one-page go/no-go rule with one primary measure, three guardrails, a minimum evidence threshold and a stop condition.
+
+**Knowledge check:** What is the difference between gross time saved and net time saved? **Answer:** Net time saved subtracts setup, review, corrections and administration from the gross time reduction.
+
+**Recap:** Show assumptions; calculate net effects; track guardrails; decide from evidence rather than optimism.
+
+**Reflection:** Which guardrail would cause you to stop the pilot even if time saved looked positive?
 
 ### Lesson 15 — Guided practice: Costs, Risks and Business Impact
 **Lesson ID:** `76c8069b-8dc4-41a5-8222-f202375512ae` · **15 minutes**
 
 **Outcomes:** Prioritise risks; assign controls and owners; make an evidence-based pilot recommendation.
 
-**Activity:** Rate each risk by likelihood and impact. Choose proportionate controls: data minimisation, access restrictions, approved sources, human review, logging, fallback process and vendor exit plan. Assign each control an owner and review date.
+**Why it matters:** A pilot recommendation should show not only the expected benefit but also who owns each risk and what happens if a control fails.
 
-**Deliverable:** One-page business case and risk register with a recommendation: proceed, revise or stop.
+**Worked example:** A fictional accounting firm tests an AI-assisted first draft of a public newsletter. It uses approved public information, requires a reviewer and stops the workflow if the source is unclear. It does not use client tax files or make tax decisions.
+
+**Guided practice:** Rate each risk by likelihood and impact. Choose proportionate controls: data minimisation, access restrictions, approved sources, human review, logging, fallback process and vendor exit plan. Assign each control an owner and review date.
+
+**Verification and privacy:** Confirm cost inputs with current quotations or records, check calculations independently and verify that the data used in the pilot is approved. Do not include identifiable customer or employee records in an unapproved tool.
+
+**Common mistakes:** Assigning controls without owners, rating risks without evidence, failing to define a stop condition and recommending a pilot because the expected benefit looks attractive while ignoring unacceptable harm.
+
+**Independent task:** Ask a second reviewer to challenge one cost assumption and one high-impact risk. Record whether the recommendation changes and why.
+
+**Knowledge check:** What should happen if a high-impact risk has no effective control or accountable owner? **Answer:** Revise or stop the pilot until the risk is addressed.
+
+**Recap:** Prioritise risks; assign owners; verify costs and assumptions; make a conditional, evidence-based recommendation.
 
 **Reflection:** Which assumption is most likely to change the decision?
 

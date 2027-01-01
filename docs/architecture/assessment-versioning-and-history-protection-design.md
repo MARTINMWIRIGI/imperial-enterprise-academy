@@ -153,3 +153,63 @@ The interim Assessment Studio does not offer unpublish or delete controls for pu
 ## 10. Additional database dependency discovered
 
 The live foreign-key graph shows `course_quizzes.module_id` references `course_modules(id) ON DELETE CASCADE`. Therefore, deleting a module can cascade into quiz deletion and, through `quiz_attempts.quiz_id ON DELETE CASCADE`, delete historical attempts. The final database guard must protect quiz deletion regardless of whether it is direct or caused by a parent-module cascade; the staging test suite must explicitly test attempted quiz → module deletion and verify the transaction is rejected. A future course/module archive process must be designed consistently with this rule.
+
+
+## 8. Review-only SQL implementation draft (1 January 2027)
+
+A schema-specific SQL draft is now stored at
+`supabase/review/assessment-versioning-migration-draft.sql`. It is deliberately
+outside the executable migrations directory and begins with an explicit
+DO NOT RUN AGAINST PRODUCTION warning.
+
+The draft was prepared against a fresh read-only inspection of the live schema:
+- Existing tables use `course_quizzes`, `quiz_questions`,
+  `quiz_answer_keys`, `quiz_attempts`, `course_modules` and
+  `user_roles`.
+- Existing columns and foreign keys were checked, including
+  `course_quizzes.module_id -> course_modules.id ON DELETE CASCADE`,
+  `quiz_questions.quiz_id -> course_quizzes.id ON DELETE CASCADE`,
+  `quiz_answer_keys.question_id -> quiz_questions.id ON DELETE CASCADE`,
+  and `quiz_attempts.quiz_id -> course_quizzes.id ON DELETE CASCADE`.
+- Current RLS admin checks use `user_roles.user_id = auth.uid()` and
+  `role = 'admin'`.
+- The existing `submit_course_quiz(uuid,jsonb)` function is
+  SECURITY DEFINER with `search_path=public`; its current grants are
+  authenticated and service_role EXECUTE. The draft does not replace this RPC.
+- Current read-only inventory found 54 published quizzes, 182 questions,
+  182 answer keys and two attempts. Both attempts are attached to one published
+  quiz. All 54 quizzes had matching question/key counts in this inspection.
+
+Implementation decisions reflected in the SQL draft:
+1. Existing quiz IDs remain the version-1 IDs; each legacy row gets its own
+   assessment family. New root quizzes begin their own family.
+2. A clone operation generates new quiz, question and answer-key IDs and links
+   the new version to its predecessor.
+3. Publication/retirement is performed through an admin RPC with a private
+   transaction context; direct table status changes are rejected.
+4. Question/key creation has an atomic admin RPC.
+5. Published/attempted quiz, question and answer-key content is guarded by
+   database triggers. Direct quiz deletion and module/course cascade deletion
+   are blocked for published/attempted assessments. TRUNCATE privileges are
+   removed from API roles on the parent/assessment tables.
+6. A separate RLS-protected snapshot table stores answer-bearing snapshots.
+   An AFTER INSERT trigger captures every new attempt transactionally, so the
+   existing scoring RPC, score rounding, attempt lock, attempt limit, response
+   payload and grants can remain unchanged. Existing attempts receive no
+   invented snapshot.
+7. Attempt rows are guarded against update/delete. The existing
+   `quiz_attempts.user_id` foreign key cascades on Auth-user deletion; the
+   draft intentionally does not rewrite that relationship. The attempt guard
+   will also block such cascaded deletion, so account-erasure/retention policy
+   must be decided and tested explicitly before staging approval.
+
+**Compatibility gate:** the current Assessment Studio still publishes through a
+direct table update and creates questions/keys with separate client inserts.
+The frontend must be changed to call the new publish and atomic-question RPCs
+before this SQL is run even in staging.
+
+**Not yet done:** no SQL was applied, no staging environment was provisioned,
+no database migration was executed, and no PostgreSQL execution test has passed.
+The SQL draft still requires independent review and staging tests covering
+RLS, function ownership/grants, cascades, concurrency, score boundaries,
+snapshot privacy and rollback behaviour. No production DDL or data changed.

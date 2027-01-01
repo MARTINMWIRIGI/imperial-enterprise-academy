@@ -18,6 +18,9 @@ Examples are fictional. Do not invent business credentials, testimonials, servic
 ### Learning outcomes
 Learners can explain the purpose of a website brief, gather required business information, define scope and success measures, and use AI to organise a draft without inventing facts.
 
+### Why this matters
+A clear brief reduces rework by making the goal, scope, content owners, constraints and acceptance tests visible before design or development begins.
+
 ### What a website brief does
 
 A website brief is the shared project document that explains what is being built, for whom, why, with which content and features, and how completion will be judged. It helps the owner, designer and developer agree on scope before implementation begins.
@@ -56,6 +59,9 @@ The fictional business wants a small website for office and family catering enqu
 
 The brief must list these as questions, not invent them. The first release might include Home, Services, About and Contact, with a quotation enquiry form. Online payment can be deferred until the business has an approved ordering and payment process.
 
+### Verification, privacy and safety
+Confirm business name, services, qualifications, prices, service areas and contact details with the owner or authoritative records. For forms, collect only information needed to respond, identify who can access submissions and agree how records are protected and retained. Do not include passwords, identity documents or private customer records in AI prompts.
+
 ### Demonstration prompt
 
 “Turn these notes into a website project brief for a fictional Nairobi catering service. Separate confirmed facts, assumptions and questions. Include project goal, audience, visitor tasks, pages, content, features, technical needs, accessibility, privacy, constraints, success criteria and approval roles. Do not invent menu items, prices, minimum orders, delivery areas, certifications or testimonials. Mark missing information as [owner to confirm].”
@@ -68,6 +74,9 @@ The brief must list these as questions, not invent them. The first release might
 5. Define functional and quality acceptance criteria.
 6. Ask AI to organise the notes into a brief.
 7. Review every fact and obtain owner confirmation.
+
+### Independent task
+Prepare a brief for a second fictional business. Include one measurable goal, a first-release sitemap, three exclusions, an assumptions register and the owner responsible for each unresolved fact.
 
 ### Common mistakes
 - No explicit exclusions.
@@ -117,6 +126,9 @@ Which section of your website brief would create the most rework if it remained 
 ### Demonstration goal
 Convert rough client notes into a complete website brief with scope, acceptance criteria and a clear assumptions register.
 
+### Why this matters
+A structured brief turns informal notes into decisions the business owner can confirm and the builder can test.
+
 ### Learning outcomes
 Learners can structure client notes, distinguish facts from assumptions, define deliverables and write questions for missing information.
 
@@ -148,6 +160,9 @@ Record exclusions such as client login, payments or appointment booking if they 
 
 For each page, specify required content and visitor action. For each feature, specify a test. Example: the enquiry form must validate required fields, display an accessible error message and send a test submission to the approved recipient.
 
+### Verification, privacy and safety
+Confirm all professional designations, fees, office details, testimonials and service promises with the owner before publication. If a form collects personal data, document the purpose, minimum fields, access owner and handling process. Do not include confidential client records or identity information in practice prompts.
+
 ### Demonstration prompt
 
 “Create a website brief from the following fictional accounting-practice notes. Label each item as confirmed, proposed or missing. Draft a first-release sitemap and scope. Include page purpose, required content, visitor action, feature requirements, acceptance tests, accessibility and privacy checks, exclusions and owner questions. Do not invent professional qualifications, regulatory status, fees, office address, testimonials or service guarantees.”
@@ -160,6 +175,9 @@ For each page, specify required content and visitor action. For each feature, sp
 5. Add testable acceptance criteria.
 6. Review owner questions and exclusions.
 7. Produce a clean version for stakeholder review.
+
+### Independent task
+Create a second brief for a fictional service business and include a source/approval note for every claim that could affect customer expectations.
 
 ### Common mistakes
 - Treating a draft suggestion as owner approval.
@@ -207,6 +225,12 @@ What owner decision is still needed before a developer could start building conf
 ### Your challenge
 Prepare a website brief for a fictional or authorised small business.
 
+### Why this matters
+A brief is ready only when the business can recognise its own requirements, confirm the facts and see what remains unresolved.
+
+### Worked example
+A fictional Gikomba tailoring shop wants customers to understand its services and request a fitting. The brief records confirmed contact details, leaves opening hours and service prices for owner confirmation, and defers online payment until a safe process is approved.
+
 ### Part A — Define
 State the business goal, primary audience and three visitor tasks. Identify one measurable success outcome.
 
@@ -226,11 +250,20 @@ Create:
 ### Part D — Check and improve
 Review the brief for unsupported claims, unclear scope, missing owners and untestable requirements. Ask a stakeholder to confirm the facts and approve the proposed scope.
 
+### Verification, privacy and safety
+Check each claim with the business owner. Forms should collect only information needed for the enquiry and must have an approved recipient and handling process. Use synthetic or authorised content; never add passwords, payment credentials or private customer records to the brief or AI prompt.
+
+### Common mistakes
+Treating assumptions as confirmed, omitting exclusions, leaving approval roles unnamed, adding forms without a data-handling owner and defining features without a test.
+
 ### Submission evidence
 Submit the website brief, assumptions register, sitemap, feature priorities, acceptance tests and stakeholder questions.
 
 ### Success criteria
 Clear goal; verified facts; visitor-centred scope; explicit exclusions; testable requirements; and named owners.
+
+### Independent task
+Prepare a short change note showing how the brief would change for a second business with a different audience and visitor goal. Identify which requirements cannot simply be copied.
 
 ### Knowledge check
 

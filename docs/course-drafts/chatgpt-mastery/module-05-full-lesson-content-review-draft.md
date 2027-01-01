@@ -24,7 +24,7 @@ By the end of this lesson, a learner can:
 3. Recognise when a case must be escalated to a responsible person.
 4. Use response templates without making unsupported promises or exposing customer information.
 
-### Why customer responses matter
+### Why this matters
 
 A customer-service message is part of the business experience. A helpful response should acknowledge the issue, answer what can be answered, explain the next step and avoid making a promise the business cannot keep.
 
@@ -40,7 +40,7 @@ ChatGPT can help draft, simplify and organise replies. It cannot see the busines
 
 **4. Escalate when required.** Complaints, refund requests, disputed payments, safety concerns, legal threats, suspected fraud, unusual delivery issues and sensitive personal matters should go to an authorised person under the business's policy.
 
-### Example: a fictional Nairobi electronics shop
+### Worked example: fictional Nairobi electronics shop
 
 A customer writes: “I paid by mobile money, but I have not received confirmation. Can you check?”
 

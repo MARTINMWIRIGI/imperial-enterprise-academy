@@ -54,6 +54,43 @@ begin
  end if;
 end $learner_snapshot$;
 reset role;
+-- The learner may retrieve only their own submitted attempt feedback through the RPC.
+set role authenticated;
+select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000002',false);
+do $learner_feedback$
+declare v_attempt_id uuid; v_feedback jsonb;
+begin
+ select a.id into v_attempt_id
+ from public.quiz_attempts a
+ join assessment_test_context c on c.new_quiz_id = a.quiz_id
+ where a.user_id='00000000-0000-4000-8000-000000000002'
+ order by a.submitted_at desc limit 1;
+ v_feedback := public.get_quiz_attempt_feedback(v_attempt_id);
+ if jsonb_array_length(v_feedback -> 'questions') <> 1 then raise exception 'Learner feedback question set is incomplete'; end if;
+ if not ((v_feedback -> 'questions' -> 0) ? 'explanation') then raise exception 'Learner feedback explanation missing'; end if;
+ if (v_feedback -> 'questions' -> 0 ->> 'correct_option') <> '1' then raise exception 'Learner feedback answer key mismatch'; end if;
+end $learner_feedback$;
+reset role;
+-- A different authenticated learner must not be able to retrieve the attempt.
+set role authenticated;
+select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000001',false);
+do $cross_learner_feedback$
+declare v_attempt_id uuid;
+begin
+ select a.id into v_attempt_id
+ from public.quiz_attempts a
+ join assessment_test_context c on c.new_quiz_id = a.quiz_id
+ where a.user_id='00000000-0000-4000-8000-000000000002'
+ order by a.submitted_at desc limit 1;
+ begin
+   perform public.get_quiz_attempt_feedback(v_attempt_id);
+   raise exception 'Expected cross-learner feedback access rejection';
+ exception when others then
+   if sqlerrm = 'Expected cross-learner feedback access rejection' then raise; end if;
+   if sqlerrm not like 'Submitted attempt not found or access denied%' then raise; end if;
+ end;
+end $cross_learner_feedback$;
+reset role;
 set role authenticated;
 select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000001',false);
 do $admin_snapshot$

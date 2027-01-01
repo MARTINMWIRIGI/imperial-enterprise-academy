@@ -48,6 +48,20 @@ jobs:
         env:
           PGPASSWORD: academy_test_password
         run: psql -h localhost -U postgres -d academy_test -v ON_ERROR_STOP=1 -f scripts/qa/fixtures/assessment_schema.sql
+      - name: Create isolated least-privilege grants database
+        env:
+          PGPASSWORD: academy_test_password
+        run: |
+          createdb -h localhost -U postgres least_privilege_test
+          psql -h localhost -U postgres -d least_privilege_test -v ON_ERROR_STOP=1 -f scripts/qa/fixtures/least_privilege_grants_schema.sql
+      - name: Apply review-only least-privilege grants draft
+        env:
+          PGPASSWORD: academy_test_password
+        run: psql -h localhost -U postgres -d least_privilege_test -v ON_ERROR_STOP=1 -f supabase/review/least-privilege-grants-draft.sql
+      - name: Verify least-privilege grants and future defaults
+        env:
+          PGPASSWORD: academy_test_password
+        run: psql -h localhost -U postgres -d least_privilege_test -v ON_ERROR_STOP=1 -f scripts/qa/tests/least_privilege_grants.sql
       - name: Verify production-shaped course module preview RLS
         env:
           PGPASSWORD: academy_test_password

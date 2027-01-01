@@ -331,3 +331,26 @@ A second read-only pass inspected the full FK definitions, source-column nullabi
 - The earlier approval for anonymised quiz history remains limited to quiz attempts/snapshots; it does not approve the broader categories described above.
 - The account-deletion migration remains unsafe to apply as a standalone change. The product policy is still awaiting explicit scope approval.
 - Supabase Free remains unchanged. PR #31 remains draft/open/unmerged; no merge, deployment or production migration is authorised by this audit.
+
+
+## Approved broader account-closure policy — 2 January 2027
+
+The product owner explicitly approved expanding the policy beyond quiz attempts: preserve academic history, enrolments, progress, assessment records, payment evidence and certificate verification history, while removing or anonymising direct personal identifiers wherever they are not required for legitimate financial or certificate verification.
+
+### Design completed (proposal only)
+- Added `docs/architecture/account-closure-and-learner-record-retention-policy.md`.
+- Defined a controlled server-side, atomic account-closure workflow with a private transaction context, postcondition checks and rollback on failure.
+- Proposed an opaque random retained-subject identifier that is not derived from the Auth UUID, email or phone; no reversible mapping should survive closure.
+- Added a data-family retention matrix covering Auth credentials, profiles, roles, enrolments, lesson progress, quiz attempts/snapshots, AI challenge records, reader/mission data, portfolio/project work, community content, payments, certificates, staff/reviewer attribution and closure audit.
+- Specified field-level payment treatment: preserve only minimum justified transaction evidence; classify and redact payer phone, copied identity, raw M-Pesa callback JSON, notes and device/IP metadata unless a documented purpose requires a field.
+- Specified certificate verification preservation while requiring a decision on holder-name disclosure and inspection/redaction of PDF/object metadata.
+- Separated learner closure from staff offboarding. Mixed-role/reviewer/payment-verifier accounts must not be anonymised automatically; outstanding attribution must be reassigned or retained under an explicit staff policy.
+- Defined synthetic PostgreSQL 16/17 regression requirements for all 22 application Auth FKs, child dependencies, row preservation, PII scanning (including JSONB/files), payment reconciliation, certificate verification, RLS/RPC boundaries, rollback atomicity, concurrent requests and parent-record cascades.
+
+### What is not yet implemented
+- The full account-closure SQL migration has not been written. The current assessment-only anonymisation draft is not a complete implementation of the newly approved policy and must not be applied alone.
+- The complete cross-table executable regression suite has not yet been implemented or run. Existing passing tests cover the quiz-attempt-only policy, not all learner/payment/certificate data families.
+- Storage buckets, certificate objects, edge functions, application query call sites and every affected RLS policy still require a dedicated inventory.
+- Payment and certificate field allow-lists and retention periods require qualified Kenyan legal/accounting review; no statutory retention period is asserted here.
+- Staff offboarding and reviewer-attribution policy remains a separate prerequisite.
+- No live Supabase schema, rows, accounts, policies, triggers, functions or grants were changed. Supabase Free remains unchanged. PR #31 remains draft/unmerged; no production deployment or migration is authorised.

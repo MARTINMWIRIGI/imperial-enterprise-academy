@@ -155,3 +155,22 @@ These are editorial draft improvements, not production content changes. The rema
 - **Module 3 (Lessons 9–13):** expanded the IMPACT method, context/role use, staged tasks, clarification and prompt-library iteration. Added source-of-truth checks, privacy safeguards, test criteria and reusable deliverables.
 - **Module 4 (Lessons 14–18):** expanded everyday-life examples covering meal planning, household budgeting, study support, travel and high-stakes health/legal boundaries. Added privacy protections, calculation/fact checks, independent tasks and Kenya-specific official references for curriculum, health, law and data protection.
 - **Preservation:** all 17 lesson IDs, titles, positions and seven-minute durations remain unchanged. Only review-draft teaching content was expanded.
+
+
+### AI Skills full-course first-pass remediation completed
+
+All 45 AI Skills lessons across Modules 1–10 have now been expanded in the review draft. A structural validation confirms that **45/45** lessons contain:
+- Stable lesson ID, measurable outcome and topic-specific teaching.
+- Why/when context and a worked example or demonstration.
+- Verification steps and relevant privacy/safety guidance.
+- A common-mistake warning.
+- Guided practice and a separate independent task.
+- A knowledge check and recap.
+
+All 45 durations remain seven minutes. Lesson IDs, titles, module/lesson positions and module IDs are preserved. References were added for topics involving current tool features, data protection, health/legal boundaries, finance/tax checks, copyright/voice/likeness rights, fairness and fraud/deepfake risks. Kenya-specific references include the ODPC's 2026 AI Guidance Note, Kenya Law/ODPC resources, KRA, Safaricom and Communications Authority/KE-CIRT guidance. These sources must be checked again immediately before publication.
+
+### Website course progress
+
+Website Module 1 (Lessons 1–3) has been expanded with explicit outcomes/purpose, worked examples, verification, privacy/security, common mistakes, guided practice and independent transfer tasks. Its capstone practice includes required inputs, steps, success criteria, submission evidence and reflection. Existing IDs, titles, positions and durations are unchanged.
+
+The remaining Website Modules 2–7 (18 lessons) still require the same lesson-by-lesson editorial correction. The remaining five course packages are next after Website and AI Skills pass their final content review.

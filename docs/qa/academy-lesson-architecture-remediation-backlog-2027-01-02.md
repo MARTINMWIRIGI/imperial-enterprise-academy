@@ -244,7 +244,7 @@ All seven course packages now pass the first-pass lesson architecture checklist:
 | Prompt Engineering | 21/21 |
 | **Total** | **168/168** |
 
-This is a structural/editorial validation of review drafts, not a claim that all content has received final subject-matter fact-checking or production approval. The next release gates are a full source review for time-sensitive and consequential claims, a final course/module/lesson ID-title-position-duration comparison against production, assessment-bank alignment, authenticated learner/admin QA, and explicit approval before any live content migration.
+This is a structural/editorial validation of review drafts, not a claim that all content has received final subject-matter fact-checking or production approval. The official-source validation pass is documented above. The exact course/module/lesson metadata comparison has now passed read-only against production: all 168 lesson IDs, titles, module assignments, positions and durations match; all 54 modules matched by explicit ID/position or documented title/position. The remaining release gates are substantive question-by-question answer review, exact quiz/question/answer-key/attempt mapping, authenticated learner/admin QA, and explicit approval before any live content or assessment migration.
 
 
 ## Official-source validation pass — 2027-01-02
@@ -261,3 +261,8 @@ The high-impact and changeable references added during the editorial pass were c
 - **AI risk evaluation:** NIST Generative AI Profile, NIST AI 600-1: https://doi.org/10.6028/NIST.AI.600-1.
 
 This is a reference validation, not a full legal, clinical, tax or cybersecurity audit. Instructors must recheck changing platform policies, prices, tax rules, health guidance and provider procedures immediately before publication or real-world use.
+
+
+### Exact metadata comparison completed
+
+See `docs/qa/academy-course-draft-metadata-compare-report-2027-01-02.md` and `docs/qa/course-draft-metadata-snapshot-2027-01-02.json`. The read-only Supabase comparison found zero mismatches across all 168 lessons and all 54 modules. No production writes were performed.

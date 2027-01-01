@@ -238,3 +238,29 @@ No production SQL writes, data changes, migrations, deployments or PR merges wer
 - Account deletion remains intentionally unresolved: production's `quiz_attempts.user_id` FK cascades on Auth-user deletion, while the immutable-attempt guard rejects deletion. No retention policy has been assumed or implemented.
 
 The cross-family replacement workflow is therefore implemented and smoke-tested in review-only SQL, but it is not a production migration. PR #31 remains draft/unmerged; no staging/production SQL, deployments or learner data changes were made. Supabase Free remains in use.
+
+
+## Quiz RPC and concurrency integration milestone — 2 January 2027
+
+The isolated PostgreSQL integration workflow has now passed after correcting test-database isolation and a SQL quoting issue in the concurrency harness.
+
+- Successful GitHub Actions run: [#53199607738](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53199607738).
+- Tested commit: `aa2bdc98b5530dda0ced5a42ebc8e4aac23016a4`.
+- Quiz submission regression: **passed** — scoring, rounding, malformed/missing/NULL answers, pass threshold, attempt limits, unlimited attempts, enrolment and publication guards.
+- Concurrent attempt-limit test: **passed** — two coordinated sessions competing for a quiz configured with one allowed attempt produced exactly one accepted submission and one persisted attempt.
+- Assessment-versioning migration smoke test and history safeguards: **passed**.
+- Test contexts are isolated disposable PostgreSQL databases in GitHub Actions. No paid Supabase branch/project was created.
+
+### Updated release assessment
+
+The isolated SQL test harness has moved from basic migration smoke coverage to passing migration, quiz RPC regression and concurrent-attempt tests. This is a significant engineering milestone, but it is not production approval.
+
+Remaining release gates:
+1. Compare all fixture definitions, dependent objects, policies, grants and trigger dependencies against production; extend tests where needed.
+2. Complete role-based RLS and authenticated learner/admin portal tests.
+3. Test the full certificate eligibility/issuance path rather than only the trigger dispatch stub.
+4. Resolve the Auth-user deletion versus immutable-attempt retention conflict through an explicit policy and reviewed implementation.
+5. Test Assessment Studio against the final migration and verify the latest application build/preview.
+6. Obtain a separate explicit release decision before staging or production database writes, merging PR #31 or deploying.
+
+**Production safety:** No production schema or learner data was changed by this milestone. The assessment SQL remains review-only, PR #31 remains open/draft/unmerged, and no production deployment or alias promotion was performed. The user's Supabase Free requirement remains in force. No verified restorable production backup is claimed.

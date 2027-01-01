@@ -293,7 +293,7 @@ Each seven-minute lesson should include: one measurable outcome; a plain-languag
 **Common mistake:** Treating a fluent explanation as a diagnosis, prescription or legal opinion.
 **Independent task:** Prepare a short list of questions to ask a qualified professional about a general topic, without entering anyone's personal details.
 **Recap:** Use AI only for general orientation; verify with recognised sources and qualified professionals; protect sensitive information.
-**References:** Kenya Ministry of Health, https://health.go.ke/; Kenya Law, https://kenyalaw.org/; Office of the Data Protection Commissioner, https://www.odpc.go.ke/. Confirm the current guidance and applicable law before publication.
+**References:** Kenya Ministry of Health, https://health.go.ke/ (including its Standards, Guidelines and Policies Portal); Kenya Law, https://kenyalaw.org/; Office of the Data Protection Commissioner, https://www.odpc.go.ke/. Confirm the current guidance and applicable law before publication.
 
 ---
 
@@ -677,7 +677,7 @@ Each seven-minute lesson should include: one measurable outcome; a plain-languag
 **Common mistake:** Calling back the number in the suspicious message, trusting a familiar voice, or reversing a payment solely because someone sends a screenshot.
 **Independent task:** Create a family or workplace payment-verification checklist with pause, independent callback, official transaction check and reporting steps.
 **Recap:** Pause under pressure; verify through a separate trusted channel; keep PINs and codes secret; report suspected fraud.
-**References:** Safaricom, M-PESA security guidance in the Buy Goods guide, https://www.safaricom.co.ke/images/Downloads/Buy-goods-guides.pdf#page=24; Communications Authority of Kenya, cybersecurity and AI-enabled voice cloning/deepfake awareness, https://www.ca.go.ke/node/1046.
+**References:** Safaricom, M-PESA Buy Goods guide (2024), https://www.safaricom.co.ke/images/Downloads/Buy-goods-guides.pdf#page=24 (keep the PIN secret, do not rely on SMS displayed on another person's handset, and verify reversal requests; recheck the latest provider guidance before acting); Communications Authority of Kenya, cybersecurity and AI-enabled voice cloning/deepfake awareness, https://www.ca.go.ke/node/1046.
 
 ---
 

@@ -13,8 +13,16 @@ BEGIN
     RAISE EXCEPTION 'anon must not write or truncate courses';
   END IF;
 
+  IF NOT has_table_privilege('anon','public.course_modules','SELECT')
+     OR NOT has_table_privilege('anon','public.course_lessons','SELECT')
+     OR NOT has_table_privilege('anon','public.course_quizzes','SELECT')
+     OR NOT has_table_privilege('anon','public.quiz_questions','SELECT')
+     OR has_table_privilege('anon','public.quiz_answer_keys','SELECT') THEN
+    RAISE EXCEPTION 'anonymous RLS-filtered curriculum read grants are incorrect';
+  END IF;
+
   FOR r IN SELECT tablename FROM pg_tables
-           WHERE schemaname='public' AND tablename <> 'courses'
+           WHERE schemaname='public' AND tablename NOT IN ('courses','course_modules','course_lessons','course_quizzes','quiz_questions')
   LOOP
     IF has_table_privilege('anon', format('public.%I',r.tablename), 'SELECT')
        OR has_table_privilege('anon', format('public.%I',r.tablename), 'INSERT')

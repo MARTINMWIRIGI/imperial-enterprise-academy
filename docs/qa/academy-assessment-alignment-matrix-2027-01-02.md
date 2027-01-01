@@ -139,3 +139,8 @@ A read-only inspection of existing `quiz_questions.options` and `quiz_answer_key
 - D → 3
 
 The sample production quiz rows also retain a separate explanation field in `quiz_answer_keys.explanation`. Any future importer must preserve the exact option order and convert the bank's answer letter to the matching zero-based index. This mapping must be tested in a disposable database before production use.
+
+
+## 9. Latest automated assessment-bank check
+
+The latest static run `53213608788` passed after the answer-explanation requirement was added. The check covers all six bank artefacts, including the five targeted AI Skills replacements. The result validates structure and the presence of explanatory feedback only; substantive answer correctness remains a separate educator-review gate.

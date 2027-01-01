@@ -76,6 +76,7 @@ def validate_bank(
         if len(q_starts) != expected_questions_per_module:
             fail(f"{relative_path} / {heading}: expected {expected_questions_per_module} questions, found {len(q_starts)}")
 
+        answer_positions = {"A": 0, "B": 0, "C": 0, "D": 0}
         for q_index, q_start in enumerate(q_starts):
             q_end = q_starts[q_index + 1] if q_index + 1 < len(q_starts) else len(lines)
             q_lines = lines[q_start:q_end]
@@ -89,6 +90,7 @@ def validate_bank(
                 fail(f"{relative_path} / {heading} / question {q_index + 1}: expected exactly one keyed answer, found {len(answers)}")
             if answers[0] not in options:
                 fail(f"{relative_path} / {heading} / question {q_index + 1}: keyed answer {answers[0]} is not an available option")
+            answer_positions[answers[0]] += 1
             has_explanation = re.search(r"\*\*(?:Why|Explanation):\*\*|\*\*(?:Answer|Correct answer):\s*[A-D]\.\*\*\s*\S|\*\*Correct:\*\*\s*[A-D]\.\s*\S|(?:Why|Explanation|Rationale):\s*\S", q_text, re.IGNORECASE)
             if not has_explanation:
                 fail(f"{relative_path} / {heading} / question {q_index + 1}: missing answer explanation")
@@ -100,8 +102,14 @@ def validate_bank(
                 fail(f"{relative_path}: duplicate question stem in {heading}: {stem}")
             all_stems[stem] = heading
 
+        if any(count < 1 or count > 2 for count in answer_positions.values()):
+            fail(
+                f"{relative_path} / {heading}: five-question module must use each answer position "
+                f"at least once and no more than twice; found {answer_positions}"
+            )
+
         total += len(q_starts)
-        summary.append(f"{heading}: {len(q_starts)} questions")
+        summary.append(f"{heading}: {len(q_starts)} questions; answer positions {answer_positions}")
 
     if total != expected_total:
         fail(f"{relative_path}: expected {expected_total} questions total, found {total}")

@@ -7,11 +7,11 @@
 
 ## Executive finding
 
-The migration draft initially contained malformed dollar-quote delimiters in three PL/pgSQL function definitions. Those source-level defects have now been corrected in commit 7ecfba16564c3bb1687089a983d48e390c5f5bb1. A static delimiter scan now reports zero single-dollar AS delimiters, zero single-dollar function closers and 26 balanced `$` delimiter tokens (13 matching pairs). This is a source-level check only, not PostgreSQL parser or runtime validation. The current runtime has no Docker, Podman, Supabase CLI or PostgreSQL binaries, so database execution remains outstanding.
+The migration draft initially contained malformed dollar-quote delimiters in three PL/pgSQL function definitions. Those source-level defects have now been corrected in commit 7ecfba16564c3bb1687089a983d48e390c5f5bb1. A static delimiter scan now reports zero single-dollar AS delimiters, zero single-dollar function closers and 26 balanced `$$` delimiter tokens (13 matching pairs). This is a source-level check only, not PostgreSQL parser or runtime validation. The current runtime has no Docker, Podman, Supabase CLI or PostgreSQL binaries, so database execution remains outstanding.
 
 ## Remaining source-level and design blockers
 
-1. **Function-body delimiters — source fix applied, parser test outstanding.** The three malformed definitions were corrected to use `AS $ ... $;`. The file-wide static scan is now clean. A PostgreSQL parser/runtime test is still required. Do not perform a broad blind replacement without reviewing each function body.
+1. **Function-body delimiters — source fix applied, parser test outstanding.** The three malformed definitions were corrected to use `AS $$ ... $$;`. The file-wide static scan is now clean. A PostgreSQL parser/runtime test is still required. Do not perform a broad blind replacement without reviewing each function body.
 
 2. **Frontend/database compatibility.** The SQL header now reflects the branch AssessmentManager calls to `create_assessment_question`, `create_assessment_version` and `publish_assessment_version`. They still require an integrated test against the actual schema before release.
 

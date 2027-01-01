@@ -1,0 +1,24 @@
+name: Assessment SQL draft static checks
+
+on:
+  pull_request:
+  push:
+    branches:
+      - "academy/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  assessment-sql-static:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate review-only SQL safety markers
+        run: python scripts/qa/check_assessment_sql_draft.py

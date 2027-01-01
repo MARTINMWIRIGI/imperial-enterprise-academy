@@ -52,6 +52,11 @@ SET ROLE supabase_admin;
 CREATE TABLE public.supabase_admin_owned_probe(id uuid);
 RESET ROLE;
 
+CREATE SEQUENCE public.existing_postgres_owned_seq;
+SET ROLE supabase_admin;
+CREATE SEQUENCE public.existing_supabase_admin_owned_seq;
+RESET ROLE;
+
 CREATE FUNCTION public.enforce_mpesa_stk_verification()
 RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN

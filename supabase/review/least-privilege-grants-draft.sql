@@ -65,7 +65,7 @@ FROM authenticated;
 
 -- Trigger-only M-Pesa enforcement function is not an application RPC.
 REVOKE EXECUTE ON FUNCTION public.enforce_mpesa_stk_verification()
-FROM anon, authenticated;
+FROM PUBLIC, anon, authenticated;
 
 -- Stop future tables created by either observed owner from inheriting broad
 -- API-role privileges. New migrations must grant only what their feature needs.
@@ -81,12 +81,10 @@ ALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA public
 ALTER DEFAULT PRIVILEGES FOR ROLE supabase_admin IN SCHEMA public
   REVOKE ALL ON SEQUENCES FROM anon;
 
--- Functions should be granted explicitly when created. Existing RPC ACLs are
--- not changed by ALTER DEFAULT PRIVILEGES; public preview and certificate
--- verification RPC grants remain as they are today.
-ALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA public
-  REVOKE EXECUTE ON FUNCTIONS FROM anon, authenticated;
-ALTER DEFAULT PRIVILEGES FOR ROLE supabase_admin IN SCHEMA public
-  REVOKE EXECUTE ON FUNCTIONS FROM anon, authenticated;
+-- PostgreSQL's default PUBLIC EXECUTE on new functions is global, not a
+-- schema-specific grant. Do not attempt to remove it here: that would require
+-- a global default-privilege change for these owners and could affect other
+-- schemas. Inventory all schemas/functions and design that change separately.
+-- Existing RPC ACLs and function defaults are therefore intentionally unchanged.
 
 COMMIT;

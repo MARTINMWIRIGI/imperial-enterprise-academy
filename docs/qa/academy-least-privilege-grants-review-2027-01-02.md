@@ -43,7 +43,8 @@ The draft deliberately keeps authenticated CRUD on course content tables used by
 ## Automated disposable-database coverage
 
 - Added `scripts/qa/fixtures/least_privilege_grants_schema.sql` and `scripts/qa/tests/least_privilege_grants.sql`.
-- The PostgreSQL 16/17 integration workflow now applies the review draft to a separate disposable database and checks anonymous restrictions, authenticated workflow grants, answer-key isolation, trigger-only function access, and existing/future sequence/table defaults.
+- The PostgreSQL 16/17 integration workflow applies the review draft to a separate disposable database and checks anonymous restrictions, authenticated workflow grants, answer-key SELECT-with-RLS contract, trigger-only function access, and existing/future sequence/table defaults.
+- A second assessment-only ACL slice is applied before the existing anonymous/learner/admin RLS matrix. This checks that tightening the relevant table grants does not break the learner-versus-admin answer-key boundary or quiz-attempt restrictions.
 - This test validates the proposed ACL mechanics, not the complete production application or a production migration. Authenticated browser/API regression with test accounts remains required.
 
 ## Required validation before any production application
@@ -53,7 +54,7 @@ The draft deliberately keeps authenticated CRUD on course content tables used by
 - Assert authenticated learners can read their own enrolment, lesson progress, attempts, submissions, reviews, payments, certificates, profile, challenge and personal learning data.
 - Assert learner writes still work: progress upsert, reader-data upsert, payment insert, project submission insert, challenge enrolment/progress/work, portfolio insert/delete, weekly mission upsert, community post/reply/report.
 - Assert admin operations still work: course/module/lesson CRUD, quiz draft creation, question creation via RPC, publishing via RPC, payment verification, live-session create/update, project review upsert, community moderation, certificate eligibility and issuance RPCs.
-- Assert anon certificate verification and preview-detection RPC behaviour remains correct; anon cannot execute the trigger-only M-Pesa function.
+- Assert anonymous certificate verification remains available; the preview predicate remains executable by authenticated users for its RLS policy but not directly by anon. Anon cannot execute the trigger-only M-Pesa function.
 - Assert answer keys remain inaccessible to anon; authenticated table-level SELECT remains available but RLS permits rows only to admins. Direct writes remain denied; question/key creation remains behind the approved SECURITY DEFINER RPC.
 - Assert new tables created by either owner no longer receive anon/authenticated table defaults, and new sequences no longer receive anon sequence defaults. Audit all schemas and explicitly decide whether to remove global `PUBLIC EXECUTE` for new functions; do not claim the current draft solves that separate exposure.
 - Inspect sequence defaults and every identity/serial-backed insert path before tightening authenticated sequence privileges.

@@ -18,6 +18,9 @@ All scenarios are fictional and use synthetic information.
 ### Learning outcomes
 Learners can distinguish useful context from irrelevant detail, choose examples that demonstrate a pattern, and write constraints that make boundaries and uncertainty explicit.
 
+### Why this matters
+Relevant context and explicit examples help a model follow the intended pattern, while minimised inputs reduce distraction and privacy risk.
+
 ### Context: enough to do the task, not everything you know
 
 Context explains the situation in which the task should be completed. Useful context may include the audience, purpose, relevant definitions, source material, previous decisions and known limitations.
@@ -57,6 +60,9 @@ A fictional analyst wants a three-paragraph summary of a public report for a non
 Context: the reader is a small-business owner with limited time.  
 Example: provide a short approved sample showing plain-language style.  
 Constraints: use only the supplied report, preserve key figures and dates, do not infer causes, define technical terms and list uncertainties.
+
+### Verification
+Check that the example demonstrates only the intended pattern, that its facts are not copied into unrelated cases and that every factual output can be traced to the allowed source. Test the prompt with incomplete information and compare the result with the expected behaviour.
 
 ### Demonstration prompt
 
@@ -104,6 +110,9 @@ D. “Write something useful.”
 ### Recap
 Provide relevant context, use examples to demonstrate a defined pattern and write concrete constraints. Protect sensitive information and test how the prompt behaves when facts are missing.
 
+### Independent task
+Create a prompt for a second low-risk task. Include only necessary context, one approved example, explicit constraints and a test case where information is missing.
+
 ### Reflection
 Which details in your usual prompts are genuinely useful? Which could be removed without changing the result?
 
@@ -116,6 +125,9 @@ Which details in your usual prompts are genuinely useful? Which could be removed
 
 ### Demonstration goal
 Improve a prompt by adding a carefully selected example and explicit constraints, then test the prompt with an edge case.
+
+### Why this matters
+A prompt can appear clear on an easy example but still fail on ambiguous or sensitive inputs. Testing the boundary conditions reveals whether the instructions are safe and useful.
 
 ### Learning outcomes
 Learners can prepare a safe context brief, demonstrate a pattern with an example, add testable constraints and evaluate whether the model follows them.
@@ -139,6 +151,9 @@ This does not define the categories, input rules or output format.
 “Example: ‘How do I check the available sizes?’ → Product information. This example demonstrates the category label and concise reason; do not assume every question about a product belongs to this category if its main topic is a service process.”
 
 The example clarifies the pattern, while the category definitions govern the task.
+
+### Verification and privacy
+Compare every label with the written category definitions and an expected answer prepared by a human reviewer. Use synthetic or public examples only; remove names, contact details and private messages. Do not infer sensitive traits or identity from the wording.
 
 ### Test edge cases
 
@@ -209,6 +224,18 @@ Which edge case is most likely to expose a weakness in your prompt?
 ### Your challenge
 Create a prompt that uses concise context, one or more examples and explicit constraints to complete a low-risk task.
 
+### Learning outcomes
+Learners can define a task, prepare minimal context, write a labelled example, add testable constraints, evaluate edge cases and document safe uncertainty handling.
+
+### Why this matters
+The exercise demonstrates whether a prompt generalises beyond the example and whether it handles ambiguity without inventing facts or exposing information.
+
+### Worked example
+A fictional service desk classifies synthetic enquiries as product information, service process or needs-human-review. A sample demonstrates the output format, while the category definitions—not the sample's wording—govern new cases.
+
+### Guided practice
+Follow Parts A–D in order. Use the same synthetic test set for the first and revised prompt and record the result against the same criteria.
+
 ### Part A — Define
 State the task, audience, expected output and three success criteria.
 
@@ -235,6 +262,15 @@ Submit the prompt, example, test inputs, output excerpts, evaluation notes and a
 
 ### Success criteria
 Relevant context; safe inputs; useful examples; testable constraints; consistent outputs; and explicit handling of uncertainty.
+
+### Verification and privacy
+Use synthetic or public inputs, remove personal identifiers and test normal, ambiguous and incomplete cases. Compare the output with human-labelled expected results. If the input cannot be safely classified, use the defined review route rather than guessing.
+
+### Common mistakes
+Using contradictory examples, leaving category boundaries undefined, changing the test set after revision, copying example-specific facts and failing to define an uncertainty route.
+
+### Independent task
+Create a second prompt pack for a different low-risk classification or formatting task. Include one difficult edge case and a short report explaining whether the prompt passed.
 
 ### Knowledge check
 

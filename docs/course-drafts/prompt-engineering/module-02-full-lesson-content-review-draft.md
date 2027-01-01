@@ -110,12 +110,18 @@ Which task you perform could be split into stages? What must be verified before 
 ### Demonstration goal
 Build a staged prompt and show how to stop, review and correct the work between stages.
 
+### Why this matters
+A checkpoint prevents an extraction error or unsupported assumption from being carried into a briefing or recommendation.
+
 ### Learning outcomes
 Learners can write a staged prompt, define a checkpoint between stages and prevent unverified assumptions from carrying forward.
 
 ### Worked example
 
 A fictional analyst must prepare a short briefing from three public documents. The final briefing should include an executive summary, a comparison table and open questions. The analyst does not want the model to fill gaps from memory.
+
+### Verification and privacy
+Use only the approved public source pack and verify each extracted fact against the original. Do not include confidential documents or personal data in practice. Record the source and date, and stop if a reference cannot be traced.
 
 ### Step 1 — Extract
 Prompt the model to list only facts found in the supplied documents, with source and section references where available. Ask it to flag missing or conflicting information.

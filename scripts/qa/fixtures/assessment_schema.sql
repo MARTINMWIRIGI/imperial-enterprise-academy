@@ -52,6 +52,7 @@ insert into auth.users(id) values
  ('00000000-0000-4000-8000-000000000001'),
  ('00000000-0000-4000-8000-000000000002'),
  ('00000000-0000-4000-8000-000000000003');
+grant select on public.user_roles to authenticated;
 insert into public.user_roles(user_id,role) values ('00000000-0000-4000-8000-000000000001','admin');
 insert into public.courses(id,title) values ('10000000-0000-4000-8000-000000000001','Synthetic test course');
 insert into public.course_modules(id,course_id,title) values ('20000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001','Synthetic module');

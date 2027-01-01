@@ -104,3 +104,14 @@ Payment path confirmation (read-only): `mpesa-stk-push` is active with JWT verif
 
 
 Anonymous curriculum compatibility: production RLS policies for `course_modules`, `course_lessons`, `course_quizzes` and `quiz_questions` are `TO authenticated`, not `anon`. The proposal preserves SELECT grants on these tables solely so anonymous API queries continue returning zero rows instead of a permission-denied error. `quiz_answer_keys` remains ungranted to anon. The disposable assessment role matrix checks the row-level result, not just the grant.
+
+
+## Latest automated test result
+
+<badge color="success">Passed PostgreSQL 16 and 17</badge>
+
+- Static checks passed on commit `cd77dd90740487e4dfd9912d054d2a5a9cfb4ad6`.
+- Integration run [#53208073362](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53208073362) completed successfully on both PostgreSQL 16 and 17.
+- Both versions passed the least-privilege grants proposal, existing/future default ACL checks, trigger execution after direct EXECUTE revocation, anonymous RLS-filtered curriculum reads, authenticated answer-key/admin RLS boundary, the full assessment role matrix, quiz RPC regression and concurrency, certificate eligibility and concurrency, production-shaped certificate RPC/trigger/guard tests, and assessment-versioning/history safeguards.
+- This validates the SQL proposal mechanics against disposable synthetic schemas. It does not replace a full authenticated browser test with real test accounts, a final all-schema function-default review, independent migration review or explicit production release approval.
+- The production Supabase project was not used as the test database and received no grants or schema changes.

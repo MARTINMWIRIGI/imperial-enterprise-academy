@@ -66,6 +66,10 @@ jobs:
         env:
           PGPASSWORD: academy_test_password
         run: psql -h localhost -U postgres -d academy_test -v ON_ERROR_STOP=1 -f scripts/qa/tests/course_module_preview_rls.sql
+      - name: Apply least-privilege assessment ACLs before role RLS regression
+        env:
+          PGPASSWORD: academy_test_password
+        run: psql -h localhost -U postgres -d academy_test -v ON_ERROR_STOP=1 -f scripts/qa/tests/least_privilege_assessment_acl.sql
       - name: Verify anonymous, learner and administrator effective RLS access
         env:
           PGPASSWORD: academy_test_password

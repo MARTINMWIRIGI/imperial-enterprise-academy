@@ -4,7 +4,7 @@ do $tests$
 declare
  u uuid:='90000000-0000-4000-8000-000000000001';
  c uuid; m uuid; l uuid; q uuid; s uuid;
- n int; i int; j int;
+ n int; i int; j int; cert_auto uuid; cert_manual uuid;
 begin
  insert into auth.users values(u);
  foreach n in array array[7,9,10] loop
@@ -26,6 +26,14 @@ begin
   insert into public.project_reviews values(s,true,12);
   if not public.proposed_certificate_eligible(u,c) then
    raise exception 'Eligible % module course incorrectly rejected',n;
+  end if;
+  cert_auto:=public.automatic_certificate_path(u,c);
+  cert_manual:=public.manual_certificate_path(u,c);
+  if cert_auto is null or cert_manual is distinct from cert_auto then
+   raise exception 'Automatic and manual issuance did not return the same certificate for % module course',n;
+  end if;
+  if (select count(*) from public.certificates where user_id=u and course_id=c) <> 1 then
+   raise exception 'Duplicate certificate created for % module course',n;
   end if;
   -- A lesson progress row without completed_at must not count as complete.
   update public.lesson_progress set completed_at=null where user_id=u and lesson_id=l;
@@ -54,6 +62,12 @@ begin
   if public.proposed_certificate_eligible(u,c) then
    raise exception 'Failed latest capstone review did not block % module course',n;
   end if;
+  begin
+   insert into public.certificates(user_id,course_id) values(u,c);
+   raise exception 'Insert guard allowed an ineligible certificate for % module course',n;
+  exception when others then
+   if sqlerrm like 'Insert guard allowed%' then raise; end if;
+  end;
   update public.course_enrollments set status='cancelled' where user_id=u and course_id=c;
   if public.proposed_certificate_eligible(u,c) then
    raise exception 'Cancelled enrolment incorrectly passed for % module course',n;
@@ -62,4 +76,4 @@ begin
  end loop;
 end
 $tests$;
-select 'PASS: proposed certificate eligibility is independent of 7/9/10 module counts and enforces completed lessons, active enrolment, published-quiz passes and latest-capstone review' as result;
+select 'PASS: structure-independent certificate eligibility, insert guard, shared automatic/manual issuance and sequential duplicate prevention verified' as result;

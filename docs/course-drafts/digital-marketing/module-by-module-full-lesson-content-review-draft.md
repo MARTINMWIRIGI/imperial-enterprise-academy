@@ -402,7 +402,7 @@ Use real marketing principles, not generic AI enthusiasm. AI can assist with res
 
 **Teach:** Optimise for people first. Use descriptive page titles, clear headings, useful service details, accurate contact routes and accessible images. A Google Business Profile should reflect genuine operations and eligibility. Ask real customers for honest feedback without incentives that breach platform rules. Social proof must be authentic and permissioned.
 
-**Verification and privacy:** Check every location, service, qualification, opening-hour and award claim against evidence. Confirm that the business meets the current profile eligibility rules before recommending a profile. Obtain permission for customer reviews, photos and case studies; never expose private customer details.
+**Verification and privacy:** Check every location, service, qualification, opening-hour and award claim against evidence. Confirm that the business meets the current profile eligibility rules before recommending a profile. Obtain permission for customer photos and case studies. Ask for honest, unbiased reviews without payment, gifts or filtering for positive feedback; never expose private customer details.
 
 **Demonstration:** Rewrite a weak service-page title and description using verified facts, then check that it matches the page.
 

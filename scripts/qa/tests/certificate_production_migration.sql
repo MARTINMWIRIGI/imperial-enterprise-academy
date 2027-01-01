@@ -32,6 +32,13 @@ declare
  c uuid; m uuid; l uuid; q uuid; s uuid;
  n int; i int; eligibility jsonb; manual_result jsonb; count_rows int;
 begin
+ if not has_function_privilege('authenticated','public.get_certificate_eligibility(uuid,uuid)','EXECUTE') then raise exception 'Authenticated role lost eligibility read RPC access'; end if;
+ if has_function_privilege('anon','public.get_certificate_eligibility(uuid,uuid)','EXECUTE') then raise exception 'Anonymous role unexpectedly has eligibility read RPC access'; end if;
+ if not has_function_privilege('authenticated','public.issue_course_certificate(uuid,uuid)','EXECUTE') then raise exception 'Authenticated role lost admin-gated manual RPC access'; end if;
+ if has_function_privilege('anon','public.issue_course_certificate(uuid,uuid)','EXECUTE') then raise exception 'Anonymous role unexpectedly has manual RPC access'; end if;
+ if has_function_privilege('authenticated','public._course_certificate_eligibility(uuid,uuid)','EXECUTE') then raise exception 'Authenticated role can call private eligibility helper'; end if;
+ if has_function_privilege('authenticated','public._issue_course_certificate_shared(uuid,uuid)','EXECUTE') then raise exception 'Authenticated role can call private issuance helper'; end if;
+ if has_function_privilege('authenticated','public.issue_course_certificate_if_eligible(uuid,uuid)','EXECUTE') then raise exception 'Authenticated role can call automatic certificate issuer directly'; end if;
  insert into auth.users(id) values(learner),(admin_user);
  insert into public.user_roles(user_id,role) values(admin_user,'admin');
 

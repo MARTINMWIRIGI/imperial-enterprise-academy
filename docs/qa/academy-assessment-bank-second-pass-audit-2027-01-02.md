@@ -140,3 +140,12 @@ A fresh PostgreSQL 16/17 workflow was started on commit `9141a9956a3de0936aa30be
 A fresh Vercel preview for the latest feature-branch commit could not be created because the Vercel deployment API returned `api-deployments-free-per-day` with a 24-hour retry window. No production deployment was attempted. The older preview must not be treated as validation of the latest commit.
 
 The preview can be retried after the limit resets or through an authorised manual Vercel deployment path, if available. No Vercel plan, billing or project settings were changed.
+## 10. Corrected PostgreSQL integration result
+
+The fresh workflow run `53214791559` completed successfully on both PostgreSQL versions after the fixture correction:
+- PostgreSQL 16 integration: **success**.
+- PostgreSQL 17 integration: **success**.
+
+The passing run completed the least-privilege grant assertions, preview-module RLS checks, authenticated/anonymous role access checks, exact quiz-submission RPC regression, concurrent quiz attempt-limit checks, certificate eligibility and duplicate-issuance concurrency checks, production-shaped certificate migration tests, and assessment-versioning/history safeguards in disposable databases.
+
+The separate assessment-bank static validator on the corrected fixture commit also passed. These are CI/disposable-database results only; they do not constitute a live Supabase migration or authenticated browser QA.

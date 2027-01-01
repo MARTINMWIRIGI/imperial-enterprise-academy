@@ -3,6 +3,12 @@
 -- Target: Supabase project rnhhvgckyqqpukbljarj
 -- Generated from read-only schema inspection on 2027-01-01.
 --
+-- IMPORTANT APP COMPATIBILITY GATE:
+-- The current AssessmentManager still publishes with a direct course_quizzes UPDATE
+-- and adds questions/keys with two client inserts. Update it to call
+-- publish_assessment_version and create_assessment_question BEFORE applying this
+-- draft in staging. Otherwise publishing will be rejected by the database guard.
+--
 -- Preconditions before staging execution:
 -- 1. Re-run the preflight queries in the companion design/audit.
 -- 2. Confirm the user_roles schema and admin policy remain unchanged.
@@ -169,8 +175,11 @@ begin
     return new;
   end if;
 
-  if new.is_published and not old.is_published and not v_controlled then
-    raise exception 'Publish assessments through the version publication workflow.';
+  if (new.is_published is distinct from old.is_published
+      or new.published_at is distinct from old.published_at
+      or new.retired_at is distinct from old.retired_at)
+     and not v_controlled then
+    raise exception 'Publish or retire assessments through the version publication workflow.';
   end if;
 
   if (old.published_at is not null
@@ -204,6 +213,39 @@ $$;
 create trigger course_quizzes_history_guard
 before insert or update or delete on public.course_quizzes
 for each row execute function private.protect_course_quiz();
+
+-- Enforce lineage consistency independently of the admin UI.
+create or replace function private.validate_assessment_lineage()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $
+declare
+  v_parent public.course_quizzes%rowtype;
+begin
+  if new.supersedes_quiz_id is null then
+    if new.version_number <> 1 or new.assessment_family_id <> new.id then
+      raise exception 'A root assessment must be version 1 with its own ID as family ID.';
+    end if;
+  else
+    select * into v_parent
+    from public.course_quizzes
+    where id = new.supersedes_quiz_id;
+    if not found
+       or v_parent.assessment_family_id <> new.assessment_family_id
+       or v_parent.version_number >= new.version_number then
+      raise exception 'Assessment predecessor must be an earlier version in the same family.';
+    end if;
+  end if;
+  return new;
+end;
+$;
+
+create trigger course_quizzes_lineage_guard
+before insert or update of assessment_family_id,version_number,supersedes_quiz_id
+on public.course_quizzes
+for each row execute function private.validate_assessment_lineage();
 
 create or replace function private.protect_quiz_question()
 returns trigger
@@ -318,7 +360,71 @@ revoke truncate on public.course_modules, public.course_quizzes,
   public.quiz_attempt_snapshots
 from anon, authenticated, service_role;
 
--- E. Clone an assessment into a new unpublished version with fresh question/key IDs.
+-- E. Create a question and its answer key atomically. Update AssessmentManager
+-- to use this RPC instead of two separate REST inserts and compensating DELETE.
+create or replace function public.create_assessment_question(
+  p_quiz_id uuid,
+  p_prompt text,
+  p_options jsonb,
+  p_position integer,
+  p_correct_option integer,
+  p_explanation text default ''
+)
+returns uuid
+language plpgsql
+security definer
+set search_path = ''
+as $
+declare
+  v_actor uuid := auth.uid();
+  v_quiz public.course_quizzes%rowtype;
+  v_question_id uuid;
+begin
+  if v_actor is null or not exists (
+    select 1 from public.user_roles ur
+    where ur.user_id = v_actor and ur.role = 'admin'
+  ) then
+    raise exception 'Administrator access required.';
+  end if;
+
+  select * into v_quiz
+  from public.course_quizzes
+  where id = p_quiz_id
+  for update;
+
+  if not found then raise exception 'Assessment not found.'; end if;
+  if v_quiz.is_published or v_quiz.published_at is not null or v_quiz.retired_at is not null
+     or exists (select 1 from public.quiz_attempts a where a.quiz_id = p_quiz_id) then
+    raise exception 'Questions can only be added to an active draft with no attempts.';
+  end if;
+  if nullif(btrim(p_prompt),'') is null
+     or jsonb_typeof(p_options) <> 'array'
+     or jsonb_array_length(p_options) < 2
+     or p_correct_option < 0
+     or p_correct_option >= jsonb_array_length(p_options)
+     or exists (
+       select 1 from jsonb_array_elements(p_options) e
+       where jsonb_typeof(e.value) <> 'string'
+          or nullif(btrim(e.value #>> '{}'),'') is null
+     ) then
+    raise exception 'Question prompt, options, or correct answer are invalid.';
+  end if;
+
+  insert into public.quiz_questions(quiz_id,prompt,options,position)
+  values (p_quiz_id,btrim(p_prompt),p_options,p_position)
+  returning id into v_question_id;
+
+  insert into public.quiz_answer_keys(question_id,correct_option,explanation)
+  values (v_question_id,p_correct_option,coalesce(p_explanation,''));
+
+  return v_question_id;
+end;
+$;
+
+revoke all on function public.create_assessment_question(uuid,text,jsonb,integer,integer,text) from public, anon;
+grant execute on function public.create_assessment_question(uuid,text,jsonb,integer,integer,text) to authenticated;
+
+-- F. Clone an assessment into a new unpublished version with fresh question/key IDs.
 create or replace function public.create_assessment_version(p_source_quiz_id uuid)
 returns uuid
 language plpgsql
@@ -595,6 +701,7 @@ grant execute on function public.submit_course_quiz(uuid,jsonb) to authenticated
 
 -- H. Explicitly keep internal helper functions unavailable to API roles.
 revoke all on function private.quiz_is_protected(uuid) from public, anon, authenticated, service_role;
+revoke all on function private.validate_assessment_lineage() from public, anon, authenticated, service_role;
 revoke all on function private.protect_course_quiz() from public, anon, authenticated, service_role;
 revoke all on function private.protect_quiz_question() from public, anon, authenticated, service_role;
 revoke all on function private.protect_quiz_answer_key() from public, anon, authenticated, service_role;

@@ -27,6 +27,9 @@ By the end of this lesson, learners can:
 
 A list of tasks is not yet a plan. A useful plan explains what must be achieved, what work is required, which tasks depend on others, who is responsible and when the work can realistically happen.
 
+### Why this matters
+A shared plan reduces missed dependencies, unrealistic workloads and confusion about who has agreed to do what.
+
 AI can help organise notes and prepare a first draft of a plan. It cannot decide what your organisation has approved, create a commitment on behalf of a colleague or know everyone's actual capacity unless that information is supplied and authorised.
 
 ### 1. Start with an outcome
@@ -94,6 +97,12 @@ The plan should show these dependencies. It should not invent a date or allocate
 
 > Organise these fictional project notes into: outcomes, tasks, dependencies, confirmed decisions, actions, owners and dates only where explicitly stated, and unresolved questions. Separate proposals from decisions. Mark missing owners or dates “to confirm”. Do not invent commitments. Finish with a short list of items a person must verify.
 
+### Guided practice
+Take a short fictional task list and sort each item into deliverable, owner, confirmed date, dependency, status or unresolved question. Mark missing information “to confirm”.
+
+### Independent task
+Create a weekly plan for a different fictional project. Include capacity, dependencies, review time and one fallback if a key task is delayed.
+
 ### Knowledge check
 
 **Question 1:** A registration form must be tested before the public registration link is shared. What is the relationship?
@@ -134,6 +143,15 @@ Which task in your current workload is blocked by another task? What information
 
 Turn short, fictional meeting notes into a clear summary, decision list, action register and follow-up draft without inventing owners, dates or commitments.
 
+### Learning outcomes
+Learners can distinguish decisions from proposals, build an action register, identify dependencies and draft a follow-up that preserves unknowns.
+
+### Why this matters
+A structured record prevents a suggestion from becoming an unintended commitment and makes missing owners, dates and approvals visible.
+
+### Worked example
+The fictional open-day notes below include one confirmed venue decision, one action with no due date, an unassigned review task and an unapproved proposal. The action register must preserve those differences.
+
 ### Fictional meeting notes
 
 A small fictional team is planning a community open day.
@@ -168,6 +186,9 @@ Use this prompt:
 >
 > Notes: [paste the fictional notes].
 
+### Verification, privacy and safety
+Use only fictional or approved notes. Obtain appropriate consent before recording or transcribing real meetings, and use an approved service for confidential discussions. Compare every decision, owner and date with the original notes; do not circulate a draft until the chair or authorised person has reviewed it.
+
 ### Step 3 — Review the output
 
 Check that:
@@ -197,6 +218,18 @@ This message reports what is known and asks for what is missing. It does not cla
 ### Practice prompt
 
 > Convert these notes into a structured action register. Include columns for action, owner, due date, dependency, status and source wording. Use “not stated” for missing information. Separate confirmed decisions from suggestions. Add a short list of questions the meeting chair should resolve.
+
+### Common mistakes
+Turning a suggestion into a decision, inventing an owner or date, losing a dependency, sharing confidential notes in an unapproved tool and sending an unapproved follow-up.
+
+### Guided practice
+Run the five steps from the demonstration: classify facts, structure notes, verify the register, map dependencies and draft a follow-up with unresolved questions visible.
+
+### Independent task
+Use a second fictional set of notes to create a decision log and action register. Include a source phrase for each decision and an explicit list of items that require confirmation.
+
+### Reflection
+What could go wrong if a suggestion is recorded as an approved decision?
 
 ### Instructor checkpoint
 
@@ -228,6 +261,15 @@ Use AI to organise notes, not to fill gaps. Preserve the distinction between dec
 ### Your challenge
 
 Build a realistic weekly plan for a small project, study goal or work responsibility. Use fictional or authorised information only.
+
+### Learning outcomes
+Learners can define an observable outcome, break it into tasks, identify dependencies, schedule within capacity, use AI only where suitable and verify a meeting action register.
+
+### Why this matters
+A realistic plan protects time and makes ownership, risk and missing information visible before work begins.
+
+### Worked example
+A fictional team plans a small community workshop. The venue must be confirmed before invitations are sent, and the registration form must be tested before the link is shared. The plan leaves the event date and unassigned tasks visible until approved.
 
 ### Part A — Define the outcome
 
@@ -263,6 +305,9 @@ If AI is suitable, use this prompt:
 
 Compare the suggested plan with your own judgement. Correct any unrealistic scheduling or invented information.
 
+### Verification and privacy
+Use fictional or authorised information. Do not paste confidential task lists, employee records or private meeting notes into a general AI tool. Check owners, dates, dependencies and capacity against the source; obtain approval before sharing commitments.
+
 ### Part E — Meeting/action-register practice
 
 Use a short set of notes from a fictional meeting. Create a separate list of:
@@ -273,6 +318,20 @@ Use a short set of notes from a fictional meeting. Create a separate list of:
 - Unresolved questions.
 
 Check that a proposal has not been presented as a decision.
+
+### Common mistakes
+Writing vague tasks, overloading the week, inventing dates or owners, hiding dependencies and treating proposals as decisions.
+
+### Independent task
+Prepare a second weekly plan without AI. Compare it with your first plan and explain which method produced the clearer and more realistic result.
+
+### Knowledge check
+**Question 1:** What should happen when a due date is missing? **Correct answer:** Mark it “to confirm”; do not invent a date.
+
+**Question 2:** Is a proposal the same as a confirmed decision? **Correct answer:** No; keep it separate until authorised participants agree.
+
+### Recap
+Start with an observable outcome, plan within capacity, show dependencies and preserve unknowns. Keep people accountable for decisions and approvals.
 
 ### Submission evidence
 

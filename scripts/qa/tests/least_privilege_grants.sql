@@ -171,6 +171,16 @@ BEGIN
   END IF;
 END $$;
 
+-- A pre-existing trigger must continue to fire after direct EXECUTE is revoked.
+SET ROLE authenticated;
+INSERT INTO public.mpesa_trigger_probe(id) VALUES (1);
+RESET ROLE;
+DO $ BEGIN
+  IF (SELECT count(*) FROM public.mpesa_trigger_probe) <> 1 THEN
+    RAISE EXCEPTION 'trigger-only M-Pesa enforcement function did not run';
+  END IF;
+END $;
+
 -- Future tables created by either observed owner must not inherit API-role grants.
 CREATE TABLE public.future_postgres_owned_probe(id uuid);
 SET ROLE supabase_admin;

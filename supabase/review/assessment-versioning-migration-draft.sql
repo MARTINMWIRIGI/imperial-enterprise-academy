@@ -341,6 +341,36 @@ create trigger course_modules_assessment_delete_guard
 before delete on public.course_modules
 for each row execute function private.protect_course_module_delete();
 
+-- A module's course ownership determines which learners can access its quizzes.
+-- Prevent moving a module with published/attempted assessments to another course.
+create or replace function private.protect_course_module_course_change()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $
+begin
+  if new.course_id is distinct from old.course_id
+     and exists (
+       select 1
+       from public.course_quizzes q
+       where q.module_id = old.id
+         and (
+           q.is_published
+           or q.published_at is not null
+           or exists (select 1 from public.quiz_attempts a where a.quiz_id = q.id)
+         )
+     ) then
+    raise exception 'A section containing published or attempted assessments cannot be moved to another course.';
+  end if;
+  return new;
+end;
+$;
+
+create trigger course_modules_assessment_course_guard
+before update of course_id on public.course_modules
+for each row execute function private.protect_course_module_course_change();
+
 -- Attempts are permanent records. This also protects against service-role
 -- application mistakes; account-deletion cascade policy remains a separate
 -- explicit product/legal decision and is not silently changed here.
@@ -667,6 +697,7 @@ revoke all on function private.protect_course_quiz() from public, anon, authenti
 revoke all on function private.protect_quiz_question() from public, anon, authenticated, service_role;
 revoke all on function private.protect_quiz_answer_key() from public, anon, authenticated, service_role;
 revoke all on function private.protect_course_module_delete() from public, anon, authenticated, service_role;
+revoke all on function private.protect_course_module_course_change() from public, anon, authenticated, service_role;
 revoke all on function private.protect_quiz_attempt() from public, anon, authenticated, service_role;
 revoke all on function private.reject_snapshot_mutation() from public, anon, authenticated, service_role;
 revoke all on function private.capture_quiz_attempt_snapshot() from public, anon, authenticated, service_role;
@@ -679,8 +710,8 @@ commit;
 --    confirm no legacy snapshot is fabricated.
 -- 3. Attempt direct DELETE of an attempted quiz; expect rejection.
 -- 4. Attempt DELETE of its parent course_modules row; expect rejection.
--- 5. Attempt deletion of a course containing a published/attempted module; expect
---    the module guard to abort the cascade.
+-- 5. Attempt deletion of a course containing a published/attempted module and
+--    moving such a module to another course; expect both operations to be rejected.
 -- 6. Attempt UPDATE/DELETE of a published quiz, its question and answer key;
 --    expect rejection. Repeat as service_role.
 -- 7. Attempt TRUNCATE through anon/authenticated/service_role; expect privilege denial.

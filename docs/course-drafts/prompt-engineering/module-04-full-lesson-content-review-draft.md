@@ -18,6 +18,9 @@ All examples are fictional and use synthetic information.
 ### Learning outcomes
 Learners can explain the difference between a one-off prompt and a reusable prompt template, identify stable instructions and variable inputs, and document version, owner, test cases and limitations.
 
+### Why this matters
+A prompt template can be reused safely only when its purpose, inputs, boundaries and review rules are clear to every person who uses it.
+
 ### From a single prompt to a reusable system
 
 A one-off prompt is written for one task instance. A reusable prompt template separates stable instructions from fields that change each time. A prompt system may also include source requirements, examples, test cases, review checklists and a human approval process.
@@ -44,7 +47,7 @@ Variable fields may include:
 
 Use clear placeholders such as [approved product facts] rather than vague fields such as [details]. Explain what belongs in each field and whether it is mandatory.
 
-### Example: reusable report summary template
+### Worked example: reusable report summary template
 
 Stable instruction: summarise only the supplied source and identify missing evidence.
 
@@ -123,6 +126,9 @@ D. To avoid testing.
 ### Recap
 A reusable prompt separates stable instructions from variable inputs and documents purpose, owner, version, tests and limits. Reuse only within its intended scope.
 
+### Independent task
+Convert a second low-risk prompt into a reusable template. Include required and optional fields, an out-of-scope rule, two tests and a named owner.
+
 ### Reflection
 Which prompt you already use could become a template? What input instructions and review rules are missing?
 
@@ -136,10 +142,13 @@ Which prompt you already use could become a template? What input instructions an
 ### Demonstration goal
 Convert a one-off prompt into a reusable template, then test it with different inputs and a missing-field case.
 
+### Why this matters
+A template that works for one example may fail when fields are missing or sources conflict. Testing portability prevents silent errors during reuse.
+
 ### Learning outcomes
 Learners can create clear placeholders, validate required inputs, test template portability and document when human review is required.
 
-### Demonstration scenario
+### Worked example
 
 A fictional analyst repeatedly prepares a short summary of public reports. Each report has a different title, date and set of findings, but the same summary structure is required.
 
@@ -148,6 +157,9 @@ A fictional analyst repeatedly prepares a short summary of public reports. Each 
 
 **Reusable template:**  
 “Prepare a summary of [report title] for [intended reader]. Use only [approved report text or source]. Reporting period: [confirmed period]. Answer these questions: [questions]. Return: purpose, key findings, supporting evidence, limitations and follow-up questions. Do not add external facts, invent missing figures or treat recommendations as established outcomes. List claims that require a human source check.”
+
+### Verification and privacy
+Use public or synthetic source material and confirm each output against the original. Do not place passwords, private customer records or confidential reports in a shared template or unapproved tool. Test that missing fields and conflicting sources remain visible rather than being guessed.
 
 ### Test the template
 
@@ -220,6 +232,18 @@ Which input field is most likely to be misunderstood by another user? How could 
 ### Your challenge
 Create a reusable prompt system for a recurring, low-risk task.
 
+### Learning outcomes
+Learners can define a template's scope, separate stable instructions from variable fields, specify required inputs, test normal and out-of-scope cases and document ownership and maintenance.
+
+### Why this matters
+A reusable prompt becomes a system only when another person can understand its inputs, test its behaviour and know when not to use it.
+
+### Worked example
+A fictional weekly report template requires a reporting period, approved source file and intended reader. If the source file or date range is missing, it stops and asks for clarification instead of inventing a value.
+
+### Guided practice
+Follow Parts A–D in order. Use the same test cases for the first and revised version, and record whether the template correctly handles missing and out-of-scope requests.
+
 ### Part A — Define
 State the task, intended users, scope and output. List at least two situations where the template must not be used.
 
@@ -237,6 +261,15 @@ Submit the template, field guide, test cases, outputs or excerpts, evaluation no
 
 ### Success criteria
 Clear scope; understandable placeholders; safe input rules; predictable missing-field handling; repeatable tests; and an assigned owner.
+
+### Verification and privacy
+Use synthetic or public test inputs. Confirm that every output is traceable to its source, required fields are validated and private details are not stored in the shared template. Test that out-of-scope requests trigger a stop or human clarification.
+
+### Common mistakes
+Saving private examples in a shared library, leaving required fields ambiguous, failing to test an out-of-scope request, omitting an owner and treating a template as universally reliable.
+
+### Independent task
+Ask another person to use your template with a fresh synthetic input. Record where they misunderstood a field and revise the field guide or instruction.
 
 ### Knowledge check
 

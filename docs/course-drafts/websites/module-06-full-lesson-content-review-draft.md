@@ -108,7 +108,7 @@ A website needs ongoing ownership:
 Create a monthly maintenance checklist for a second fictional site. Assign an owner, frequency, evidence and escalation route for forms, updates, access, backups, renewals and accessibility.
 
 ### References
-Use the current official documentation from the selected domain/hosting provider for DNS and HTTPS. For security controls, consult recognised guidance such as OWASP's Web Security Testing Guide: https://owasp.org/www-project-web-security-testing-guide/.
+Use the current official documentation from the selected domain/hosting provider for DNS and HTTPS. For security controls, consult recognised guidance such as OWASP's Web Security Testing Guide: https://owasp.org/projects/web-security-testing-guide.
 
 ### Common mistakes
 - Publishing with placeholder content.
@@ -314,7 +314,7 @@ Correct environment; no exposed secrets; tested key routes; clear ownership; doc
 Ask a reviewer to run one key journey using the handover checklist. Record what they could not complete independently and improve the handover instructions.
 
 ### References
-Use current provider documentation for domain, DNS and deployment settings. For security testing, consult OWASP Web Security Testing Guide: https://owasp.org/www-project-web-security-testing-guide/.
+Use current provider documentation for domain, DNS and deployment settings. For security testing, consult OWASP Web Security Testing Guide: https://owasp.org/projects/web-security-testing-guide.
 
 ### Knowledge check
 

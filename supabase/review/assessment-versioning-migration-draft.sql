@@ -4,10 +4,10 @@
 -- Generated from read-only schema inspection on 2027-01-01.
 --
 -- IMPORTANT APP COMPATIBILITY GATE:
--- The current AssessmentManager still publishes with a direct course_quizzes UPDATE
--- and adds questions/keys with two client inserts. Update it to call
--- publish_assessment_version and create_assessment_question BEFORE applying this
--- draft in staging. Otherwise publishing will be rejected by the database guard.
+-- The current branch AssessmentManager calls create_assessment_question,
+-- create_assessment_version and publish_assessment_version. The frontend and
+-- database draft must be tested together against the actual production schema
+-- in an isolated environment before either is released.
 --
 -- Preconditions before staging execution:
 -- 1. Re-run the preflight queries in the companion design/audit.
@@ -220,7 +220,7 @@ returns trigger
 language plpgsql
 security definer
 set search_path = ''
-as $
+as $$
 declare
   v_parent public.course_quizzes%rowtype;
 begin
@@ -245,7 +245,7 @@ begin
   end if;
   return new;
 end;
-$;
+$$;
 
 create trigger course_quizzes_lineage_guard
 before insert or update of assessment_family_id,version_number,supersedes_quiz_id
@@ -348,7 +348,7 @@ returns trigger
 language plpgsql
 security definer
 set search_path = ''
-as $
+as $$
 begin
   if new.course_id is distinct from old.course_id
      and exists (
@@ -365,7 +365,7 @@ begin
   end if;
   return new;
 end;
-$;
+$$;
 
 create trigger course_modules_assessment_course_guard
 before update of course_id on public.course_modules
@@ -395,8 +395,8 @@ revoke truncate on public.courses, public.course_modules, public.course_quizzes,
   public.quiz_attempt_snapshots
 from anon, authenticated, service_role;
 
--- E. Create a question and its answer key atomically. Update AssessmentManager
--- to use this RPC instead of two separate REST inserts and compensating DELETE.
+-- E. Create a question and its answer key atomically. The current branch
+-- AssessmentManager uses this RPC instead of separate REST inserts.
 create or replace function public.create_assessment_question(
   p_quiz_id uuid,
   p_prompt text,
@@ -409,7 +409,7 @@ returns uuid
 language plpgsql
 security definer
 set search_path = ''
-as $
+as $$
 declare
   v_actor uuid := auth.uid();
   v_quiz public.course_quizzes%rowtype;
@@ -458,7 +458,7 @@ begin
 
   return v_question_id;
 end;
-$;
+$$;
 
 revoke all on function public.create_assessment_question(uuid,text,jsonb,integer,integer,text) from public, anon;
 grant execute on function public.create_assessment_question(uuid,text,jsonb,integer,integer,text) to authenticated;

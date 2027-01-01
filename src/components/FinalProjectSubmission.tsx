@@ -22,6 +22,7 @@ export function FinalProjectSubmission({ courseId, userId }: Props) {
   const [saving, setSaving] = useState(false)
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
+  const isAiSkillsCourse = courseId === '55d9d3fe-4ddd-4efa-a729-5f035f79c1ae'
 
   useEffect(() => {
     if (!supabase || !userId) return
@@ -84,9 +85,9 @@ export function FinalProjectSubmission({ courseId, userId }: Props) {
   return <section className="mt-8 rounded-3xl border border-sky-200 bg-sky-50 p-4 sm:p-6">
     <div className="flex items-center gap-3">
       <div className="rounded-xl bg-yellow-300 p-2 text-slate-950"><Award size={21}/></div>
-      <div><p className="text-[10px] font-black tracking-[0.18em] text-sky-700">YOUR CAPSTONE</p><h4 className="text-lg font-black text-slate-950">Submit your practical AI project</h4></div>
+      <div><p className="text-[10px] font-black tracking-[0.18em] text-sky-700">YOUR CAPSTONE</p><h4 className="text-lg font-black text-slate-950">{isAiSkillsCourse ? 'Submit your three-task AI Skills portfolio' : 'Submit your practical AI project'}</h4></div>
     </div>
-    <p className="mt-3 text-xs leading-6 text-slate-600">Show how you used AI to solve a real problem. Do not include passwords, ID numbers, private customer details or other sensitive personal data. You may submit an improved attempt at any time.</p>
+    <p className="mt-3 text-xs leading-6 text-slate-600">{isAiSkillsCourse ? 'Submit three practical AI-assisted task records from different contexts (everyday life, learning/work and business/community). Each task must include its baseline, safe material, complete six-part IMPACT prompt, AI output, human edits, verification evidence, safety decisions and reflection. You may combine all three in one document or slide deck and link it below. Do not include passwords, PINs, OTPs, identity documents, private customer details or confidential workplace information.' : 'Show how you used AI to solve a real problem. Do not include passwords, ID numbers, private customer details or other sensitive personal data. You may submit an improved attempt at any time.'}</p>
     {submission && <div className="mt-4 rounded-2xl border border-sky-100 bg-white p-4">
       <p className="text-xs font-black text-slate-950">Latest submission received</p>
       <p className="mt-1 text-[10px] text-slate-500">{new Date(submission.submitted_at).toLocaleString()}</p>
@@ -99,22 +100,22 @@ export function FinalProjectSubmission({ courseId, userId }: Props) {
     {message && <p className="mt-3 rounded-xl bg-emerald-100 p-3 text-xs text-emerald-900">{message}</p>}
     {error && <p className="mt-3 rounded-xl bg-rose-100 p-3 text-xs text-rose-800">{error}</p>}
     <form onSubmit={submit} className="mt-4 space-y-3">
-      {field('problem_statement', '1. What real problem are you solving?', 'Who experiences the problem, and why does it matter?', 30)}
-      {field('prompts_used', '2. Which prompts did you use?', 'Share your best prompt and explain how you improved it. Remove any confidential information.', 30)}
-      {field('output_description', '3. What did you create, and how useful is it?', 'Describe your AI-assisted output and how someone would use it.', 30)}
+      {field('problem_statement', isAiSkillsCourse ? '1. Describe your three tasks, intended users and desired outcomes' : '1. What real problem are you solving?', isAiSkillsCourse ? 'For each task, describe the problem, intended user, desired outcome and how you handled it before AI.' : 'Who experiences the problem, and why does it matter?', 30)}
+      {field('prompts_used', isAiSkillsCourse ? '2. Share the IMPACT prompts for all three tasks' : '2. Which prompts did you use?', isAiSkillsCourse ? 'For each task, label Intent, Material, Perspective, Audience, Constraints and Template. Use placeholders for missing facts and remove confidential information.' : 'Share your best prompt and explain how you improved it. Remove any confidential information.', 30)}
+      {field('output_description', isAiSkillsCourse ? '3. Show the AI outputs and your human edits for all three tasks' : '3. What did you create, and how useful is it?', isAiSkillsCourse ? 'For each task, include a representative AI output, your edits, what you accepted or rejected and why.' : 'Describe your AI-assisted output and how someone would use it.', 30)}
       <label className="block text-xs font-bold text-slate-700">Optional: link to your work
         <input type="url" value={form.output_link} onChange={event => setForm(current => ({ ...current, output_link: event.target.value }))}
           className="mt-2 min-h-11 w-full rounded-xl border border-sky-100 bg-white px-3 text-sm font-normal outline-none focus:border-sky-400" placeholder="https://..." />
       </label>
-      {field('fact_checking_notes', '4. How did you check accuracy and protect data?', 'What facts did you verify, which sources did you use, and what personal data did you keep private?', 30)}
-      {field('reflection', '5. What did you learn, and what will you improve next?', 'Reflect on what worked, what did not, and your next step.', 20)}
+      {field('fact_checking_notes', isAiSkillsCourse ? '4. Verification evidence and safety decisions for each task' : '4. How did you check accuracy and protect data?', isAiSkillsCourse ? 'For each task, state what you checked, the sources or method used, what remains uncertain, and how you protected privacy and handled bias or other risks.' : 'What facts did you verify, which sources did you use, and what personal data did you keep private?', 30)}
+      {field('reflection', isAiSkillsCourse ? '5. Reflect on all three tasks and your next improvements' : '5. What did you learn, and what will you improve next?', isAiSkillsCourse ? 'What improved, what did not, what did you learn from Check → Correct → Improve, and what would you change next time?' : 'Reflect on what worked, what did not, and your next step.', 20)}
       <button disabled={saving || !userId} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-slate-950 px-5 text-xs font-black text-white disabled:opacity-50">
         <Send size={15}/>{saving ? 'Submitting project…' : submission ? 'Submit an improved attempt' : 'Submit final project'}
       </button>
     </form>
     <div className="mt-4 rounded-2xl bg-white p-4 text-[11px] leading-5 text-slate-600">
       <p className="font-black text-slate-900">Assessment rubric</p>
-      <p className="mt-1">Problem clarity 15 · Prompt quality 25 · Output usefulness 25 · Fact-checking and data safety 20 · Reflection 15.</p>
+      <p className="mt-1">{isAiSkillsCourse ? 'Problem clarity and intended outcome 15 · IMPACT prompt quality 25 · Output usefulness and human improvement 25 · Fact-checking and data safety 20 · Reflection and next steps 15.' : 'Problem clarity 15 · Prompt quality 25 · Output usefulness 25 · Fact-checking and data safety 20 · Reflection 15.'}</p>
       <p className="mt-1 font-bold">Pass: at least 60/100 and at least 12/20 for data safety.</p>
     </div>
   </section>

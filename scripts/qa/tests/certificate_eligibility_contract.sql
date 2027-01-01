@@ -22,7 +22,7 @@ begin
    insert into public.quiz_attempts values(u,q,true);
   end loop;
   s:=gen_random_uuid();
-  insert into public.project_submissions values(s,u,c,now());
+  insert into public.project_submissions(id,user_id,course_id,submitted_at) values(s,u,c,now());
   insert into public.project_reviews values(s,true,12);
   if not public.proposed_certificate_eligible(u,c) then
    raise exception 'Eligible % module course incorrectly rejected',n;
@@ -49,7 +49,7 @@ begin
   if not public.proposed_certificate_eligible(u,c) then
    raise exception 'Passing course became ineligible after removing unpassed test quiz';
   end if;
-  insert into public.project_submissions values(gen_random_uuid(),u,c,now()+interval '1 second') returning id into s;
+  insert into public.project_submissions(id,user_id,course_id,submitted_at) values(gen_random_uuid(),u,c,now()+interval '1 second') returning id into s;
   insert into public.project_reviews values(s,false,20);
   if public.proposed_certificate_eligible(u,c) then
    raise exception 'Failed latest capstone review did not block % module course',n;

@@ -419,7 +419,7 @@ function App() {
           <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
             <a href="/" className="flex items-center gap-3" aria-label="Imperial Enterprise Academy home">
               <span className="academy-footer-mark academy-header-mark"><GraduationCap size={25}/></span>
-              <div className="academy-brand-wordmark"><div className="academy-brand-primary">IMPERIAL<span className="academy-brand-accent">.</span></div><div className="academy-brand-secondary">ENTERPRISE <span>ACADEMY</span></div></div>
+              <div className="academy-brand-wordmark"><div className="academy-brand-primary">IMPERIAL<span className="academy-brand-accent">.</span></div><div className="academy-brand-secondary">ENTERPRISE <span className="academy-brand-academy">ACADEMY</span></div></div>
             </a>
             <nav className="academy-main-nav hidden items-center gap-2 text-sm font-semibold text-slate-600 md:flex" aria-label="Main navigation">
               <a className="academy-nav-link" href="/">Home</a>

@@ -18,6 +18,9 @@ All examples are fictional. Tool use and external actions require separate autho
 ### Learning outcomes
 Learners can adapt prompt structures for drafting, analysis, research and supervised workflows; identify the different evidence needs of each task; and define where human approval is required.
 
+### Why this matters
+The same prompt structure can support many tasks, but the evidence, risks and approval required differ. Choosing the right review method prevents a good-looking answer from being used for the wrong purpose.
+
 ### One structure, different task types
 
 A prompt still needs a task, context, inputs, constraints, output and review. What changes is the type of evidence and evaluation required.
@@ -33,6 +36,9 @@ A prompt still needs a task, context, inputs, constraints, output and review. Wh
 ### Research requires traceable evidence
 
 A research prompt should not ask a model to “find proof” for a preferred conclusion. It should ask a neutral question and define acceptable sources. For current or consequential claims, prioritise primary sources and check publication dates. Do not accept invented references or citations that do not support the claim.
+
+### Verification, privacy and safety
+For research, open each source, confirm its issuing body and publication date, and check that it supports the claim. For analysis, recalculate figures and inspect data definitions. For workflow design, use synthetic scenarios and check permissions, data access, reversibility and human approval. Do not place confidential records or credentials in unapproved tools.
 
 ### Tool and workflow boundaries
 
@@ -96,6 +102,9 @@ D. Ask the model to invent a new citation.
 ### Recap
 Adapt the prompt to the task. Writing needs editorial and factual checks; analysis needs data and method checks; research needs traceable sources; workflows need permission, approval and fallback controls.
 
+### Independent task
+Choose two task types from writing, analysis, research or workflow design. Write a prompt for each and create separate evaluation checklists that name evidence, privacy boundaries and the required human approval.
+
 ### Reflection
 Which of these task types requires the strongest evidence in your work? What is your verification method?
 
@@ -109,10 +118,13 @@ Which of these task types requires the strongest evidence in your work? What is 
 ### Demonstration goal
 Show how to adapt a prompt for a research summary and a workflow outline while keeping source verification and tool permissions explicit.
 
+### Why this matters
+A research answer and a workflow design may look similar on screen, but one makes claims about sources while the other proposes changes to a process. They need different safeguards before use.
+
 ### Learning outcomes
 Learners can write task-specific prompts, distinguish research output from workflow recommendations and identify external actions that require approval.
 
-### Demonstration A — Research summary
+### Worked example A — Research summary
 
 Fictional task: prepare a summary of an official public notice.
 
@@ -121,7 +133,7 @@ Prompt:
 
 Review the output against the original notice. Verify every date and condition. Do not treat the model's interpretation as an official decision.
 
-### Demonstration B — Workflow outline
+### Worked example B — Workflow outline
 
 Fictional task: design an internal process for routing routine enquiries.
 
@@ -193,6 +205,18 @@ What extra approval would be required before your workflow design could interact
 ### Your challenge
 Create and test prompts for two distinct tasks: a source-based research summary and a supervised workflow design.
 
+### Learning outcomes
+Learners can define two distinct tasks, prepare appropriate evidence and inputs, write task-specific prompts, evaluate results and identify the approvals required before real use.
+
+### Why this matters
+The exercise demonstrates that prompt quality depends on task fit: a research claim needs a traceable source, while a workflow design needs safe permissions, ownership and a fallback.
+
+### Worked example
+A fictional analyst summarises a public government notice and separately designs a draft route for synthetic enquiries. The research summary is checked against the notice; the workflow is checked for owners, permissions and manual fallback. Neither output is treated as an official decision or a deployed automation.
+
+### Guided practice
+Follow Parts A–D in order. Keep the research source fixed and the workflow scenario synthetic; record separate evaluation results for each.
+
 ### Part A — Define
 For each task, state the user, purpose, output and success criteria. Identify the risks and evidence needed.
 
@@ -210,6 +234,12 @@ Submit both prompts, source or synthetic input description, output excerpts, tas
 
 ### Success criteria
 Distinct task definitions; appropriate evidence; traceable claims; explicit workflow boundaries; and human review.
+
+### Common mistakes
+Using a research answer as a source, treating a workflow design as a live automation, omitting publication dates, giving tools excessive permissions and failing to define who approves external actions.
+
+### Independent task
+Ask a reviewer to assess a second research prompt and workflow prompt. Record one source-verification gap and one workflow permission risk, then revise both.
 
 ### Knowledge check
 

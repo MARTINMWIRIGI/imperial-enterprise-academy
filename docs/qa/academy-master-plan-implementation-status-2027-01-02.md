@@ -241,3 +241,11 @@ The user previously waived the backup step. No verified restorable production ba
 - PostgreSQL integration run `53217552149`: PostgreSQL 16 passed (29/29 steps) and PostgreSQL 17 passed (29/29 steps).
 - Both database jobs successfully applied the review-only migration to disposable databases and completed the assessment versioning/history smoke test, including the new account-deletion anonymisation regression.
 - The migration remains unexecuted against the connected Supabase project. Passing disposable CI is not a substitute for a production-shaped staging clone or recovery rehearsal.
+
+### Fresh Vercel preview — created and READY
+- Created a preview deployment for PR branch `academy/course-excellence-phase-1`, commit `d483a9501563dce29d828eed7a9663e297056dcf`.
+- Deployment ID: `dpl_FNq965z3xmh7VMYwsXas1eUXbCoS`; status: `READY`.
+- Preview URL: https://imperial-enterprise-academy-oo2uhf5y7-martins-projects-63b021e5.vercel.app
+- Vercel build logs confirm `npm run build`, TypeScript compilation and Vite bundling completed successfully (1,648 modules transformed).
+- This is a preview deployment only. It has not been promoted or aliased to production.
+- Browser-level visual/responsive testing and authenticated learner/admin flows have not yet been performed. The preview URL could not be inspected through the available webpage reader; do not claim visual QA complete.

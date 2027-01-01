@@ -36,7 +36,7 @@ The existing quiz UUID is the attempt's version reference, so no separate versio
 
 ## 3. Attempt snapshot
 
-Add nullable `assessment_snapshot jsonb` to `quiz_attempts`. The submission RPC should populate it transactionally with:
+Create a separate `quiz_attempt_snapshots` table with one row per new attempt, linked by a unique FK to `quiz_attempts.id`. Store the snapshot JSONB in that table, not on `quiz_attempts`, because learners can read their own attempt rows and PostgreSQL RLS does not provide column-level secrecy. The snapshot table must have RLS enabled, no learner SELECT policy, and an admin-only SELECT policy. The submission RPC should populate it transactionally with:
 - quiz title, description, passing score, attempt policy and version identifiers;
 - question IDs, prompt, ordered options and position;
 - correct option and explanation, stored only in an admin-protected snapshot;
@@ -44,7 +44,7 @@ Add nullable `assessment_snapshot jsonb` to `quiz_attempts`. The submission RPC 
 
 Never expose the answer-bearing snapshot to learners. If learners need post-attempt review, provide a separate learner-safe view/RPC that omits answer keys and explanations or returns only an approved correctness signal.
 
-Existing attempts cannot be reconstructed with certainty if question content has changed since they were taken. Leave their snapshot NULL and preserve stored score, submitted answers and timestamp. Do not fabricate historical snapshots.
+Existing attempts cannot be reconstructed with certainty if question content has changed since they were taken. Do not create snapshot rows for existing attempts unless the exact historical content is independently verified. Preserve stored score, submitted answers and timestamp. Do not fabricate historical snapshots.
 
 ## 4. Database enforcement
 
@@ -95,7 +95,7 @@ The interim UI does not yet implement clone/version creation. Until that feature
 **Stage B — additive schema**
 - Add family/version/publication/retirement fields and indexes.
 - Backfill existing rows with family_id = id and version_number = 1.
-- Add nullable assessment_snapshot; leave existing attempts NULL.
+- Create the separate admin-only `quiz_attempt_snapshots` table; leave existing attempts without snapshot rows.
 - Add constraints only after preflight confirms data compatibility.
 - Do not delete, recreate or change existing IDs.
 
@@ -103,7 +103,7 @@ The interim UI does not yet implement clone/version creation. Until that feature
 - Test triggers and RPCs in staging first.
 - Add immutable-row protection and atomic admin question/key creation.
 - Update submit_course_quiz to snapshot the exact assessment version transactionally, preserving response fields and current scoring formula.
-- Keep answer-bearing snapshot inaccessible to learners.
+- Keep answer-bearing snapshot table inaccessible to learners; do not add the JSONB snapshot to the learner-readable attempt table.
 - Add audit logging for version creation, publication, retirement and blocked destructive actions.
 
 **Stage D — UI**

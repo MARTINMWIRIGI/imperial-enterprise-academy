@@ -201,3 +201,27 @@ The following are mandatory before production consideration:
 - Live Supabase: no changes made.
 - Supabase plan: Free retained.
 - PR #31: open, draft and unmerged.
+
+
+## 12. Implementation-specific findings from the live read-only inventory
+
+A follow-up read-only inventory inspected the current public table columns, the Storage bucket/object metadata and the two deployed M-Pesa Edge Functions. No records or function deployments were changed.
+
+### M-Pesa payment lifecycle dependency
+- The live payments table has amount_kes, payment_method, status, learner_note, admin_note, submitted_at, verified_at, verified_by, mpesa_phone_number, checkout and merchant request IDs, receipt number, result code/description, transaction date, raw mpesa_callback_payload JSONB, payment_environment and updated_at. There is no separate currency column; amounts are explicitly KES.
+- mpesa-stk-push requires an authenticated user, creates a pending payment row, stores the supplied phone number and sends that phone to Safaricom.
+- mpesa-callback looks up the payment by CheckoutRequestID, compares the callback phone with the stored phone, and on successful confirmation marks the payment verified and activates course enrolment. It also stores the complete callback payload in several callback branches, including rejected, manual-review and verified outcomes.
+- Therefore, closure must not redact the phone or detach the payment's user link while an STK payment is pending or callback processing is incomplete. Proposed safe behaviour: block closure while a pending STK payment or unresolved manual-review callback exists; allow closure only after a final state is reached and reconciliation postconditions pass. This prevents a callback from attempting to create an enrolment with a null user_id.
+- After final settlement, redact the phone and raw callback JSON unless a documented dispute/accounting need justifies a restricted subset. Preserve payment ID, course ID, amount_kes, payment method, final status, timestamps, provider receipt/reference identifiers and approved result metadata. Checkout/merchant request IDs should be retained only if they serve a documented reconciliation purpose.
+- The callback's raw JSON may contain the payer phone and other metadata. Redaction must be field-aware and must not break idempotency or Safaricom reconciliation.
+
+### Storage and file inventory
+- One Storage bucket exists: academy-private. It is private and currently has zero objects.
+- The certificates table has an optional file_path, so certificate PDFs may still be stored externally or added later. Current zero Storage objects does not prove there are no external file URLs in application records.
+- Before implementation, search every URL/path column, project submission output_link, certificate file_path, application-generated PDF and any external file store. The storage object owner/metadata rules must be included if objects are introduced.
+
+### Account closure implementation gates added
+- Do not close an account with pending STK payment or unresolved callback/manual-review state.
+- Treat M-Pesa callback processing as a financial workflow that must settle before the user FK is detached.
+- Add tests for closure during pending STK, callback success/failure/manual-review, duplicate callback idempotency, and retry after closure.
+- Test that retained payment data does not expose payer phone or raw callback JSON to learners or anon users.

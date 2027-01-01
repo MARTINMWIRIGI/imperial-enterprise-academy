@@ -15,7 +15,8 @@ $$;
 
 create table public.courses(
  id uuid primary key default gen_random_uuid(),
- title text not null
+ title text not null,
+ status text not null default 'published'
 );
 create table public.course_modules(
  id uuid primary key default gen_random_uuid(),
@@ -32,6 +33,11 @@ create table public.course_enrollments(
  course_id uuid not null references public.courses(id) on delete cascade,
  user_id uuid not null references auth.users(id) on delete cascade,
  status text not null default 'active'
+);
+create table public.course_lessons(
+ id uuid primary key default gen_random_uuid(),
+ module_id uuid not null references public.course_modules(id) on delete cascade,
+ is_preview boolean not null default false
 );
 create table public.course_quizzes(
  id uuid primary key default gen_random_uuid(),
@@ -149,7 +155,10 @@ create trigger issue_certificate_after_quiz_attempt
 after insert on public.quiz_attempts
 for each row execute function public.check_course_certificate_eligibility_trigger();
 
+alter table public.courses enable row level security;
 alter table public.course_modules enable row level security;
+alter table public.course_lessons enable row level security;
+alter table public.course_enrollments enable row level security;
 alter table public.course_quizzes enable row level security;
 alter table public.quiz_questions enable row level security;
 alter table public.quiz_answer_keys enable row level security;
@@ -158,6 +167,53 @@ alter table public.user_roles enable row level security;
 
 create policy "Users can read own role" on public.user_roles
 for select to authenticated using (auth.uid()=user_id);
+create policy "Admins manage courses" on public.courses
+for all to authenticated
+using (exists(select 1 from public.user_roles r where r.user_id=auth.uid() and r.role='admin'))
+with check (exists(select 1 from public.user_roles r where r.user_id=auth.uid() and r.role='admin'));
+create policy "Enrolled learners can view their courses" on public.courses
+for select to authenticated using (exists(
+ select 1 from public.course_enrollments e where e.course_id=courses.id
+ and e.user_id=auth.uid() and e.status in ('active','completed')
+));
+create policy "Public can view published courses" on public.courses
+for select to anon,authenticated using (status='published');
+create policy "Admins manage course modules" on public.course_modules
+for all to authenticated
+using (exists(select 1 from public.user_roles r where r.user_id=auth.uid() and r.role='admin'))
+with check (exists(select 1 from public.user_roles r where r.user_id=auth.uid() and r.role='admin'));
+create or replace function public.has_published_preview_lesson(p_module_id uuid)
+returns boolean language sql stable security definer set search_path=public as $
+ select exists(
+  select 1 from public.course_modules m
+  join public.courses c on c.id=m.course_id
+  join public.course_lessons l on l.module_id=m.id
+  where m.id=p_module_id and c.status='published' and l.is_preview is true
+ );
+$;
+create policy "Enrolled learners and preview modules view course modules" on public.course_modules
+for select to authenticated using (
+ exists(select 1 from public.course_enrollments e where e.course_id=course_modules.course_id
+ and e.user_id=auth.uid() and e.status in ('active','completed'))
+ or public.has_published_preview_lesson(id)
+);
+create policy "Admins manage course lessons" on public.course_lessons
+for all to authenticated
+using (exists(select 1 from public.user_roles r where r.user_id=auth.uid() and r.role='admin'))
+with check (exists(select 1 from public.user_roles r where r.user_id=auth.uid() and r.role='admin'));
+create policy "Enrolled learners view course lessons" on public.course_lessons
+for select to authenticated using (
+ exists(select 1 from public.course_modules m join public.course_enrollments e on e.course_id=m.course_id
+ where m.id=course_lessons.module_id and e.user_id=auth.uid() and e.status in ('active','completed'))
+ or (is_preview=true and exists(select 1 from public.course_modules m join public.courses c on c.id=m.course_id
+ where m.id=course_lessons.module_id and c.status='published'))
+);
+create policy "Admins manage enrollments" on public.course_enrollments
+for all to authenticated
+using (exists(select 1 from public.user_roles ur where ur.user_id=auth.uid() and ur.role='admin'))
+with check (exists(select 1 from public.user_roles ur where ur.user_id=auth.uid() and ur.role='admin'));
+create policy "Learners view own enrollments" on public.course_enrollments
+for select to authenticated using (user_id=auth.uid());
 create policy "Admins manage course quizzes" on public.course_quizzes
 for all to authenticated
 using (exists(select 1 from public.user_roles r where r.user_id=auth.uid() and r.role='admin'))
@@ -192,7 +248,7 @@ create policy "Learners view own quiz attempts" on public.quiz_attempts
 for select to authenticated using (user_id=auth.uid());
 
 grant select on public.user_roles to authenticated;
-grant select,insert,update,delete on public.course_modules,public.course_quizzes,public.quiz_questions,public.quiz_answer_keys to authenticated;
+grant select,insert,update,delete on public.courses,public.course_modules,public.course_lessons,public.course_enrollments,public.course_quizzes,public.quiz_questions,public.quiz_answer_keys to authenticated;
 grant select on public.quiz_attempts to authenticated;
 grant select on public.course_quizzes,public.quiz_questions,public.quiz_attempts to anon;
 
@@ -202,12 +258,15 @@ insert into auth.users(id) values
  ('00000000-0000-4000-8000-000000000003');
 insert into public.user_roles(user_id,role)
 values ('00000000-0000-4000-8000-000000000001','admin');
-insert into public.courses(id,title)
-values ('10000000-0000-4000-8000-000000000001','Synthetic test course');
+insert into public.courses(id,title,status)
+values ('10000000-0000-4000-8000-000000000001','Synthetic test course','published');
 insert into public.course_modules(id,course_id,title,description,position)
 values ('20000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001','Synthetic module','',1);
 insert into public.course_enrollments(course_id,user_id,status)
 values ('10000000-0000-4000-8000-000000000001','00000000-0000-4000-8000-000000000002','active');
+insert into public.course_lessons(id,module_id,is_preview) values
+ ('70000000-0000-4000-8000-000000000001','20000000-0000-4000-8000-000000000001',true),
+ ('70000000-0000-4000-8000-000000000002','20000000-0000-4000-8000-000000000001',false);
 insert into public.course_quizzes(id,module_id,title,description,passing_score,attempts_allowed,is_published,position)
 values ('30000000-0000-4000-8000-000000000001','20000000-0000-4000-8000-000000000001','Legacy assessment','Synthetic baseline',70,2,true,1);
 insert into public.quiz_questions(id,quiz_id,prompt,options,position)

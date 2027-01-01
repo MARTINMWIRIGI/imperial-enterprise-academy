@@ -8,7 +8,7 @@
 ## Why targeted replacements are preferred
 
 The read-only audit found that most of the 50 current questions are relevant. The required corrections are narrow:
-- Module 1 contains an official-source verification scenario that overlaps with Module 9's tender-deadline question.
+- Module 1 contains an official-source verification scenario that overlaps with Module 9's tender-deadline question; the replacement tests the foundational meaning and limits of generative AI instead.
 - Module 3 contains a “People” expansion that conflicts with the controlling IMPACT framework: **Intent, Material, Perspective, Audience, Constraints, Template**.
 - Module 6's arithmetic example needs explicit assumptions.
 - Module 10 should assess the approved three-task portfolio, not treat the optional 30-day plan as a substitute.

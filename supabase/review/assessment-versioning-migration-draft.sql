@@ -640,7 +640,7 @@ returns void
 language plpgsql
 security definer
 set search_path = ''
-as $
+as $$
 declare
   v_actor uuid := auth.uid();
   v_new public.course_quizzes%rowtype;
@@ -722,7 +722,7 @@ begin
     and actor_id = v_actor
     and operation = 'publish_version';
 end;
-$;
+$$;
 
 revoke all on function public.replace_published_assessment_family(uuid,uuid) from public, anon;
 grant execute on function public.replace_published_assessment_family(uuid,uuid) to authenticated;

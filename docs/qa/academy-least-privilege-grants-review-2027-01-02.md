@@ -125,3 +125,20 @@ The migration remains review-only. No production grants, default privileges, pol
 
 
 A later full integration run `53213993926` also completed successfully on both PostgreSQL 16 and PostgreSQL 17 after the assessment-bank QA tooling was added. Both jobs passed the RLS matrix, quiz RPC/concurrency, least-privilege grants, certificate eligibility/concurrency and assessment-versioning safeguards.
+
+
+## Revised grant proposal validation — latest result
+
+After correcting the compatibility details (anonymous RLS-filtered SELECT on five curriculum/assessment tables, admin-only answer-key SELECT, service-role payment creation, and authenticated-only preview predicate execution), full integration run `53214791559` passed on both PostgreSQL 16 and PostgreSQL 17.
+
+Both jobs passed:
+- creation and application of the revised review-only grants draft;
+- privilege and default-privilege assertions;
+- production-shaped preview RLS;
+- least-privilege assessment ACL slice;
+- anonymous, learner and administrator effective RLS matrix;
+- quiz RPC regression and concurrency;
+- certificate eligibility, RPC/trigger/guard and concurrency;
+- assessment-versioning and history safeguards.
+
+The revised SQL remains in `supabase/review/` and has not been applied to production.

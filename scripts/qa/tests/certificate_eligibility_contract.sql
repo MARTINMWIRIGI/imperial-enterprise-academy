@@ -54,8 +54,12 @@ begin
   if public.proposed_certificate_eligible(u,c) then
    raise exception 'Failed latest capstone review did not block % module course',n;
   end if;
+  update public.course_enrollments set status='cancelled' where user_id=u and course_id=c;
+  if public.proposed_certificate_eligible(u,c) then
+   raise exception 'Cancelled enrolment incorrectly passed for % module course',n;
+  end if;
+  update public.course_enrollments set status='active' where user_id=u and course_id=c;
  end loop;
- -- Incomplete lesson must block eligibility.
 end
 $tests$;
 select 'PASS: proposed certificate eligibility is independent of 7/9/10 module counts and enforces completed lessons, active enrolment, published-quiz passes and latest-capstone review' as result;

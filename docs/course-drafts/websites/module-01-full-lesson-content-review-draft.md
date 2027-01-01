@@ -92,6 +92,9 @@ The business does not need online payments or customer accounts at the first sta
 6. Check that the plan matches the business and does not invent claims.
 7. Remove unnecessary features and record unanswered questions.
 
+### Independent task
+Create a one-page brief for a second fictional or authorised business. State the audience, primary goal, three visitor tasks, essential content, confirmed facts, unknowns and one success measure.
+
 ### Common mistakes
 - Starting with colours and animations before defining the goal.
 - Choosing a platform before listing requirements.
@@ -145,7 +148,7 @@ A requirements brief gives the owner and builder a shared definition of the firs
 ### Learning outcomes
 Learners can define visitor needs, list minimum features, compare platform approaches and identify questions that need owner confirmation.
 
-### Demonstration scenario
+### Worked example: fictional Nairobi cleaning service
 
 A fictional Nairobi cleaning service wants a website. The owner has confirmed the service category and a business contact email. The service area, prices, staff qualifications and customer reviews have not been confirmed.
 
@@ -236,6 +239,9 @@ Which proposed feature could be deferred without preventing visitors from achiev
 
 ### Your challenge
 Prepare a website planning brief for a fictional or authorised small business.
+
+### Worked example
+A fictional Gikomba tailoring shop wants visitors to view confirmed services and request a fitting. The first release needs a service page, opening-hours information once confirmed and an approved enquiry route. It does not need customer accounts or online payment until the owner has a verified process and maintenance plan.
 
 ### Learning outcomes
 By the end, the learner can define an audience and goal, separate confirmed facts from assumptions, prioritise requirements and submit a brief that a builder can act on.

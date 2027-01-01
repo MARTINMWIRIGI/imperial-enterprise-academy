@@ -37,7 +37,7 @@ if MIGRATIONS_DIR.exists():
         fail("Assessment versioning draft must remain outside executable migrations.")
 
 # The authoring contract requires a meaningful explanation for every question.
-question_rpc = sql.split("create or replace function public.create_assessment_question(", 1)[1].split("\n$;", 1)[0]
+question_rpc = sql.split("create or replace function public.create_assessment_question(", 1)[1].split("\n$$;", 1)[0]
 if "p_explanation text default" in question_rpc:
     fail("Question RPC must not silently default an explanation.")
 if "nullif(btrim(p_explanation),'') is null" not in question_rpc:
@@ -60,7 +60,7 @@ for rpc in required_rpcs:
 feedback_start = sql.find("create or replace function public.get_quiz_attempt_feedback(")
 if feedback_start < 0:
     fail("Missing post-submission feedback RPC.")
-feedback_end = sql.find("$;", feedback_start)
+feedback_end = sql.find("$$;", feedback_start)
 if feedback_end < 0:
     fail("Feedback RPC body is not terminated.")
 feedback_rpc = sql[feedback_start:feedback_end]

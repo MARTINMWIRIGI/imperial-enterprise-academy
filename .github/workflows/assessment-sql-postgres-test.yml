@@ -71,6 +71,16 @@ jobs:
           PGUSER: postgres
           PGDATABASE: quiz_concurrency_test
         run: bash scripts/qa/tests/submit_course_quiz_concurrency.sh
+      - name: Create isolated certificate eligibility database
+        env:
+          PGPASSWORD: academy_test_password
+        run: |
+          createdb -h localhost -U postgres certificate_eligibility_test
+          psql -h localhost -U postgres -d certificate_eligibility_test -v ON_ERROR_STOP=1 -f scripts/qa/fixtures/certificate_eligibility_contract.sql
+      - name: Verify structure-independent certificate eligibility contract
+        env:
+          PGPASSWORD: academy_test_password
+        run: psql -h localhost -U postgres -d certificate_eligibility_test -v ON_ERROR_STOP=1 -f scripts/qa/tests/certificate_eligibility_contract.sql
       - name: Apply review-only migration to disposable PostgreSQL
         env:
           PGPASSWORD: academy_test_password

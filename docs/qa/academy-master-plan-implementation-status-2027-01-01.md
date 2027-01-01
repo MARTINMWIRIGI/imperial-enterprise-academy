@@ -78,7 +78,7 @@ The SQL draft proposes:
 - Admin-only clone, atomic question/key creation and publish/retire RPCs.
 - Module-level publication serialization to avoid concurrent publication of separate assessment families in one module.
 
-The draft has **not** been executed or validated by PostgreSQL. It needs independent review and isolated tests.
+The draft has **not** been executed or validated by PostgreSQL. A source-level review has now identified malformed dollar-quote delimiters in several function definitions, a stale compatibility comment, the account-deletion cascade conflict, and an incomplete cross-family retirement path. See [Assessment Versioning SQL Static Review](assessment-versioning-static-review-2027-01-01.md). The draft must be corrected and independently tested before any database execution.
 
 A material policy issue remains: `quiz_attempts.user_id` currently cascades when an Auth user is deleted. The proposed attempt immutability guard would block that cascade. The linked snapshot table also uses restrictive retention. Decide the account-erasure/assessment-retention policy before final migration design; do not silently change account deletion behaviour.
 

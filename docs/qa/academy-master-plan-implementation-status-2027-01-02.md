@@ -249,3 +249,25 @@ The user previously waived the backup step. No verified restorable production ba
 - Vercel build logs confirm `npm run build`, TypeScript compilation and Vite bundling completed successfully (1,648 modules transformed).
 - This is a preview deployment only. It has not been promoted or aliased to production.
 - Browser-level visual/responsive testing and authenticated learner/admin flows have not yet been performed. The preview URL could not be inspected through the available webpage reader; do not claim visual QA complete.
+
+## Live Supabase account-deletion dependency audit — 2027-01-02
+
+### Environment confirmed (read-only inspection)
+- Supabase organisation `Imperial Enterprise` is on the Free plan (`tier_free`). Academy project `imperial-enterprise-academy` is `ACTIVE_HEALTHY`, PostgreSQL 17.12. No project plan or schema settings were changed.
+- The connected project's migration history contains the existing Academy migrations through `20261231204140`; the assessment-versioning/account-deletion review draft is not applied.
+- Read-only row counts at inspection: `auth.users` 5; `profiles` 5; `course_enrollments` 4; `lesson_progress` 5; `payments` 11; `certificates` 0; `quiz_attempts` 2; `ai_challenge_progress` 11; `project_submissions` 0.
+
+### Critical finding
+- Live foreign-key inspection found 27 references to `auth.users` across auth and public schemas. Most application-owned user references currently use `ON DELETE CASCADE`.
+- Public cascade targets include community posts/replies/reports, AI challenge certificate reviews, AI challenge daily work/enrolments/progress, certificates, course enrolments, learner portfolio/reader/weekly mission data, lesson progress, payments, profiles, project submissions, quiz attempts and user roles.
+- `payments.user_id` currently cascades; `certificates.user_id` currently cascades; `course_enrollments.user_id`, `lesson_progress.user_id`, `ai_challenge_progress.user_id`, and several other learner-history references also cascade.
+- `project_reviews.reviewer_id` currently uses the default NO ACTION behavior and can block auth-user deletion if a user has reviewer records.
+- Therefore, applying only the assessment-history `ON DELETE SET NULL` draft would not preserve the full learner record set. An account deletion may delete payments, certificates, enrolments, progress and other records, or fail on a restrictive FK.
+- The current live row counts show 11 payment rows, 4 enrolment rows, 5 lesson-progress rows and 11 AI challenge progress rows. Certificates currently count 0, but their future preservation still matters.
+
+### Safety decision
+- Do not apply the review-only migration to the connected Supabase project. No live records or schema were modified during this audit.
+- The previously approved anonymised retention applies specifically to quiz assessment history. It does not authorise anonymising or deleting payment records, certificates, enrolments, lesson progress, AI challenge records, community content, or reviewer references.
+- Before any account-deletion implementation can be considered safe, define retention/anonymisation behavior for every application-owned `auth.users` foreign key, including nullable constraints, certificate identity/verification, payment audit/legal retention, and restrictive reviewer references. Add disposable PostgreSQL regression coverage for the complete graph.
+- Preserve the Free plan. Do not create a Supabase development branch or new project without checking and confirming any associated cost first.
+- This audit supersedes any earlier implication that the account-deletion workflow is ready for staging or production. PR #31 remains draft and unmerged.

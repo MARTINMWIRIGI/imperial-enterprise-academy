@@ -16,6 +16,9 @@
 ### Learning outcomes
 Learners can write page copy around visitor needs, create a consistent visual direction, prepare content hierarchy and check copy and visuals for accuracy, accessibility and rights.
 
+### Why this matters
+Copy and visual direction shape the visitor's first understanding of the business. Clear, truthful and readable pages help people decide what to do next.
+
 ### Website copy is part of the user experience
 
 Website copy should help visitors understand what the organisation offers, who it serves, what happens next and how to take action. Good copy is specific, scannable and supported by facts.
@@ -53,6 +56,9 @@ A consistent design helps visitors understand the site. Consistency does not mea
 
 Choose readable text sizes, sufficient colour contrast, descriptive link labels and clear focus states. Do not rely on colour alone to communicate status. Images that convey information need useful text alternatives. Forms need visible labels and understandable error messages.
 
+### Verification, privacy and safety
+Confirm every service, qualification, price, result and guarantee with the owner or an authoritative record. Check spelling, dates, links and calls to action. Use only authorised images and approved brand assets; never present generated people, premises or testimonials as real evidence. Do not include private customer information in copy or prompts.
+
 ### Use real, authorised visuals
 
 Use the business's approved logo and images it owns or has permission to use. Do not present AI-generated people, premises, products or testimonials as real business evidence. If AI-generated visuals are used, ensure they do not misrepresent the actual offer.
@@ -69,6 +75,12 @@ Use the business's approved logo and images it owns or has permission to use. Do
 5. Check readability, contrast, link text and image rights.
 6. Ask a reviewer whether the page's purpose is clear.
 7. Refine the copy and hierarchy.
+
+### Independent task
+Prepare a copy and visual-direction brief for a second page. Include the visitor question, verified claims, CTA, visual hierarchy, image rights and accessibility checks.
+
+### References
+W3C Web Accessibility Initiative, WCAG 2.2 Quick Reference: https://www.w3.org/WAI/WCAG22/quickref/. Verify the actual page; a design brief alone does not establish conformance.
 
 ### Common mistakes
 - Writing for search engines rather than visitors.
@@ -117,6 +129,9 @@ What is the main question your page copy must answer in its first screen?
 ### Demonstration goal
 Create a page content draft and a small visual system from an approved website brief.
 
+### Why this matters
+A page must communicate the actual offer clearly and consistently while remaining readable and usable across devices.
+
 ### Learning outcomes
 Learners can draft a page structure, write accurate copy, define design tokens and review the page for readability and accessibility.
 
@@ -154,6 +169,9 @@ A small design system can define:
 
 Check colour contrast with a reliable contrast tool. Avoid selecting colours only because they look attractive in a screenshot.
 
+### Verification, privacy and safety
+Check every service statement against the approved brief and remove unsupported qualifications, guarantees or prices. Use authorised images and brand assets. If a page includes an enquiry form, collect only necessary information and identify the approved recipient. Check contrast, focus, labels and keyboard use with reliable tools and manual review.
+
 ### Step 4 — Check responsive content
 
 A long heading may wrap awkwardly on mobile. A two-column section may need to stack. Buttons need comfortable touch targets. Images should not hide important text or cause horizontal scrolling.
@@ -166,6 +184,12 @@ A long heading may wrap awkwardly on mobile. A two-column section may need to st
 5. Preview at mobile and desktop widths.
 6. Ask a reviewer to find the primary action quickly.
 7. Record all changes and unresolved claims.
+
+### Independent task
+Produce a one-page copy and design handoff for another page, with each factual claim linked to its source or owner approval and each visual choice linked to an accessibility check.
+
+### References
+W3C WCAG 2.2 Quick Reference: https://www.w3.org/WAI/WCAG22/quickref/. Use it alongside actual keyboard, mobile and screen-reader testing.
 
 ### Common mistakes
 - AI invents a professional designation.
@@ -214,6 +238,15 @@ Which copy or design choice would most likely confuse a visitor on a small scree
 ### Your challenge
 Prepare copy and visual direction for one page of your planned website.
 
+### Learning outcomes
+Learners can write accurate visitor-centred copy, define a consistent visual direction, verify claims and check the page for accessibility and rights.
+
+### Why this matters
+The page should explain the offer and next action without relying on unsupported claims or inaccessible design choices.
+
+### Worked example
+A fictional Nairobi bookkeeping service has confirmed it supports small businesses with monthly bookkeeping and basic record organisation. The page can explain those services, but it leaves fees, professional memberships and tax representation out until the owner confirms them.
+
 ### Part A — Define
 State the page purpose, visitor question and primary action.
 
@@ -233,11 +266,23 @@ Create:
 ### Part D — Check and improve
 Review copy for factual accuracy and plain language. Check contrast, heading order, link text, image rights and mobile layout. Remove unsupported claims.
 
+### Verification, privacy and safety
+Check every claim against approved business information. Use authorised or licensed visuals and obtain permission for real people's images. Avoid personal customer details in page copy and AI prompts. Check contrast, heading order, labels and keyboard focus before sign-off.
+
+### Common mistakes
+Using invented credentials or testimonials, copying images without permission, choosing low-contrast colours, writing vague CTAs and forgetting mobile or keyboard users.
+
 ### Submission evidence
 Submit the page copy draft, visual-direction sheet, source/approval notes, accessibility checks and mobile preview notes.
 
 ### Success criteria
 Visitor-centred copy; verified claims; coherent visual hierarchy; readable contrast; authorised images; and clear next action.
+
+### Independent task
+Adapt the visual direction and page copy for a second page with a different visitor goal. Record which content and design choices must change and why.
+
+### References
+W3C WCAG 2.2 Quick Reference: https://www.w3.org/WAI/WCAG22/quickref/. Check current guidance and test the finished page rather than relying on the brief alone.
 
 ### Knowledge check
 

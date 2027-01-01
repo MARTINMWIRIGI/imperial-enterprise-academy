@@ -560,22 +560,43 @@ Each seven-minute lesson should include: one measurable outcome; a plain-languag
 **ID:** `00da0141-761c-4768-990d-fbf2619e93b8` · 7 min  
 **Outcome:** Create a reusable prompt or template with placeholders and safeguards.  
 **Teach:** Templates should specify purpose, required inputs, output format, constraints, source rules and what to do when information is missing. Version and test them.  
-**Try:** Create a reusable template for a meeting action summary using fictional notes.  
+**Guided practice:** Create a reusable meeting-action template with placeholders for meeting name, date, decision, owner and deadline. Add an instruction to mark missing information as “to confirm” and test it with two fictional note sets.
 **Check:** Why should templates use placeholders instead of embedding private information?
+**Why it matters:** A reusable template saves time only when it produces consistent, reviewable results and does not carry private information from one task into another.
+**Worked example:** A meeting-action template uses placeholders for date, decision, owner and deadline. If the notes do not name an owner, the output says “to confirm” rather than guessing.
+**Verification:** Test the template with at least two different fictional inputs, including one with missing information. Check whether the output follows the format and flags gaps correctly.
+**Privacy & safety:** Store generic instructions and placeholders, not passwords, customer records, private meeting notes or personal identifiers.
+**Common mistake:** Embedding real names or private facts in a reusable prompt, or saving a template that has only been tested once.
+**Independent task:** Save a versioned template with purpose, required inputs, output format, constraints, missing-information rule, two tests and a last-reviewed date.
+**Recap:** Use placeholders; test normal and incomplete inputs; version the template and record its limits.
 
 ### 37. Design a safe customer enquiry workflow
 **ID:** `277244da-48ff-43af-bd58-de25f3dc211a` · 7 min  
 **Outcome:** Design a supervised enquiry workflow with safe escalation.  
 **Teach:** Classify the enquiry, retrieve approved facts, draft a response, check it, send through an authorised channel and record the outcome. Escalate complaints, payments, safety, sensitive data and unknown policy questions.  
-**Try:** Test a fictional enquiry with missing stock information.  
+**Guided practice:** Run a fictional enquiry through classify, retrieve approved facts, draft, human check, authorised send and record. Make the workflow stop and escalate when stock, payment or policy information is unknown.
 **Check:** Should an assistant guess stock availability? No; it should ask a staff member or approved inventory source.
+**Why it matters:** A customer-facing workflow can affect money, safety and trust. It must know when to stop and ask an authorised person.
+**Worked example:** A fictional customer asks whether a product is in stock. The assistant retrieves an approved inventory fact; if the inventory source is unavailable, it drafts a holding reply and escalates rather than guessing.
+**Verification:** Check the approved price list, inventory, warranty, delivery terms and escalation policy before a reply is sent. Record who approved a sensitive or unusual response.
+**Privacy & safety:** Use only the customer details needed to respond. Keep records in an approved system with access controls; do not paste full private conversations into a public AI chat.
+**Common mistake:** Letting an assistant promise availability, issue refunds or answer payment disputes without an authorised source and human approval.
+**Independent task:** Create a workflow diagram with stop/escalate triggers for payment disputes, complaints, safety issues, sensitive data and unknown policy questions.
+**Recap:** Retrieve approved facts; check before sending; stop and escalate when the workflow reaches its limits.
 
 ### 38. Design a content or job-search workflow
 **ID:** `b4ff3d50-6159-467a-a81b-276a30cf7f1c` · 7 min  
 **Outcome:** Build a repeatable workflow with evidence and human review.  
 **Teach:** A content workflow can move from source facts to brief, draft, verification, approval and publishing. A job-search workflow can move from job advert to skills match, truthful CV draft, review and application tracking. Do not fabricate experience or publish unapproved content.  
-**Try:** Choose one workflow and define inputs, output, review and recordkeeping.  
+**Guided practice:** Choose content or job search. Map each step from source to final approval, identify the evidence required and mark the person responsible for the final check.
 **Check:** What must be checked before a job application is submitted or a post is published?
+**Why it matters:** Repeatable steps reduce missed checks, but a workflow must preserve truthful claims and the person's control over what is published or submitted.
+**Worked example:** A job-search workflow starts with a real vacancy from an employer's official careers page, matches only supported skills, drafts a CV and requires the applicant to approve every claim.
+**Verification:** Confirm the employer, vacancy, closing date, application route and required documents through an official source. For content, verify every claim and obtain approval before publishing.
+**Privacy & safety:** Protect CVs, identity details, references and customer information. Do not upload another person's documents without permission or share private application links publicly.
+**Common mistake:** Applying through an unverified advert, paying an unexpected “recruitment fee” without checking legitimacy, or allowing AI to invent experience.
+**Independent task:** Produce a workflow checklist with source verification, evidence for each claim, human approval and a secure recordkeeping step.
+**Recap:** Verify the source; keep claims truthful; protect personal data and approve before submission or publication.
 
 ---
 

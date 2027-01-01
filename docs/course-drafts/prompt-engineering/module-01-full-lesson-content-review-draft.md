@@ -21,6 +21,9 @@ By the end, learners can define prompt engineering, distinguish task/context/con
 ### Why this matters
 A well-specified prompt makes expectations visible, but only testing and review show whether it is suitable for the task.
 
+### Privacy and safety
+Use public or synthetic source material for practice. Do not include passwords, PINs, one-time codes, private customer records, confidential reports or personal identifiers in an unapproved AI tool. Share only the minimum input needed for the task.
+
 ### The core idea
 
 Prompt engineering is the deliberate design and testing of instructions given to an AI system so that its output better fits a defined task. It is not magic wording, a secret phrase or simply making a prompt longer. A prompt is an input specification. The result still depends on the model, available context, tools, ambiguity and the quality of the source information.

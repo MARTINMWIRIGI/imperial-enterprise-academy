@@ -360,7 +360,7 @@ before update or delete on public.quiz_attempts
 for each row execute function private.protect_quiz_attempt();
 
 -- Row triggers do not protect TRUNCATE, so remove TRUNCATE from API roles.
-revoke truncate on public.course_modules, public.course_quizzes,
+revoke truncate on public.courses, public.course_modules, public.course_quizzes,
   public.quiz_questions, public.quiz_answer_keys, public.quiz_attempts,
   public.quiz_attempt_snapshots
 from anon, authenticated, service_role;
@@ -587,79 +587,39 @@ $$;
 revoke all on function public.publish_assessment_version(uuid) from public, anon;
 grant execute on function public.publish_assessment_version(uuid) to authenticated;
 
--- G. Replace submit_course_quiz without changing its scoring, lock, enrolment,
--- attempt-limit, or return-payload semantics. New attempts also get a private
--- answer-bearing snapshot in the same transaction.
-create or replace function public.submit_course_quiz(p_quiz_id uuid, p_answers jsonb)
-returns jsonb
+-- G. Capture every NEW attempt with an answer-bearing snapshot via a database
+-- AFTER INSERT trigger. This keeps the existing submit_course_quiz RPC byte-for-byte
+-- unchanged (including row lock, attempt limit, score rounding, return JSON and grants).
+-- Snapshot creation is in the same transaction: a failed snapshot rolls back the attempt.
+create or replace function private.capture_quiz_attempt_snapshot()
+returns trigger
 language plpgsql
 security definer
 set search_path = ''
-as $function$
+as $$
 declare
-  v_user_id uuid := auth.uid();
   v_quiz public.course_quizzes%rowtype;
-  v_total integer;
-  v_correct integer;
-  v_score integer;
-  v_passed boolean;
-  v_attempt_count integer;
-  v_attempt_id uuid;
+  v_question_count integer;
+  v_key_count integer;
   v_snapshot jsonb;
 begin
-  if v_user_id is null then
-    raise exception 'You must be signed in to submit a quiz.';
-  end if;
-
-  select q.* into v_quiz
+  select * into v_quiz
   from public.course_quizzes q
-  where q.id = p_quiz_id and q.is_published = true
-  for update;
+  where q.id = new.quiz_id;
 
-  if not found then raise exception 'This quiz is not available.'; end if;
+  if not found then raise exception 'Assessment for attempt snapshot not found.'; end if;
 
-  if not exists (
-    select 1
-    from public.course_modules m
-    join public.course_enrollments e on e.course_id = m.course_id
-    where m.id = v_quiz.module_id
-      and e.user_id = v_user_id
-      and e.status in ('active','completed')
-  ) then
-    raise exception 'You must be enrolled in this course to take the quiz.';
-  end if;
+  select count(*) into v_question_count
+  from public.quiz_questions q where q.quiz_id = new.quiz_id;
 
-  select count(*) into v_attempt_count
-  from public.quiz_attempts a
-  where a.quiz_id = p_quiz_id and a.user_id = v_user_id;
-
-  if v_quiz.attempts_allowed > 0 and v_attempt_count >= v_quiz.attempts_allowed then
-    raise exception 'You have reached the attempt limit for this quiz.';
-  end if;
-
-  select count(*) into v_total
-  from public.quiz_questions where quiz_id = p_quiz_id;
-  if v_total = 0 then raise exception 'This quiz has no questions yet.'; end if;
-
-  select count(*) into v_correct
+  select count(*) into v_key_count
   from public.quiz_questions q
   join public.quiz_answer_keys k on k.question_id = q.id
-  where q.quiz_id = p_quiz_id
-    and (p_answers ->> q.id::text) ~ '^[0-5]$'
-    and (p_answers ->> q.id::text)::integer = k.correct_option;
+  where q.quiz_id = new.quiz_id;
 
-  -- Preserve the live RPC's integer rounding before pass-mark comparison.
-  v_score := round((v_correct::numeric / v_total::numeric) * 100)::integer;
-  v_passed := v_score >= v_quiz.passing_score;
-
-  insert into public.quiz_attempts(
-    quiz_id,user_id,answers,score,total_questions,passed
-  )
-  values (
-    p_quiz_id,v_user_id,coalesce(p_answers,'{}'::jsonb),
-    v_score,v_total,v_passed
-  )
-  returning id into v_attempt_id;
+  if v_question_count = 0 or v_question_count <> v_key_count then
+    raise exception 'Cannot record attempt: assessment question/answer-key set is incomplete.';
+  end if;
 
   select jsonb_build_object(
     'quiz_id',v_quiz.id,
@@ -687,26 +647,18 @@ begin
   into v_snapshot
   from public.quiz_questions q
   join public.quiz_answer_keys k on k.question_id = q.id
-  where q.quiz_id = p_quiz_id;
+  where q.quiz_id = new.quiz_id;
 
   insert into public.quiz_attempt_snapshots(attempt_id,snapshot)
-  values (v_attempt_id,v_snapshot);
+  values (new.id,v_snapshot);
 
-  return jsonb_build_object(
-    'attempt_id',v_attempt_id,
-    'score',v_score,
-    'correct_answers',v_correct,
-    'total_questions',v_total,
-    'passed',v_passed,
-    'passing_score',v_quiz.passing_score,
-    'attempts_used',v_attempt_count + 1,
-    'attempts_allowed',v_quiz.attempts_allowed
-  );
+  return new;
 end;
-$function$;
+$$;
 
-revoke all on function public.submit_course_quiz(uuid,jsonb) from public, anon;
-grant execute on function public.submit_course_quiz(uuid,jsonb) to authenticated, service_role;
+create trigger quiz_attempts_capture_snapshot
+after insert on public.quiz_attempts
+for each row execute function private.capture_quiz_attempt_snapshot();
 
 -- H. Explicitly keep internal helper functions unavailable to API roles.
 revoke all on function private.quiz_is_protected(uuid) from public, anon, authenticated, service_role;
@@ -717,6 +669,7 @@ revoke all on function private.protect_quiz_answer_key() from public, anon, auth
 revoke all on function private.protect_course_module_delete() from public, anon, authenticated, service_role;
 revoke all on function private.protect_quiz_attempt() from public, anon, authenticated, service_role;
 revoke all on function private.reject_snapshot_mutation() from public, anon, authenticated, service_role;
+revoke all on function private.capture_quiz_attempt_snapshot() from public, anon, authenticated, service_role;
 
 commit;
 
@@ -735,8 +688,8 @@ commit;
 --    copied options/keys, and original version unchanged.
 -- 9. Publish version 2; assert version 1 is retired and version 2 is the only published
 --    row in the family. Verify learner quiz selection sees only the current version.
--- 10. Submit a staging attempt; verify integer-rounded score and pass result match
---     pre-migration behaviour, snapshot is created transactionally, and snapshot is
+-- 10. Submit a staging attempt; verify the existing submit_course_quiz scoring and
+--     return payload are unchanged, snapshot is created transactionally, and snapshot is
 --     unreadable to anon and learners but readable to an admin.
 -- 11. Test 2/3 answers at a 70% threshold (score 67, fail), 3/3 (100, pass),
 --     invalid option indexes, missing answers, and concurrent attempts/limits.

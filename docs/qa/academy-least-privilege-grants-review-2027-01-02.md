@@ -38,7 +38,7 @@ The companion file `supabase/review/least-privilege-grants-draft.sql` proposes:
 5. Remove anonymous and authenticated default table grants, and anonymous default sequence grants, for both observed object owners. Leave function defaults unchanged in this scoped draft: removing PostgreSQL's default `PUBLIC EXECUTE` requires a global per-owner change that could affect other schemas.
 6. Remove anonymous EXECUTE on `has_published_preview_lesson(uuid)` (the function remains executable by authenticated users for the `course_modules` RLS policy), and revoke PUBLIC/anon/authenticated EXECUTE on the trigger-only M-Pesa enforcement function. Leave other RPC ACLs, RLS policies, table data and authenticated sequence grants unchanged.
 
-The draft deliberately keeps authenticated CRUD on course content tables used by the admin curriculum manager, and keeps the current direct write paths for learner/admin features. It does not attempt to solve every grant at once.
+The draft deliberately keeps authenticated CRUD on course content tables used by the admin curriculum manager, and keeps the current direct write paths for learner/admin features. It preserves admin-only answer-key SELECT through RLS, removes authenticated payment INSERT because the Edge Function uses service role, and keeps authenticated payment SELECT/UPDATE for the learner/admin UI. It does not attempt to solve every grant at once.
 
 ## Automated disposable-database coverage
 
@@ -52,7 +52,7 @@ The draft deliberately keeps authenticated CRUD on course content tables used by
 - Apply the draft only to a disposable PostgreSQL 16 and 17 database built from the production-shaped schema.
 - Assert anon can read published courses and receive zero rows from authenticated-only curriculum/assessment RLS policies, but cannot read answer keys, learner, payment, certificate, challenge, profile or community records.
 - Assert authenticated learners can read their own enrolment, lesson progress, attempts, submissions, reviews, payments, certificates, profile, challenge and personal learning data.
-- Assert learner writes still work: progress upsert, reader-data upsert, payment insert, project submission insert, challenge enrolment/progress/work, portfolio insert/delete, weekly mission upsert, community post/reply/report.
+- Assert learner writes still work: progress upsert, reader-data upsert, project submission insert, challenge enrolment/progress/work, portfolio insert/delete, weekly mission upsert, community post/reply/report. Payment creation remains in the M-Pesa Edge Function using the service-role client; authenticated learners read their own payment status and administrators can update payment status.
 - Assert admin operations still work: course/module/lesson CRUD, quiz draft creation, question creation via RPC, publishing via RPC, payment verification, live-session create/update, project review upsert, community moderation, certificate eligibility and issuance RPCs.
 - Assert anonymous certificate verification remains available; the preview predicate remains executable by authenticated users for its RLS policy but not directly by anon. Anon cannot execute the trigger-only M-Pesa function.
 - Assert answer keys remain inaccessible to anon; authenticated table-level SELECT remains available but RLS permits rows only to admins. Direct writes remain denied; question/key creation remains behind the approved SECURITY DEFINER RPC.

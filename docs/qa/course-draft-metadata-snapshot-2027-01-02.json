@@ -1,0 +1,1023 @@
+{
+  "generated_on": "2027-01-02",
+  "branch": "academy/course-excellence-phase-1",
+  "source": "Review-only course draft metadata",
+  "modules": [
+    {
+      "course_slug": "build-websites-with-ai",
+      "module_id": "4a3ba5c1-b023-473e-94b4-402b91f5cdc0",
+      "module_position": 1,
+      "module_title": null
+    },
+    {
+      "course_slug": "build-websites-with-ai",
+      "module_id": "b33f4b62-5164-4391-997a-c6b256914026",
+      "module_position": 2,
+      "module_title": null
+    },
+    {
+      "course_slug": "build-websites-with-ai",
+      "module_id": "f044e291-6ca6-448c-9a72-ca0852003e3f",
+      "module_position": 3,
+      "module_title": null
+    },
+    {
+      "course_slug": "build-websites-with-ai",
+      "module_id": "6c22eba4-8b53-49d8-bb0d-bf2a7dcc5004",
+      "module_position": 4,
+      "module_title": null
+    },
+    {
+      "course_slug": "build-websites-with-ai",
+      "module_id": "2b0128e5-73e6-442c-aa88-8a7d186efe02",
+      "module_position": 5,
+      "module_title": null
+    },
+    {
+      "course_slug": "build-websites-with-ai",
+      "module_id": "160d2c4e-cc8d-4135-804f-eb54b0c356db",
+      "module_position": 6,
+      "module_title": null
+    },
+    {
+      "course_slug": "build-websites-with-ai",
+      "module_id": "a2e495ff-4730-4e92-8b72-6aacaab99aa5",
+      "module_position": 7,
+      "module_title": null
+    },
+    {
+      "course_slug": "ai-skills-everyday-life-work-business",
+      "module_id": "e77ce491-9fe8-4e2b-8750-c468fce7fd20",
+      "module_position": 1,
+      "module_title": "Understanding Artificial Intelligence"
+    },
+    {
+      "course_slug": "ai-skills-everyday-life-work-business",
+      "module_id": "2dd63a18-4cc0-47b2-b8d6-d620ac71ea7d",
+      "module_position": 2,
+      "module_title": "Getting Started with AI Tools"
+    },
+    {
+      "course_slug": "ai-skills-everyday-life-work-business",
+      "module_id": "1e711a0f-1246-458c-9248-4eebafbd9685",
+      "module_position": 3,
+      "module_title": "Mastering Prompt Engineering: The IMPACT Method"
+    },
+    {
+      "course_slug": "ai-skills-everyday-life-work-business",
+      "module_id": "152d8084-1df3-4793-a767-c904f07962ec",
+      "module_position": 4,
+      "module_title": "AI for Everyday Life"
+    },
+    {
+      "course_slug": "ai-skills-everyday-life-work-business",
+      "module_id": "abd44d3c-b937-4d18-8a44-bd8e978029f4",
+      "module_position": 5,
+      "module_title": "AI for Productivity and Work"
+    },
+    {
+      "course_slug": "ai-skills-everyday-life-work-business",
+      "module_id": "a813b586-0e0c-484b-8846-5700381abe40",
+      "module_position": 6,
+      "module_title": "AI for Business and Entrepreneurship"
+    },
+    {
+      "course_slug": "ai-skills-everyday-life-work-business",
+      "module_id": "eb8fda13-d542-48b0-945c-01ea87469637",
+      "module_position": 7,
+      "module_title": "Creating Content with AI"
+    },
+    {
+      "course_slug": "ai-skills-everyday-life-work-business",
+      "module_id": "90aa3ec4-c794-4915-a745-0f3d81917bbe",
+      "module_position": 8,
+      "module_title": "Building Practical AI Workflows"
+    },
+    {
+      "course_slug": "ai-skills-everyday-life-work-business",
+      "module_id": "e2e33878-1fab-405a-8f23-41700826eb0e",
+      "module_position": 9,
+      "module_title": "Responsible and Safe AI Use in Kenya"
+    },
+    {
+      "course_slug": "ai-skills-everyday-life-work-business",
+      "module_id": "a4d3c5eb-0822-4288-9058-4367a9c25f6b",
+      "module_position": 10,
+      "module_title": "Final Practical Project and Next Steps"
+    },
+    {
+      "course_slug": "ai-productivity-professional-work",
+      "module_id": "901bb5a4-a850-468f-a28a-6caeeb359cc0",
+      "module_position": 1,
+      "module_title": null
+    },
+    {
+      "course_slug": "ai-productivity-professional-work",
+      "module_id": "440b82c9-97e2-4e39-85e3-be207b486c97",
+      "module_position": 2,
+      "module_title": null
+    },
+    {
+      "course_slug": "ai-productivity-professional-work",
+      "module_id": "9cddc098-3212-4006-8c4f-d53bbede465b",
+      "module_position": 3,
+      "module_title": null
+    },
+    {
+      "course_slug": "ai-productivity-professional-work",
+      "module_id": "871683c4-762f-43e6-9b4e-231befc1332b",
+      "module_position": 4,
+      "module_title": null
+    },
+    {
+      "course_slug": "ai-productivity-professional-work",
+      "module_id": "f336fc83-646f-440f-a30d-e2af5250f86f",
+      "module_position": 5,
+      "module_title": null
+    },
+    {
+      "course_slug": "ai-productivity-professional-work",
+      "module_id": "3dbc7462-525a-48e6-9342-69b4bace5ea9",
+      "module_position": 6,
+      "module_title": null
+    },
+    {
+      "course_slug": "ai-productivity-professional-work",
+      "module_id": "f3d7ea0b-5146-4a54-8a6d-a64aa8ae3762",
+      "module_position": 7,
+      "module_title": null
+    }
+  ],
+  "lessons": [
+    {
+      "course_slug": "build-websites-with-ai",
+      "module_id": "4a3ba5c1-b023-473e-94b4-402b91f5cdc0",
+      "module_position": 1,
+      "module_title": null,
+      "lesson_id": "ccdde1ba-7038-492f-b883-d6b2d195698f",
+      "lesson_title": "Understand: Website Planning and AI Foundations",
+      "lesson_position": 1,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "build-websites-with-ai",
+      "module_id": "4a3ba5c1-b023-473e-94b4-402b91f5cdc0",
+      "module_position": 1,
+      "module_title": null,
+      "lesson_id": "5504b62e-99b3-468d-81ea-589ce00d5350",
+      "lesson_title": "Apply: Website Planning and AI Foundations",
+      "lesson_position": 2,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "build-websites-with-ai",
+      "module_id": "4a3ba5c1-b023-473e-94b4-402b91f5cdc0",
+      "module_position": 1,
+      "module_title": null,
+      "lesson_id": "c20d15a7-2f28-4cfc-8e79-573670e9a64f",
+      "lesson_title": "Guided practice: Website Planning and AI Foundations",
+      "lesson_position": 3,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "build-websites-with-ai",
+      "module_id": "b33f4b62-5164-4391-997a-c6b256914026",
+      "module_position": 2,
+      "module_title": null,
+      "lesson_id": "8d35466c-0f45-42ab-a8aa-e54dbe2b887b",
+      "lesson_title": "Understand: Write a Website Brief",
+      "lesson_position": 1,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "build-websites-with-ai",
+      "module_id": "b33f4b62-5164-4391-997a-c6b256914026",
+      "module_position": 2,
+      "module_title": null,
+      "lesson_id": "567976af-c9ba-4958-be73-661551760129",
+      "lesson_title": "Apply: Write a Website Brief",
+      "lesson_position": 2,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "build-websites-with-ai",
+      "module_id": "b33f4b62-5164-4391-997a-c6b256914026",
+      "module_position": 2,
+      "module_title": null,
+      "lesson_id": "3c84eaf5-157c-444d-9729-c14ed347da07",
+      "lesson_title": "Guided practice: Write a Website Brief",
+      "lesson_position": 3,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "build-websites-with-ai",
+      "module_id": "f044e291-6ca6-448c-9a72-ca0852003e3f",
+      "module_position": 3,
+      "module_title": null,
+      "lesson_id": "1e8db09a-0188-48cb-815b-99ee1653016f",
+      "lesson_title": "Understand: Plan Pages and User Journeys",
+      "lesson_position": 1,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "build-websites-with-ai",
+      "module_id": "f044e291-6ca6-448c-9a72-ca0852003e3f",
+      "module_position": 3,
+      "module_title": null,
+      "lesson_id": "d3e163de-7188-4856-a34f-f1f6eb24af67",
+      "lesson_title": "Apply: Plan Pages and User Journeys",
+      "lesson_position": 2,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "build-websites-with-ai",
+      "module_id": "f044e291-6ca6-448c-9a72-ca0852003e3f",
+      "module_position": 3,
+      "module_title": null,
+      "lesson_id": "01667a29-3661-406e-baa6-0333af29d62c",
+      "lesson_title": "Guided practice: Plan Pages and User Journeys",
+      "lesson_position": 3,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "build-websites-with-ai",
+      "module_id": "6c22eba4-8b53-49d8-bb0d-bf2a7dcc5004",
+      "module_position": 4,
+      "module_title": null,
+      "lesson_id": "91772b9a-3168-409a-b73a-bc3d5b408091",
+      "lesson_title": "Understand: Website Copy and Visual Direction",
+      "lesson_position": 1,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "build-websites-with-ai",
+      "module_id": "6c22eba4-8b53-49d8-bb0d-bf2a7dcc5004",
+      "module_position": 4,
+      "module_title": null,
+      "lesson_id": "18104047-58be-4e12-a611-db6b2c5bda7a",
+      "lesson_title": "Apply: Website Copy and Visual Direction",
+      "lesson_position": 2,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "build-websites-with-ai",
+      "module_id": "6c22eba4-8b53-49d8-bb0d-bf2a7dcc5004",
+      "module_position": 4,
+      "module_title": null,
+      "lesson_id": "5da9bfd5-fa8a-458a-865b-e80799d2ed3d",
+      "lesson_title": "Guided practice: Website Copy and Visual Direction",
+      "lesson_position": 3,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "build-websites-with-ai",
+      "module_id": "2b0128e5-73e6-442c-aa88-8a7d186efe02",
+      "module_position": 5,
+      "module_title": null,
+      "lesson_id": "42f73918-3392-46c3-8478-2df8726433c8",
+      "lesson_title": "Understand: Build and Test Responsive Websites",
+      "lesson_position": 1,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "build-websites-with-ai",
+      "module_id": "2b0128e5-73e6-442c-aa88-8a7d186efe02",
+      "module_position": 5,
+      "module_title": null,
+      "lesson_id": "33dedf8e-a04e-46be-8fed-e9e5a0eda2fa",
+      "lesson_title": "Apply: Build and Test Responsive Websites",
+      "lesson_position": 2,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "build-websites-with-ai",
+      "module_id": "2b0128e5-73e6-442c-aa88-8a7d186efe02",
+      "module_position": 5,
+      "module_title": null,
+      "lesson_id": "27344f4b-a0ee-4ab0-803f-795b3b6a9c32",
+      "lesson_title": "Guided practice: Build and Test Responsive Websites",
+      "lesson_position": 3,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "build-websites-with-ai",
+      "module_id": "160d2c4e-cc8d-4135-804f-eb54b0c356db",
+      "module_position": 6,
+      "module_title": null,
+      "lesson_id": "46c3c69a-6663-481d-9cc0-651b9710704c",
+      "lesson_title": "Understand: Publish, Secure and Maintain",
+      "lesson_position": 1,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "build-websites-with-ai",
+      "module_id": "160d2c4e-cc8d-4135-804f-eb54b0c356db",
+      "module_position": 6,
+      "module_title": null,
+      "lesson_id": "cf30fb36-06cc-4fe9-b8e9-4e8b2b0f343e",
+      "lesson_title": "Apply: Publish, Secure and Maintain",
+      "lesson_position": 2,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "build-websites-with-ai",
+      "module_id": "160d2c4e-cc8d-4135-804f-eb54b0c356db",
+      "module_position": 6,
+      "module_title": null,
+      "lesson_id": "b66dd312-ffbc-4667-960a-4f65e175baa2",
+      "lesson_title": "Guided practice: Publish, Secure and Maintain",
+      "lesson_position": 3,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "build-websites-with-ai",
+      "module_id": "a2e495ff-4730-4e92-8b72-6aacaab99aa5",
+      "module_position": 7,
+      "module_title": null,
+      "lesson_id": "1ab55485-62d9-4e03-acc3-f085b1146a58",
+      "lesson_title": "Capstone brief and success criteria",
+      "lesson_position": 1,
+      "duration_minutes": 20
+    },
+    {
+      "course_slug": "build-websites-with-ai",
+      "module_id": "a2e495ff-4730-4e92-8b72-6aacaab99aa5",
+      "module_position": 7,
+      "module_title": null,
+      "lesson_id": "0883399e-6f6d-4a0b-8ba9-c14b62e812d1",
+      "lesson_title": "Build, test and document your project",
+      "lesson_position": 2,
+      "duration_minutes": 20
+    },
+    {
+      "course_slug": "build-websites-with-ai",
+      "module_id": "a2e495ff-4730-4e92-8b72-6aacaab99aa5",
+      "module_position": 7,
+      "module_title": null,
+      "lesson_id": "468b1493-b1c0-4747-9c45-04aea9f36f09",
+      "lesson_title": "Submit, reflect and plan next steps",
+      "lesson_position": 3,
+      "duration_minutes": 20
+    },
+    {
+      "course_slug": "ai-skills-everyday-life-work-business",
+      "module_id": "e77ce491-9fe8-4e2b-8750-c468fce7fd20",
+      "module_position": 1,
+      "module_title": "Understanding Artificial Intelligence",
+      "lesson_id": "f1d6643d-7ef9-424b-983f-a7ce95e4914d",
+      "lesson_title": "AI in everyday language",
+      "lesson_position": 1,
+      "duration_minutes": 7
+    },
+    {
+      "course_slug": "ai-skills-everyday-life-work-business",
+      "module_id": "e77ce491-9fe8-4e2b-8750-c468fce7fd20",
+      "module_position": 1,
+      "module_title": "Understanding Artificial Intelligence",
+      "lesson_id": "ed5238af-53c9-4bac-bb56-4c324189b662",
+      "lesson_title": "AI you already use in Kenya",
+      "lesson_position": 2,
+      "duration_minutes": 7
+    },
+    {
+      "course_slug": "ai-skills-everyday-life-work-business",
+      "module_id": "e77ce491-9fe8-4e2b-8750-c468fce7fd20",
+      "module_position": 1,
+      "module_title": "Understanding Artificial Intelligence",
+      "lesson_id": "32200abe-e03e-414e-9959-30e3cc170d33",
+      "lesson_title": "How chatbots answer—and why they can be wrong",
+      "lesson_position": 3,
+      "duration_minutes": 7
+    },
+    {
+      "course_slug": "ai-skills-everyday-life-work-business",
+      "module_id": "e77ce491-9fe8-4e2b-8750-c468fce7fd20",
+      "module_position": 1,
+      "module_title": "Understanding Artificial Intelligence",
+      "lesson_id": "58df6eb5-df3d-4dd0-b7d3-2c88145655cc",
+      "lesson_title": "AI, jobs and the human advantage",
+      "lesson_position": 4,
+      "duration_minutes": 7
+    },
+    {
+      "course_slug": "ai-skills-everyday-life-work-business",
+      "module_id": "2dd63a18-4cc0-47b2-b8d6-d620ac71ea7d",
+      "module_position": 2,
+      "module_title": "Getting Started with AI Tools",
+      "lesson_id": "3ad144c4-e9dc-4588-b845-9bff495ced35",
+      "lesson_title": "Choose an AI assistant for the task",
+      "lesson_position": 1,
+      "duration_minutes": 7
+    },
+    {
+      "course_slug": "ai-skills-everyday-life-work-business",
+      "module_id": "2dd63a18-4cc0-47b2-b8d6-d620ac71ea7d",
+      "module_position": 2,
+      "module_title": "Getting Started with AI Tools",
+      "lesson_id": "c4867763-d5b5-46bb-85c7-0f76f7e417a9",
+      "lesson_title": "Create an account and understand free plans",
+      "lesson_position": 2,
+      "duration_minutes": 7
+    },
+    {
+      "course_slug": "ai-skills-everyday-life-work-business",
+      "module_id": "2dd63a18-4cc0-47b2-b8d6-d620ac71ea7d",
+      "module_position": 2,
+      "module_title": "Getting Started with AI Tools",
+      "lesson_id": "53c4478c-813e-4971-be3a-d800fdb6de5d",
+      "lesson_title": "Use text, voice, photos and files on a phone",
+      "lesson_position": 3,
+      "duration_minutes": 7
+    },
+    {
+      "course_slug": "ai-skills-everyday-life-work-business",
+      "module_id": "2dd63a18-4cc0-47b2-b8d6-d620ac71ea7d",
+      "module_position": 2,
+      "module_title": "Getting Started with AI Tools",
+      "lesson_id": "a3bc0b99-fcd6-43bb-834d-10bc852a0f32",
+      "lesson_title": "Build better conversations and compare tools",
+      "lesson_position": 4,
+      "duration_minutes": 7
+    },
+    {
+      "course_slug": "ai-skills-everyday-life-work-business",
+      "module_id": "1e711a0f-1246-458c-9248-4eebafbd9685",
+      "module_position": 3,
+      "module_title": "Mastering Prompt Engineering: The IMPACT Method",
+      "lesson_id": "06d6eaa3-d8f5-4352-a298-86e5a1225651",
+      "lesson_title": "The IMPACT formula",
+      "lesson_position": 1,
+      "duration_minutes": 7
+    },
+    {
+      "course_slug": "ai-skills-everyday-life-work-business",
+      "module_id": "1e711a0f-1246-458c-9248-4eebafbd9685",
+      "module_position": 3,
+      "module_title": "Mastering Prompt Engineering: The IMPACT Method",
+      "lesson_id": "c4891911-678f-407e-b4be-df13b0e410ae",
+      "lesson_title": "Give context, examples and a useful role",
+      "lesson_position": 2,
+      "duration_minutes": 7
+    },
+    {
+      "course_slug": "ai-skills-everyday-life-work-business",
+      "module_id": "1e711a0f-1246-458c-9248-4eebafbd9685",
+      "module_position": 3,
+      "module_title": "Mastering Prompt Engineering: The IMPACT Method",
+      "lesson_id": "184b84ea-445e-44fa-9d5d-ea06912bf20a",
+      "lesson_title": "Break complex tasks into stages",
+      "lesson_position": 3,
+      "duration_minutes": 7
+    },
+    {
+      "course_slug": "ai-skills-everyday-life-work-business",
+      "module_id": "1e711a0f-1246-458c-9248-4eebafbd9685",
+      "module_position": 3,
+      "module_title": "Mastering Prompt Engineering: The IMPACT Method",
+      "lesson_id": "2623768c-c627-4964-a813-a351441cf9af",
+      "lesson_title": "Ask clarifying questions before drafting",
+      "lesson_position": 4,
+      "duration_minutes": 7
+    },
+    {
+      "course_slug": "ai-skills-everyday-life-work-business",
+      "module_id": "1e711a0f-1246-458c-9248-4eebafbd9685",
+      "module_position": 3,
+      "module_title": "Mastering Prompt Engineering: The IMPACT Method",
+      "lesson_id": "a9993545-de3d-46df-bd28-d55b5ca982f7",
+      "lesson_title": "Fix weak answers and build a prompt library",
+      "lesson_position": 5,
+      "duration_minutes": 7
+    },
+    {
+      "course_slug": "ai-skills-everyday-life-work-business",
+      "module_id": "152d8084-1df3-4793-a767-c904f07962ec",
+      "module_position": 4,
+      "module_title": "AI for Everyday Life",
+      "lesson_id": "8c2fd538-f884-4416-b2e7-5c344fe73f35",
+      "lesson_title": "Plan meals and shopping on a budget",
+      "lesson_position": 1,
+      "duration_minutes": 7
+    },
+    {
+      "course_slug": "ai-skills-everyday-life-work-business",
+      "module_id": "152d8084-1df3-4793-a767-c904f07962ec",
+      "module_position": 4,
+      "module_title": "AI for Everyday Life",
+      "lesson_id": "c7a75d59-2e00-45f3-92e5-ff172761a6e3",
+      "lesson_title": "Household budgeting and savings goals",
+      "lesson_position": 2,
+      "duration_minutes": 7
+    },
+    {
+      "course_slug": "ai-skills-everyday-life-work-business",
+      "module_id": "152d8084-1df3-4793-a767-c904f07962ec",
+      "module_position": 4,
+      "module_title": "AI for Everyday Life",
+      "lesson_id": "6f079455-33b1-417d-b25c-2d5fe574ed95",
+      "lesson_title": "Study support and helping children learn",
+      "lesson_position": 3,
+      "duration_minutes": 7
+    },
+    {
+      "course_slug": "ai-skills-everyday-life-work-business",
+      "module_id": "152d8084-1df3-4793-a767-c904f07962ec",
+      "module_position": 4,
+      "module_title": "AI for Everyday Life",
+      "lesson_id": "2484825d-080c-4b27-b35b-88cc62de6fbf",
+      "lesson_title": "Letters, travel and personal schedules",
+      "lesson_position": 4,
+      "duration_minutes": 7
+    },
+    {
+      "course_slug": "ai-skills-everyday-life-work-business",
+      "module_id": "152d8084-1df3-4793-a767-c904f07962ec",
+      "module_position": 4,
+      "module_title": "AI for Everyday Life",
+      "lesson_id": "e5e89b74-2544-4336-834b-ea0da6cb590b",
+      "lesson_title": "Health and legal questions: use AI carefully",
+      "lesson_position": 5,
+      "duration_minutes": 7
+    },
+    {
+      "course_slug": "ai-skills-everyday-life-work-business",
+      "module_id": "abd44d3c-b937-4d18-8a44-bd8e978029f4",
+      "module_position": 5,
+      "module_title": "AI for Productivity and Work",
+      "lesson_id": "4d7e7716-fad5-43bc-a9d0-afaf34ca0739",
+      "lesson_title": "Write clear emails and difficult messages",
+      "lesson_position": 1,
+      "duration_minutes": 7
+    },
+    {
+      "course_slug": "ai-skills-everyday-life-work-business",
+      "module_id": "abd44d3c-b937-4d18-8a44-bd8e978029f4",
+      "module_position": 5,
+      "module_title": "AI for Productivity and Work",
+      "lesson_id": "af0fad55-4949-465e-a51b-0234ce280015",
+      "lesson_title": "Turn meeting notes into minutes and actions",
+      "lesson_position": 2,
+      "duration_minutes": 7
+    },
+    {
+      "course_slug": "ai-skills-everyday-life-work-business",
+      "module_id": "abd44d3c-b937-4d18-8a44-bd8e978029f4",
+      "module_position": 5,
+      "module_title": "AI for Productivity and Work",
+      "lesson_id": "21323a0e-0044-4a54-aab3-e1b834ec2082",
+      "lesson_title": "Summarise documents and check the summary",
+      "lesson_position": 3,
+      "duration_minutes": 7
+    },
+    {
+      "course_slug": "ai-skills-everyday-life-work-business",
+      "module_id": "abd44d3c-b937-4d18-8a44-bd8e978029f4",
+      "module_position": 5,
+      "module_title": "AI for Productivity and Work",
+      "lesson_id": "f9ddf2a7-1296-4bcf-9f54-4f290e52e722",
+      "lesson_title": "Use AI with spreadsheets and simple data",
+      "lesson_position": 4,
+      "duration_minutes": 7
+    },
+    {
+      "course_slug": "ai-skills-everyday-life-work-business",
+      "module_id": "abd44d3c-b937-4d18-8a44-bd8e978029f4",
+      "module_position": 5,
+      "module_title": "AI for Productivity and Work",
+      "lesson_id": "e45adf87-2fa8-4c03-9fe9-b6d321d0a9bf",
+      "lesson_title": "Create reports and presentations",
+      "lesson_position": 5,
+      "duration_minutes": 7
+    },
+    {
+      "course_slug": "ai-skills-everyday-life-work-business",
+      "module_id": "abd44d3c-b937-4d18-8a44-bd8e978029f4",
+      "module_position": 5,
+      "module_title": "AI for Productivity and Work",
+      "lesson_id": "f19e25a5-b5b4-4004-999d-3535477ad9ec",
+      "lesson_title": "Improve CVs, cover letters and interviews",
+      "lesson_position": 6,
+      "duration_minutes": 7
+    },
+    {
+      "course_slug": "ai-skills-everyday-life-work-business",
+      "module_id": "a813b586-0e0c-484b-8846-5700381abe40",
+      "module_position": 6,
+      "module_title": "AI for Business and Entrepreneurship",
+      "lesson_id": "60c9f446-4159-41f3-bcab-dee171ec4ecd",
+      "lesson_title": "Test a business idea and challenge assumptions",
+      "lesson_position": 1,
+      "duration_minutes": 7
+    },
+    {
+      "course_slug": "ai-skills-everyday-life-work-business",
+      "module_id": "a813b586-0e0c-484b-8846-5700381abe40",
+      "module_position": 6,
+      "module_title": "AI for Business and Entrepreneurship",
+      "lesson_id": "01800560-47f8-4ac4-a6b7-8a03dd66f629",
+      "lesson_title": "Understand customers and competitors",
+      "lesson_position": 2,
+      "duration_minutes": 7
+    },
+    {
+      "course_slug": "ai-skills-everyday-life-work-business",
+      "module_id": "a813b586-0e0c-484b-8846-5700381abe40",
+      "module_position": 6,
+      "module_title": "AI for Business and Entrepreneurship",
+      "lesson_id": "8e48583b-6dd2-494b-9cfc-628a430cfe59",
+      "lesson_title": "Costing, pricing and break-even",
+      "lesson_position": 3,
+      "duration_minutes": 7
+    },
+    {
+      "course_slug": "ai-skills-everyday-life-work-business",
+      "module_id": "a813b586-0e0c-484b-8846-5700381abe40",
+      "module_position": 6,
+      "module_title": "AI for Business and Entrepreneurship",
+      "lesson_id": "5e3c3792-ae60-4be7-8edd-faadda3d9536",
+      "lesson_title": "Write a one-page business plan",
+      "lesson_position": 4,
+      "duration_minutes": 7
+    },
+    {
+      "course_slug": "ai-skills-everyday-life-work-business",
+      "module_id": "a813b586-0e0c-484b-8846-5700381abe40",
+      "module_position": 6,
+      "module_title": "AI for Business and Entrepreneurship",
+      "lesson_id": "6aa12d1a-de9f-45eb-a834-c9bf811aafd6",
+      "lesson_title": "Customer replies, sales follow-up and records",
+      "lesson_position": 5,
+      "duration_minutes": 7
+    },
+    {
+      "course_slug": "ai-skills-everyday-life-work-business",
+      "module_id": "eb8fda13-d542-48b0-945c-01ea87469637",
+      "module_position": 7,
+      "module_title": "Creating Content with AI",
+      "lesson_id": "32ce4691-e009-48a9-8fb8-564ee12929b3",
+      "lesson_title": "Find your audience and brand voice",
+      "lesson_position": 1,
+      "duration_minutes": 7
+    },
+    {
+      "course_slug": "ai-skills-everyday-life-work-business",
+      "module_id": "eb8fda13-d542-48b0-945c-01ea87469637",
+      "module_position": 7,
+      "module_title": "Creating Content with AI",
+      "lesson_id": "be316937-03a7-410d-b5c6-64ec83cf08ab",
+      "lesson_title": "Build a practical 30-day content calendar",
+      "lesson_position": 2,
+      "duration_minutes": 7
+    },
+    {
+      "course_slug": "ai-skills-everyday-life-work-business",
+      "module_id": "eb8fda13-d542-48b0-945c-01ea87469637",
+      "module_position": 7,
+      "module_title": "Creating Content with AI",
+      "lesson_id": "81231593-7414-467e-943f-bb757891f90c",
+      "lesson_title": "Write captions, posts and blog outlines",
+      "lesson_position": 3,
+      "duration_minutes": 7
+    },
+    {
+      "course_slug": "ai-skills-everyday-life-work-business",
+      "module_id": "eb8fda13-d542-48b0-945c-01ea87469637",
+      "module_position": 7,
+      "module_title": "Creating Content with AI",
+      "lesson_id": "0a10c0ed-4d84-4843-a014-451abe882c56",
+      "lesson_title": "Create posters and graphics with Canva or image tools",
+      "lesson_position": 4,
+      "duration_minutes": 7
+    },
+    {
+      "course_slug": "ai-skills-everyday-life-work-business",
+      "module_id": "eb8fda13-d542-48b0-945c-01ea87469637",
+      "module_position": 7,
+      "module_title": "Creating Content with AI",
+      "lesson_id": "5c1cd002-f8ef-416e-9550-5c7c6c8f334b",
+      "lesson_title": "Write short video scripts and voice-overs",
+      "lesson_position": 5,
+      "duration_minutes": 7
+    },
+    {
+      "course_slug": "ai-skills-everyday-life-work-business",
+      "module_id": "90aa3ec4-c794-4915-a745-0f3d81917bbe",
+      "module_position": 8,
+      "module_title": "Building Practical AI Workflows",
+      "lesson_id": "ca40eda9-1e10-4777-9567-ed18bee17493",
+      "lesson_title": "Map a task from trigger to verified output",
+      "lesson_position": 1,
+      "duration_minutes": 7
+    },
+    {
+      "course_slug": "ai-skills-everyday-life-work-business",
+      "module_id": "90aa3ec4-c794-4915-a745-0f3d81917bbe",
+      "module_position": 8,
+      "module_title": "Building Practical AI Workflows",
+      "lesson_id": "00da0141-761c-4768-990d-fbf2619e93b8",
+      "lesson_title": "Create reusable templates and instructions",
+      "lesson_position": 2,
+      "duration_minutes": 7
+    },
+    {
+      "course_slug": "ai-skills-everyday-life-work-business",
+      "module_id": "90aa3ec4-c794-4915-a745-0f3d81917bbe",
+      "module_position": 8,
+      "module_title": "Building Practical AI Workflows",
+      "lesson_id": "277244da-48ff-43af-bd58-de25f3dc211a",
+      "lesson_title": "Design a safe customer enquiry workflow",
+      "lesson_position": 3,
+      "duration_minutes": 7
+    },
+    {
+      "course_slug": "ai-skills-everyday-life-work-business",
+      "module_id": "90aa3ec4-c794-4915-a745-0f3d81917bbe",
+      "module_position": 8,
+      "module_title": "Building Practical AI Workflows",
+      "lesson_id": "b4ff3d50-6159-467a-a81b-276a30cf7f1c",
+      "lesson_title": "Design a content or job-search workflow",
+      "lesson_position": 4,
+      "duration_minutes": 7
+    },
+    {
+      "course_slug": "ai-skills-everyday-life-work-business",
+      "module_id": "e2e33878-1fab-405a-8f23-41700826eb0e",
+      "module_position": 9,
+      "module_title": "Responsible and Safe AI Use in Kenya",
+      "lesson_id": "26643fd8-d81e-4793-a7be-8ea21dc9213e",
+      "lesson_title": "What never to paste into an AI chat",
+      "lesson_position": 1,
+      "duration_minutes": 7
+    },
+    {
+      "course_slug": "ai-skills-everyday-life-work-business",
+      "module_id": "e2e33878-1fab-405a-8f23-41700826eb0e",
+      "module_position": 9,
+      "module_title": "Responsible and Safe AI Use in Kenya",
+      "lesson_id": "7bbe585a-29ff-4e07-8cba-c850d19461f4",
+      "lesson_title": "Kenya's Data Protection Act and practical AI use",
+      "lesson_position": 2,
+      "duration_minutes": 7
+    },
+    {
+      "course_slug": "ai-skills-everyday-life-work-business",
+      "module_id": "e2e33878-1fab-405a-8f23-41700826eb0e",
+      "module_position": 9,
+      "module_title": "Responsible and Safe AI Use in Kenya",
+      "lesson_id": "60e19a51-7f9c-4a7a-9aa8-9fa440c1a71b",
+      "lesson_title": "Verify facts, numbers, dates and sources",
+      "lesson_position": 3,
+      "duration_minutes": 7
+    },
+    {
+      "course_slug": "ai-skills-everyday-life-work-business",
+      "module_id": "e2e33878-1fab-405a-8f23-41700826eb0e",
+      "module_position": 9,
+      "module_title": "Responsible and Safe AI Use in Kenya",
+      "lesson_id": "de7564d4-f685-408c-bfc9-aec6bfba2038",
+      "lesson_title": "Bias, fairness and human accountability",
+      "lesson_position": 4,
+      "duration_minutes": 7
+    },
+    {
+      "course_slug": "ai-skills-everyday-life-work-business",
+      "module_id": "e2e33878-1fab-405a-8f23-41700826eb0e",
+      "module_position": 9,
+      "module_title": "Responsible and Safe AI Use in Kenya",
+      "lesson_id": "9acd52ed-add9-44ce-bb0b-2a3004914871",
+      "lesson_title": "Deepfakes, cloned voices, M-Pesa fraud and honest use",
+      "lesson_position": 5,
+      "duration_minutes": 7
+    },
+    {
+      "course_slug": "ai-skills-everyday-life-work-business",
+      "module_id": "a4d3c5eb-0822-4288-9058-4367a9c25f6b",
+      "module_position": 10,
+      "module_title": "Final Practical Project and Next Steps",
+      "lesson_id": "42f93bc9-add1-44fd-b262-c02a4580d0f8",
+      "lesson_title": "Choose and scope your real-world AI project",
+      "lesson_position": 1,
+      "duration_minutes": 7
+    },
+    {
+      "course_slug": "ai-skills-everyday-life-work-business",
+      "module_id": "a4d3c5eb-0822-4288-9058-4367a9c25f6b",
+      "module_position": 10,
+      "module_title": "Final Practical Project and Next Steps",
+      "lesson_id": "becb26f6-0f15-46b2-840f-1cc25502fd4c",
+      "lesson_title": "Build, test, present and reflect",
+      "lesson_position": 2,
+      "duration_minutes": 7
+    },
+    {
+      "course_slug": "ai-productivity-professional-work",
+      "module_id": "901bb5a4-a850-468f-a28a-6caeeb359cc0",
+      "module_position": 1,
+      "module_title": null,
+      "lesson_id": "fe213547-e923-4edb-afde-36b684a5af06",
+      "lesson_title": "Understand: AI at Work: Foundations",
+      "lesson_position": 1,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "ai-productivity-professional-work",
+      "module_id": "901bb5a4-a850-468f-a28a-6caeeb359cc0",
+      "module_position": 1,
+      "module_title": null,
+      "lesson_id": "6ba96ab7-5137-4e6f-83aa-25954af3de66",
+      "lesson_title": "Apply: AI at Work: Foundations",
+      "lesson_position": 2,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "ai-productivity-professional-work",
+      "module_id": "901bb5a4-a850-468f-a28a-6caeeb359cc0",
+      "module_position": 1,
+      "module_title": null,
+      "lesson_id": "5ef8aaaa-dff2-4674-9e00-4cf89bb4d4c0",
+      "lesson_title": "Guided practice: AI at Work: Foundations",
+      "lesson_position": 3,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "ai-productivity-professional-work",
+      "module_id": "440b82c9-97e2-4e39-85e3-be207b486c97",
+      "module_position": 2,
+      "module_title": null,
+      "lesson_id": "b837e0d7-b76d-458e-a144-b6ee4393c397",
+      "lesson_title": "Understand: Organise Tasks, Meetings and Projects",
+      "lesson_position": 1,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "ai-productivity-professional-work",
+      "module_id": "440b82c9-97e2-4e39-85e3-be207b486c97",
+      "module_position": 2,
+      "module_title": null,
+      "lesson_id": "9f6b9c69-7e81-41ac-9938-772fa4d43c51",
+      "lesson_title": "Apply: Organise Tasks, Meetings and Projects",
+      "lesson_position": 2,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "ai-productivity-professional-work",
+      "module_id": "440b82c9-97e2-4e39-85e3-be207b486c97",
+      "module_position": 2,
+      "module_title": null,
+      "lesson_id": "3a19157a-a648-4d3e-a74a-b1229cdc9e30",
+      "lesson_title": "Guided practice: Organise Tasks, Meetings and Projects",
+      "lesson_position": 3,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "ai-productivity-professional-work",
+      "module_id": "9cddc098-3212-4006-8c4f-d53bbede465b",
+      "module_position": 3,
+      "module_title": null,
+      "lesson_id": "69a7bbec-d4ad-45b2-afbd-6f43c33f698a",
+      "lesson_title": "Understand: Draft Professional Documents",
+      "lesson_position": 1,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "ai-productivity-professional-work",
+      "module_id": "9cddc098-3212-4006-8c4f-d53bbede465b",
+      "module_position": 3,
+      "module_title": null,
+      "lesson_id": "f173a8c8-a7ff-454c-9261-e4869f02ffc7",
+      "lesson_title": "Apply: Draft Professional Documents",
+      "lesson_position": 2,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "ai-productivity-professional-work",
+      "module_id": "9cddc098-3212-4006-8c4f-d53bbede465b",
+      "module_position": 3,
+      "module_title": null,
+      "lesson_id": "6e6b29f4-69a6-432a-b47d-baf93d1c3731",
+      "lesson_title": "Guided practice: Draft Professional Documents",
+      "lesson_position": 3,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "ai-productivity-professional-work",
+      "module_id": "871683c4-762f-43e6-9b4e-231befc1332b",
+      "module_position": 4,
+      "module_title": null,
+      "lesson_id": "67d07b73-5493-441b-a4b6-d0d000cae34c",
+      "lesson_title": "Understand: Summarise Documents and Research",
+      "lesson_position": 1,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "ai-productivity-professional-work",
+      "module_id": "871683c4-762f-43e6-9b4e-231befc1332b",
+      "module_position": 4,
+      "module_title": null,
+      "lesson_id": "bc984812-422a-492b-a77d-b53857f00cbc",
+      "lesson_title": "Apply: Summarise Documents and Research",
+      "lesson_position": 2,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "ai-productivity-professional-work",
+      "module_id": "871683c4-762f-43e6-9b4e-231befc1332b",
+      "module_position": 4,
+      "module_title": null,
+      "lesson_id": "e18e6d21-57b3-4228-b31f-00db08b3af46",
+      "lesson_title": "Guided practice: Summarise Documents and Research",
+      "lesson_position": 3,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "ai-productivity-professional-work",
+      "module_id": "f336fc83-646f-440f-a30d-e2af5250f86f",
+      "module_position": 5,
+      "module_title": null,
+      "lesson_id": "0f999860-cff9-4cb2-8ef1-1ca52b443513",
+      "lesson_title": "Understand: AI with Spreadsheets and Data",
+      "lesson_position": 1,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "ai-productivity-professional-work",
+      "module_id": "f336fc83-646f-440f-a30d-e2af5250f86f",
+      "module_position": 5,
+      "module_title": null,
+      "lesson_id": "718fe1c1-4294-4fe6-acfb-71fba47da402",
+      "lesson_title": "Apply: AI with Spreadsheets and Data",
+      "lesson_position": 2,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "ai-productivity-professional-work",
+      "module_id": "f336fc83-646f-440f-a30d-e2af5250f86f",
+      "module_position": 5,
+      "module_title": null,
+      "lesson_id": "9099b6cb-3951-4742-9ec7-372dd62b30ff",
+      "lesson_title": "Guided practice: AI with Spreadsheets and Data",
+      "lesson_position": 3,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "ai-productivity-professional-work",
+      "module_id": "3dbc7462-525a-48e6-9342-69b4bace5ea9",
+      "module_position": 6,
+      "module_title": null,
+      "lesson_id": "8fafc4ae-1aef-4619-904b-2d74ca128740",
+      "lesson_title": "Understand: Safe Repeatable Work Routines",
+      "lesson_position": 1,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "ai-productivity-professional-work",
+      "module_id": "3dbc7462-525a-48e6-9342-69b4bace5ea9",
+      "module_position": 6,
+      "module_title": null,
+      "lesson_id": "f6ea1f10-90d4-4aa0-abd6-3cd5f6e8338f",
+      "lesson_title": "Apply: Safe Repeatable Work Routines",
+      "lesson_position": 2,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "ai-productivity-professional-work",
+      "module_id": "3dbc7462-525a-48e6-9342-69b4bace5ea9",
+      "module_position": 6,
+      "module_title": null,
+      "lesson_id": "991219e8-e5d4-4d8d-b455-7b5771f6004d",
+      "lesson_title": "Guided practice: Safe Repeatable Work Routines",
+      "lesson_position": 3,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "ai-productivity-professional-work",
+      "module_id": "f3d7ea0b-5146-4a54-8a6d-a64aa8ae3762",
+      "module_position": 7,
+      "module_title": null,
+      "lesson_id": "47843c63-7424-4b5e-99ad-9b0d6bfbe0bd",
+      "lesson_title": "Capstone brief and success criteria",
+      "lesson_position": 1,
+      "duration_minutes": 20
+    },
+    {
+      "course_slug": "ai-productivity-professional-work",
+      "module_id": "f3d7ea0b-5146-4a54-8a6d-a64aa8ae3762",
+      "module_position": 7,
+      "module_title": null,
+      "lesson_id": "52fc607f-4f77-4b40-989f-c735c98f591c",
+      "lesson_title": "Build, test and document your project",
+      "lesson_position": 2,
+      "duration_minutes": 20
+    },
+    {
+      "course_slug": "ai-productivity-professional-work",
+      "module_id": "f3d7ea0b-5146-4a54-8a6d-a64aa8ae3762",
+      "module_position": 7,
+      "module_title": null,
+      "lesson_id": "0f92fe51-518e-4625-9543-22c0d830d781",
+      "lesson_title": "Submit, reflect and plan next steps",
+      "lesson_position": 3,
+      "duration_minutes": 20
+    }
+  ]
+}

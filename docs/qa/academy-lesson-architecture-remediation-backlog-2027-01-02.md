@@ -137,3 +137,13 @@ The consolidated draft currently uses a compact micro-lesson structure. Explicit
 - Re-run the UUID/title/duration/position comparison after every metadata edit.
 - Review sources for time-sensitive platform, legal, security and fraud guidance immediately before publication.
 - Do not migrate content or alter live quizzes until the full editorial, assessment, authenticated QA and explicit release gates pass.
+
+
+## Implementation progress — priority Module 1s
+
+The first remediation pass has now been applied to review drafts only:
+
+- **AI Skills Module 1 (Lessons 1–4):** added concise why/when context, worked demonstrations or examples, verification steps, privacy/fairness safeguards, common mistakes, guided practice, independent deliverables and recaps. Added official references for the hallucination and responsible-use lesson. All four lesson durations remain seven minutes; IDs, titles and order are unchanged.
+- **Website Module 1 (Lessons 1–3):** added explicit purpose, verification, privacy/security, independent transfer tasks and owner-confirmation steps. The guided-practice lesson now includes learning outcomes, required inputs, steps, verification, success criteria, submission evidence, independent task and reflection. Existing lesson IDs, titles, order and durations are unchanged.
+
+These are editorial draft improvements, not production content changes. The remaining Website lessons and AI Skills Modules 2–10 remain in the backlog and require the same topic-specific review. After the next batch, rerun the production metadata comparison before preparing any content migration.

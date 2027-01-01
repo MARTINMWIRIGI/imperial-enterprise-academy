@@ -456,7 +456,9 @@ Use real marketing principles, not generic AI enthusiasm. AI can assist with res
 ### Lesson 16 — Understand: Measure Results and Improve Campaigns
 **ID:** `46d93889-d013-4872-a8c1-d373609766ea` · 15 minutes
 
-**Outcomes:** Match metrics to objectives; distinguish activity metrics from outcomes; understand attribution limits.
+**Learning outcomes:** Match metrics to objectives; distinguish activity metrics from outcomes; understand attribution limits.
+
+**Why it matters:** Measurement helps a business decide what to improve, but only when the metrics match the objective and the limits of the data are understood.
 
 **Teach:** Reach and impressions describe exposure; clicks and visits describe activity; enquiries, bookings and sales are closer to business outcomes. Track a small set of metrics tied to the objective. Use consistent UTM parameters or channel-specific contact prompts where appropriate. Do not claim causation from a simple before/after comparison without considering other factors.
 
@@ -466,31 +468,69 @@ Use real marketing principles, not generic AI enthusiasm. AI can assist with res
 
 **Prompt:** “Analyse this campaign data [table]. Calculate the supplied metrics, separate observations from explanations, identify data limitations and suggest two testable next steps. Do not infer causation or invent missing values.”
 
-**Practice:** Choose one primary outcome metric and three supporting/guardrail metrics for a campaign.
+**Guided practice:** Choose one primary outcome metric and three supporting/guardrail metrics for a campaign. State the source, period, calculation and owner for each.
 
-**Check:** Why are likes not a sufficient measure of campaign success?
+**Verification and privacy:** Check the data source, date range, filters, UTM definitions and calculation. Use aggregated or authorised analytics; do not share customer-level identifiers, private enquiry details or unapproved audience exports.
+
+**Common mistakes:** Confusing reach with sales, comparing different periods, double-counting conversions, assuming a before/after change proves causation and ignoring sample size.
+
+**Independent task:** Create a measurement plan for a second campaign with one outcome, three supporting/guardrail metrics, a baseline and known limitations.
+
+**Knowledge check:** Why are likes not a sufficient measure of campaign success? **Answer:** They show interaction but may not indicate qualified enquiries, bookings, sales or the campaign's actual objective.
+
+**Recap:** Match metrics to the objective; verify the data; state limitations; avoid causal claims without evidence.
+
+**Reflection:** Which guardrail would stop you from declaring a campaign successful?
 
 ### Lesson 17 — Apply: Measure Results and Improve Campaigns
 **ID:** `369a113c-b58f-4263-9551-8a52821ad22f` · 15 minutes
 
-**Outcomes:** Build a simple report; compare performance with a baseline; propose a controlled improvement.
+**Learning outcomes:** Build a simple report; compare performance with a baseline; propose a controlled improvement.
+
+**Why it matters:** A report should help the business make one evidence-based decision, not overwhelm the reader with numbers or unsupported explanations.
+
+**Worked example:** A fictional campaign receives more visits but fewer qualified enquiries. The report records the change, notes that the landing page and audience also changed, and recommends checking the enquiry form before claiming the new creative caused the result.
 
 **Teach:** A useful report states objective, period, channels, spend if any, results, comparison, limitations and next action. Change one major variable at a time where practical. Test message, creative, audience or CTA. Record what changed and avoid overreacting to small samples.
+
+**Verification and privacy:** Recalculate totals and rates from the source data, confirm the reporting period and compare like-for-like segments. Use aggregate results and authorised analytics; do not upload customer-level data or private lead records to an unapproved tool.
 
 **Demonstration:** Use AI to draft a plain-language report from a fictional data table, then check every number against the source.
 
 **Prompt:** “Create a concise campaign report from this data [data]. Include objective, baseline, results, comparison, limitations and recommendations. Quote numbers exactly, show calculations and flag missing context.”
 
-**Practice:** Draft a one-page report and one next-step experiment.
+**Guided practice:** Draft a one-page report and one next-step experiment. Separate observed results, possible explanations and questions requiring more data.
 
-**Check:** Why should a business record what changed between campaign versions?
+**Common mistakes:** Reporting percentages without denominators, hiding spend, changing several variables at once, treating small samples as conclusive and claiming causation from correlation.
+
+**Independent task:** Create a second report from fictional data and ask a reviewer to challenge one recommendation and the evidence behind it.
+
+**Knowledge check:** Why should a business record what changed between campaign versions? **Answer:** So results can be interpreted and the effect of each change can be assessed rather than guessed.
+
+**Recap:** State the objective and baseline; verify numbers; explain limitations; change one variable and test again.
+
+**Reflection:** What additional evidence would make your recommendation more reliable?
 
 ### Lesson 18 — Guided practice: Measure Results and Improve Campaigns
 **ID:** `1eaf3ff5-e38f-4092-a383-0b8fc29d73b6` · 15 minutes
 
-**Outcomes:** Diagnose a campaign; identify a likely bottleneck; choose a proportionate next test.
+**Learning outcomes:** Diagnose a campaign; identify a likely bottleneck; choose a proportionate next test.
 
-**Activity:** Review fictional funnel data: impressions, visits, enquiries and completed sales. Identify where the largest drop occurs, list plausible explanations and specify what additional evidence is needed before changing the campaign.
+**Why it matters:** A funnel diagnosis is a hypothesis about where people stop—not proof of why they stop. The next step should collect the evidence needed to distinguish explanations.
+
+**Worked example:** A fictional service campaign has many visits but few enquiry submissions. Possible causes include unclear offer, slow page, broken form or mismatched audience. The learner tests the form and interviews a small sample before changing the campaign.
+
+**Guided practice:** Review fictional funnel data: impressions, visits, enquiries and completed sales. Identify where the largest drop occurs, list plausible explanations and specify what additional evidence is needed before changing the campaign.
+
+**Verification and privacy:** Check each funnel stage's definition and source, confirm that tracking is configured consistently and use aggregated data. Do not expose identifiable customer journeys or private lead details.
+
+**Common mistakes:** Assuming the largest drop has one obvious cause, changing multiple variables, ignoring tracking errors and treating a small sample as representative.
+
+**Independent task:** Add a second test hypothesis and specify the data, sample, success signal and guardrail needed to evaluate it.
+
+**Knowledge check:** What should happen before changing the campaign based on a funnel drop? **Answer:** Check tracking and gather evidence to identify the likely cause.
+
+**Recap:** Locate the bottleneck; list plausible causes; verify tracking; gather evidence; test one change.
 
 **Deliverable:** Campaign scorecard, interpretation notes and one test plan.
 

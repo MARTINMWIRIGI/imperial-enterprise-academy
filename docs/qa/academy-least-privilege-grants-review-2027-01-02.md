@@ -122,3 +122,6 @@ Anonymous curriculum compatibility: production RLS policies for `course_modules`
 The full integration run `53212529673` completed successfully on both PostgreSQL 16 and PostgreSQL 17. In both matrix jobs, the least-privilege test database was created, the review-only grants draft was applied, and the privilege/default-grant assertions passed. The same run also passed the existing RLS, quiz RPC/concurrency, certificate eligibility/concurrency and assessment-versioning checks.
 
 The migration remains review-only. No production grants, default privileges, policies, functions, triggers or data were changed.
+
+
+A later full integration run `53213993926` also completed successfully on both PostgreSQL 16 and PostgreSQL 17 after the assessment-bank QA tooling was added. Both jobs passed the RLS matrix, quiz RPC/concurrency, least-privilege grants, certificate eligibility/concurrency and assessment-versioning safeguards.

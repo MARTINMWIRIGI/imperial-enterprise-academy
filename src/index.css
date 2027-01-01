@@ -23,7 +23,10 @@
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 90px; }
-body { margin: 0; min-width: 320px; background: var(--iea-paper); color: var(--iea-ink); font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif; }\n\nh1, h2, h3, h4, h5, h6, .academy-v4-copy h1 { font-family: "Space Grotesk", "Plus Jakarta Sans", ui-sans-serif, sans-serif; }\nbutton, input, textarea, select { font-family: inherit; }
+body { margin: 0; min-width: 320px; background: var(--iea-paper); color: var(--iea-ink); font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif; }
+
+h1, h2, h3, h4, h5, h6, .academy-v4-copy h1 { font-family: "Space Grotesk", "Plus Jakarta Sans", ui-sans-serif, sans-serif; }
+button, input, textarea, select { font-family: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 button { cursor: pointer; }
 button:disabled { cursor: not-allowed; }

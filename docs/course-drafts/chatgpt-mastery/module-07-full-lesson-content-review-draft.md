@@ -24,7 +24,7 @@ By the end of this lesson, a learner can:
 3. Ask ChatGPT to help build a realistic weekly plan.
 4. Review the plan for overload, missing dependencies and tasks that require human judgement.
 
-### Why planning helps
+### Why this matters
 
 A task list records what needs attention; a plan decides when and by whom it will be done. A useful weekly plan should reflect real working hours, deadlines, customer commitments, staff availability and the time required for unexpected work.
 
@@ -59,6 +59,9 @@ The owner of a fictional Nairobi shop has these tasks:
 The customer specification needs verified product information and may be urgent if the customer is waiting. The rota needs owner approval. The social post can wait until the product facts and image rights are checked. The stock summary depends on accurate records.
 
 The priority is not determined by how quickly ChatGPT can draft the task. It depends on the real deadline, risk and business impact.
+
+### Verification and privacy checks
+Confirm owners, deadlines, dependencies, effort estimates and customer commitments with the people responsible. Treat unknown dates as unconfirmed and compare the final plan with the source task list. Use non-sensitive task descriptions; do not paste private customer messages, employee records or confidential schedules into an unapproved tool.
 
 ### Prompt for a weekly plan
 
@@ -141,6 +144,9 @@ By the end of this lesson, a learner can:
 ### Automation is not the first step
 
 Automating a confusing or unreliable process can make errors happen faster and at greater scale. First understand the process, remove unnecessary steps and decide where human judgement is essential.
+
+### Why this matters
+A safe workflow map makes responsibility, data access and failure handling visible before a tool is allowed to affect customers or business records.
 
 A workflow map describes:
 - trigger;

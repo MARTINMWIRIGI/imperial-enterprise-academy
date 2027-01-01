@@ -1,4 +1,5 @@
 -- Assertions for supabase/review/least-privilege-grants-draft.sql.
+-- Includes anon RLS-filtered catalogue reads, admin answer-key SELECT, and payment/trigger paths.
 DO $$
 DECLARE
   r record;

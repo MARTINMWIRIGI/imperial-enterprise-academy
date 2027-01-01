@@ -1,0 +1,92 @@
+-- REVIEW ONLY — DO NOT RUN AGAINST PRODUCTION.
+-- Academy least-privilege grants proposal, based on the 2027-01-02 read-only
+-- production ACL audit and the application call-site review.
+--
+-- This draft intentionally preserves authenticated SELECT access and the
+-- direct write paths currently used by the application. It does not change
+-- RLS policies, table data, functions, triggers, or schema structure.
+--
+-- Before adoption:
+-- 1. Run against a production-shaped disposable database.
+-- 2. Run the full learner/admin/public workflow and REST/API role matrix.
+-- 3. Confirm every table added by future migrations has explicit grants.
+-- 4. Review sequence defaults separately; authenticated sequence grants are
+--    deliberately left unchanged here to avoid breaking serial inserts.
+
+BEGIN;
+
+-- Anonymous clients need only the published course catalogue as direct table
+-- access. Public certificate verification and preview detection are RPCs.
+REVOKE ALL PRIVILEGES ON ALL TABLES IN SCHEMA public FROM anon;
+GRANT SELECT ON TABLE public.courses TO anon;
+
+-- These privileges are not needed by the browser application. In particular,
+-- TRUNCATE bypasses row-level security; RLS is not a substitute for revoking it.
+REVOKE TRUNCATE, REFERENCES, TRIGGER
+ON ALL TABLES IN SCHEMA public
+FROM authenticated;
+
+-- These tables are read-only from the browser, or are written through
+-- SECURITY DEFINER RPCs. Keep SELECT for the existing learner/admin views.
+REVOKE INSERT, UPDATE, DELETE
+ON TABLE public.quiz_questions,
+          public.quiz_attempts,
+          public.certificates,
+          public.project_submissions,
+          public.user_roles
+FROM authenticated;
+
+-- Answer keys must never be queried or modified directly by browser roles.
+-- Assessment authoring writes the key through create_assessment_question().
+REVOKE ALL PRIVILEGES
+ON TABLE public.quiz_answer_keys
+FROM authenticated;
+
+-- Preserve current app writes, but remove unused destructive operations from
+-- tables whose UI uses insert/update or upsert only.
+REVOKE DELETE ON TABLE public.payments, public.live_sessions,
+                         public.academy_community_reports,
+                         public.project_reviews
+FROM authenticated;
+
+REVOKE INSERT, DELETE ON TABLE public.profiles
+FROM authenticated;
+
+REVOKE UPDATE ON TABLE public.learner_portfolio_items
+FROM authenticated;
+
+REVOKE DELETE ON TABLE public.learner_reader_data,
+                         public.lesson_progress,
+                         public.learner_weekly_missions,
+                         public.ai_challenge_daily_work,
+                         public.ai_challenge_enrollments,
+                         public.ai_challenge_progress
+FROM authenticated;
+
+-- Trigger-only M-Pesa enforcement function is not an application RPC.
+REVOKE EXECUTE ON FUNCTION public.enforce_mpesa_stk_verification()
+FROM anon, authenticated;
+
+-- Stop future tables created by either observed owner from inheriting broad
+-- API-role privileges. New migrations must grant only what their feature needs.
+ALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA public
+  REVOKE ALL ON TABLES FROM anon, authenticated;
+ALTER DEFAULT PRIVILEGES FOR ROLE supabase_admin IN SCHEMA public
+  REVOKE ALL ON TABLES FROM anon, authenticated;
+
+-- Anonymous clients do not need direct sequence access. Authenticated sequence
+-- defaults are intentionally retained pending a serial/identity dependency audit.
+ALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA public
+  REVOKE ALL ON SEQUENCES FROM anon;
+ALTER DEFAULT PRIVILEGES FOR ROLE supabase_admin IN SCHEMA public
+  REVOKE ALL ON SEQUENCES FROM anon;
+
+-- Functions should be granted explicitly when created. Existing RPC ACLs are
+-- not changed by ALTER DEFAULT PRIVILEGES; public preview and certificate
+-- verification RPC grants remain as they are today.
+ALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA public
+  REVOKE EXECUTE ON FUNCTIONS FROM anon, authenticated;
+ALTER DEFAULT PRIVILEGES FOR ROLE supabase_admin IN SCHEMA public
+  REVOKE EXECUTE ON FUNCTIONS FROM anon, authenticated;
+
+COMMIT;

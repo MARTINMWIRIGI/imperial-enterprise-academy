@@ -363,3 +363,13 @@ The product owner explicitly approved expanding the policy beyond quiz attempts:
 - New closure safety gate: block account closure while an STK payment is pending or callback/manual review is unresolved. After settlement, retain only approved transaction evidence and redact phone/raw callback data unless a documented purpose requires otherwise. This avoids callback enrolment attempts against a detached user ID.
 - Storage inventory: one private bucket, academy-private, with zero objects at the inspection. Certificate file_path and project output links may still reference external files; external URL/file stores remain to be inventoried.
 - No live changes. Edge functions were inspected but not modified or redeployed. No account was deleted. Supabase Free remains unchanged.
+
+
+## Account-closure implementation blueprint — 2 January 2027
+
+- Added `docs/architecture/account-closure-implementation-blueprint.md` as a review-only engineering design. It maps the retained-subject architecture, affected learner table families, known key/uniqueness redesigns, M-Pesa and certificate gates, RLS/grant requirements and synthetic regression scenarios.
+- Fresh read-only catalog queries confirmed the primary/unique constraints that need redesign, including `learner_reader_data(user_id)`, `learner_weekly_missions(user_id,week_start)`, course enrolment, lesson progress, AI challenge enrollment/daily work/progress/review uniqueness and certificate user/course uniqueness.
+- Read-only RLS inspection confirmed all 19 inspected application tables have RLS enabled but not forced. Existing learner policies rely on direct Auth user IDs; these will not authorise retained records after closure and must be replaced with active-subject-aware policies. Service role, table owner, grants and SECURITY DEFINER paths need independent verification.
+- Read-only trigger inspection confirmed certificate-eligibility triggers on lesson progress, quiz attempts, project submissions and project reviews, a certificate insert guard, and an M-Pesa payment verification trigger. The closure transaction must not cause unintended trigger side effects.
+- The blueprint intentionally does not include executable DDL. Several direct Auth FK tables, dependent constraints, trigger functions, storage/external artifact references and frontend/edge-function consumers still require a complete inventory. Writing a purportedly deployable migration before that work would be unsafe.
+- No production DDL, data, Auth identity, payment, certificate, role, policy, grant or function was changed. No Supabase branch/project was created. Supabase Free remains unchanged. PR #31 remains draft/unmerged; no deployment occurred.

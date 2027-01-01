@@ -363,7 +363,9 @@ Use real marketing principles, not generic AI enthusiasm. AI can assist with res
 ### Lesson 13 — Understand: Improve Search and Social Visibility
 **ID:** `3bb75446-c478-4e8f-81da-1661126bc987` · 15 minutes
 
-**Outcomes:** Distinguish search visibility from social reach; explain local SEO basics; identify profile and website consistency requirements.
+**Learning outcomes:** Distinguish search visibility from social reach; explain local SEO basics; identify profile and website consistency requirements.
+
+**Why it matters:** Visibility should help the right customer find accurate information and take a useful action. More impressions are not valuable if the page or profile misrepresents the business.
 
 **Teach:** Search visibility helps people find relevant information when they have intent. Social content can build discovery, familiarity and interaction. Local search foundations include accurate business name, category, contact details, service areas, opening hours, useful photos, reviews gathered ethically and relevant website pages. Never create fake locations or reviews. Keywords should reflect real services and customer language.
 
@@ -373,31 +375,69 @@ Use real marketing principles, not generic AI enthusiasm. AI can assist with res
 
 **Prompt:** “Cluster these customer search phrases [phrases] by intent. Suggest a relevant page or profile section for each, a natural title and questions to answer. Do not claim search volume or ranking difficulty without a source.”
 
-**Practice:** List five customer search phrases and map them to pages, profile sections or social content.
+**Guided practice:** List five customer search phrases and map them to pages, profile sections or social content. Label each phrase by intent and confirm that the business actually provides the service described.
 
-**Check:** Why is an accurate business profile more valuable than keyword stuffing?
+**Verification and privacy:** Check actual business name, category, contact details, hours, service area and profile eligibility against the real operation and current Google guidance. Use anonymised search or enquiry data and do not expose customer details.
+
+**Common mistakes:** Keyword stuffing, creating fake locations, inventing services or awards, buying reviews and treating a ranking change as guaranteed.
+
+**Independent task:** Audit a second fictional business's public page and profile for consistency, useful content, accurate contact route and one measurable customer action.
+
+**Knowledge check:** Why is an accurate business profile more valuable than keyword stuffing? **Answer:** It gives customers trustworthy information and supports relevant discovery without misleading them or violating platform rules.
+
+**Recap:** Match search intent; keep business facts consistent; follow eligibility and review rules; measure useful actions.
+
+**Reflection:** Which profile detail would most mislead a customer if it were inaccurate?
 
 ### Lesson 14 — Apply: Improve Search and Social Visibility
 **ID:** `56ecc84a-e55e-49c2-9cb7-e4fcb9d70ca5` · 15 minutes
 
-**Outcomes:** Improve one business profile or page; write useful metadata and local content; plan ethical review and social proof collection.
+**Learning outcomes:** Improve one business profile or page; write useful metadata and local content; plan ethical review and social proof collection.
+
+**Why it matters:** Search optimisation is sustainable when it improves the information and experience a real customer receives, rather than trying to manipulate a ranking system.
+
+**Worked example:** A fictional Thika appliance-repair business has a verified service page and accurate contact details. The learner improves the title and FAQ using only confirmed services; no fake branch or unverified service area is added.
 
 **Teach:** Optimise for people first. Use descriptive page titles, clear headings, useful service details, accurate contact routes and accessible images. A Google Business Profile should reflect genuine operations and eligibility. Ask real customers for honest feedback without incentives that breach platform rules. Social proof must be authentic and permissioned.
+
+**Verification and privacy:** Check every location, service, qualification, opening-hour and award claim against evidence. Confirm that the business meets the current profile eligibility rules before recommending a profile. Obtain permission for customer reviews, photos and case studies; never expose private customer details.
 
 **Demonstration:** Rewrite a weak service-page title and description using verified facts, then check that it matches the page.
 
 **Prompt:** “Improve this page/profile text [text] for clarity and relevant search intent. Use only the verified business facts [facts]. Suggest a title, description, headings and useful FAQ topics. Do not add locations, services, awards or claims not supplied.”
 
-**Practice:** Create an optimisation checklist for one page or eligible business profile.
+**Guided practice:** Create an optimisation checklist for one page or eligible business profile. Check title, heading, service facts, contact route, images, accessibility and review-request process.
 
-**Check:** What is the danger of publishing a location or service claim that the business cannot substantiate?
+**Common mistakes:** Promising rankings, adding an address the business does not operate from, stuffing city names, using fake reviews and publishing unsupported qualifications or service claims.
+
+**Independent task:** Improve a second fictional service page and attach a source note for every factual claim and a customer-action test.
+
+**Knowledge check:** What is the danger of publishing a location or service claim that the business cannot substantiate? **Answer:** It misleads customers, damages trust and may breach platform policies.
+
+**Recap:** Optimise for people; use real business facts; respect profile eligibility; request honest feedback ethically.
+
+**Reflection:** Which improvement would help a customer even if rankings did not change?
 
 ### Lesson 15 — Guided practice: Improve Search and Social Visibility
 **ID:** `666272c1-6f26-4d0f-bf13-5fea37f758d7` · 15 minutes
 
-**Outcomes:** Audit visibility basics; prioritise fixes; define how to measure discovery and action.
+**Learning outcomes:** Audit visibility basics; prioritise fixes; define how to measure discovery and action.
 
-**Activity:** Review a fictional business page/profile for completeness, consistency, helpful content, contact route, accessibility and evidence. Rank issues by user impact and effort. Set a baseline using available Search Console, Analytics, profile insights or manual enquiry tracking.
+**Why it matters:** A visibility audit should prioritise information that helps customers, not chase vanity metrics or speculative ranking promises.
+
+**Worked example:** A fictional business profile has the wrong opening hours and a broken enquiry link. Correcting those facts may help customers immediately even before any search ranking changes.
+
+**Guided practice:** Review a fictional business page/profile for completeness, consistency, helpful content, contact route, accessibility and evidence. Rank issues by user impact and effort. Set a baseline using available Search Console, Analytics, profile insights or manual enquiry tracking.
+
+**Verification and privacy:** Use the business's actual Search Console, Analytics or profile data only with authorised access. Check dates, filters and measurement definitions; do not publish customer-level data or private enquiry details in the audit.
+
+**Common mistakes:** Treating ranking position as the only measure, comparing unlike date ranges, making changes without recording the baseline and claiming a result before data supports it.
+
+**Independent task:** Ask a reviewer to prioritise a second visibility audit and explain the expected customer benefit and measurement method for each fix.
+
+**Knowledge check:** Which should be fixed first: an inaccurate contact route or a minor keyword variation? **Answer:** The inaccurate contact route because it directly prevents customers from acting.
+
+**Recap:** Verify the facts; fix customer-impacting issues first; record a baseline; measure discovery and action.
 
 **Deliverable:** Prioritised visibility checklist and measurement baseline.
 

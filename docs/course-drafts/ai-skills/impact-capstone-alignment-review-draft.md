@@ -113,15 +113,14 @@ Demonstrate safe and useful AI assistance through three practical tasks selected
 ### Submission format
 A single document or slide deck, or a clearly organised folder containing three task records. Learners using a phone may submit readable screenshots plus a written explanation. Do not require paid software. Learners must not upload passwords, PINs, OTPs, identity documents, confidential employer files or identifiable customer records.
 
-### Assessment rubric (100 points)
-- Task choice, baseline and measurable outcome — 10
-- Safe and relevant material selection — 10
-- Correct, complete IMPACT prompts — 20
-- Useful AI outputs and appropriate tool use — 10
-- Human review, editing and decision-making — 15
-- Fact-checking and evidence quality — 15
-- Privacy, safety, bias and limitations — 10
-- Reflection and clarity of presentation — 10
+### Assessment rubric (100 points) — aligned to the learner portal
+- **Problem clarity and intended outcome — 15:** clear task, intended user and useful outcome across the portfolio.
+- **IMPACT prompt quality — 25:** all six elements are appropriate, specific and consistent with the task; missing facts are not invented.
+- **Output usefulness and human improvement — 25:** useful output, thoughtful human edits and sound decisions about what to accept or reject.
+- **Fact-checking and data safety — 20:** credible verification, clear evidence, privacy protection and honest treatment of uncertainty.
+- **Reflection and next steps — 15:** specific learning, limitations and realistic improvements.
+
+This five-part scoring structure matches the existing learner submission and Academy review interface; the detailed task evidence above remains required even where multiple evidence items contribute to one score.
 
 A 30-day application plan may be an optional extension after the portfolio. It must not replace the three completed task records.
 

@@ -10,12 +10,14 @@
 
 The project has made substantial progress in curriculum analysis, full lesson drafting, resource alignment, portal capstone/rubric alignment and public-page automated QA. It has **not** completed the production course refresh or release. The seven course lesson rewrites, replacement question banks and assessment-versioning SQL remain review artifacts on a GitHub branch. They have not been migrated into the live course records.
 
-The most important remaining release blockers are:
-1. Assessment versioning and historical-record protection must be independently reviewed and executed against a staging database before any production quiz/content migration.
-2. The current Assessment Studio branch now depends on proposed database RPCs that do not exist in production. It must not be merged or deployed alone.
+The implementation will remain on a **$0 Supabase plan**. No paid development branch will be created, and no paid staging project will be provisioned without a separate, explicit request.
+
+Current release blockers:
+1. Assessment versioning and historical-record protection need PostgreSQL validation in an isolated, no-cost test environment before any production migration.
+2. The current Assessment Studio branch depends on proposed database RPCs that do not exist in production. It must not be merged or deployed alone.
 3. Latest source build/preview and authenticated learner/admin workflows have not been verified.
 4. Production backup status remains unverified. The user previously waived the backup step; that waiver does not create a restorable backup.
-5. The Vercel status for the latest PR head is failing due to a build-rate-limit/upgrade URL. There are no GitHub Actions workflow runs reported for that head.
+5. The latest Vercel status previously reported a build-rate-limit/upgrade failure. A successful latest-head build is not claimed.
 
 ## Production baseline and preservation
 
@@ -66,7 +68,7 @@ Only one production content change is recorded in this work: removal of the U+00
 
 No other production lesson content, quiz questions, answer keys, assessment schema, learner progress, enrolments, payments, submissions, reviews or certificates were changed as part of this course-excellence work.
 
-## Current assessment-versioning review status
+## Assessment-versioning review status
 
 The SQL draft proposes:
 - Additive assessment-family/version metadata while retaining existing IDs.
@@ -76,21 +78,45 @@ The SQL draft proposes:
 - Admin-only clone, atomic question/key creation and publish/retire RPCs.
 - Module-level publication serialization to avoid concurrent publication of separate assessment families in one module.
 
-The draft has **not** been executed or validated by PostgreSQL. It needs independent review and staging tests.
+The draft has **not** been executed or validated by PostgreSQL. It needs independent review and isolated tests.
 
-A material policy issue remains: `quiz_attempts.user_id` currently cascades when an Auth user is deleted. The proposed attempt immutability guard would block that cascade. The linked snapshot table also uses restrictive retention. Decide the account-erasure/assessment-retention policy before staging sign-off; do not silently change account deletion behaviour.
+A material policy issue remains: `quiz_attempts.user_id` currently cascades when an Auth user is deleted. The proposed attempt immutability guard would block that cascade. The linked snapshot table also uses restrictive retention. Decide the account-erasure/assessment-retention policy before final migration design; do not silently change account deletion behaviour.
+
+## Free-only environment assessment (updated 1 January 2027)
+
+The user explicitly requires continued use of Supabase Free. The previous paid development-branch option is rejected and is not part of the plan.
+
+A fresh Supabase account project listing showed:
+- `imperial-enterprise-academy` — `ACTIVE_HEALTHY`, project ref `rnhhvgckyqqpukbljarj`.
+- `v100-quant-intelligence` — `ACTIVE_HEALTHY`, project ref `rgiqbbcwbqqjkzzqyfdf`.
+- `Soul Internet` — `INACTIVE`, project ref `xkjhzrzovrrynjpzqoav`.
+
+Supabase's current Free-plan documentation states a limit of **two active free projects** across organizations where the account is an Owner or Administrator. The Academy and v100 projects already occupy two active slots. The inactive Soul Internet project is a separate existing project and will not be repurposed, restored, overwritten or deleted for Academy testing.
+
+No paid branch was created. No new hosted project was created. No recurring charge was incurred.
+
+### Chosen zero-cost validation route
+
+1. Keep the existing Academy production project untouched except for approved production changes.
+2. Use a local Supabase stack in a disposable development environment, or a GitHub Actions runner with a local PostgreSQL/Supabase service, for migration and RPC validation.
+3. Use synthetic fixtures only. Never copy production learner identities, payment records, attempts, progress or certificates into test systems.
+4. Keep the assessment migration in the review-only location until it passes the isolated tests and independent review.
+5. If local Supabase cannot be run in the current execution environment, prepare the test harness and report the limitation; do not fall back to production SQL.
+
+The current agent runtime was checked: Docker, Podman, Supabase CLI and PostgreSQL client/server binaries are not installed. Therefore a local database test could not be started in this session. This is an environment limitation, not a successful migration test. A GitHub Actions-based isolated test runner is the next no-cost technical path to prepare and validate.
+
+Supabase Free-plan limits also matter for ongoing production operations: the current published pricing page lists 500 MB database quota per project, 5 GB egress, 1 GB file storage, 50,000 monthly active users, and pausing after one week of inactivity. Monitor usage and keep the project active; do not assume free means unlimited capacity or automatic backups.
 
 ## Environment and release facts
 
 - Supabase production project status: `ACTIVE_HEALTHY`.
 - Supabase development branches: none.
 - Production migration history: 25 migrations through `20261231204140_index_uncovered_academy_foreign_keys`; no assessment-versioning migration.
-- Supabase advisors still report two anon-callable and five authenticated-callable SECURITY DEFINER functions, disabled leaked-password protection and multiple permissive policies. These findings require risk triage, not indiscriminate grant/policy changes.
-- A new Supabase development branch was priced at **0.01344 per hour** by the Supabase cost endpoint. The response did not specify the currency. It has not been created. Confirm the charge and billing currency before provisioning.
-- A Supabase development branch does not carry production learner data. Staging tests must use synthetic/anonymised fixtures; never assume production enrolments or attempts are copied.
-- Latest PR head at this status report: `6def6580f6752a22a80105f9e65e51b24ae277f0`.
-- PR #31 remains draft, open and unmerged. Vercel reports a failing build-rate-limit/upgrade status. No successful build for the latest head is claimed.
-- No latest preview deployment, production deployment, merge or alias promotion has occurred.
+- Supabase advisors previously reported two anon-callable and five authenticated-callable SECURITY DEFINER functions, disabled leaked-password protection and multiple permissive policies. These findings require risk triage, not indiscriminate grant/policy changes.
+- No paid staging branch or project was created.
+- Supabase development branches do not carry production learner data. Any test environment must use synthetic fixtures.
+- PR #31 remains draft, open and unmerged.
+- No successful latest-head build, latest preview deployment, production deployment, merge or alias promotion is claimed.
 - No verified restorable production backup is recorded. The user waived the backup step; this remains an explicit elevated recovery risk.
 
 ## Master plan phase assessment
@@ -102,27 +128,32 @@ A material policy issue remains: `quiz_attempts.user_id` currently cascades when
 | Seven-course lesson rewrites | Drafted | Review artifacts, not live production lessons |
 | Workbooks, resources and capstones | Drafted/aligned | Branch source; verify learner experience after deployment |
 | Quiz/answer-bank redesign | Drafted | Not loaded into production; requires versioning first |
-| Assessment history/versioning | In progress, blocked | SQL draft exists; no PostgreSQL staging execution |
+| Assessment history/versioning | In progress, blocked | SQL draft exists; no PostgreSQL isolated execution |
 | Assessment Studio integration | Implemented in branch | Depends on uninstalled RPCs; must be released together with DB migration |
 | Cross-course consistency audit | Completed for draft mapping | Exact final production lesson diff still outstanding |
 | Public-page automated QA | Passed on earlier commit | Latest head not verified; manual QA still required |
-| Authenticated learner/admin QA | Not done | Test identities and staging environment required |
+| Authenticated learner/admin QA | Not done | Test identities and isolated environment required |
 | Payment, progress and certificate regression QA | Not done | Must be exercised before release |
-| Preview and production release | Blocked | Vercel rate limit; PR remains draft/unmerged |
+| Preview and production release | Blocked | Vercel build availability; PR remains draft/unmerged |
 | SEO/content discoverability review | Not yet release-verified | Public curriculum and interlinking need post-build review |
 | Final course publication and learner communication | Not started | Wait until content and release gates pass |
 
-## Recommended next execution sequence
+## Recommended next execution sequence — free-only
 
-1. **Resolve staging cost and policy:** confirm the quoted hourly charge/currency; decide the account-erasure versus attempt-retention rule. No branch is created until the non-zero cost is approved.
-2. **Review SQL independently:** validate trigger order, SECURITY DEFINER ownership/search_path, RLS and grants, cascade behaviour, concurrent publication, rollback and compatibility with the live schema. Revise the draft before staging.
-3. **Provision staging:** create a Supabase development branch only after cost approval; populate synthetic test fixtures, including representative legacy assessment rows and two historical attempts. Do not copy live personal/payment data.
-4. **Run database tests:** direct deletes, parent cascades, question/key mutation, module moves, snapshot privacy, clone/publish workflow, concurrent publication, scoring boundaries, attempt limits, role access and account deletion.
-5. **Regenerate types and finish app integration:** ensure the branch's Assessment Studio and learner quiz selection work against the staged schema, and verify only one current version per module is exposed.
+1. **Policy decision:** define how account erasure interacts with historical assessment records. This affects the trigger and foreign-key design.
+2. **Independent SQL review:** validate trigger order, SECURITY DEFINER ownership/search_path, RLS and grants, cascade behaviour, concurrent publication, rollback and compatibility with the live schema. Revise the draft before execution.
+3. **Build zero-cost test harness:** use a disposable GitHub Actions runner/local PostgreSQL or Supabase local stack. First confirm the repository's migrations and test setup can initialise a clean Supabase schema. Do not use the live production database as a test target.
+4. **Synthetic fixtures and database tests:** include representative legacy assessment rows and two historical attempts; test direct deletes, parent cascades, question/key mutation, module moves, snapshot privacy, clone/publish workflow, concurrent publication, scoring boundaries, attempt limits, role access and account deletion.
+5. **Regenerate types and finish app integration:** ensure Assessment Studio and learner quiz selection work against the tested schema, and verify only one current version per module is exposed.
 6. **Migrate content only after approval:** produce exact old/new field diffs for every lesson, quiz and answer key. Preserve all IDs and history. Do not silently overwrite an attempted assessment.
 7. **Latest-head QA:** run a clean build, public desktop/tablet/mobile checks, authenticated learner/admin flows, payment/access, progress, capstone review, certificates and accessibility/manual device review.
 8. **Release:** resolve Vercel build availability, complete PR checks/review, obtain explicit release approval, deploy preview, smoke test, then production deployment and post-release verification.
 
-## Decision requested before staging creation
+## Release guardrails
 
-Supabase quoted a development branch at **0.01344 per hour**; the quote did not specify the currency. Confirm whether to incur this recurring staging charge and confirm the billing currency shown in the Supabase dashboard. Also decide whether legal/account erasure should remove attempts or whether assessment records must be retained in a de-identified form. Until those decisions and tests are complete, production remains unchanged apart from the documented AI Skills control-character cleanup.
+- Do not create paid Supabase branches or projects.
+- Do not use either existing active Supabase project as a staging target.
+- Do not restore or repurpose the inactive Soul Internet project without a separate explicit decision.
+- Do not execute the assessment-versioning SQL against production.
+- Do not merge PR #31 or deploy the branch until the proposed RPCs are validated and the frontend/database are released compatibly.
+- Do not claim a build, test, migration or deployment succeeded unless the tool output confirms it.

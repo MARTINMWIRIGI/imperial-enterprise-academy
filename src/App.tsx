@@ -612,7 +612,7 @@ function App() {
                 <p className="relative mt-3 text-sm font-extrabold text-white">Turn curiosity into practical skills.</p>
                 <p className="relative mt-1 text-[11px] leading-5 text-slate-400">Learn. Build. Grow — wherever you are.</p>
               </div>
-              <button onClick={() => { setAuthMode('signin'); setError(''); setNotice(''); closeMenu() }} className="mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#FFD400] px-5 text-xs font-extrabold text-[#080B16] transition hover:bg-white"><LogIn size={16}/> Sign in / Create account <ArrowRight size={15}/></button>
+              {session ? <button onClick={() => { openWorkspace(); closeMenu() }} className="mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#FFD400] px-5 text-xs font-extrabold text-[#080B16] transition hover:bg-white"><UserRound size={16}/> Open my dashboard <ArrowRight size={15}/></button> : <button onClick={() => { setAuthMode('signin'); setError(''); setNotice(''); closeMenu() }} className="mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#FFD400] px-5 text-xs font-extrabold text-[#080B16] transition hover:bg-white"><LogIn size={16}/> Sign in / Create account <ArrowRight size={15}/></button>}
               <p className="mt-4 text-center text-[9px] font-semibold tracking-[0.18em] text-white/35">IMPERIAL ENTERPRISE KENYA</p>
             </div>
           </aside>

@@ -447,6 +447,8 @@ Use real marketing principles, not generic AI enthusiasm. AI can assist with res
 
 **Reflection:** Which improvement helps a customer most even if rankings do not change immediately?
 
+**References:** Google Search Central SEO Starter Guide: https://developers.google.com/search/docs/fundamentals/seo-starter-guide; Google Business Profile guidelines: https://support.google.com/business/answer/3038177; Google Maps fake engagement and reviews policy: https://support.google.com/contributionpolicy/answer/7400114. Check current policies before making recommendations.
+
 ---
 
 ## Module 6 — Measure Results and Improve Campaigns

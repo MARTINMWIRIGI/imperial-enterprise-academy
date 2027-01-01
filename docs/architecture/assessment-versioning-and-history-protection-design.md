@@ -143,3 +143,8 @@ The Assessment Studio UI has been changed to:
 - explain that revisions must be created as separate draft assessments.
 
 This is an interim client-side safeguard, not database enforcement. Existing database DELETE privileges and direct admin API calls have not been changed. Database triggers/RPC restrictions remain a required migration gate.
+
+
+## 9. Interim UI behaviour clarification
+
+The interim Assessment Studio does not offer unpublish or delete controls for published quizzes. A draft cannot be published while another published quiz exists in the same module. This deliberately prevents accidental duplicate live assessments until the version-replacement workflow can atomically publish a new version and retire the predecessor. Drafts with zero attempts remain editable; once published they are locked. This is a temporary conservative restriction, not the final version workflow.

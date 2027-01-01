@@ -170,3 +170,10 @@ Reviewed behaviour:
 This audit was read-only. No production database writes were made. No quiz attempt, answer key, learner, enrolment, payment, submission, review or certificate was modified. PR #31 remains a draft review branch and must not be treated as a production release.
 
 The user previously instructed that backup be skipped. No verified restorable production backup is recorded. Any future production schema or assessment migration therefore carries elevated recovery risk and must be narrowly scoped, tested and explicitly approved.
+
+
+## 9. Interim Assessment Studio safeguards added to the review branch
+
+Commit `5b3fd0b` removed quiz and question delete controls, added an admin-visible attempt count and prevented editing questions on published/attempted quizzes. Commit `c2903c6` further removed the unpublish action from published quiz rows and prevents publishing a second quiz in a module while an existing published quiz remains. Draft assessments with zero attempts can be edited and published. This intentionally conservative UI rule prevents duplicate live quizzes until a version-aware replacement workflow is implemented.
+
+These are branch-only frontend safeguards. They do not alter production database grants or prevent direct admin REST/API mutations; database triggers and versioned RPCs remain required before release.

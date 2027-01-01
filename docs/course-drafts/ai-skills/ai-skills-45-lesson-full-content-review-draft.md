@@ -482,29 +482,60 @@ Each seven-minute lesson should include: one measurable outcome; a plain-languag
 **ID:** `be316937-03a7-410d-b5c6-64ec83cf08ab` · 7 min  
 **Outcome:** Plan a realistic month of content with topics, formats and calls to action.  
 **Teach:** Balance education, proof, product/service information and offers. Plan for actual capacity, events and approvals. Do not invent holidays, promotions or testimonials.  
-**Try:** Draft one week of posts from three real customer questions and extend the pattern to a month.  
+**Guided practice:** Use three genuine customer questions to plan one week of content. For each item, state the purpose, channel, format, owner, approval date and CTA; then check that the business can actually deliver it.
 **Check:** Why should every calendar item have a purpose and CTA?
+**Why it matters:** A realistic calendar helps a business publish consistently without promising promotions, events or output it cannot deliver.
+**Worked example:** A fictional salon plans one week around three real customer questions. Each post has a purpose, approved fact, responsible owner and clear next action.
+**Verification:** Confirm dates, prices, offers, testimonials, stock and booking links with the business owner. Check current platform format requirements and scheduling features before publishing.
+**Privacy & safety:** Anonymise customer questions and obtain permission before using a customer's photo, message or review. Do not invent testimonials or imply a person endorsed a product.
+**Common mistake:** Filling every day with generic posts or adding a promotion that has not been approved.
+**Independent task:** Create a one-week calendar with objective, audience, channel, format, CTA, source fact and approval owner for each item.
+**Recap:** Plan for capacity; use real customer insight; verify every offer and approval before publishing.
+**References:** Check the current official publishing specifications for the channels actually used and the business's approved brand/promotion guidance.
 
 ### 32. Write captions, posts and blog outlines
 **ID:** `81231593-7414-467e-943f-bb757891f90c` · 7 min  
 **Outcome:** Draft useful content that is accurate, readable and audience-specific.  
 **Teach:** Give AI the audience, key point, evidence, channel and CTA. Edit for natural language and factual accuracy. Blog outlines should answer real questions and avoid keyword stuffing.  
-**Try:** Draft two captions with different angles from one verified product fact sheet.  
+**Guided practice:** Use one verified product fact sheet to draft two captions for different audiences. Highlight every factual claim and compare it with the source before choosing a version.
 **Check:** Why is a catchy unsupported claim still a bad caption?
+**Why it matters:** Clear content earns trust when it answers a real question and does not exaggerate what a product or service can do.
+**Worked example:** A fictional repair service has a fact sheet listing its service area and confirmed opening hours. A caption may restate those facts but must not claim “same-day repairs” unless the owner has confirmed it.
+**Verification:** Trace prices, performance claims, dates, qualifications and customer outcomes to approved evidence. Read the final copy aloud and check that the CTA works.
+**Privacy & safety:** Use authorised product information and anonymised customer questions. Do not copy another publisher's article or include private customer messages without permission.
+**Common mistake:** Publishing an attractive but unsupported claim, copying competitor wording or stuffing keywords into an unreadable paragraph.
+**Independent task:** Save two channel-specific captions and a blog outline with a source note for every factual claim.
+**Recap:** Start from a verified fact; adapt to the audience and channel; edit for accuracy and readability.
 
 ### 33. Create posters and graphics with Canva or image tools
 **ID:** `0a10c0ed-4d84-4843-a014-451abe882c56` · 7 min  
 **Outcome:** Prepare a clear visual brief and check generated/design assets.  
 **Teach:** Specify purpose, audience, dimensions, hierarchy, brand colours, exact copy and CTA. Check spelling, contrast, legibility, image rights, likeness permissions and product accuracy. AI-generated text in images may be misspelled; add final text in a design editor.  
-**Try:** Write a poster brief for a fictional event and list three accessibility checks.  
+**Guided practice:** Write a visual brief for a fictional event. Specify exact approved text, hierarchy, contrast, dimensions, image rights, alt text and the final phone-size review.
 **Check:** Why should important poster text be reviewed at phone size?
+**Why it matters:** A visual can be attractive but still fail if the date, price, contact route or important text is wrong or unreadable.
+**Worked example:** A fictional community event poster uses an approved event name, date, venue and registration contact. The learner checks it at phone size before sharing.
+**Verification:** Proofread every word and number; confirm date, venue, price and CTA with the organiser. Check contrast, font size, reading order and alternative text.
+**Privacy & safety:** Use assets with clear permission or licences. Obtain consent before using a real person's likeness; do not imply endorsement. Do not upload private photos or brand assets without authorisation.
+**Common mistake:** Trusting AI-generated text inside an image or using a recognisable person/logo without permission.
+**Independent task:** Produce a visual brief and an accessibility checklist covering contrast, legibility, reading order and alt text.
+**Recap:** Verify copy; respect image and likeness rights; test readability on the device the audience will use.
+**References:** Check current official design-tool licensing terms and channel-specific image/ad specifications before publication.
 
 ### 34. Write short video scripts and voice-overs
 **ID:** `5c1cd002-f8ef-416e-9550-5c7c6c8f334b` · 7 min  
 **Outcome:** Create a concise video structure with a hook, useful content and CTA.  
 **Teach:** A short script should identify audience, one message, visual direction, spoken words, captions and next step. Avoid fabricated testimonials, misleading edits or cloned voices without explicit permission.  
-**Try:** Draft a 20-second explainer script for a fictional service and check that the spoken claim is supported.  
+**Guided practice:** Draft a short script with one supported claim, visual direction, spoken words, captions and CTA. Confirm the script does not imitate a real person's voice or likeness without permission.
 **Check:** What consent is required before using a real person's voice or likeness in generated media?
+**Why it matters:** Video can spread quickly. A misleading claim, unauthorised voice clone or missing disclosure can harm trust and the person represented.
+**Worked example:** A fictional service explainer uses a staff member's approved script and a narrator who has agreed to the recording. The script includes captions and a clear CTA.
+**Verification:** Confirm every product claim with the owner, check captions against the spoken words, and verify rights for music, footage and images.
+**Privacy & safety:** Obtain explicit permission before using or cloning a real person's voice or likeness. Do not impersonate a person or imply they endorsed something they did not. Check applicable platform rules for synthetic media and disclosure.
+**Common mistake:** Treating a public video or voice sample as permission to clone it.
+**Independent task:** Create a 20-second script with a consent/rights checklist and a note describing any synthetic media used.
+**Recap:** Keep one clear message; verify claims and rights; obtain consent and follow current platform rules.
+**References:** Check current official platform policies and the relevant tool's voice/likeness terms before producing or publishing synthetic media.
 
 ---
 
@@ -515,8 +546,15 @@ Each seven-minute lesson should include: one measurable outcome; a plain-languag
 **ID:** `ca40eda9-1e10-4777-9567-ed18bee17493` · 7 min  
 **Outcome:** Map a simple workflow and locate the human review point.  
 **Teach:** Describe trigger, inputs, steps, decisions, output, owner and exception path. AI should not silently become the source of truth.  
-**Try:** Map a weekly report workflow and mark where figures are checked.  
+**Guided practice:** Map a weekly report from trigger to output. Identify the data owner, source, AI step, calculation check, human approval, exception route and record of completion.
 **Check:** Why does every workflow need an owner and an exception path?
+**Why it matters:** A workflow should make responsibility visible. Automation without an owner, verification and an exception path can repeat the same error at scale.
+**Worked example:** A weekly report starts with an approved spreadsheet, uses AI to draft a narrative, and requires a manager to verify figures before the report is shared.
+**Verification:** Identify the source of truth, check calculations and dates, record who approved the output and define what happens when information is missing or contradictory.
+**Privacy & safety:** Use only the data needed for the workflow. Restrict access to authorised people and tools; use redacted sample data when practising.
+**Common mistake:** Automating a poorly understood process or allowing AI output to update an official record without review.
+**Independent task:** Draw a workflow map with trigger, inputs, steps, owner, source of truth, verification, approval, exception route and completion record.
+**Recap:** Map the whole process; keep a human owner; verify outputs and plan for exceptions.
 
 ### 36. Create reusable templates and instructions
 **ID:** `00da0141-761c-4768-990d-fbf2619e93b8` · 7 min  

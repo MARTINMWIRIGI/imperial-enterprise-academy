@@ -13,6 +13,7 @@ Each seven-minute lesson should include: one measurable outcome; a plain-languag
 ---
 
 ## Module 1 — Understanding Artificial Intelligence
+**Module ID:** `e77ce491-9fe8-4e2b-8750-c468fce7fd20`
 
 ### 1. AI in everyday language
 **ID:** `f1d6643d-7ef9-424b-983f-a7ce95e4914d` · 7 min  
@@ -49,6 +50,7 @@ Each seven-minute lesson should include: one measurable outcome; a plain-languag
 ---
 
 ## Module 2 — Getting Started with AI Tools
+**Module ID:** `2dd63a18-4cc0-47b2-b8d6-d620ac71ea7d`
 
 ### 5. Choose an AI assistant for the task
 **ID:** `3ad144c4-e9dc-4588-b845-9bff495ced35` · 7 min  
@@ -81,6 +83,7 @@ Each seven-minute lesson should include: one measurable outcome; a plain-languag
 ---
 
 ## Module 3 — Mastering Prompt Engineering: The IMPACT Method
+**Module ID:** `1e711a0f-1246-458c-9248-4eebafbd9685`
 
 ### 9. The IMPACT formula
 **ID:** `06d6eaa3-d8f5-4352-a298-86e5a1225651` · 7 min  
@@ -121,6 +124,7 @@ Each seven-minute lesson should include: one measurable outcome; a plain-languag
 ---
 
 ## Module 4 — AI for Everyday Life
+**Module ID:** `152d8084-1df3-4793-a767-c904f07962ec`
 
 ### 14. Plan meals and shopping on a budget
 **ID:** `8c2fd538-f884-4416-b2e7-5c344fe73f35` · 7 min  
@@ -160,6 +164,7 @@ Each seven-minute lesson should include: one measurable outcome; a plain-languag
 ---
 
 ## Module 5 — AI for Productivity and Work
+**Module ID:** `abd44d3c-b937-4d18-8a44-bd8e978029f4`
 
 ### 19. Write clear emails and difficult messages
 **ID:** `4d7e7716-fad5-43bc-a9d0-afaf34ca0739` · 7 min  
@@ -206,6 +211,7 @@ Each seven-minute lesson should include: one measurable outcome; a plain-languag
 ---
 
 ## Module 6 — AI for Business and Entrepreneurship
+**Module ID:** `a813b586-0e0c-484b-8846-5700381abe40`
 
 ### 25. Test a business idea and challenge assumptions
 **ID:** `60c9f446-4159-41f3-bcab-dee171ec4ecd` · 7 min  
@@ -245,6 +251,7 @@ Each seven-minute lesson should include: one measurable outcome; a plain-languag
 ---
 
 ## Module 7 — Creating Content with AI
+**Module ID:** `eb8fda13-d542-48b0-945c-01ea87469637`
 
 ### 30. Find your audience and brand voice
 **ID:** `32ce4691-e009-48a9-8fb8-564ee12929b3` · 7 min  
@@ -284,6 +291,7 @@ Each seven-minute lesson should include: one measurable outcome; a plain-languag
 ---
 
 ## Module 8 — Building Practical AI Workflows
+**Module ID:** `90aa3ec4-c794-4915-a745-0f3d81917bbe`
 
 ### 35. Map a task from trigger to verified output
 **ID:** `ca40eda9-1e10-4777-9567-ed18bee17493` · 7 min  
@@ -316,6 +324,7 @@ Each seven-minute lesson should include: one measurable outcome; a plain-languag
 ---
 
 ## Module 9 — Responsible and Safe AI Use in Kenya
+**Module ID:** `e2e33878-1fab-405a-8f23-41700826eb0e`
 
 ### 39. What never to paste into an AI chat
 **ID:** `26643fd8-d81e-4793-a7be-8ea21dc9213e` · 7 min  
@@ -355,6 +364,7 @@ Each seven-minute lesson should include: one measurable outcome; a plain-languag
 ---
 
 ## Module 10 — Final Practical Project and Next Steps
+**Module ID:** `a4d3c5eb-0822-4288-9058-4367a9c25f6b`
 
 ### 44. Choose and scope your real-world AI project
 **ID:** `42f93bc9-add1-44fd-b262-c02a4580d0f8` · 7 min  

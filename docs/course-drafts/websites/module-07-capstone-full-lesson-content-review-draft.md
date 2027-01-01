@@ -95,7 +95,7 @@ Total: 100 points. A critical issue such as exposed credentials, a broken primar
 Ask a second person to complete the key visitor journey without guidance. Record one point of confusion, the change made and the retest result, then add the evidence to the handover.
 
 ### References
-W3C WCAG 2.2 Quick Reference: https://www.w3.org/WAI/WCAG22/quickref/; OWASP Web Security Testing Guide: https://owasp.org/www-project-web-security-testing-guide/; ODPC Data Protection Laws in Kenya: https://www.odpc.go.ke/data-protection-laws-kenya/. Check current versions and apply only the requirements relevant to the actual project.
+W3C WCAG 2.2 Quick Reference: https://www.w3.org/WAI/WCAG22/quickref/; OWASP Web Security Testing Guide: https://owasp.org/projects/web-security-testing-guide; ODPC Data Protection Laws in Kenya: https://www.odpc.go.ke/data-protection-laws-kenya/. Check current versions and apply only the requirements relevant to the actual project.
 
 ### Knowledge check
 
@@ -217,7 +217,7 @@ AI can explain code, suggest components and help diagnose errors. It may also in
 Ask a reviewer to complete one key journey using only your test notes. Record what they could not complete independently, improve the instructions and retest.
 
 ### References
-Use the selected provider's current official deployment and DNS documentation. For security testing, consult OWASP Web Security Testing Guide: https://owasp.org/www-project-web-security-testing-guide/.
+Use the selected provider's current official deployment and DNS documentation. For security testing, consult OWASP Web Security Testing Guide: https://owasp.org/projects/web-security-testing-guide.
 
 ### Knowledge check
 
@@ -338,7 +338,7 @@ A basic handover should identify:
 Ask a reviewer to use the handover checklist to complete the main visitor journey. Record one gap, correct the handover and confirm that the reviewer can now complete the task independently.
 
 ### References
-W3C WCAG 2.2 Quick Reference: https://www.w3.org/WAI/WCAG22/quickref/; OWASP Web Security Testing Guide: https://owasp.org/www-project-web-security-testing-guide/; ODPC Data Protection Laws in Kenya: https://www.odpc.go.ke/data-protection-laws-kenya. Check the current guidance before publication.
+W3C WCAG 2.2 Quick Reference: https://www.w3.org/WAI/WCAG22/quickref/; OWASP Web Security Testing Guide: https://owasp.org/projects/web-security-testing-guide; ODPC Data Protection Laws in Kenya: https://www.odpc.go.ke/data-protection-laws-kenya. Check the current guidance before publication.
 
 ### Knowledge check
 

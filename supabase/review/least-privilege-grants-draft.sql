@@ -70,6 +70,12 @@ FROM authenticated;
 REVOKE EXECUTE ON FUNCTION public.enforce_mpesa_stk_verification()
 FROM PUBLIC, anon, authenticated;
 
+-- The preview predicate is called by the authenticated course_modules RLS
+-- policy. No browser call site invokes it directly; anonymous execution is
+-- unnecessary and is removed while authenticated execution remains intact.
+REVOKE EXECUTE ON FUNCTION public.has_published_preview_lesson(uuid)
+FROM anon;
+
 -- Stop future tables created by either observed owner from inheriting broad
 -- API-role privileges. New migrations must grant only what their feature needs.
 ALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA public

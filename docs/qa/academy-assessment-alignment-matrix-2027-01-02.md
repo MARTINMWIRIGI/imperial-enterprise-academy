@@ -119,11 +119,12 @@ No quiz, question, answer-key, attempt, enrolment, progress, payment, submission
 
 Added `scripts/qa/check_assessment_banks.py` and `.github/workflows/assessment-bank-static-check.yml`.
 
-The GitHub Actions run on the Academy feature branch passed. It verifies:
+The GitHub Actions run on the Academy feature branch passed after the explanation-presence check was added. It verifies:
 - expected module/replacement counts;
 - five questions per module in each replacement bank;
 - exactly four options labelled A–D for each question;
 - exactly one keyed answer, and that the answer letter is one of the displayed options;
+- an explanatory rationale/feedback note for each keyed answer;
 - no duplicate question stems within each bank.
 
 This is a structural check only. It does not establish that the keyed answer is substantively correct, that distractors are pedagogically sound, or that every question fully covers its lesson outcome. Those still require educator/subject-matter review and a final answer-index check against the displayed order.

@@ -18,6 +18,9 @@ All examples are fictional.
 ### Learning outcomes
 Learners can evaluate AI outputs for factuality, completeness, instruction-following, bias, clarity and safety; distinguish different error types; and choose a controlled improvement.
 
+### Why this matters
+A polished answer can still create harm or mislead a decision. Evaluation makes the quality requirements visible and gives the reviewer evidence to accept, correct or reject an output.
+
 ### An output needs evaluation, not applause
 
 A fluent answer may still be wrong. Evaluation means checking whether the output meets the task's criteria and whether its claims are supported. Do not use confidence, length or polished formatting as a substitute for evidence.
@@ -43,7 +46,7 @@ For high-impact tasks, use a qualified reviewer and authoritative evidence. A pr
 - **Overconfidence:** uncertainty is hidden.
 - **Format failure:** output does not follow the required structure.
 
-### Example
+### Worked example
 
 A fictional analyst asks for a comparison of two public reports. The model gives a polished table but uses a date not found in either source and omits a limitation in the second report. The output fails factuality and completeness even if the writing is excellent.
 
@@ -110,15 +113,21 @@ Which evaluation dimension do you tend to overlook? What checklist item would he
 ### Demonstration goal
 Inspect an AI response, identify specific weaknesses and improve it using a controlled revision and repeatable test.
 
+### Why this matters
+A revision can fix one error while creating another. The same criteria and source material are needed to judge whether the complete output improved.
+
 ### Learning outcomes
 Learners can annotate an output, distinguish source errors from prompt errors, give targeted revision instructions and compare versions.
 
-### Demonstration scenario
+### Worked example
 
 A fictional analyst asks for a neutral summary of a public report. The first output:
 - includes one figure not in the report;
 - omits a stated limitation;
 - uses a promotional tone despite a neutral-tone instruction.
+
+### Verification and privacy
+Use public or synthetic source material. Check every claim against the original, and do not upload confidential or personal records to an unapproved tool. Preserve the original output and record any critical privacy or safety failure separately from the average quality score.
 
 ### Step 1 — Diagnose before revising
 
@@ -199,6 +208,18 @@ Which error in your test output was hardest to detect? What source or review ste
 ### Your challenge
 Evaluate and improve an AI output using a consistent rubric and documented test evidence.
 
+### Learning outcomes
+Learners can define evaluation criteria, identify error types, trace claims to evidence, write targeted revision feedback, retest the same input and report remaining limitations.
+
+### Why this matters
+A documented evaluation demonstrates whether an output is fit for its intended use and prevents a cosmetic rewrite from being mistaken for a real quality improvement.
+
+### Worked example
+A fictional report summary includes an unsupported figure and omits a stated limitation. The learner removes the figure, restores the limitation and checks the entire revised summary against the original source before accepting it.
+
+### Guided practice
+Follow Parts A–D in order. Keep the original prompt, source and success criteria fixed so the revision can be compared fairly.
+
 ### Part A — Define
 State the original task, intended reader and success criteria. Identify any critical safety or factuality requirements.
 
@@ -216,6 +237,15 @@ Submit original prompt and output, evaluation rubric, issue log, revision instru
 
 ### Success criteria
 Specific error diagnosis; traceable verification; controlled revision; consistent scoring; and honest remaining limitations.
+
+### Verification and privacy
+Use a public or synthetic output and approved source material. Verify claims against the original and avoid uploading private records. Keep critical failures visible; do not let a high average score cancel a privacy breach or consequential fabrication.
+
+### Common mistakes
+Scoring only style, changing criteria after seeing the result, losing the original output, accepting a fix without source verification and failing to check whether the revision introduced a new omission.
+
+### Independent task
+Evaluate a second output from a different task. Use the same rubric structure, identify one critical failure if present and write a short accept/revise/reject recommendation with evidence.
 
 ### Knowledge check
 

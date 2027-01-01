@@ -121,7 +121,9 @@ CREATE SEQUENCE public.future_supabase_admin_owned_seq;
 RESET ROLE;
 DO $$
 BEGIN
-  IF has_sequence_privilege('anon','public.future_postgres_owned_seq','USAGE')
+  IF has_sequence_privilege('anon','public.existing_postgres_owned_seq','USAGE')
+     OR has_sequence_privilege('anon','public.existing_supabase_admin_owned_seq','USAGE')
+     OR has_sequence_privilege('anon','public.future_postgres_owned_seq','USAGE')
      OR has_sequence_privilege('anon','public.future_supabase_admin_owned_seq','USAGE') THEN
     RAISE EXCEPTION 'anon inherited future sequence privileges';
   END IF;

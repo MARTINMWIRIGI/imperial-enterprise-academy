@@ -211,3 +211,27 @@ The user previously waived the backup step. No verified restorable production ba
 - The build verifies compilation and bundling only. It does not replace a fresh Vercel preview, responsive browser QA or authenticated learner/admin testing.
 - Vercel deployment history still has no deployment for the updated learner feedback UI source commit `d69372ea808225a1f0b1ff53dabdc96f097af39b` or later commits. The latest listed READY preview is for the earlier commit `5ea2cebecd9739dfe9b92295039ade556ad7cb94`; it must not be used to validate the new feedback UI.
 - Latest code/build workflow commit at the time of this note: `d6ec11d70397b3ed82b9e85d649210a90100804b`. Documentation changes may advance the PR head without changing the tested frontend source.
+
+## 2027-01-02 continuation — approved anonymised account-deletion policy
+
+### Product decision
+- The product owner approved anonymised retention of assessment history when a learner account is deleted.
+
+### Implemented in the review-only migration draft
+- Made `quiz_attempts.user_id` nullable and replaced its auth-user foreign key with `ON DELETE SET NULL`.
+- Added a private per-transaction account-deletion context opened by a `BEFORE DELETE` trigger on `auth.users`; a deferred cleanup trigger removes the context only after FK actions complete.
+- The immutable-attempt trigger permits only the context-authorised FK update that clears the matching `user_id`, sets `anonymized_at`, and verifies every other attempt field remains unchanged. All other attempt updates and all deletes remain blocked.
+- Attempt scores, selected answers, timestamps, quiz/version links and immutable answer-bearing snapshots are retained. No email, name or auth metadata is added to assessment snapshots. A deleted account can no longer retrieve learner feedback.
+- Added a disposable integration regression covering successful auth-user deletion, retained anonymous attempt and snapshot, unchanged score, anonymization timestamp, feedback denial and continued attempt immutability.
+- Documented the approved policy and technical safeguards in `docs/architecture/assessment-versioning-and-history-protection-design.md`.
+
+### Verification in progress
+- Static SQL safety run `53217552200`: passed.
+- PostgreSQL 16/17 integration run `53217552149`: both matrix jobs were in progress when this note was written; the final assessment-versioning smoke test had not yet completed. Do not treat this policy as integration-verified until both jobs finish successfully.
+- An earlier static run failed because the new trigger functions had single-dollar delimiters; the delimiters were corrected and the succeeding static run passed.
+
+### Safety boundary
+- The policy is implemented only in `supabase/review/assessment-versioning-migration-draft.sql`; it is not in `supabase/migrations/` and has not been applied to the connected Supabase project.
+- No existing learner account, quiz attempt, score or snapshot has been changed or anonymised.
+- Staging-clone verification, privacy/retention review where applicable, verified backup/restore, fresh Vercel preview, authenticated browser QA and explicit production approval remain release gates.
+- Supabase Free remains the target. PR #31 remains draft, open and unmerged.

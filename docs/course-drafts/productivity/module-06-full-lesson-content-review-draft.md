@@ -28,6 +28,9 @@ A repeatable workflow is a sequence of steps that helps a task happen consistent
 
 The goal is not to remove people from every step. It is to make routine work clearer while preserving the judgement and approval that matter.
 
+### Why this matters
+A clear workflow exposes missing owners, unsafe inputs and failure points before AI is added. This prevents an unclear process from repeating errors at scale.
+
 ### 1. Map the process
 
 A simple workflow includes:
@@ -89,6 +92,12 @@ A fictional office receives routine requests for copies of public information. A
 
 > Help map a human-reviewed workflow for this low-risk task: [task]. Identify trigger, owner, authorised inputs, steps, decision points, output, approval, exceptions, records and manual fallback. Do not send messages, change records or make decisions. Flag sensitive, urgent or high-impact cases for a person.
 
+### Guided practice
+Map one low-risk recurring task using trigger, owner, input, steps, decision points, output, approval, exception, record and fallback. Mark any missing owner or approval for confirmation.
+
+### Independent task
+Create a one-page workflow map for a second task and identify one step that should remain human-led, with the reason and risk.
+
 ### Knowledge check
 
 **Question 1:** What should happen when an AI-assisted workflow receives a sensitive complaint?
@@ -128,6 +137,15 @@ Which step in a recurring process should never happen without a person checking 
 
 Design a safe workflow for preparing a daily internal activity summary from approved, non-sensitive information.
 
+### Learning outcomes
+Learners can define the workflow trigger and owner, document inputs and steps, add decision and exception paths, verify an AI-assisted output and specify a manual fallback.
+
+### Why this matters
+A process is safe only when its source, owner, approval and recovery route are clear—not merely because the AI output looks correct.
+
+### Worked example
+The fictional community office uses aggregate enquiry counts. AI may format a summary, but the coordinator checks totals and approves it; complaints and personal data go to a separate human route.
+
 ### Fictional scenario
 
 A fictional community office records the number of public enquiries received each day and the general categories of enquiry. The source contains aggregate counts only. It does not include names, phone numbers or private messages.
@@ -153,6 +171,9 @@ The task is to prepare an internal summary for a coordinator.
 6. Obtain coordinator approval.
 7. Save the approved summary in the authorised location.
 
+### Privacy and safety
+Use only aggregate, approved information. Do not paste names, phone numbers, private messages, complaints or employee records into a general AI tool. Keep the source spreadsheet in its authorised system and restrict access to the people who need it.
+
 ### Step 3 — Add decision points
 
 If the totals do not reconcile, stop and check the source. If a request contains personal information or a complaint, do not include it in the general summary; route it to the responsible person. If AI is unavailable, complete the template manually.
@@ -172,6 +193,21 @@ Record the trigger, owner, input, steps, approval, exception path and fallback. 
 ### Practice prompt
 
 > Review this proposed workflow for [low-risk task]. Identify missing owners, unclear inputs, unsafe data, steps without approval, exception cases and missing fallback. Suggest improvements, but do not assume any policy or authority that has not been supplied.
+
+### Verification
+Check the summary against the source totals and category labels. Confirm the date, completeness and wording, and obtain the coordinator's approval before circulation. If the source does not reconcile, stop and escalate instead of guessing.
+
+### Common mistakes
+Automating before mapping the process, exposing personal data, allowing the model to change the source record, skipping approval and having no manual fallback.
+
+### Guided practice
+Build the workflow in sequence: trigger, owner, approved input, AI step, verification, approval, exception route and manual fallback. Test one incomplete or inconsistent input.
+
+### Independent task
+Design a second workflow for a different low-risk task. Identify the source of truth, approval point, exception route and one metric that measures quality as well as time.
+
+### Reflection
+What is the first sign that would make you pause or disable this workflow?
 
 ### Instructor checkpoint
 
@@ -203,6 +239,15 @@ A human-reviewed workflow has clear inputs, steps, approval, exception handling 
 
 Choose one low-risk recurring task, such as preparing an internal weekly update, organising a non-sensitive checklist or summarising public information.
 
+### Learning outcomes
+Learners can map a current process, propose one bounded AI-assisted step, define data and approval controls, test the workflow and evaluate quality, privacy and fallback.
+
+### Why this matters
+A controlled experiment makes it possible to improve a process without giving an AI system authority over sensitive decisions or external commitments.
+
+### Worked example
+A fictional office prepares a weekly public-information digest. The AI step organises approved links into headings; a staff member opens each source, checks the summary and approves it before sharing.
+
 Do not select a task that requires confidential information, high-impact decisions or automatic external commitments.
 
 ### Part A — Map the current process
@@ -232,9 +277,8 @@ Complete the following:
 - Manual fallback:
 - Record to retain:
 
-### Part D — Test the workflow
-
-Use fictional or authorised non-sensitive information. Ask AI to help with the selected step. Compare the result with the original source and record at least one check.
+### Verification and privacy
+Use fictional or authorised non-sensitive information. Check the output against the original source and keep the source in its approved system. Do not share personal records or credentials; obtain approval before any external message or record change. Ask AI to help with the selected step. Compare the result with the original source and record at least one check.
 
 If the AI output is wrong, incomplete or uncertain, stop and correct it. Do not allow it to send a message or change a record.
 
@@ -246,6 +290,15 @@ Compare the current and proposed process. Consider:
 - Corrections required.
 - Privacy and access.
 - What happens when the tool is unavailable.
+
+### Common mistakes
+Choosing a high-impact process, granting excessive access, omitting human approval, ignoring exceptions, measuring only speed and failing to plan a manual fallback.
+
+### Knowledge check
+**Question:** If the tool is unavailable or the source data is inconsistent, what should happen? **Correct answer:** Use the documented manual fallback or stop and escalate to the responsible person.
+
+### Recap
+Map before automating; minimise inputs; keep approval and exception paths; test outputs; measure quality and retain a manual fallback.
 
 ### Submission evidence
 

@@ -666,6 +666,8 @@ begin
   from public.course_quizzes
   where id = p_new_quiz_id
   for update;
+  if not found then raise exception 'Replacement assessment no longer exists.'; end if;
+
   select * into v_current
   from public.course_quizzes
   where id = p_current_quiz_id

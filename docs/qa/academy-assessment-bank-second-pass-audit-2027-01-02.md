@@ -90,3 +90,39 @@ A fresh read-back of all five files confirms 5/5 answer keys per module and a pe
 **Important:** This is a distribution correction, not final pedagogical approval. A second reviewer must still confirm each reordered option is unambiguous and that the explanation still matches the keyed answer. The static workflow must pass against the latest branch head. The AI Skills five-question targeted patch was not modified in this step.
 
 The earlier distribution table in Section 1 is the before-remediation baseline; the verified post-remediation result is recorded here.
+
+
+## 7. Second-pass editorial review — 2027-01-02
+
+A model-assisted editorial review was performed against the full question text and keyed explanations in the six replacement-bank files (220 questions) and the five targeted AI Skills replacements. This is not represented as an independent external educator sign-off.
+
+### Review dimensions
+
+- one defensible best answer and consistency between answer key and rationale;
+- alignment with the module's stated skill and practical outcomes;
+- plausible distractors and avoidance of answer clues;
+- privacy, security, responsible-AI and human-oversight boundaries;
+- suitability for Kenyan SME and professional learning contexts;
+- arithmetic and basic technical accuracy where used;
+- clarity of wording and whether the learner is asked to do the intended action.
+
+### Editorial corrections applied
+
+1. **Prompt Engineering, Module 2:** changed “Why should a workflow stop after extracting source facts?” to “Why should a workflow include a review checkpoint after extracting source facts?” The revised wording accurately tests verification between stages rather than suggesting the workflow should terminate.
+2. **Website Building, Module 6:** refined the page-title/meta-description answer to say that a title identifies a page in browser contexts and a meta description may inform search snippets. This avoids implying search engines always display the supplied meta description.
+
+Both changes preserve the intended answer and learning outcome. They are on the feature branch only.
+
+### Review outcome
+
+No additional critical answer-key mismatch or unsafe learning instruction was identified in this editorial pass. This does not prove all items are error-free and does not replace a second human educator/subject-matter reviewer. The remaining course-owner review should check lesson-to-question alignment, local regulatory examples, difficulty balance and whether every distractor is fair for the intended learner level.
+
+### Remaining approval gates
+
+- Human educator/subject-matter sign-off for all seven course banks.
+- Product-owner decision on expanding six courses from three to five questions while retaining the 70% pass mark (4/5 passes, 3/5 fails under integer percentage scoring).
+- Confirm learner-facing feedback design: current learner quiz UI does not expose answer explanations after submission. Do not expose answer-key tables to browser clients; any feedback enhancement must return safe post-submission feedback through a protected server path.
+- Authenticated preview testing with non-production learner/admin accounts.
+- Final production inventory refresh and explicit production release approval.
+
+**Status remains: REVIEW-ONLY / NOT APPROVED FOR PRODUCTION IMPORT.** No production assessment, learner, payment, progress, certificate or Supabase records were changed.

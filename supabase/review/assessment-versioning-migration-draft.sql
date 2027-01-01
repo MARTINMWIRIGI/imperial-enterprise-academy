@@ -371,15 +371,14 @@ create trigger course_modules_assessment_course_guard
 before update of course_id on public.course_modules
 for each row execute function private.protect_course_module_course_change();
 
--- Attempts are permanent records. This also protects against service-role
--- application mistakes; account-deletion cascade policy remains a separate
--- explicit product/legal decision and is not silently changed here.
+-- Attempts are immutable records. The sole permitted update is the FK-driven
+-- anonymisation of user_id during an authenticated account-deletion transaction.
 create or replace function private.protect_quiz_attempt()
 returns trigger
 language plpgsql
 security definer
 set search_path = ''
-as $
+as $$
 begin
   if tg_op = 'UPDATE'
      and old.user_id is not null
@@ -397,7 +396,7 @@ begin
   end if;
   raise exception 'Quiz attempt records are immutable except for account-deletion anonymization.';
 end;
-$;
+$$;
 
 create trigger quiz_attempts_immutable
 before update or delete on public.quiz_attempts
@@ -449,27 +448,27 @@ returns trigger
 language plpgsql
 security definer
 set search_path = ''
-as $
+as $$
 begin
   insert into private.account_deletion_context(transaction_id,user_id)
   values (txid_current(),old.id)
   on conflict do nothing;
   return old;
 end;
-$;
+$$;
 
 create or replace function private.finish_account_assessment_anonymization()
 returns trigger
 language plpgsql
 security definer
 set search_path = ''
-as $
+as $$
 begin
   delete from private.account_deletion_context
   where transaction_id = txid_current() and user_id = old.id;
   return old;
 end;
-$;
+$$;
 
 drop trigger if exists academy_account_delete_begin on auth.users;
 create trigger academy_account_delete_begin

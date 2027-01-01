@@ -76,7 +76,7 @@ C. When no input is available.
 D. When a task has dependencies and separate review points.  
 **Answer: D.** Stages help control complex work and error propagation.
 
-**2. Why should a workflow stop after extracting source facts?**  
+**2. Why should a workflow include a review checkpoint after extracting source facts?**  
 A. To prevent human review.  
 B. To make the task longer.  
 C. To verify the extracted facts before using them in later analysis.  

@@ -392,36 +392,72 @@ Each seven-minute lesson should include: one measurable outcome; a plain-languag
 **ID:** `60c9f446-4159-41f3-bcab-dee171ec4ecd` · 7 min  
 **Outcome:** Use AI to organise a business hypothesis and identify ways to disprove it.  
 **Teach:** Define customer, problem, offer, channel and evidence. Ask AI for counterarguments and validation questions, not invented market proof.  
-**Try:** Write one business hypothesis and three low-cost tests.  
+**Guided practice:** For a fictional mobile car-wash service, write one testable hypothesis, list three ways it could be wrong, then design one low-cost test that would provide evidence either way.
 **Check:** Why should a founder actively seek evidence that could disprove an idea?
+**Why it matters:** A business idea becomes stronger when the founder tests the riskiest assumptions before spending heavily.
+**Worked example:** A fictional mobile car-wash founder assumes office workers will book weekday services. A small set of customer interviews and a limited booking test can challenge that assumption without inventing demand figures.
+**Verification:** Separate interview evidence, observed behaviour, public market information and guesses. Record who was asked, when and what the test can—and cannot—prove.
+**Privacy & safety:** Use consented and anonymised customer feedback. Do not upload contact lists, private messages or identifiable interview notes to an unapproved AI service.
+**Common mistake:** Asking AI to estimate demand and presenting its answer as actual market research.
+**Independent task:** Write a one-page experiment card with hypothesis, evidence needed, low-cost test, success/failure signal and next decision.
+**Recap:** State the assumption; seek evidence that could disprove it; test cheaply before committing.
 
 ### 26. Understand customers and competitors
 **ID:** `01800560-47f8-4ac4-a6b7-8a03dd66f629` · 7 min  
 **Outcome:** Structure ethical customer and competitor research.  
 **Teach:** AI can organise public information and anonymised notes, but current competitor claims must be sourced and checked. Avoid copying protected content or making unsupported comparisons.  
-**Try:** Build a competitor comparison template with criteria such as offer, audience, service area, proof and public pricing where available.  
+**Guided practice:** Choose two fictional competitors and compare only facts from public, dated sources. Mark unavailable prices or features as “not found” rather than guessing.
 **Check:** Why should competitor pricing be dated and source-linked?
+**Why it matters:** Research is useful only when claims are traceable to reliable, current information and the methods respect people's privacy and rights.
+**Worked example:** A fictional shop compares two nearby public offers. It records the public source and access date, and marks an unavailable price as “not published”.
+**Verification:** Open each source, record the date and distinguish the competitor's own claims from third-party commentary. Confirm service areas, prices and features before using them in a comparison.
+**Privacy & safety:** Use public business information or properly anonymised feedback. Do not scrape private accounts, impersonate customers or publish personal details about employees.
+**Common mistake:** Repeating outdated prices, copying protected text or presenting an AI-generated competitor claim as fact.
+**Independent task:** Build a comparison sheet with source URL, access date, observed fact, unknowns and confidence level.
+**Recap:** Use lawful public information; date and source claims; label unknowns rather than inventing them.
 
 ### 27. Costing, pricing and break-even
 **ID:** `8e48583b-6dd2-494b-9cfc-628a430cfe59` · 7 min  
 **Outcome:** Understand basic cost categories and use AI to check a simple break-even calculation.  
 **Teach:** Separate fixed and variable costs, contribution per unit and assumptions about volume. AI may assist with arithmetic, but the owner must verify costs, taxes and local requirements. Do not treat a generated price as market research.  
-**Try:** Calculate break-even using a fictional product with supplied costs and price; verify manually.  
+**Guided practice:** Use the supplied fictional costs and price. Calculate contribution per unit and break-even quantity, then check the arithmetic independently and test what happens if a cost increases.
 **Check:** What happens to break-even volume when contribution per unit falls?
+**Why it matters:** A wrong cost or formula can make a price appear profitable when it is not.
+**Worked example:** A fictional product has a fixed monthly cost and a variable cost per unit. The learner calculates contribution and break-even using supplied values, then checks the result with a calculator.
+**Verification:** Confirm supplier quotations, units, wastage, payment fees and all applicable taxes. Recalculate the formula independently and test a changed cost or selling price.
+**Privacy & safety:** Use fictional figures or approved business data. Do not upload payroll, bank statements or confidential supplier contracts to a public AI tool.
+**Common mistake:** Treating a generated selling price as market evidence or forgetting tax, delivery, wastage and payment costs.
+**Independent task:** Produce a break-even worksheet with visible assumptions, formula checks and a list of costs still needing confirmation.
+**Recap:** Verify inputs; check the arithmetic; label assumptions and confirm tax obligations with current official guidance or a qualified adviser.
+**References:** Kenya Revenue Authority, https://www.kra.go.ke/ (check current tax guidance); obtain dated supplier quotations and professional accounting advice where needed.
 
 ### 28. Write a one-page business plan
 **ID:** `5e3c3792-ae60-4be7-8edd-faadda3d9536` · 7 min  
 **Outcome:** Prepare a concise plan with evidence, assumptions and next steps.  
 **Teach:** Include customer problem, offer, target segment, delivery, channels, resources, costs, risks and first milestone. Mark what is known versus assumed.  
-**Try:** Draft a one-page plan for a fictional microbusiness and identify three facts to verify.  
+**Guided practice:** Draft a one-page plan for a fictional microbusiness. Label each statement as verified fact, estimate or assumption and identify the source or test needed for each important assumption.
 **Check:** Why should assumptions be visible in a business plan?
+**Why it matters:** A short plan is useful when it separates what is known from what must still be tested.
+**Worked example:** A fictional home bakery lists its customer problem, offer, delivery method, estimated costs and first milestone. It labels sales volume as an assumption until tested.
+**Verification:** Check every price, legal requirement, supplier claim and market fact against its source. Mark estimates and dates clearly; do not let AI fill missing numbers with plausible guesses.
+**Privacy & safety:** Use fictional or approved business data. Exclude customer lists, account credentials and confidential agreements from general AI prompts.
+**Common mistake:** Presenting assumptions as confirmed facts or treating a polished plan as proof of demand.
+**Independent task:** Add a source-and-assumption register to the one-page plan, with an owner and due date for each item to verify.
+**Recap:** State the problem and offer; separate facts from assumptions; set a measurable first milestone.
 
 ### 29. Customer replies, sales follow-up and records
 **ID:** `6aa12d1a-de9f-45eb-a834-c9bf811aafd6` · 7 min  
 **Outcome:** Draft consistent customer replies and safe follow-up steps.  
 **Teach:** Use approved product facts and policies. Never invent availability, warranties, prices or delivery dates. Respect consent and opt-outs. Escalate complaints, payment disputes and sensitive requests. Keep customer records in approved systems, not public AI chats.  
-**Try:** Create a response for a fictional enquiry with one missing fact; instruct AI to flag the unknown rather than guess.  
+**Guided practice:** Draft a response to a fictional enquiry with one missing fact. Make the assistant ask for confirmation, avoid promising a date or price, and include a clear human escalation point.
 **Check:** What should happen when the customer asks for a commitment the business has not approved?
+**Why it matters:** A fast reply is not helpful if it discloses private information, misstates a policy or makes a promise the business cannot keep.
+**Worked example:** A fictional customer asks whether an item can arrive tomorrow. The assistant drafts a polite reply but leaves delivery timing as “to be confirmed” until the authorised team checks stock and dispatch.
+**Verification:** Check the approved price list, stock, warranty, delivery policy and escalation route before sending. Confirm that the message does not promise an unapproved outcome.
+**Privacy & safety:** Use fictional customer details in practice. Store real records only in approved systems, restrict access and respect consent and opt-out requests.
+**Common mistake:** Pasting an entire customer conversation into a public tool or letting AI invent a delivery date, refund or warranty.
+**Independent task:** Create a customer-reply template with verified facts, unknowns, consent/opt-out handling and a human escalation trigger.
+**Recap:** Use approved facts; minimise customer data; escalate sensitive or disputed cases.
 
 ---
 
@@ -432,8 +468,15 @@ Each seven-minute lesson should include: one measurable outcome; a plain-languag
 **ID:** `32ce4691-e009-48a9-8fb8-564ee12929b3` · 7 min  
 **Outcome:** Define a simple audience and voice guide based on real business facts.  
 **Teach:** A voice guide describes tone, vocabulary, formality, phrases to use and claims to avoid. Audience assumptions should be tested against real enquiries and behaviour.  
-**Try:** Create a short voice guide for a fictional neighbourhood bakery.  
+**Guided practice:** Create a short voice guide for a fictional neighbourhood bakery. Test it on two sample messages and check that neither uses stereotypes, inaccessible wording or unsupported product claims.
 **Check:** What is the difference between a brand voice preference and a factual product claim?
+**Why it matters:** A clear voice makes communication consistent, but an assumed audience can lead to stereotypes or messages that exclude real customers.
+**Worked example:** A fictional bakery tests a warm, simple tone with two sample customer messages. The guide describes language preferences without assuming customers' income, age or background.
+**Verification:** Compare audience assumptions with actual enquiries, feedback and approved product facts. Test the voice guide with representative readers and revise unclear wording.
+**Privacy & safety:** Use consented, anonymised feedback. Avoid targeting or describing people through sensitive traits or stereotypes; ensure important information remains readable and accessible.
+**Common mistake:** Treating a persona as a real customer profile or allowing tone instructions to create unsupported claims.
+**Independent task:** Save a one-page voice guide with tone, words to use/avoid, factual claims requiring proof and two tested sample messages.
+**Recap:** Base audience insight on evidence; define voice clearly; keep claims truthful and language inclusive.
 
 ### 31. Build a practical 30-day content calendar
 **ID:** `be316937-03a7-410d-b5c6-64ec83cf08ab` · 7 min  

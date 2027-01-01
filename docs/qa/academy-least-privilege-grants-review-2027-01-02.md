@@ -31,7 +31,7 @@ RLS policies continue to constrain ordinary row-level SELECT/INSERT/UPDATE/DELET
 
 The companion file `supabase/review/least-privilege-grants-draft.sql` proposes:
 
-1. Remove all direct table privileges from `anon`, then restore SELECT only on the published course catalogue.
+1. Remove all direct table privileges from `anon`, then restore SELECT on published courses and the curriculum/assessment tables whose RLS policies are authenticated-only. This preserves the current API behaviour (zero rows rather than a permission error) without exposing those rows to anon.
 2. Remove `TRUNCATE`, `REFERENCES` and `TRIGGER` from authenticated API clients.
 3. Remove authenticated direct DML from answer keys, quiz questions, quiz attempts, certificates, project submissions and user roles, while retaining the SELECT access used by the app where appropriate.
 4. Remove only the unused destructive operations identified by reviewed UI call sites (for example DELETE from payments and live sessions), while retaining answer-key SELECT for the administrator publishing check.
@@ -50,7 +50,7 @@ The draft deliberately keeps authenticated CRUD on course content tables used by
 ## Required validation before any production application
 
 - Apply the draft only to a disposable PostgreSQL 16 and 17 database built from the production-shaped schema.
-- Assert anon can read published courses but cannot read or write learner, payment, assessment, certificate, challenge, profile or community tables directly.
+- Assert anon can read published courses and receive zero rows from authenticated-only curriculum/assessment RLS policies, but cannot read answer keys, learner, payment, certificate, challenge, profile or community records.
 - Assert authenticated learners can read their own enrolment, lesson progress, attempts, submissions, reviews, payments, certificates, profile, challenge and personal learning data.
 - Assert learner writes still work: progress upsert, reader-data upsert, payment insert, project submission insert, challenge enrolment/progress/work, portfolio insert/delete, weekly mission upsert, community post/reply/report.
 - Assert admin operations still work: course/module/lesson CRUD, quiz draft creation, question creation via RPC, publishing via RPC, payment verification, live-session create/update, project review upsert, community moderation, certificate eligibility and issuance RPCs.
@@ -101,3 +101,6 @@ Default-privilege scope:
 
 
 Payment path confirmation (read-only): `mpesa-stk-push` is active with JWT verification enabled and uses `SUPABASE_SERVICE_ROLE_KEY` to create and update pending payment records; `mpesa-callback` is active without JWT verification (as required for Safaricom callbacks) and uses the service-role client to verify callbacks and upsert course enrolments. The browser uses the first function to initiate payment and reads `payments` directly to poll status. No Edge Function was changed or redeployed.
+
+
+Anonymous curriculum compatibility: production RLS policies for `course_modules`, `course_lessons`, `course_quizzes` and `quiz_questions` are `TO authenticated`, not `anon`. The proposal preserves SELECT grants on these tables solely so anonymous API queries continue returning zero rows instead of a permission-denied error. `quiz_answer_keys` remains ungranted to anon. The disposable assessment role matrix checks the row-level result, not just the grant.

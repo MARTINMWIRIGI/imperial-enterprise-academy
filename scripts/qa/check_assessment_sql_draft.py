@@ -55,6 +55,25 @@ for rpc in required_rpcs:
     if rpc not in sql:
         fail(f"Expected RPC definition not found: {rpc}")
 
+# Learner answer feedback must be exposed only through an owner-scoped,
+# post-submission SECURITY DEFINER RPC, never by granting snapshot-table access.
+feedback_start = sql.find("create or replace function public.get_quiz_attempt_feedback(")
+if feedback_start < 0:
+    fail("Missing post-submission feedback RPC.")
+feedback_end = sql.find("$;", feedback_start)
+if feedback_end < 0:
+    fail("Feedback RPC body is not terminated.")
+feedback_rpc = sql[feedback_start:feedback_end]
+for marker in ("security definer", "auth.uid()", "a.user_id = v_actor", "a.submitted_at is not null", "public.quiz_attempt_snapshots"):
+    if marker not in feedback_rpc:
+        fail(f"Feedback RPC is missing security condition: {marker}")
+if "revoke all on function public.get_quiz_attempt_feedback(uuid) from public, anon;" not in sql:
+    fail("Feedback RPC must revoke PUBLIC and anon execution.")
+if "grant execute on function public.get_quiz_attempt_feedback(uuid) to authenticated;" not in sql:
+    fail("Feedback RPC must grant execution only to authenticated users.")
+if "grant select on public.quiz_attempt_snapshots to authenticated;" not in sql:
+    fail("Snapshot table must not be granted to learners.")
+
 print("PASS: assessment SQL draft static safety checks")
 print(f"PASS: {delimiter_count} balanced $$ delimiter tokens")
 print("NOTE: this is not PostgreSQL parser, migration, RLS, or runtime validation.")

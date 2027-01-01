@@ -21,18 +21,18 @@ Do not replace the entire bank or change the pass mark without approval.
 
 **Target slot:** Replace the current Module 1 question that duplicates Module 9's procurement/tender-deadline verification scenario.
 
-**Question:** An AI assistant says that a public service office will be open on Saturday. What should the learner do before sharing this information?
+**Question:** Which statement best describes a generative AI assistant?
 
-A. Share it because the answer sounds confident.  
-B. Ask another AI model and use whichever answer is more detailed.  
-C. Check the current official source for the office, confirm the date and record where the information came from.  
-D. Add the claim to a poster and correct it only if someone complains.
+A. It retrieves only verified facts from official sources.
+B. It generates responses from patterns learned during training and the context supplied, so its output still needs review.
+C. It understands every request and reasons exactly like a human.
+D. It automatically updates its underlying training knowledge after every conversation.
 
-**Correct answer: C.**
+**Correct answer: B.**
 
-**Explanation:** AI can produce outdated or unsupported details. The learner must check a current authoritative source before publishing a time-sensitive public-service claim.
+**Explanation:** Generative AI produces likely outputs from learned patterns and the current prompt/context. It is not automatically a verified database, does not reason exactly like a person and may not know recent changes.
 
-**Outcome mapping:** Lesson 2 — what AI can and cannot do; Lesson 3 — verify a claim before using it.
+**Outcome mapping:** Lesson 1 — explain AI in everyday language; Lesson 2 — distinguish what AI can and cannot do.
 
 ### Replacement 2 — Module 3: Mastering Prompt Engineering — the IMPACT Method
 

@@ -182,10 +182,15 @@ begin
  if (select count(*) from public.quiz_attempt_snapshots) <> 1 then
    raise exception 'Answer-bearing snapshot was lost during account deletion';
  end if;
- select public.get_quiz_attempt_feedback(id) into v_feedback
- from public.quiz_attempts a join assessment_test_context c on c.new_quiz_id=a.quiz_id
- where a.user_id is null;
- if v_feedback is not null then raise exception 'Deleted account must not retain authenticated learner feedback access'; end if;
+ begin
+   select public.get_quiz_attempt_feedback(id) into v_feedback
+   from public.quiz_attempts a join assessment_test_context c on c.new_quiz_id=a.quiz_id
+   where a.user_id is null;
+   raise exception 'Expected deleted-account feedback access rejection';
+ exception when others then
+   if sqlerrm = 'Expected deleted-account feedback access rejection' then raise; end if;
+   if sqlerrm not like 'Submitted attempt not found or access denied%' then raise; end if;
+ end;
  begin
    update public.quiz_attempts set score=0
    where quiz_id=(select new_quiz_id from assessment_test_context);

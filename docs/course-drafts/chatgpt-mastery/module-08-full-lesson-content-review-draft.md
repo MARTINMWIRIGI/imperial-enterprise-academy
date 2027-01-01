@@ -30,6 +30,9 @@ A business AI playbook is a practical internal guide explaining where AI may hel
 
 It is not a list of every possible AI tool. It is not a promise that AI will save a particular amount of money or time. Start with a few repeatable, low-risk tasks where the business can judge output quality.
 
+### Why this matters
+A written playbook turns individual experimentation into a controlled team practice. It helps staff know what is permitted, who checks the result and when to stop.
+
 ### Choose suitable use cases
 
 Score each possible task against:
@@ -142,6 +145,9 @@ Which two tasks in your business could benefit from a documented AI workflow? Wh
 
 Show how to test a documented AI workflow against realistic sample cases, record errors and improve the prompt or process without assuming that a successful example proves reliability.
 
+### Why this matters
+A workflow should earn trust through repeatable evidence, including how it handles missing information and exceptions—not through one successful demonstration.
+
 ### Learning outcomes
 
 By the end of this lesson, a learner can:
@@ -155,6 +161,9 @@ By the end of this lesson, a learner can:
 A prompt that works once may fail when the input changes. Test ordinary cases, incomplete information, unusual wording and inputs that should trigger refusal or escalation.
 
 Use synthetic or authorised test data. Do not test by sending unreviewed AI messages to customers or connecting an unapproved workflow to live business systems.
+
+### Worked example: fictional FAQ workflow
+A fictional repair service tests a prompt that drafts answers from an approved service sheet. It passes the normal question, but invents a repair price when the input omits it. The workflow is not approved until the prompt is corrected, the missing-price test passes and the staff escalation route is confirmed.
 
 ### Step 1: Define success criteria
 

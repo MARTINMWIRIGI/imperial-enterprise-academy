@@ -29,6 +29,15 @@ You have explored task planning, professional documents, research summaries, spr
 
 The goal is not to use AI for every task or promise dramatic time savings. The goal is to demonstrate a useful, safe and measurable improvement to a real or fictional work, study or personal workflow.
 
+### Why this matters
+A portfolio makes the learner's decisions visible: what task was chosen, what information was permitted, what the tool produced, what a person checked and whether the full process improved.
+
+### Worked example
+A fictional learner tests a weekly planning template, a meeting action-register prompt and a small spreadsheet calculation. They use only synthetic information, verify each result and report that one task was faster while another remained better as a manual template.
+
+### Privacy and safety
+Use fictional or authorised, minimised information. Do not include private customer or employee records, bank data, medical details, credentials or confidential documents. Obtain permission before using another person's work or personal information. Keep high-impact decisions human-led.
+
 ### 1. Choose one bounded problem
 
 Choose a task that happens regularly and can be improved without exposing sensitive information. Examples:
@@ -95,6 +104,9 @@ Do not claim that a small trial proves a permanent productivity improvement. Rep
 
 > Help me scope a small productivity improvement project for this task: [task]. Ask what outcome is required, how the task is done now, how often it occurs, what information is permitted, what could go wrong and how success can be measured. Do not invent baseline figures or promise time savings. Suggest a bounded trial and list the evidence I should collect.
 
+### Independent task
+Write a project charter for a second low-risk task. State the current method, permitted inputs, success measure, verification source, human approval and fallback before building anything.
+
 ### Knowledge check
 
 **Question:** Which is the strongest capstone outcome?
@@ -125,6 +137,15 @@ What would make your capstone useful even if the trial shows that AI is not the 
 ### Demonstration goal
 
 Show how to build a small productivity system, test it with safe sample information and document the results without exaggerating benefits.
+
+### Learning outcomes
+Learners can build the seven portfolio artefacts, test them with safe inputs, verify outputs, measure the full process and document errors, limitations and human approvals.
+
+### Why this matters
+A working prompt or spreadsheet is not a complete productivity system unless it fits a real workflow, is safe to use and produces evidence that can be reviewed.
+
+### Worked example
+A fictional learner uses a standard weekly template, asks AI to organise non-sensitive task notes and tests a spreadsheet formula manually. The learner records the review time and rejects one AI suggestion that conflicts with the source notes.
 
 ### Fictional learner scenario
 
@@ -166,6 +187,9 @@ Use fictional meeting notes. Separate confirmed decisions, actions, proposals an
 
 Use a small fictional table. Ask AI to explain a formula, then calculate one result manually. Check ranges, data types and missing values. Explain what the sample does and does not establish.
 
+### Privacy and verification
+Use fictional or authorised, minimised inputs. Do not upload private meeting notes, customer records, payroll, bank data or confidential workbooks to an unapproved tool. Verify every figure, date and commitment against the source and obtain the required human approval before using or sharing the result.
+
 ### Step 6 — Add safeguards
 
 Write down:
@@ -188,6 +212,18 @@ Record time spent on setup, prompting, output review, corrections and final comp
 | Corrections needed | [observed] | [observed] | Describe type |
 | Quality checks passed | [observed] | [observed] | Use same checklist |
 | Privacy/approval controls | [current] | [trial] | Note any gaps |
+
+### Common mistakes
+Claiming time saved without including setup and review, using sensitive data, submitting untested prompts, treating AI output as approved, comparing unlike tasks and hiding corrections or failures.
+
+### Guided practice
+Build the seven artefacts in order: baseline, weekly plan, three prompts, meeting/document workflow, spreadsheet exercise, safeguards and before/after measurement. Review each artefact against its success criteria.
+
+### Independent task
+Choose a second low-risk workflow and create a short test plan with one baseline measure, one quality check, one privacy boundary and one human approval point.
+
+### Reflection
+Which artefact provides the strongest evidence that your workflow is useful and safe?
 
 ### Instructor checkpoint
 
@@ -226,6 +262,15 @@ Learners can:
 ### Opening
 
 A strong capstone is not the one with the most complicated tools. It is the one that clearly explains a real task, uses a proportionate method, verifies the result and reports honestly what happened.
+
+### Why this matters
+A good handover allows another person to understand what was tested, what can safely be reused and what must be improved or stopped.
+
+### Worked example
+A fictional learner's portfolio shows a template was better than AI for one fixed report, while AI helped organise public research notes. The reflection records both outcomes rather than claiming every task improved.
+
+### Verification, privacy and safety
+Check that all submitted facts, calculations and time measurements are supported by evidence. Use fictional or authorised information only; remove personal identifiers and credentials. Do not include confidential prompts, customer records or private workplace documents. Keep approval and access boundaries visible in the handover.
 
 ### 1. Check your portfolio
 
@@ -293,6 +338,15 @@ C. AI must be used anyway.
 D. The results should be changed to show an AI benefit.
 
 **Correct answer:** B.
+
+### Common mistakes
+Submitting incomplete artefacts, hiding failed tests, reporting estimated savings as measured, including confidential information and claiming that one small trial proves a permanent improvement.
+
+### Independent task
+Write a one-page handover for a colleague explaining which parts of the system can be reused, which inputs are permitted, what must be checked and when to stop or escalate.
+
+### Recap
+Submit the evidence; explain what changed and what did not; preserve privacy and approvals; and choose the next step based on the results.
 
 ### Final reflection
 

@@ -110,3 +110,22 @@ The smoke test now verifies that the ordinary same-family publication RPC refuse
 - Tested commit: `ca98b5b7271f21dbe676ca0f2c20e401ff19a155`.
 
 This is a tested draft implementation only. The migration remains in `supabase/review/`, not in executable migrations. The fixture is still not a full production clone, and the account-erasure/attempt-retention policy remains unresolved. No staging or production database changes were made.
+
+
+## Exact production `submit_course_quiz` regression coverage added — 1 January 2027
+
+Read-only inspection retrieved the current production definition of `public.submit_course_quiz(uuid,jsonb)` and its effective privileges. The fixture now includes that function body verbatim as inspected, with the production function's `SECURITY DEFINER`, `search_path=public`, and authenticated/service-role execute grants; anon execution is absent in production. The live project was queried read-only only.
+
+A new CI test, `scripts/qa/tests/submit_course_quiz_regression.sql`, exercises:
+
+- all-correct scoring and the returned result contract;
+- a 2/3 score rounding to 67 and failing a 70% threshold;
+- missing, non-numeric and out-of-range answer values safely counting as incorrect;
+- a NULL answer payload being stored as `{}` and scoring zero;
+- enforcement of the configured attempt limit, including no extra attempt row on rejection;
+- unlimited attempts when `attempts_allowed=0`;
+- rejection for a non-enrolled user, an unpublished quiz and a published quiz with no questions.
+
+The disposable PostgreSQL workflow now runs this test after the versioning/snapshot smoke suite. Static safety check [#53197647177](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53197647177) passed on commit `117cb50f9aa367247a0a2e85f0ed626e8d33df2b`. The PostgreSQL run [#53197647131](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53197647131) was still initializing its disposable PostgreSQL service at the time of this report update; the new regression assertions are therefore **added but not yet verified as passing**.
+
+No production function, grant, table, policy or learner record was changed. This remains a disposable GitHub Actions test on Supabase Free, not a staging or production migration. Concurrent-submission behavior still requires a two-session regression test; the production function's row lock on the published quiz serializes submissions before the attempt count is read, but the concurrency property is not yet independently exercised by CI.

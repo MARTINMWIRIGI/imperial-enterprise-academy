@@ -40,6 +40,7 @@ required_rpcs = (
     "public.create_assessment_question(",
     "public.create_assessment_version(",
     "public.publish_assessment_version(",
+    "public.replace_published_assessment_family(",
 )
 for rpc in required_rpcs:
     if rpc not in sql:

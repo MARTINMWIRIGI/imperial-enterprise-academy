@@ -183,7 +183,7 @@ for all to authenticated
 using (exists(select 1 from public.user_roles r where r.user_id=auth.uid() and r.role='admin'))
 with check (exists(select 1 from public.user_roles r where r.user_id=auth.uid() and r.role='admin'));
 create or replace function public.has_published_preview_lesson(p_module_id uuid)
-returns boolean language sql stable security definer set search_path=public as $
+returns boolean language sql stable security definer set search_path=public as $preview_fn$
  select exists(
   select 1 from public.course_modules m
   join public.courses c on c.id=m.course_id

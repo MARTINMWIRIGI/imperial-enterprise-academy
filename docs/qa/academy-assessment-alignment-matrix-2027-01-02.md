@@ -42,7 +42,7 @@ Audit: `docs/course-drafts/assessment/ai-skills-assessment-read-only-audit-2027-
 Patch: `docs/course-drafts/assessment/ai-skills-targeted-assessment-replacements-review-draft.md`
 
 Keep all 10 quizzes and 50 questions. Replace only:
-1. Module 1 question duplicating Module 9's tender-deadline scenario with a public-service opening-hours verification scenario.
+1. Module 1 question duplicating Module 9's tender-deadline scenario with a foundational question about how generative AI produces outputs and why they require review.
 2. Module 3 “People” terminology question with the correct six-part IMPACT expansion.
 3. Module 3 generic format question with an applied Material-context scenario.
 4. Module 6 break-even question with explicit assumptions for variable cost, fixed cost and excluded costs.

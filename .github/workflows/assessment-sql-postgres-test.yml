@@ -1,5 +1,9 @@
 name: Assessment SQL PostgreSQL integration tests
 
+concurrency:
+  group: assessment-sql-postgres-${{ github.ref }}
+  cancel-in-progress: true
+
 on:
   pull_request:
   push:

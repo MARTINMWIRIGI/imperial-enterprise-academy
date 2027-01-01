@@ -78,6 +78,7 @@ export function ProjectReviewManager() {
   const active = items.find(item => item.id === selected) || null
   const isProductivityCourse = active?.course_title.toLowerCase().includes('productivity') ?? false
   const isEntrepreneursCourse = active?.course_title.toLowerCase().includes('entrepreneurs') ?? false
+  const isMarketingCourse = active?.course_title.toLowerCase().includes('marketing') ?? false
   const productivityRubricRows = [
     ['problem_score','Workflow clarity and baseline',15],
     ['prompt_score','Prompt quality and practical fit',25],
@@ -92,6 +93,13 @@ export function ProjectReviewManager() {
     ['safety_score','Cost, risk, privacy and human controls',20],
     ['reflection_score','Measurement and go/no-go decision',15],
   ] as const
+  const marketingRubricRows = [
+    ['problem_score','Audience insight and campaign objective',15],
+    ['prompt_score','Prompt quality and channel adaptation',25],
+    ['usefulness_score','Content pack usefulness and accuracy',25],
+    ['safety_score','Ethical, privacy and measurement controls',20],
+    ['reflection_score','Evidence-based improvement and reflection',15],
+  ] as const
   const standardRubricRows = [
     ['problem_score','Problem clarity',15],
     ['prompt_score','Prompt quality',25],
@@ -99,7 +107,7 @@ export function ProjectReviewManager() {
     ['safety_score','Fact-checking and data safety',20],
     ['reflection_score','Reflection and next steps',15],
   ] as const
-  const rubricRows = isProductivityCourse ? productivityRubricRows : isEntrepreneursCourse ? entrepreneurRubricRows : standardRubricRows
+  const rubricRows = isProductivityCourse ? productivityRubricRows : isEntrepreneursCourse ? entrepreneurRubricRows : isMarketingCourse ? marketingRubricRows : standardRubricRows
   const pending = items.filter(item => !item.review).length
 
   return <section className="space-y-5">

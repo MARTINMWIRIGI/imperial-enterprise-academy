@@ -72,6 +72,13 @@ REVOKE DELETE ON TABLE public.learner_reader_data,
                          public.ai_challenge_progress
 FROM authenticated;
 
+-- The preview predicate is called by the authenticated course_modules RLS
+-- policy; remove unnecessary anonymous execution but preserve authenticated.
+REVOKE EXECUTE ON FUNCTION public.has_published_preview_lesson(uuid)
+FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.has_published_preview_lesson(uuid)
+TO authenticated;
+
 -- Trigger-only M-Pesa enforcement function is not an application RPC.
 REVOKE EXECUTE ON FUNCTION public.enforce_mpesa_stk_verification()
 FROM PUBLIC, anon, authenticated;

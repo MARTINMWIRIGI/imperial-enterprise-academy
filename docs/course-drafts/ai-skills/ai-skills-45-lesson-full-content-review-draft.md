@@ -226,36 +226,73 @@ Each seven-minute lesson should include: one measurable outcome; a plain-languag
 **ID:** `8c2fd538-f884-4416-b2e7-5c344fe73f35` · 7 min  
 **Outcome:** Use AI to organise a meal plan around a budget and available ingredients without treating estimates as current prices.  
 **Teach:** Provide household size, preferences, available ingredients and a spending ceiling. Ask for a shopping list grouped by category and substitutions. Check local prices, quantities, allergies and food safety yourself.  
-**Try:** Create a three-day plan using fictional prices and clearly label them as assumptions.  
+**Guided practice:** Create a three-day plan using fictional prices and available ingredients. Mark quantities, substitutions and any dietary needs that must be checked by the household.
 **Check:** Why must current prices and dietary needs be checked outside the generated plan?
+**Why it matters:** A plan is useful only if quantities, prices and household needs are realistic. AI estimates are a starting point, not a current market survey.
+**Worked example:** A fictional household has a set shopping ceiling and lists ingredients already at home. The assistant suggests a three-day plan; the household checks local prices and adjusts quantities before buying.
+**Verification:** Check unit prices, pack sizes, quantities, expiry dates and food-safety instructions. Confirm allergies, dietary needs and suitability with the people who will eat the meals.
+**Privacy & safety:** Use general household preferences rather than identifiable medical or health details. Do not treat a generated meal plan as clinical nutrition advice.
+**Common mistake:** Accepting estimated prices or assuming a suggested meal is suitable for everyone.
+**Independent task:** Price-check five items from a sample list using current local information and revise the fictional budget.
+**Recap:** Use AI to organise options; verify prices and quantities; check dietary and food-safety needs with the household.
 
 ### 15. Household budgeting and savings goals
 **ID:** `c7a75d59-2e00-45f3-92e5-ff172761a6e3` · 7 min  
 **Outcome:** Use AI to organise a simple budget while protecting financial information.  
 **Teach:** A budget compares income, essential expenses, flexible spending, debt commitments and savings goals. Use rounded or fictional figures where possible. Do not upload account numbers, PINs, passwords or unredacted statements. AI calculations must be checked.  
-**Try:** Use a fictional monthly budget to group expenses and identify questions for the household.  
+**Guided practice:** Use a fictional monthly budget. Group income and expenses, calculate the remaining balance, then check the arithmetic independently before discussing a savings goal.
 **Check:** What should never be pasted into an AI chat? PINs, passwords, one-time codes and unnecessary identifiable financial details.
+**Why it matters:** A clear budget can help a household discuss priorities, but incorrect figures or exposed account details can create financial and privacy risks.
+**Worked example:** A fictional monthly budget lists income, rent, food, transport, utilities and savings. The learner checks that subtotals and the remaining balance add up before considering any change.
+**Verification:** Recalculate totals with a calculator or spreadsheet. Confirm whether figures are weekly or monthly and label irregular income, estimates and one-off expenses.
+**Privacy & safety:** Use fictional or rounded figures. Never paste account numbers, PINs, passwords, one-time codes, full M-Pesa statements or unredacted bank records into a general AI chat.
+**Common mistake:** Treating AI's suggested savings amount as a personalised financial recommendation or overlooking irregular expenses.
+**Independent task:** Create a simple fictional budget with a visible assumptions column and independently checked totals.
+**Recap:** Protect financial details; label assumptions; verify every calculation before acting.
 
 ### 16. Study support and helping children learn
 **ID:** `6f079455-33b1-417d-b25c-2d5fe574ed95` · 7 min  
 **Outcome:** Use AI as a learning aid without outsourcing the learner's thinking.  
 **Teach:** Ask for explanations at a suitable level, practice questions, hints and feedback. Verify syllabus alignment and age suitability. Do not submit generated work as one's own where academic rules prohibit it. Avoid sharing children's identifying information.  
-**Try:** Ask AI to explain a science concept in simple language and then generate three practice questions.  
+**Guided practice:** Ask for a simple explanation and three practice questions on a topic. Check the level against the learner's syllabus and ask the learner to explain one answer in their own words.
 **Check:** How can AI support learning without doing all the learning for the student?
+**Why it matters:** AI can provide another explanation or practice opportunity, but learning still depends on the learner thinking, practising and receiving appropriate guidance.
+**Worked example:** A learner struggles with fractions. AI explains one example step by step, then gives a similar question for the learner to solve without seeing the answer.
+**Verification:** Check facts, answers and terminology against the current syllabus, textbook or teacher's guidance. Confirm that the explanation is age-appropriate and accessible.
+**Privacy & safety:** Do not share a child's full name, school, admission number, grades, photograph or private learning record with an unapproved service. Follow school and parent/guardian rules.
+**Common mistake:** Asking AI to complete homework and submitting the result as the learner's own work.
+**Independent task:** Prepare one explanation, three practice questions and a short answer key, then ask a learner to explain the reasoning in their own words.
+**Recap:** Use AI for hints and practice; verify syllabus alignment; protect children's information and preserve their own thinking.
+**Reference:** Kenya Institute of Curriculum Development (KICD), https://kicd.ac.ke/. Check the current curriculum materials relevant to the learner's level.
 
 ### 17. Letters, travel and personal schedules
 **ID:** `2484825d-080c-4b27-b35b-88cc62de6fbf` · 7 min  
 **Outcome:** Draft everyday communications and organise schedules while checking current details.  
 **Teach:** AI can structure a letter, checklist or itinerary. Verify opening hours, transport, fares, deadlines, addresses and booking conditions from current authoritative sources. Avoid including private travel details unnecessarily.  
-**Try:** Draft a polite appointment-rescheduling message with placeholders for missing facts.  
+**Guided practice:** Draft an appointment-rescheduling message with placeholders. Then build a simple itinerary from public information and list each detail that must be reconfirmed before travel.
 **Check:** Why should an AI itinerary not be treated as a live transport timetable?
+**Why it matters:** A well-organised draft saves time, but a wrong address, deadline, fare or timetable can cause missed appointments or disrupted travel.
+**Worked example:** A fictional appointment message leaves the date and recipient name as placeholders until the user confirms them. A sample itinerary lists each journey segment and the source to recheck.
+**Verification:** Confirm opening hours, route conditions, fares, travel documents, deadlines and booking terms with the responsible organisation or transport provider immediately before acting.
+**Privacy & safety:** Avoid sharing passport numbers, booking references, home addresses or live travel plans unless a trusted service genuinely needs them. Use placeholders in practice.
+**Common mistake:** Treating an AI-generated itinerary as a live timetable or publishing a message with unresolved placeholders.
+**Independent task:** Create a travel or appointment checklist that records each detail, its official source and the date it was last confirmed.
+**Recap:** Use AI to draft and organise; confirm current details with the responsible provider; minimise personal information.
 
 ### 18. Health and legal questions: use AI carefully
 **ID:** `e5e89b74-2544-4336-834b-ea0da6cb590b` · 7 min  
 **Outcome:** Recognise high-stakes boundaries and use AI only for general orientation and question preparation.  
 **Teach:** AI can help explain general terms or prepare questions, but it cannot diagnose, prescribe, determine legal rights for a specific case or replace a qualified professional. Urgent symptoms or immediate danger require appropriate local emergency support. Do not share identifiable medical or legal documents with unapproved services.  
-**Try:** Ask AI to turn a general health or legal topic into questions to discuss with a qualified professional, without entering personal details.  
+**Guided practice:** Use a general, non-personal topic. Ask AI to explain terms and prepare questions for a qualified professional. Check the guidance against an appropriate official source and do not enter personal case details.
 **Check:** What should a learner do with a high-stakes answer that may affect health or legal rights? Verify with an appropriate qualified professional.
+**Why it matters:** Incorrect health or legal guidance can have serious consequences. AI is suitable for general orientation and preparing questions—not diagnosis, treatment or a decision about a person's legal rights.
+**Worked example:** A learner asks for a plain-language explanation of a general health term. The assistant prepares questions to take to a qualified clinician; it does not interpret a personal test result or recommend treatment.
+**Verification:** Check general health information against current Ministry of Health or other recognised clinical guidance. Check Kenyan legal information against the current text on Kenya Law and seek advice from a qualified legal professional for a specific case.
+**Privacy & safety:** Do not upload identifiable medical records, prescriptions, court documents, identity numbers or private family details to an unapproved AI service. If someone faces an urgent health problem or immediate danger, contact appropriate local emergency support rather than waiting for an AI response.
+**Common mistake:** Treating a fluent explanation as a diagnosis, prescription or legal opinion.
+**Independent task:** Prepare a short list of questions to ask a qualified professional about a general topic, without entering anyone's personal details.
+**Recap:** Use AI only for general orientation; verify with recognised sources and qualified professionals; protect sensitive information.
+**References:** Kenya Ministry of Health, https://health.go.ke/; Kenya Law, https://kenyalaw.org/; Office of the Data Protection Commissioner, https://www.odpc.go.ke/. Confirm the current guidance and applicable law before publication.
 
 ---
 

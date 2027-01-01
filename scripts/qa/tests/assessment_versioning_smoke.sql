@@ -26,13 +26,18 @@ begin
  if (select count(*) from public.quiz_answer_keys k join public.quiz_questions q on q.id=k.question_id where q.quiz_id=v_new) <> 1 then raise exception 'Answer-key clone missing'; end if;
  if (select id from public.quiz_questions where quiz_id=v_new) = '40000000-0000-4000-8000-000000000001' then raise exception 'Question ID was reused'; end if;
 end $version$;
-insert into public.quiz_attempts(quiz_id,user_id,score)
-select new_quiz_id,'00000000-0000-4000-8000-000000000002',100 from assessment_test_context;
+insert into public.quiz_attempts(quiz_id,user_id,answers,score,total_questions,passed)
+select new_quiz_id,'00000000-0000-4000-8000-000000000002','{}'::jsonb,100,1,true from assessment_test_context;
 do $snapshot$
 begin
  if (select count(*) from public.quiz_attempt_snapshots) <> 1 then raise exception 'New attempt snapshot missing'; end if;
  if not exists (select 1 from public.quiz_attempt_snapshots where snapshot @> '{"questions":[{"correct_option":1}]}'::jsonb) then raise exception 'Snapshot does not contain answer key'; end if;
  if (select count(*) from public.quiz_attempts where quiz_id='30000000-0000-4000-8000-000000000001') <> 2 then raise exception 'Legacy attempt rows changed'; end if;
+ if not exists (
+   select 1 from public.certificate_trigger_audit
+   where user_id='00000000-0000-4000-8000-000000000002'
+     and course_id='10000000-0000-4000-8000-000000000001'
+ ) then raise exception 'Existing quiz-attempt certificate trigger was not invoked with the correct learner/course'; end if;
 end $snapshot$;
 -- Snapshot table access: learner gets no rows; admin can read the captured answer-bearing snapshot.
 select has_table_privilege('anon','public.quiz_attempt_snapshots','SELECT') as anon_can_select \gset
@@ -89,4 +94,4 @@ begin
  end;
  if not exists (select 1 from auth.users where id='00000000-0000-4000-8000-000000000002') then raise exception 'Account deletion rollback failed'; end if;
 end $account_delete$;
-select 'PASS: migration applied to synthetic PostgreSQL schema; versioning, snapshot, immutability and known account-deletion conflict verified' as result;
+select 'PASS: production-shaped assessment schema migration, versioning, snapshot, attempt immutability, certificate-trigger invocation and known account-deletion conflict verified' as result;

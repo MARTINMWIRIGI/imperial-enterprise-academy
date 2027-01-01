@@ -28,6 +28,9 @@ Spreadsheets help organise information and answer practical questions. AI can ex
 
 Before asking AI for help, understand the data and the question you are trying to answer.
 
+### Why this matters
+A formula can be technically correct but still answer the wrong question if the data range, units or missing values are misunderstood.
+
 ### 1. Understand the structure
 
 A spreadsheet is organised into:
@@ -104,6 +107,12 @@ Total units are 30. The daily average is 10. The average is meaningful here beca
 
 > Explain a spreadsheet formula for this fictional dataset and question: [describe columns and question]. State the assumed cell range and data types. Give a small test case with an expected result. Explain how blanks, text and duplicates may affect the result. Do not claim the formula is correct until the test case passes.
 
+### Guided practice
+Inspect a small fictional table, identify its headers and data types, then state the question the calculation should answer before writing a formula.
+
+### Independent task
+Create a small fictional dataset with one missing value or duplicate row. Explain how that issue could change the total or average and what must be checked before using the result.
+
 ### Knowledge check
 
 **Question 1:** A spreadsheet contains the values 10, 12 and 8. What is their total?
@@ -143,6 +152,15 @@ What is one data-quality issue that could make a spreadsheet total misleading?
 
 Ask AI to explain a simple spreadsheet calculation, then verify the formula and result independently.
 
+### Learning outcomes
+Learners can describe a dataset, request an appropriate formula, verify the range and calculation manually, and explain what the result does and does not establish.
+
+### Why this matters
+A checked formula supports a useful calculation; an unchecked formula can turn a small data error into a misleading business conclusion.
+
+### Worked example
+The fictional stationery shop dataset contains three comparable daily unit counts. Its total is 30 and its average is 10; neither value proves revenue or profit.
+
 ### Fictional dataset
 
 A fictional stationery shop records units sold over three days:
@@ -168,6 +186,9 @@ Prompt:
 The assistant may suggest:
 - Total: `=SUM(B2:B4)`
 - Average: `=AVERAGE(B2:B4)`
+
+### Privacy and safety
+Use the fictional values shown. For real work, use only approved data and an approved tool. Do not upload payroll, bank details, customer records, employee information or confidential business workbooks to a general AI assistant without an authorised secure process.
 
 ### Step 3 — Test the formula
 
@@ -195,6 +216,18 @@ A correct total of 30 means 30 units are recorded in this three-day sample. It d
 ### Practice prompt
 
 > Explain how to calculate [question] from this fictional table. State the formula, cell range, assumptions and one independent test. Identify missing values, duplicates, mixed units or other data-quality concerns. Do not make business conclusions beyond what the supplied data supports.
+
+### Common mistakes
+Using the wrong range, including the header, mixing units, treating a blank as zero without checking, or claiming that a three-day total predicts future sales.
+
+### Guided practice
+Complete the five steps: describe the data, request a formula, calculate manually, inspect data quality and write an evidence-limited interpretation.
+
+### Independent task
+Use a second fictional dataset with different values. Create a formula, test it manually and explain one limitation before sharing the result.
+
+### Reflection
+Which assumption would you need to verify before applying this calculation to a real business workbook?
 
 ### Instructor checkpoint
 
@@ -250,6 +283,9 @@ Check:
 
 Calculate the total number of orders and the average number of orders per day. Show your manual calculation before using a formula.
 
+### Privacy and safety
+Use only the fictional dataset. For real business work, remove personal identifiers and use approved storage and tools. Never upload customer records, payroll, bank information or confidential spreadsheets to a general AI service without authorisation.
+
 ### Part C — Ask AI for formula help
 
 Use this prompt:
@@ -269,6 +305,15 @@ For example, a five-day sample does not establish a long-term trend or predict f
 ### Part E — Prepare a short summary
 
 Create a small summary table containing total, average and number of days. If you create a chart, label the axes and explain what the values represent.
+
+### Common mistakes
+Treating missing values as zero, mixing orders and customers, copying an untested formula, drawing a trend from five days and treating order counts as revenue.
+
+### Knowledge check
+**Question:** Does a five-day order total prove what next week's demand will be? **Correct answer:** No; it describes only the supplied sample and needs further evidence for forecasting.
+
+### Recap
+Inspect the data; calculate manually; test formulas; check units and missing values; interpret only what the sample supports.
 
 ### Submission evidence
 

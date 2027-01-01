@@ -18,6 +18,9 @@ Verify platform-specific settings against current official documentation before 
 ### Learning outcomes
 Learners can explain the steps required to publish a website, identify basic security and privacy responsibilities, and create a simple maintenance checklist.
 
+### Why this matters
+Publishing is not complete when a page first appears online. The site must be secure enough for its purpose, its key journeys must work and someone must own updates, recovery and renewals.
+
 ### What publishing involves
 
 Publishing makes a website available at its intended domain. The process commonly includes:
@@ -30,6 +33,9 @@ Publishing makes a website available at its intended domain. The process commonl
 - testing the live site and contact routes.
 
 The exact process differs by platform. Follow the provider's current official documentation and avoid copying DNS or deployment values from an unrelated project.
+
+### Worked example
+A fictional Nairobi catering business prepares a staging site, confirms the correct domain records with its provider, tests HTTPS and enquiry forms, then obtains owner approval before publishing. The handover names the person responsible for renewals and monthly checks.
 
 ### Domain and HTTPS basics
 
@@ -50,6 +56,9 @@ Do not assume HTTPS is active just because the domain resolves. Check the live s
 - Keep a clear incident contact and response process.
 
 A beginner checklist does not replace a professional security assessment for a site handling payments, accounts or sensitive data.
+
+### Verification, privacy and safety
+Verify DNS instructions and live redirects against the actual hosting project. Test the form using synthetic data and confirm the approved recipient. Keep API secrets in an approved secret manager, collect only necessary personal data and restrict administrator access. A generic AI-generated privacy notice is not legal approval.
 
 ### Privacy and forms
 
@@ -94,6 +103,12 @@ A website needs ongoing ownership:
 4. Review administrator access and secret handling.
 5. Create a monthly maintenance checklist.
 6. Identify which checks require specialist support.
+
+### Independent task
+Create a monthly maintenance checklist for a second fictional site. Assign an owner, frequency, evidence and escalation route for forms, updates, access, backups, renewals and accessibility.
+
+### References
+Use the current official documentation from the selected domain/hosting provider for DNS and HTTPS. For security controls, consult recognised guidance such as OWASP's Web Security Testing Guide: https://owasp.org/www-project-web-security-testing-guide/.
 
 ### Common mistakes
 - Publishing with placeholder content.
@@ -142,6 +157,9 @@ Who will own monthly website maintenance, and what will they check first?
 ### Demonstration goal
 Walk through a safe pre-launch checklist for a small website and identify the checks that must be performed on the actual production domain.
 
+### Why this matters
+A deployment can appear successful while the actual domain, forms, redirects or access controls are still wrong. The final checks must target the real release environment.
+
 ### Learning outcomes
 Learners can prepare a launch checklist, verify the domain and HTTPS, test key routes and create a maintenance handover.
 
@@ -178,6 +196,12 @@ Use a pre-launch checklist:
 - page titles and descriptions are present;
 - no placeholder content or test credentials remain.
 
+### Worked example
+A fictional training provider has a preview deployment and a production domain. The team confirms the production project, checks the DNS records against the provider's instructions, tests the enquiry route on the live domain and records a rollback contact before launch approval.
+
+### Verification, privacy and safety
+Use the correct environment and synthetic test submissions. Confirm the actual production form recipient and avoid exposing private customer data. Never copy secret values into prompts, screenshots or handover notes; verify that public repositories contain no credentials.
+
 ### Step 4 — Create a handover
 
 Record:
@@ -202,6 +226,9 @@ Record:
 5. Review mobile layout and keyboard operation.
 6. Create a maintenance handover with no secrets.
 7. Record unresolved launch blockers.
+
+### Independent task
+Create a handover checklist for another website, including the actual domain, provider documentation links, named owner, secret-management location, renewal date, recovery contact and first maintenance review.
 
 ### Common mistakes
 - Changing mail DNS while trying to connect a website.
@@ -250,6 +277,15 @@ Which launch check would be most damaging to skip on your website?
 ### Your challenge
 Prepare a launch and maintenance plan for your website project using a staging or test environment.
 
+### Learning outcomes
+Learners can prepare a launch checklist, test a key user journey, identify security/privacy risks, document blockers and assign ongoing maintenance ownership.
+
+### Why this matters
+A safe release needs evidence that the site works, that sensitive values are protected and that someone is responsible after launch.
+
+### Worked example
+A fictional repair service tests its contact form with synthetic details, confirms the message reaches the approved inbox, checks the mobile layout and records one unresolved DNS question for the hosting provider before launch approval.
+
 ### Part A — Define
 List the production domain, hosting project, launch owner and rollback/recovery contact. Do not publish credentials.
 
@@ -262,11 +298,23 @@ Run the checks in a staging or approved test environment. Record the result, evi
 ### Part D — Check and improve
 Mark blockers, retest fixes and prepare a handover. Confirm the business owner understands how content and domain renewals will be managed.
 
+### Verification, privacy and safety
+Use staging or synthetic data for tests. Confirm the correct production project and domain before release. Do not expose credentials or collect real customer data during practice. Ensure forms have an approved recipient and a clear retention/handling owner.
+
+### Common mistakes
+Treating a preview URL as production, changing unrelated DNS records, skipping form delivery tests, putting secrets in handover notes and failing to assign renewal or backup ownership.
+
 ### Submission evidence
 Submit the launch checklist, test results, unresolved blockers, maintenance calendar and handover outline.
 
 ### Success criteria
 Correct environment; no exposed secrets; tested key routes; clear ownership; documented recovery; and a realistic maintenance schedule.
+
+### Independent task
+Ask a reviewer to run one key journey using the handover checklist. Record what they could not complete independently and improve the handover instructions.
+
+### References
+Use current provider documentation for domain, DNS and deployment settings. For security testing, consult OWASP Web Security Testing Guide: https://owasp.org/www-project-web-security-testing-guide/.
 
 ### Knowledge check
 

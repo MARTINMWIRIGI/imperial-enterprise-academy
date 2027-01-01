@@ -354,3 +354,12 @@ The product owner explicitly approved expanding the policy beyond quiz attempts:
 - Payment and certificate field allow-lists and retention periods require qualified Kenyan legal/accounting review; no statutory retention period is asserted here.
 - Staff offboarding and reviewer-attribution policy remains a separate prerequisite.
 - No live Supabase schema, rows, accounts, policies, triggers, functions or grants were changed. Supabase Free remains unchanged. PR #31 remains draft/unmerged; no production deployment or migration is authorised.
+
+
+### Follow-up account-closure inventory — payment lifecycle, storage and exact FK mapping
+- Inspected all 22 application-owned direct Auth FK references with exact source columns, delete actions and nullability. Added the full table/column mapping and per-family handling proposal to the account-closure design.
+- Identified schema-specific key redesign needs: learner_reader_data and learner_weekly_missions include user_id in their primary keys; ai_challenge_certificate_reviews.user_id is NOT NULL/UNIQUE; community report reporter_id is NOT NULL. A simple SET NULL conversion cannot work for these tables.
+- Read the deployed mpesa-stk-push and mpesa-callback Edge Function source. STK Push creates a pending payment containing the payer phone; callback compares the phone with the stored value, writes the full callback JSON in multiple outcomes, and on verified payment activates course enrolment using payment.user_id.
+- New closure safety gate: block account closure while an STK payment is pending or callback/manual review is unresolved. After settlement, retain only approved transaction evidence and redact phone/raw callback data unless a documented purpose requires otherwise. This avoids callback enrolment attempts against a detached user ID.
+- Storage inventory: one private bucket, academy-private, with zero objects at the inspection. Certificate file_path and project output links may still reference external files; external URL/file stores remain to be inventoried.
+- No live changes. Edge functions were inspected but not modified or redeployed. No account was deleted. Supabase Free remains unchanged.

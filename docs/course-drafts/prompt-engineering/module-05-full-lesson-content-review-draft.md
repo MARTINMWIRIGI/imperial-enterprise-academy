@@ -59,6 +59,9 @@ Use a simple 0–2 scale for each dimension:
 
 Add a separate critical-failure flag for privacy, safety or fabricated consequential claims. A high average score must not cancel a critical failure.
 
+### Independent task
+Evaluate a second output from a different task. Use the same rubric structure, identify one critical failure if present and write an accept/revise/reject recommendation with evidence.
+
 ### Guided practice
 1. Choose an AI output and its original task.
 2. Define the required criteria before scoring.

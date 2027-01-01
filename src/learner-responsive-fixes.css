@@ -721,7 +721,7 @@
 }
 :is(.academy-public,.academy-dashboard) .academy-drawer-scrim { background:rgba(0,0,0,.72)!important;backdrop-filter:blur(5px)!important; }
 :is(.academy-public,.academy-dashboard) .academy-mobile-menu {
-  display:flex!important;
+  display:none!important;
   align-items:center!important;
   justify-content:center!important;
   width:48px!important;height:48px!important;
@@ -732,6 +732,9 @@
   box-shadow:0 4px 16px rgba(0,0,0,.12)!important;
 }
 :is(.academy-public,.academy-dashboard) .academy-mobile-menu svg { color:#fff!important;stroke:currentColor!important; }
+@media (max-width:1024px) {
+  :is(.academy-public,.academy-dashboard) .academy-mobile-menu { display:flex!important; }
+}
 @media (max-width:1024px) {
   .academy-dashboard .academy-portal-drawer,
   .academy-public .academy-public-drawer { position:fixed!important;inset:0!important; }

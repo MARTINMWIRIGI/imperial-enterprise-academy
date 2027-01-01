@@ -90,7 +90,7 @@ BEGIN
 
   -- Admin payment verification and learner payment submission.
   IF NOT has_table_privilege('authenticated','public.payments','SELECT')
-     OR NOT has_table_privilege('authenticated','public.payments','INSERT')
+     OR has_table_privilege('authenticated','public.payments','INSERT')
      OR NOT has_table_privilege('authenticated','public.payments','UPDATE')
      OR has_table_privilege('authenticated','public.payments','DELETE') THEN
     RAISE EXCEPTION 'payment workflow contract failed';
@@ -141,10 +141,10 @@ BEGIN
     RAISE EXCEPTION 'project submission write contract failed';
   END IF;
 
-  IF NOT has_table_privilege('authenticated','public.payments','INSERT')
+  IF has_table_privilege('authenticated','public.payments','INSERT')
      OR NOT has_table_privilege('authenticated','public.payments','UPDATE')
      OR has_table_privilege('authenticated','public.payments','DELETE') THEN
-    RAISE EXCEPTION 'payment insert/update contract failed';
+    RAISE EXCEPTION 'payment read/update-only browser contract failed';
   END IF;
 
   IF NOT has_table_privilege('authenticated','public.live_sessions','INSERT')

@@ -161,3 +161,22 @@ The user previously waived the backup step. No verified restorable production ba
 - No live grant revocations or RLS changes.
 - Supabase Free remains the target.
 - Two review-only documents briefly created on the default branch by mistake were copied to the feature branch and reverted from `main`; both branch locations were checked afterward.
+
+## 2027-01-02 continuation — assessment QA milestone
+
+### Completed on the feature branch
+- Repositioned correct-answer options across 220 questions in the six full replacement banks, with the answer keys updated to match.
+- Added per-module answer-position distribution enforcement to the static validator; every five-question module uses A, B, C and D, with no position appearing more than twice.
+- Completed a second-pass editorial review of the 220 replacement questions and five targeted AI Skills replacements. Two clarity corrections were applied (Prompt Engineering staged-review checkpoint; Website title/meta-description wording). External educator sign-off remains pending.
+- Corrected the disposable least-privilege SQL fixture after the PostgreSQL job exposed a malformed function stub and duplicate signature.
+- Assessment-bank static validation passed; PostgreSQL 16 and PostgreSQL 17 integration run `53214791559` both passed after the fixture correction.
+- Updated the review audit with the findings, safeguards and CI evidence.
+
+### Still blocked / not performed
+- Fresh Vercel preview for the latest branch commit could not be created because the deployment API hit `api-deployments-free-per-day` (24-hour retry window). The older preview is not evidence for the latest code.
+- Authenticated browser QA on the latest preview is therefore pending.
+- No production deployment, Supabase migration, assessment import, or learner-record write was performed.
+- Supabase Free remains the required target; no paid project or service was introduced.
+
+### Current release decision
+**NOT READY FOR PRODUCTION.** Human educator/course-owner sign-off, scoring-policy approval, fresh preview deployment, authenticated learner/admin QA and explicit production release approval remain mandatory.

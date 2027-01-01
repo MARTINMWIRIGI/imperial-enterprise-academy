@@ -132,6 +132,9 @@ A structured brief turns informal notes into decisions the business owner can co
 ### Learning outcomes
 Learners can structure client notes, distinguish facts from assumptions, define deliverables and write questions for missing information.
 
+### Worked example
+A fictional local accounting practice wants a website. Its confirmed facts are limited to bookkeeping and accounting support for small businesses and an approved email. The brief lists qualifications, service packages, fees, office address, testimonials and response times as owner questions until verified.
+
 ### Demonstration scenario
 
 A fictional local accounting practice wants a website. Confirmed facts: it provides bookkeeping and accounting support to small businesses and has an approved business email. Unknown: regulated professional designations, exact service packages, fees, office address, testimonials and response times.
@@ -227,6 +230,9 @@ Prepare a website brief for a fictional or authorised small business.
 
 ### Why this matters
 A brief is ready only when the business can recognise its own requirements, confirm the facts and see what remains unresolved.
+
+### Learning outcomes
+Learners can define a business goal and audience, organise verified facts and unknowns, prioritise pages and features, and produce testable acceptance criteria with named owners.
 
 ### Worked example
 A fictional Gikomba tailoring shop wants customers to understand its services and request a fitting. The brief records confirmed contact details, leaves opening hours and service prices for owner confirmation, and defers online payment until a safe process is approved.

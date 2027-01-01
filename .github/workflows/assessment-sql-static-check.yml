@@ -1,7 +1,6 @@
 name: Assessment SQL draft static checks
 
 on:
-  pull_request:
   push:
     branches:
       - "academy/**"

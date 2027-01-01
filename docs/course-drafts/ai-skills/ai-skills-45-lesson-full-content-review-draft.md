@@ -303,43 +303,85 @@ Each seven-minute lesson should include: one measurable outcome; a plain-languag
 **ID:** `4d7e7716-fad5-43bc-a9d0-afaf34ca0739` · 7 min  
 **Outcome:** Draft professional messages with clear purpose, tone and next action.  
 **Teach:** Supply the audience, objective, facts, desired tone and action. Remove confidential details. Check names, dates, commitments and attachments before sending. AI should not invent apologies, approvals or promises on behalf of the user.  
-**Try:** Turn a fictional rough note into a concise professional email and check every commitment.  
+**Guided practice:** Turn a fictional rough note into a concise professional email. Highlight the facts, commitments and next action, then check that each is authorised and accurate before approving the draft.
 **Check:** Who is accountable for the final message? The human sender.
+**Why it matters:** A message can create commitments or affect a relationship. The sender must confirm the facts, tone and authority before it is sent.
+**Worked example:** A fictional customer asks when a repair will be completed. AI drafts a polite reply with a placeholder for the confirmed date; it must not promise a date the business has not approved.
+**Verification:** Check the recipient, names, dates, amounts, attachments, promises and requested action. Confirm that the sender has authority to make each commitment.
+**Privacy & safety:** Use fictional or redacted examples. Do not paste private customer conversations, passwords, payment references or employee information into an unapproved tool.
+**Common mistake:** Sending a polished draft without checking its factual claims or implied promises.
+**Independent task:** Create a reusable email checklist with purpose, audience, verified facts, tone, next action and final human approval.
+**Recap:** Give clear context; protect private information; verify every commitment before sending.
 
 ### 20. Turn meeting notes into minutes and actions
 **ID:** `af0fad55-4949-465e-a51b-0234ce280015` · 7 min  
 **Outcome:** Convert notes into structured minutes without inventing decisions or owners.  
 **Teach:** Separate discussion, decisions, actions, owners and deadlines. Mark unclear items as “to confirm”. Meeting notes may contain confidential information, so use approved tools and redaction.  
-**Try:** Use fictional notes to create an action register and identify missing owners or dates.  
+**Guided practice:** Use fictional notes to create minutes and an action register. Separate decisions from discussion, identify missing owners or dates and mark them “to confirm” rather than guessing.
 **Check:** Should AI infer that a suggestion was an approved decision? No; only recorded decisions should be labelled as such.
+**Why it matters:** Incorrect minutes can create confusion about decisions, responsibilities and deadlines. A summary must preserve what was actually agreed.
+**Worked example:** Fictional notes include a suggestion and a confirmed decision. The minutes label only the confirmed decision as approved and mark the suggestion “for discussion”.
+**Verification:** Ask the chair or responsible person to confirm decisions, owners and deadlines. Compare the action register with the original notes before circulation.
+**Privacy & safety:** Obtain appropriate consent before recording or transcribing a meeting. Use an approved tool for confidential meetings and redact personal or commercially sensitive details when practising.
+**Common mistake:** Treating a suggestion as a decision or assigning an owner because the notes mention their name.
+**Independent task:** Prepare a minutes template with separate fields for discussion, decisions, actions, owners, due dates and items to confirm.
+**Recap:** Separate discussion from decisions; never invent owners or deadlines; obtain human approval before circulation.
 
 ### 21. Summarise documents and check the summary
 **ID:** `21323a0e-0044-4a54-aab3-e1b834ec2082` · 7 min  
 **Outcome:** Request a source-grounded summary and verify it against the original.  
 **Teach:** Specify the purpose, audience, length and sections. Ask for key claims, dates, obligations and uncertainties. Check quotations and figures in the source. A summary can omit exceptions or context even when the wording sounds plausible.  
-**Try:** Summarise a public one-page document and compare each key point with the original.  
+**Guided practice:** Summarise a public one-page document. Trace each key point, date and number back to the original and record any exception or section the summary omitted.
 **Check:** What is the safest way to verify a summary? Trace each important claim back to the source.
+**Why it matters:** A short summary can hide exceptions, conditions or obligations that matter to the reader.
+**Worked example:** A public notice contains a main deadline and an exception in a footnote. The learner checks that both appear in the summary and records the original section where each appears.
+**Verification:** Trace every important claim to a page, paragraph, table or heading in the original. Check names, dates, numbers, conditions and missing sections; label anything that cannot be verified.
+**Privacy & safety:** Practise with public or authorised documents. Do not upload confidential contracts, personnel files, identity documents or private customer records to an unapproved service.
+**Common mistake:** Assuming a fluent summary is complete, or relying on a quote without checking its surrounding context.
+**Independent task:** Produce a source-grounded summary with a short evidence map linking each key point to its location in the original.
+**Recap:** Specify the summary task; trace key points to the source; preserve exceptions and uncertainty.
 
 ### 22. Use AI with spreadsheets and simple data
 **ID:** `f9ddf2a7-1296-4bcf-9f54-4f290e52e722` · 7 min  
 **Outcome:** Use AI to explain formulas or explore small datasets while checking calculations.  
 **Teach:** Remove personal data and use a copy. Ask for formula explanations, column definitions and checks for missing or unusual values. Confirm formulas on known examples. Do not accept a chart or conclusion without inspecting the underlying data.  
-**Try:** Ask for a spreadsheet formula to calculate a total and test it on three values manually.  
+**Guided practice:** Ask for a formula to calculate a total, test it manually on three known values, then try a blank cell and an unusual value to see whether the result remains sensible.
 **Check:** Why should a formula be tested on known inputs before use in a live workbook?
+**Why it matters:** A plausible formula or chart can still be wrong. Testing with known values prevents a small error from spreading through a workbook.
+**Worked example:** Use a fictional three-row sales table. Ask AI to calculate a total, then calculate the same total manually and compare the result.
+**Verification:** Test formulas on known inputs, blanks, zero values and an unusual value. Inspect cell references, units, date formats and the original data before relying on a chart.
+**Privacy & safety:** Work on a copy and remove names, phone numbers, account references and other personal or confidential data. Do not upload a live payroll, banking or customer workbook to an unapproved service.
+**Common mistake:** Copying a formula into a live workbook without checking its range, assumptions or edge cases.
+**Independent task:** Create a small fictional dataset with one tested formula and a note explaining how the result was verified.
+**Recap:** Clean the data; test formulas with known values; inspect the source before accepting conclusions.
 
 ### 23. Create reports and presentations
 **ID:** `e45adf87-2fa8-4c03-9fe9-b6d321d0a9bf` · 7 min  
 **Outcome:** Turn verified source material into a structured report or presentation outline.  
 **Teach:** Define the audience, decision needed, evidence and narrative. Ask AI to structure content, not invent data. Label estimates and cite sources. Check slide readability and whether the conclusion follows from the evidence.  
-**Try:** Turn a fictional weekly activity table into a five-slide outline with a clearly stated limitation.  
+**Guided practice:** Turn a fictional weekly activity table into a five-slide outline. Label the data source, identify one limitation and check that each proposed conclusion follows from the figures.
 **Check:** What must be done before a generated statistic is presented as fact?
+**Why it matters:** A report should help its audience understand evidence and make a decision. Attractive slides do not make unsupported conclusions reliable.
+**Worked example:** A fictional weekly activity table shows fewer enquiries but more completed jobs. The presentation must describe both measures and avoid claiming that revenue increased when no revenue data was supplied.
+**Verification:** Trace every statistic to its source, label estimates and assumptions, check chart scales and totals, and confirm that conclusions follow from the available evidence.
+**Privacy & safety:** Use approved or fictional data. Remove customer and employee identifiers, and share only information the intended audience is authorised to see.
+**Common mistake:** Allowing AI to invent statistics, hide limitations or turn correlation into a claim of cause.
+**Independent task:** Prepare a five-slide outline with source notes, one limitation and an action supported by the evidence.
+**Recap:** Start with the decision; use verified evidence; show limitations clearly and keep slides readable.
 
 ### 24. Improve CVs, cover letters and interviews
 **ID:** `f19e25a5-b5b4-4004-999d-3535477ad9ec` · 7 min  
 **Outcome:** Tailor job materials truthfully and practise interview responses.  
 **Teach:** Use the actual job description and the candidate's real experience. AI can improve clarity and structure but must not fabricate qualifications, employers, dates or achievements. Remove unnecessary identity details from shared drafts.  
-**Try:** Match three real skills to requirements in a fictional job advert and draft one evidence-based achievement statement.  
+**Guided practice:** Match three genuine skills to a fictional job advert. Draft one evidence-based achievement statement and remove any claim that cannot be supported by the candidate's actual experience.
 **Check:** Why is an invented achievement harmful even if it makes a CV sound stronger?
+**Why it matters:** Job materials represent a real person. False claims can damage trust and may create problems during recruitment or employment.
+**Worked example:** A fictional applicant has experience serving customers and recording orders. AI helps describe those tasks clearly but does not invent a management title, certificate or performance figure.
+**Verification:** Check every qualification, employer, date, skill and achievement against the candidate's records. Read the actual job advert and tailor the response only to requirements the candidate can support.
+**Privacy & safety:** Remove identity numbers, home addresses, private references and unnecessary personal details before using an external tool. Do not upload another person's CV without permission.
+**Common mistake:** Adding invented achievements or copying generic interview answers that the candidate cannot explain.
+**Independent task:** Prepare one truthful achievement statement using situation, action and result, and list the evidence that supports it.
+**Recap:** Use real experience; protect personal information; review every claim before submitting.
 
 ---
 

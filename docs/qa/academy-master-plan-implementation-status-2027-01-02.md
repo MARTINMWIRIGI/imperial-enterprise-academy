@@ -373,3 +373,11 @@ The product owner explicitly approved expanding the policy beyond quiz attempts:
 - Read-only trigger inspection confirmed certificate-eligibility triggers on lesson progress, quiz attempts, project submissions and project reviews, a certificate insert guard, and an M-Pesa payment verification trigger. The closure transaction must not cause unintended trigger side effects.
 - The blueprint intentionally does not include executable DDL. Several direct Auth FK tables, dependent constraints, trigger functions, storage/external artifact references and frontend/edge-function consumers still require a complete inventory. Writing a purportedly deployable migration before that work would be unsafe.
 - No production DDL, data, Auth identity, payment, certificate, role, policy, grant or function was changed. No Supabase branch/project was created. Supabase Free remains unchanged. PR #31 remains draft/unmerged; no deployment occurred.
+
+
+### Complete direct Auth FK inventory — 2 January 2027
+- Re-ran a catalog query returning all 32 direct references to `auth.users`, with exact schema/table/column, nullability and delete action.
+- Confirmed the 10 Supabase-managed Auth references and all 22 application references. The application list includes `live_sessions.created_by` (SET NULL) and the separate learner/staff columns on `ai_challenge_certificate_reviews`; the blueprint now distinguishes these from learner-owned records.
+- Application Auth FK summary remains: 19 CASCADE/NOT NULL, two SET NULL/nullable, one NO ACTION/NOT NULL. Staff attribution references are not to be converted into retained learner ownership.
+- Updated `docs/architecture/account-closure-implementation-blueprint.md` with the complete 32-constraint inventory and the specific staff/Auth exceptions.
+- This remains a read-only catalog audit. No production DDL/data, Auth identity, role, payment, certificate, policy, grant or function was changed.

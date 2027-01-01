@@ -32,9 +32,9 @@ REVOKE INSERT, UPDATE, DELETE
 ON TABLE public.quiz_questions,
           public.quiz_attempts,
           public.certificates,
-          public.project_submissions,
           public.user_roles
 FROM authenticated;
+REVOKE UPDATE, DELETE ON TABLE public.project_submissions FROM authenticated;
 
 -- Answer keys must never be queried or modified directly by browser roles.
 -- Assessment authoring writes the key through create_assessment_question().

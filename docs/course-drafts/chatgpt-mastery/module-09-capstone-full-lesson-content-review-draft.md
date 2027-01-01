@@ -30,6 +30,12 @@ The capstone brings together the skills in this course. You will create a practi
 
 The project must demonstrate five documented workflows, one before-and-after example, a customer-response workflow, a privacy rule sheet and a 30-day adoption plan. Use the same deliverables in your workbook and resource-hub assignment.
 
+### Why this matters
+The capstone shows that a learner can choose suitable tasks, protect information, evaluate AI output and create a realistic plan that a business owner can review before any live change.
+
+### Worked example: fictional Nairobi retail business
+A fictional shop chooses to use ChatGPT to draft internal stock-check summaries from approved, non-sensitive aggregate records. It keeps payment confirmation, stock updates and customer commitments with authorised staff. The pilot measures correction time and accuracy before deciding whether to continue.
+
 ### Choose one real business problem
 
 Choose a recurring task that is:
@@ -98,6 +104,9 @@ Include:
 - situations where AI must not be used.
 
 Do not invent legal compliance claims. If a real business is involved, confirm its policies and applicable requirements with an appropriate person.
+
+### Verification and privacy review
+Before any workflow is tested, confirm the source of each business fact, the permitted data, the approved tool and the person responsible for review. Use synthetic or specifically authorised information. Check every output against the source and record errors, corrections and approval. Do not include passwords, PINs, payment credentials, identity documents or private customer records in the capstone.
 
 ### 30-day adoption plan
 
@@ -177,6 +186,9 @@ What evidence would convince you that the proposed workflow is genuinely useful?
 
 Help the learner turn the capstone playbook into a realistic 30-day sequence of preparation, testing, limited supervised use and review.
 
+### Why this matters
+A phased plan prevents a business from moving directly from a promising prompt to live operations without checking readiness, data, staff capacity and failure handling.
+
 ### Learning outcomes
 
 By the end of this lesson, a learner can:
@@ -197,6 +209,12 @@ Do not start by connecting AI to every business process. First confirm:
 - who can pause or stop the pilot.
 
 If these items are not ready, use the first week to prepare them. Do not rush into live use.
+
+### Worked example: fictional service business
+A fictional home-repair service begins with a draft checklist built from approved public service information. Week 1 confirms the source and owner; Week 2 tests normal and incomplete questions using synthetic inputs; Week 3 permits limited staff-reviewed use; Week 4 compares accuracy and correction time before deciding whether to continue. No live customer system is connected during the learning exercise.
+
+### Verification and privacy
+Before testing, confirm that the selected tool and account are approved for the intended information. Use synthetic or specifically authorised inputs, check outputs against the source and record corrections. Keep customer data, credentials and private records out of general-purpose AI chats. Do not expand the pilot unless the quality, privacy and human-approval checks pass.
 
 ### Week 1 — Prepare
 

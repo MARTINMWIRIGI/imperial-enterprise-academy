@@ -379,15 +379,102 @@ returns trigger
 language plpgsql
 security definer
 set search_path = ''
-as $$
+as $
 begin
-  raise exception 'Quiz attempt records are immutable.';
+  if tg_op = 'UPDATE'
+     and old.user_id is not null
+     and new.user_id is null
+     and exists (
+       select 1 from private.account_deletion_context c
+       where c.transaction_id = txid_current()
+         and c.user_id = old.user_id
+     )
+     and (to_jsonb(new) - array['user_id','anonymized_at'])
+         is not distinct from
+         (to_jsonb(old) - array['user_id','anonymized_at']) then
+    new.anonymized_at := coalesce(old.anonymized_at,now());
+    return new;
+  end if;
+  raise exception 'Quiz attempt records are immutable except for account-deletion anonymization.';
 end;
-$$;
+$;
 
 create trigger quiz_attempts_immutable
 before update or delete on public.quiz_attempts
 for each row execute function private.protect_quiz_attempt();
+
+-- Account deletion policy: retain assessment evidence but remove the learner link.
+-- The auth.users BEFORE DELETE trigger opens a private transaction context. The
+-- quiz-attempt trigger permits only the FK-driven user_id -> NULL update while
+-- that context exists; all other attempt mutations remain blocked.
+alter table public.quiz_attempts
+  alter column user_id drop not null,
+  add column if not exists anonymized_at timestamptz;
+
+do $replace_user_fk$
+declare v_constraint record;
+begin
+  for v_constraint in
+    select c.conname
+    from pg_constraint c
+    join unnest(c.conkey) with ordinality as k(attnum, ord) on true
+    join pg_attribute a on a.attrelid = c.conrelid and a.attnum = k.attnum
+    where c.conrelid = 'public.quiz_attempts'::regclass
+      and c.confrelid = 'auth.users'::regclass
+      and c.contype = 'f'
+      and a.attname = 'user_id'
+  loop
+    execute format('alter table public.quiz_attempts drop constraint %I',v_constraint.conname);
+  end loop;
+end;
+$replace_user_fk$;
+
+alter table public.quiz_attempts
+  add constraint quiz_attempts_user_id_fkey
+  foreign key (user_id) references auth.users(id) on delete set null;
+
+create table if not exists private.account_deletion_context (
+  transaction_id bigint not null,
+  user_id uuid not null,
+  created_at timestamptz not null default now(),
+  primary key (transaction_id,user_id)
+);
+revoke all on private.account_deletion_context from public,anon,authenticated,service_role;
+
+create or replace function private.begin_account_assessment_anonymization()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $
+begin
+  insert into private.account_deletion_context(transaction_id,user_id)
+  values (txid_current(),old.id)
+  on conflict do nothing;
+  return old;
+end;
+$;
+
+create or replace function private.finish_account_assessment_anonymization()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $
+begin
+  delete from private.account_deletion_context
+  where transaction_id = txid_current() and user_id = old.id;
+  return old;
+end;
+$;
+
+create trigger academy_account_delete_begin
+before delete on auth.users
+for each row execute function private.begin_account_assessment_anonymization();
+
+create trigger academy_account_delete_finish
+after delete on auth.users
+for each row execute function private.finish_account_assessment_anonymization();
 
 -- Row triggers do not protect TRUNCATE, so remove TRUNCATE from API roles.
 revoke truncate on public.courses, public.course_modules, public.course_quizzes,

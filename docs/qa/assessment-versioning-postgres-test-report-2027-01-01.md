@@ -2,13 +2,14 @@
 
 ## Result
 
-**Core synthetic PostgreSQL 16 smoke test: passed. Production compatibility audit: findings recorded; migration remains blocked.**
+**Production-shaped assessment PostgreSQL 16 integration smoke test: passed. Full production clone and release gates remain outstanding.**
 
 The review-only assessment-versioning SQL draft applied successfully to a disposable PostgreSQL 16 service container in GitHub Actions. The synthetic database was created for the workflow and destroyed at job completion. No Supabase project was used and no production data was copied.
 
 - Branch: `academy/course-excellence-phase-1`
-- Latest verified PostgreSQL workflow: [#53193224150](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53193224150) — **success**
-- Tested commit: `eeab28def68a083b00fa235be1d7e860aaf0727f`
+- Latest production-shaped PostgreSQL workflow: [#53193832142](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53193832142) — **success**
+- Tested commit: `06768b16426c62153c7f462b30bc631e0e7cf519`
+- Earlier core smoke test: [#53193224150](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53193224150) — **success**
 - Earlier successful PostgreSQL workflow: [#53193079356](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53193079356)
 - Latest verified static safety workflow: [#53193224187](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53193224187) — **success**
 - PostgreSQL: 16.16
@@ -16,7 +17,7 @@ The review-only assessment-versioning SQL draft applied successfully to a dispos
 - Smoke tests: `scripts/qa/tests/assessment_versioning_smoke.sql`
 - Migration source: `supabase/review/assessment-versioning-migration-draft.sql`
 
-## Tested successfully in the synthetic database
+## Tested successfully in the production-shaped disposable database
 
 1. Migration applies and commits against the synthetic legacy schema.
 2. Legacy assessment UUID and family backfill are preserved.
@@ -42,17 +43,17 @@ A fresh read-only inspection was run against the configured production Supabase 
 - `quiz_attempts`: `id`, `quiz_id`, `user_id`, `answers`, `score`, `total_questions`, `passed`, `submitted_at`.
 - `course_modules`: `id`, `course_id`, `title`, `description`, `position`, `created_at`, `updated_at`.
 
-### Important fixture fidelity gaps
+### Fixture fidelity improvements and remaining limits
 
-The current synthetic fixture is intentionally minimal and is **not production-schema faithful**:
+The fixture was upgraded after the read-only inspection:
 
-1. It adds an `id` column to `quiz_answer_keys`; production uses `question_id` as the primary key.
-2. Its `quiz_attempts` omits production `answers`, `total_questions`, `passed` and `submitted_at` columns, and uses a different `created_at`/score-default shape.
-3. Its `course_quizzes` and `course_modules` omit production timestamps and several required/defaulted columns and constraints.
-4. It does not reproduce production RLS policies, table grants, all constraints, or existing trigger side effects.
-5. It does not include the production `issue_certificate_after_quiz_attempt` AFTER INSERT trigger on `quiz_attempts`.
+1. `quiz_answer_keys` now matches production's `question_id` primary key and has no synthetic `id` column.
+2. `quiz_attempts` now includes `answers`, `score`, `total_questions`, `passed` and `submitted_at`, with production-shaped defaults and checks.
+3. `course_quizzes`, `quiz_questions` and `course_modules` now include the inspected production columns, defaults, key relationships and relevant checks/unique constraint.
+4. The fixture now includes the relevant admin/enrolled-learner/own-attempt RLS policy pattern and a `user_roles` admin identity.
+5. The existing `issue_certificate_after_quiz_attempt` AFTER INSERT trigger is represented. Its downstream eligibility function is deliberately stubbed to record the user/course pair, and the smoke test verifies the trigger dispatches the expected values.
 
-Therefore, the passing test proves the migration's core logic on the minimal fixture only. It does not yet prove that the migration runs safely against a faithful copy of the current production schema or coexists with the certificate workflow.
+This is materially closer to production for the assessment tables, but it is still not a full database clone. The fixture does not reproduce every production table, every policy/grant, all other trigger dependencies, or the full certificate eligibility/issuance function. In particular, the certificate test proves trigger invocation and user/course mapping, not certificate issuance eligibility.
 
 ### Confirmed production relationships and constraints
 
@@ -73,15 +74,15 @@ The Auth-user cascade is a concrete conflict with the proposed immutable-attempt
 - Enrolled learners have SELECT policies for published quizzes and their questions, subject to active/completed enrolment checks.
 - Learners can read their own attempts; admins can read all attempts.
 - The current `submit_course_quiz(p_quiz_id uuid, p_answers jsonb)` is SECURITY DEFINER with `search_path=public`; execute is granted to authenticated and service_role.
-- Production has an existing `issue_certificate_after_quiz_attempt` AFTER INSERT trigger on `quiz_attempts`, calling `check_course_certificate_eligibility_trigger()`. This trigger and its dependent certificate logic must be represented or explicitly stubbed in the isolated compatibility harness, with side effects asserted.
+- Production has an existing `issue_certificate_after_quiz_attempt` AFTER INSERT trigger on `quiz_attempts`, calling `check_course_certificate_eligibility_trigger()`, which resolves the course and calls `issue_course_certificate_if_eligible()`. The disposable fixture now represents the trigger and checks the resolved user/course dispatch through a test stub; full certificate eligibility remains untested.
 - Production table grants and RLS are separate controls. In particular, the answer-key table has authenticated table privileges but an admin-only RLS policy; tests must exercise both layers rather than infer access from grants alone.
 
 ## Required next engineering steps
 
-1. Replace or supplement the minimal fixture with a production-faithful schema fixture for all relevant tables, including exact column names/types/nullability/defaults, PK/FK/check/unique constraints, RLS policies, grants, `user_roles`, and the existing quiz-attempt certificate trigger/dependency.
-2. Re-run the migration and smoke tests against that fixture. Assert the original `submit_course_quiz` definition and grants remain unchanged; verify certificate trigger behaviour when a new attempt is inserted.
-3. Expand role tests to anon, enrolled learner, non-enrolled learner, admin and service_role. Include direct REST-equivalent operations and RPC invocation permissions.
-4. Test scoring, malformed/missing answer payloads, attempt limits and concurrent submissions against the exact existing `submit_course_quiz` implementation.
+1. Extend the production-shaped fixture to cover all relevant grants, policies, and dependent tables/functions; validate against the exact production definitions, not a hand-maintained approximation.
+2. Preserve and regression-test the existing `submit_course_quiz` definition and execute grants; exercise its scoring, malformed/missing answer payloads, attempt limits and concurrency using a disposable faithful fixture.
+3. Expand role tests to anon, enrolled learner, non-enrolled learner, admin and service_role, including direct REST-equivalent operations and RPC invocation permissions.
+4. Complete certificate regression testing with the actual `issue_course_certificate_if_eligible` function and its dependent tables, or a deliberately scoped full stub plus a separate test of the actual function in a faithful fixture.
 5. Design and test cross-family replacement. The current publication RPC intentionally handles only one assessment family; publishing a different family in the same module is guarded, but a complete admin workflow to retire/replace another family is still needed.
 6. Decide the account-erasure/assessment-history retention policy before enabling attempt immutability. The current Auth-user FK cascades; preserving evidence while honouring account deletion requires an explicit, reviewed data-retention and de-identification design. No policy is assumed here.
 7. Test the current Assessment Studio frontend against the migration in the isolated environment.

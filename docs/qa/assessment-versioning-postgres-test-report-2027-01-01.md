@@ -97,3 +97,16 @@ The Auth-user cascade is a concrete conflict with the proposed immutable-attempt
 - PR #31 remains draft and unmerged. No production deployment or release is authorised by these test results.
 
 **Conclusion:** Core versioning, snapshot and immutability logic passes a disposable PostgreSQL 16 smoke test. However, the synthetic fixture has material differences from production, and the existing certificate trigger introduces an untested dependency. The migration is not approved for staging or production. The next gate is a production-faithful isolated compatibility test, followed by the unresolved retention and cross-family workflow decisions.
+
+
+## Cross-family replacement workflow — 1 January 2027
+
+A dedicated admin RPC, `public.replace_published_assessment_family(p_new_quiz_id, p_current_quiz_id)`, has been added to the review-only migration draft. It serializes changes at module level, verifies both assessments belong to the same module but different families, requires the selected current quiz to be the active published assessment and the replacement to be a complete unpublished draft with no attempts, rejects ambiguous modules with multiple active quizzes, and retires the current family while publishing the replacement in one transaction. Existing attempts remain linked to their original quiz IDs.
+
+The smoke test now verifies that the ordinary same-family publication RPC refuses cross-family publication while another family is active, then verifies the dedicated replacement RPC succeeds, leaves exactly one active published quiz in the module, retires the previous assessment and preserves its historical attempt.
+
+- PostgreSQL 16 integration run [#53194256989](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53194256989): **success**.
+- Static safety check [#53194256955](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53194256955): **success**.
+- Tested commit: `ca98b5b7271f21dbe676ca0f2c20e401ff19a155`.
+
+This is a tested draft implementation only. The migration remains in `supabase/review/`, not in executable migrations. The fixture is still not a full production clone, and the account-erasure/attempt-retention policy remains unresolved. No staging or production database changes were made.

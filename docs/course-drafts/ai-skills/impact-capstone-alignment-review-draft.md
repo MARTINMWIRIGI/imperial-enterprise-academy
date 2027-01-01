@@ -124,19 +124,26 @@ This five-part scoring structure matches the existing learner submission and Aca
 
 A 30-day application plan may be an optional extension after the portfolio. It must not replace the three completed task records.
 
-## 6. Companion workbook and resource-hub changes
+## 6. Companion workbook and learner-portal alignment — source located and updated on branch
 
-No matching workbook/resource/capstone objects were found by the initial filename-pattern query against Supabase Storage, and a first GitHub code search did not return indexed matches. This is not proof that the resources do not exist; their source paths and delivery mechanism remain to be located.
+The actual source files have now been identified and updated on `academy/course-excellence-phase-1`:
 
-Once found, align these exact elements:
-- The six IMPACT definitions and order.
-- The separate Check → Correct → Improve review cycle.
-- The same three-task portfolio outcome.
-- The same nine evidence requirements for each task.
-- The same 100-point rubric and submission format.
-- Optional 30-day plan only as an extension.
+- `docs/course-drafts/resources/ai-skills/everyday-ai-learner-workbook.md` — expanded the IMPACT lesson with six definitions, a Kenyan worked example, practice and the separate Check → Correct → Improve cycle; expanded the three-task portfolio requirements and aligned the rubric.
+- `public/resources/ai-skills-everyday-life.html` — synchronised the learner-facing printable/downloadable resource page with the workbook, including the detailed portfolio evidence and rubric.
+- `src/components/CourseResourceHub.tsx` — replaced the obsolete IMPACT prompt exercise and 30-day-plan assignment with the canonical framework and the required three-task portfolio.
+- `src/data/publicCurriculum.ts` — corrected the public course outline so it no longer advertises the obsolete IMPACT expansion.
+- `src/components/FinalProjectSubmission.tsx` — added course-specific learner instructions and field guidance for the AI Skills portfolio while retaining the existing database field names, submission flow and five-part scoring model. Other courses retain their existing generic instructions.
 
-Do not overwrite a workbook file or resource-hub assignment until its actual source, current version and delivery path have been identified.
+The learner portal's existing five-part rubric is retained and explained consistently:
+- Problem clarity and intended outcome — 15.
+- IMPACT prompt quality — 25.
+- Output usefulness and human improvement — 25.
+- Fact-checking and data safety — 20.
+- Reflection and next steps — 15.
+
+The nine evidence items remain required in the assignment brief; they are grouped into the five existing review categories. The 30-day plan is optional and cannot replace the three task records.
+
+**Scope:** These are source-branch changes only. No production database lesson, workbook storage object, assessment, historical review, submission or learner record was changed. The Supabase private storage bucket was empty at the time checked; the workbook and resource page are repository-served assets.
 
 ## 7. Production migration and release safeguards
 

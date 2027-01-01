@@ -2449,3 +2449,25 @@ body > #root [role="dialog"][aria-labelledby="auth-title"] p button { color: #31
   color:#101d36!important;
   stroke:currentColor!important;
 }
+
+
+/* Higher-specificity follow-up for the public route-specific editorial sections. */
+.academy-public main > section.mx-auto.grid.max-w-7xl p,
+.academy-public main p.text-slate-400,
+.academy-public main p.text-slate-500,
+.academy-public main p.text-slate-600 {
+  color:#52647d!important;
+}
+.academy-public main section p[class*="text-[#2859C5]"],
+.academy-public main article span[class*="text-[#2859C5]"] {
+  color:#315fbd!important;
+}
+.academy-public #how-it-works .grid > div p {
+  color:#52647d!important;
+}
+.academy-public #about > div:last-child > p:not(:first-child) {
+  color:#52647d!important;
+}
+.academy-public #challenge-intro p {
+  color:#52647d!important;
+}

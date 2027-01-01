@@ -95,3 +95,18 @@ Before production:
 - Obtain explicit production release approval.
 
 No quiz, question, answer key, attempt, enrolment, progress, payment, submission, review or certificate record was modified during this inventory.
+
+
+## 7. Review-only import manifest
+
+The exact 54-quiz inventory has been combined with the course/module assessment-bank mapping in:
+
+`docs/qa/assessment-import-manifest-review-draft.json`
+
+Proposed plan:
+- 48 new assessment versions across the six replacement-bank courses plus the four targeted AI Skills modules.
+- 6 AI Skills module quizzes retained unchanged.
+- 270 questions in the proposed final banks.
+- The two historical attempts remain attached to the old AI Skills Module 1 quiz version.
+
+The manifest is a mapping aid, not an executable import. It must be reviewed against the latest production snapshot and approved bank content immediately before any future migration.

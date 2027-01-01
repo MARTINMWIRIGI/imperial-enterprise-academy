@@ -16,7 +16,7 @@ Plan: preserve Supabase Free; no additional hosted project.
 - `quiz_attempts` and `certificates` have SELECT access for authenticated clients; browser code reads these but uses RPCs for quiz submission and certificate issuance.
 - `project_submissions` is inserted by the learner UI and read by learner/admin views; the reviewed application call sites do not directly update or delete submissions.
 - The administrator course-publishing screen directly reads `quiz_answer_keys` to confirm every question has a key. Its SELECT grant must remain; the existing RLS policy restricts those rows to admins. The review SQL revokes direct writes but preserves SELECT.
-- `payments` is inserted by the checkout flow and updated by the admin verification flow. `live_sessions` are inserted and updated by the admin UI.
+- The browser checkout calls the authenticated `mpesa-stk-push` Edge Function and then reads its payment row; the Edge Function uses the service-role client to insert/update the payment. The `mpesa-callback` Edge Function also uses service role to verify payments and activate enrolments. The reviewed browser source has no direct `payments` INSERT call, so the draft removes authenticated INSERT while preserving SELECT and UPDATE for learner status reads and admin verification. `live_sessions` are inserted and updated by the admin UI.
 - Learner progress, reader data, challenge daily work, challenge enrolments/progress and weekly missions use insert/update or upsert. Portfolio items use insert/delete.
 - Community posts and replies use insert/update/delete; community reports use insert/update. Project reviews use upsert.
 - The curriculum manager directly manages courses, modules and lessons. AssessmentManager creates draft quizzes directly, reads quiz questions and attempt counts, and uses RPCs to create question/answer-key pairs and publish versions. The administrator course-publishing flow reads answer-key presence directly under the admin-only RLS policy.
@@ -98,3 +98,6 @@ Function ACL refinements:
 Default-privilege scope:
 - Production defaults are schema-specific for `public` for both `postgres` and `supabase_admin`; there are also separate defaults for `storage`, `graphql`, `graphql_public`, and other managed schemas. The draft changes only `public` defaults and deliberately does not touch managed schemas.
 - PostgreSQL's global default PUBLIC EXECUTE on new functions remains a separate unresolved hardening item. The scoped proposal does not claim to remove it.
+
+
+Payment path confirmation (read-only): `mpesa-stk-push` is active with JWT verification enabled and uses `SUPABASE_SERVICE_ROLE_KEY` to create and update pending payment records; `mpesa-callback` is active without JWT verification (as required for Safaricom callbacks) and uses the service-role client to verify callbacks and upsert course enrolments. The browser uses the first function to initiate payment and reads `payments` directly to poll status. No Edge Function was changed or redeployed.

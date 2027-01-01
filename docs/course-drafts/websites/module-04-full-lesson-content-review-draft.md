@@ -33,6 +33,9 @@ A page commonly includes:
 
 Avoid unsupported superlatives, invented testimonials, unverified certifications, exaggerated guarantees and vague phrases that do not explain the actual service.
 
+### Worked example
+A fictional Nairobi bicycle-repair service has confirmed that it repairs punctures and performs basic servicing. A clear headline names the service and a CTA invites visitors to request an enquiry. The copy does not promise same-day repairs or list unconfirmed prices.
+
 ### Write for the visitor
 
 Start with the visitor's question, not the business's internal language. Use familiar words, short paragraphs, descriptive headings and clear calls to action. Explain technical terms when they are necessary.
@@ -138,6 +141,9 @@ Learners can draft a page structure, write accurate copy, define design tokens a
 ### Demonstration scenario
 
 A fictional Nairobi bookkeeping service has confirmed that it supports small businesses with monthly bookkeeping and basic record organisation. It has not confirmed pricing, professional memberships, tax representation or guaranteed turnaround times.
+
+### Worked example
+A fictional Nairobi home bakery has confirmed its product categories and an approved enquiry email. The first page draft explains the offer and how to enquire, but leaves delivery areas, prices and dietary claims for owner confirmation.
 
 ### Step 1 — Build the content hierarchy
 

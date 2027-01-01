@@ -245,3 +245,19 @@ All seven course packages now pass the first-pass lesson architecture checklist:
 | **Total** | **168/168** |
 
 This is a structural/editorial validation of review drafts, not a claim that all content has received final subject-matter fact-checking or production approval. The next release gates are a full source review for time-sensitive and consequential claims, a final course/module/lesson ID-title-position-duration comparison against production, assessment-bank alignment, authenticated learner/admin QA, and explicit approval before any live content migration.
+
+
+## Official-source validation pass — 2027-01-02
+
+The high-impact and changeable references added during the editorial pass were checked against their official publishers:
+
+- **Kenya data protection / AI:** ODPC's 2026 Guidance Note on Artificial Intelligence, Data Protection Laws in Kenya and data-subject rights pages. The guidance discusses privacy, transparency, fairness, accountability and human oversight. Sources: https://www.odpc.go.ke/wp-content/uploads/2026/11/GUIDANCE-NOTE-ON-ARTIFICIAL-INTELLIGENCE-.pdf ; https://www.odpc.go.ke/data-protection-laws-kenya ; https://www.odpc.go.ke/rights-of-a-data-subject/.
+- **Kenya health, curriculum and finance:** Ministry of Health (including its standards/guidelines portal), KICD and KRA official sites: https://health.go.ke/ ; https://kicd.ac.ke/ ; https://www.kra.go.ke/.
+- **Kenya law:** Kenya Law official portal: https://kenyalaw.org/. Specific legal conclusions still require checking the current Act/regulations and qualified advice.
+- **M-PESA fraud safeguards:** Safaricom M-PESA Buy Goods guide (2024), including keeping the PIN secret, not relying on SMS displayed on another person's handset and verifying reversal requests: https://www.safaricom.co.ke/images/Downloads/Buy-goods-guides.pdf#page=24. Recheck the provider's latest guidance before acting because procedures can change.
+- **Deepfake/cybersecurity awareness:** Communications Authority of Kenya article dated 15 December 2026 discusses AI-enabled phishing, voice cloning, deepfakes and digital fraud: https://www.ca.go.ke/node/1046.
+- **Search and local business visibility:** Google Search Central SEO Starter Guide, Google Business Profile representation guidelines and Google Maps prohibited/restricted content policy: https://developers.google.com/search/docs/fundamentals/seo-starter-guide ; https://support.google.com/business/answer/3038177 ; https://support.google.com/contributionpolicy/answer/7400114.
+- **Accessibility and web security:** W3C WCAG 2.2 Quick Reference: https://www.w3.org/WAI/WCAG22/quickref/ ; OWASP Web Security Testing Guide project: https://owasp.org/projects/web-security-testing-guide. OWASP lists v4.2 as a versioned release and v5.0 as in development; use the current stable release.
+- **AI risk evaluation:** NIST Generative AI Profile, NIST AI 600-1: https://doi.org/10.6028/NIST.AI.600-1.
+
+This is a reference validation, not a full legal, clinical, tax or cybersecurity audit. Instructors must recheck changing platform policies, prices, tax rules, health guidance and provider procedures immediately before publication or real-world use.

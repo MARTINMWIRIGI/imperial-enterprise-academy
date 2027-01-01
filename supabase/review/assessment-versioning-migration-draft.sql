@@ -404,6 +404,8 @@ before update or delete on public.quiz_attempts
 for each row execute function private.protect_quiz_attempt();
 
 -- Account deletion policy: retain assessment evidence but remove the learner link.
+-- Assessment history is retained in anonymised form; scores, submitted answers,
+-- timestamps and immutable snapshots survive, while the auth user identifier is cleared.
 -- The auth.users BEFORE DELETE trigger opens a private transaction context. The
 -- quiz-attempt trigger permits only the FK-driven user_id -> NULL update while
 -- that context exists; all other attempt mutations remain blocked.
@@ -422,6 +424,7 @@ begin
     where c.conrelid = 'public.quiz_attempts'::regclass
       and c.confrelid = 'auth.users'::regclass
       and c.contype = 'f'
+      and array_length(c.conkey,1) = 1
       and a.attname = 'user_id'
   loop
     execute format('alter table public.quiz_attempts drop constraint %I',v_constraint.conname);
@@ -468,10 +471,12 @@ begin
 end;
 $;
 
+drop trigger if exists academy_account_delete_begin on auth.users;
 create trigger academy_account_delete_begin
 before delete on auth.users
 for each row execute function private.begin_account_assessment_anonymization();
 
+drop trigger if exists academy_account_delete_finish on auth.users;
 create constraint trigger academy_account_delete_finish
 after delete on auth.users
 deferrable initially deferred

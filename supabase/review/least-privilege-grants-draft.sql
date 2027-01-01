@@ -19,7 +19,11 @@ BEGIN;
 -- Anonymous clients need only the published course catalogue as direct table
 -- access. Public certificate verification and preview detection are RPCs.
 REVOKE ALL PRIVILEGES ON ALL TABLES IN SCHEMA public FROM anon;
-GRANT SELECT ON TABLE public.courses TO anon;
+-- Preserve the public API's zero-row RLS responses for restricted curriculum
+-- reads. Only courses have a SELECT policy for anon; modules, lessons, quizzes
+-- and questions have authenticated-only policies and therefore return no rows.
+GRANT SELECT ON TABLE public.courses, public.course_modules, public.course_lessons,
+                public.course_quizzes, public.quiz_questions TO anon;
 
 -- These privileges are not needed by the browser application. In particular,
 -- TRUNCATE bypasses row-level security; RLS is not a substitute for revoking it.

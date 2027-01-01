@@ -29,6 +29,9 @@ Think about the work you do repeatedly: preparing a first draft, organising note
 
 The aim is not to use AI everywhere. The aim is to choose the right method for the task and remain accountable for the result.
 
+### Why this matters
+A proportionate choice avoids exposing information, adding unnecessary review work or automating a task whose errors cannot be safely checked.
+
 ### 1. What an AI assistant does
 
 A generative AI assistant produces new content based on patterns learned during training and the context provided in a conversation. Depending on the tool, it may help draft, rewrite, classify, summarise, explain, brainstorm or structure information.
@@ -63,6 +66,12 @@ Ask seven questions:
 
 If the input is sensitive, the impact of error is high, or the output cannot be verified, do not put the task into a general-purpose AI tool. Use an approved process or keep it human-led.
 
+### Worked example
+A fictional office prepares a weekly update from approved aggregate notes. A template may be enough; AI may help organise the notes, but the reviewer must check every claim and leave unknown dates visible.
+
+### Privacy and safety
+Use only information approved for the selected tool and purpose. Exclude personal, confidential, financial, health and legal records unless the organisation has an approved secure process and appropriate safeguards. Never paste passwords, PINs, one-time codes or credentials into a general AI chat.
+
 ### 4. A safe first test
 
 Suppose a fictional team has approved, non-confidential notes about a community event. The notes state the event name, confirmed venue, confirmed date and three completed activities. One volunteer role is still unfilled.
@@ -85,6 +94,12 @@ The person preparing the update compares every statement with the original notes
 > Assess whether AI assistance is suitable for this task: [describe the task].  
 > Consider frequency, repeatability, input quality, sensitivity, impact if wrong, ease of verification and need for human judgement.  
 > Recommend one approach: template/rule, search, AI-assisted or human-led. Explain the trade-offs. List information that is missing. Do not invent facts or assume that the task is approved for AI use.
+
+### Guided practice
+Choose a low-risk recurring task and complete the seven-question screen above. Compare AI assistance with a template, fixed rule or search. Explain why the chosen method is proportionate.
+
+### Independent task
+Create a one-page go/no-go decision record for a different task. Include permitted inputs, excluded data, error impact, verification source, human approver and fallback method.
 
 ### Knowledge check
 
@@ -126,6 +141,15 @@ Name one task where AI might help you prepare a first draft. What source would y
 
 Show how to make a proportionate go/no-go decision for AI assistance and test a low-risk task using fictional information.
 
+### Learning outcomes
+By the end, the learner can screen a task, select a proportionate method, draft a bounded request, verify the result and record human approval and fallback steps.
+
+### Why this matters
+A controlled test shows whether AI adds value without exposing personal information or creating unsupported claims.
+
+### Worked example
+The Bahari Community Hub scenario is fictional. Its 18 attendance entries are aggregate records, not proof of 18 unique people; the next session date is unknown and must remain unconfirmed.
+
 ### Before the demonstration
 
 Use this fictional scenario:
@@ -158,6 +182,9 @@ Use the following prompt:
 > - The next session date has not been confirmed.
 >
 > Use headings: Activities completed, Attendance summary, Next activity and Information to confirm. Do not invent names, dates, outcomes or explanations. Do not imply that the attendance entries identify 18 unique people. Keep the tone factual and neutral.
+
+### Privacy and verification
+Use only the approved aggregate facts shown in the scenario. The attendance list and personal details stay outside the general AI tool. Check each sentence against the supplied facts and preserve the distinction between attendance entries and unique people.
 
 ### Step 3 — Review the output
 
@@ -193,6 +220,15 @@ A short decision record might say:
 > Assess this task before drafting: [task].  
 > State what information is permitted, what must be excluded, what the output must contain and what a person must verify. If a template or fixed rule is more suitable than AI, say so. Do not assume that AI use is authorised.
 
+### Common mistakes
+Changing “attendance entries” into “people”, inventing the next date, claiming outcomes that were not measured, or assuming AI is faster without counting review time.
+
+### Guided practice
+Complete the five steps: screen the task, write a bounded prompt, review the draft, compare with a template and record the go/no-go decision.
+
+### Independent task
+Choose a second fictional low-risk task and create a decision record that names permitted inputs, excluded information, verification and the authorised approver.
+
 ### Instructor checkpoint
 
 Ask learners:
@@ -212,6 +248,9 @@ D. Participants rated the sessions highly.
 
 **Correct answer:** C. The other statements add information that was not supplied.
 
+### Reflection
+Which part of the workflow would you keep as a template even if AI were available, and why?
+
 ### Recap
 
 A safe AI test starts with a low-risk task, approved inputs, a bounded request and a human review. Compare the result with simpler alternatives and keep unknowns visible.
@@ -229,6 +268,15 @@ A safe AI test starts with a low-risk task, approved inputs, a bounded request a
 Choose one low-risk task from study, work or a community activity. You may use the Bahari Community Hub fictional example from Lesson 2. Do not use confidential workplace records, private customer messages or personal information.
 
 Your goal is to decide whether AI is appropriate and, if it is, test one small part of the task.
+
+### Learning outcomes
+Learners can describe a task and its audience, screen sensitivity and impact, select a suitable method, test a bounded AI prompt where appropriate and document verification.
+
+### Why this matters
+A structured practice task turns the lesson's decision rules into a repeatable habit that can be used before any workplace AI activity.
+
+### Worked example
+For the fictional community hub, the learner uses only approved aggregate facts, keeps the unconfirmed date visible and asks a coordinator to approve the update. The attendance list is never uploaded.
 
 ### Part A — Describe the task
 
@@ -253,6 +301,9 @@ Complete these notes:
 | Does it require human judgement or approval? | Yes / No |
 
 If the task contains sensitive information and you do not have an approved secure tool and process, do not submit that information to AI. Choose a fictional or non-sensitive example instead.
+
+### Privacy and safety
+Never use passwords, PINs, one-time codes, private customer messages, unredacted employee records or confidential business documents in a general-purpose AI tool. If the task cannot be safely anonymised or verified, choose a human-led method.
 
 ### Part C — Choose your approach
 
@@ -289,6 +340,20 @@ Check:
 - Does a person need to approve it before use?
 
 Record at least one correction, or explain why no correction was needed after checking.
+
+### Common mistakes
+Choosing AI because it is available, treating a plausible output as fact, hiding unknowns, failing to name an approver and claiming time saved without counting corrections.
+
+### Independent task
+Repeat the screening process for a different task without using AI. Explain why a template, search or human-led approach is safer or more efficient.
+
+### Knowledge check
+**Question 1:** If the task contains confidential information and no approved secure AI process exists, what should the learner do? **Correct answer:** Do not upload the information; use an approved alternative or keep the task human-led.
+
+**Question 2:** What is a valid outcome of the screening process? **Correct answer:** A reasoned decision not to use AI.
+
+### Recap
+Screen the task before using AI; choose a proportionate method; protect information; verify the result and document human accountability.
 
 ### Submission evidence
 

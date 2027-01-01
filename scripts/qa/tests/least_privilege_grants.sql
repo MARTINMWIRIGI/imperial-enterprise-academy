@@ -177,11 +177,11 @@ END $$;
 SET ROLE authenticated;
 INSERT INTO public.mpesa_trigger_probe(id) VALUES (1);
 RESET ROLE;
-DO $ BEGIN
+DO $$ BEGIN
   IF (SELECT count(*) FROM public.mpesa_trigger_probe) <> 1 THEN
     RAISE EXCEPTION 'trigger-only M-Pesa enforcement function did not run';
   END IF;
-END $;
+END $$;
 
 -- Future tables created by either observed owner must not inherit API-role grants.
 CREATE TABLE public.future_postgres_owned_probe(id uuid);

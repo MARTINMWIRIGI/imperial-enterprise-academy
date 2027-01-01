@@ -235,3 +235,9 @@ The user previously waived the backup step. No verified restorable production ba
 - No existing learner account, quiz attempt, score or snapshot has been changed or anonymised.
 - Staging-clone verification, privacy/retention review where applicable, verified backup/restore, fresh Vercel preview, authenticated browser QA and explicit production approval remain release gates.
 - Supabase Free remains the target. PR #31 remains draft, open and unmerged.
+
+### Final integration result — anonymised retention
+- Static SQL safety run `53217552200`: passed.
+- PostgreSQL integration run `53217552149`: PostgreSQL 16 passed (29/29 steps) and PostgreSQL 17 passed (29/29 steps).
+- Both database jobs successfully applied the review-only migration to disposable databases and completed the assessment versioning/history smoke test, including the new account-deletion anonymisation regression.
+- The migration remains unexecuted against the connected Supabase project. Passing disposable CI is not a substitute for a production-shaped staging clone or recovery rehearsal.

@@ -74,6 +74,22 @@ if "grant execute on function public.get_quiz_attempt_feedback(uuid) to authenti
 if 'create policy "Admins view quiz attempt snapshots"' not in sql or "ur.role = 'admin'" not in sql:
     fail("Snapshot table SELECT must remain protected by the admin-only RLS policy.")
 
+# Account deletion must anonymise only the learner link and preserve immutable attempts.
+for marker in (
+    "alter column user_id drop not null",
+    "on delete set null",
+    "private.account_deletion_context",
+    "academy_account_delete_begin",
+    "deferrable initially deferred",
+    "new.user_id is null",
+    "new.anonymized_at := coalesce(old.anonymized_at,now())",
+    "Assessment history is retained in anonymised form",
+):
+    if marker not in sql:
+        fail(f"Anonymised account-deletion policy is missing: {marker}")
+if "quiz_attempts_user_id_fkey" not in sql:
+    fail("Attempt ownership FK must be replaced with ON DELETE SET NULL.")
+
 print("PASS: assessment SQL draft static safety checks")
 print(f"PASS: {delimiter_count} balanced $$ delimiter tokens")
 print("NOTE: this is not PostgreSQL parser, migration, RLS, or runtime validation.")

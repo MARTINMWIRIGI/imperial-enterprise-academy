@@ -418,7 +418,7 @@ function App() {
         <header className="academy-site-header sticky top-0 z-30 border-b border-slate-200/70 bg-white/95 backdrop-blur">
           <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
             <a href="/" className="flex items-center gap-3" aria-label="Imperial Enterprise Academy home">
-              <div className="academy-logo-mark flex h-11 w-11 items-center justify-center rounded-2xl border border-[#1746D1]/10 bg-white text-[#1746D1]"><GraduationCap size={25} /></div>
+              <span className="academy-footer-mark academy-header-mark"><GraduationCap size={25}/></span>
               <div className="academy-brand-wordmark"><div className="academy-brand-primary">IMPERIAL<span className="academy-brand-accent">.</span></div><div className="academy-brand-secondary">ENTERPRISE <span>ACADEMY</span></div></div>
             </a>
             <nav className="academy-main-nav hidden items-center gap-2 text-sm font-semibold text-slate-600 md:flex" aria-label="Main navigation">
@@ -451,8 +451,8 @@ function App() {
               <div className="pointer-events-none absolute -right-10 -top-12 h-40 w-40 rounded-full border-[18px] border-[#2457E6]/10"/>
               <div className="relative flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#1746D1]/10 bg-[#F1F4FF] text-[#1746D1]"><GraduationCap size={27}/></div>
-                  <div><p className="text-xs font-black tracking-[0.14em] text-[#080B16]">IMPERIAL <span className="text-[#1746D1]">ACADEMY</span></p><p className="mt-1 text-[10px] tracking-[0.2em] text-slate-500">{role === 'admin' ? 'ADMIN CONTROL ROOM' : 'LEARNER PORTAL'}</p></div>
+                  <span className="academy-footer-mark academy-drawer-brand-mark"><GraduationCap size={25}/></span>
+                  <div><p className="text-xs font-black tracking-[0.14em] text-white">IMPERIAL ENTERPRISE</p><p className="mt-1 text-[10px] font-black tracking-[0.2em] text-[#FFD66B]">ACADEMY</p><p className="mt-1 text-[9px] tracking-[0.16em] text-slate-400">{role === 'admin' ? 'ADMIN CONTROL ROOM' : 'LEARNER PORTAL'}</p></div>
                 </div>
                 <button onClick={() => setAdminMenuOpen(false)} className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition hover:border-[#FFD400] hover:bg-[#FFFBE5] hover:text-[#1746D1]" aria-label="Close workspace menu"><X size={18}/></button>
               </div>
@@ -542,7 +542,7 @@ function App() {
       <header className="academy-site-header sticky top-0 z-30 border-b border-slate-200/70 bg-[#F1F4FF]/95 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
           <a href="/" className="flex items-center gap-3" aria-label="Imperial Enterprise Academy home">
-            <div className="academy-logo-mark flex h-11 w-11 items-center justify-center rounded-2xl border border-[#1746D1]/10 bg-white text-[#1746D1]"><GraduationCap size={25} /></div>
+            <span className="academy-footer-mark academy-header-mark"><GraduationCap size={25}/></span>
             <div className="academy-brand-wordmark"><div className="academy-brand-primary">IMPERIAL<span className="academy-brand-accent">.</span></div><div className="academy-brand-secondary">ENTERPRISE <span>ACADEMY</span></div></div>
           </a>
           <nav className="academy-main-nav hidden items-center gap-2 text-sm font-semibold text-slate-600 md:flex" aria-label="Main navigation">
@@ -575,8 +575,8 @@ function App() {
               <div className="academy-drawer-orbit pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full border-[22px] border-[#2457E6]/15"/>
               <div className="relative flex items-start justify-between gap-3">
                 <a href="/" onClick={closeMenu} className="flex items-center gap-3">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#2457E6] text-[#FFD400] shadow-lg shadow-[#2457E6]/30"><GraduationCap size={27}/></span>
-                  <span><span className="block text-xs font-black tracking-[0.14em]">IMPERIAL <span className="text-[#FFD400]">ENTERPRISE</span></span><span className="mt-1 block text-[10px] font-semibold tracking-[0.2em] text-blue-100/55">ACADEMY · LEARN BUILD GROW</span></span>
+                  <span className="academy-footer-mark academy-drawer-brand-mark"><GraduationCap size={25}/></span>
+                  <span><span className="block text-xs font-black tracking-[0.14em]">IMPERIAL ENTERPRISE</span><span className="mt-1 block text-[10px] font-black tracking-[0.2em] text-[#FFD66B]">ACADEMY · LEARN BUILD GROW</span></span>
                 </a>
                 <button onClick={closeMenu} className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-white transition hover:border-[#FFD400]/50 hover:bg-[#FFD400]/10 hover:text-[#FFD400]" aria-label="Close menu"><X size={19}/></button>
               </div>

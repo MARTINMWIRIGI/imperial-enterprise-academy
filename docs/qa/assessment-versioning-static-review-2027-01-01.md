@@ -7,18 +7,13 @@
 
 ## Executive finding
 
-The migration draft is not ready for PostgreSQL execution. A source-level inspection found malformed dollar-quote delimiters in several PL/pgSQL function definitions. The current runtime also has no Docker, Podman, Supabase CLI or PostgreSQL binaries, so syntax could not be checked against a database in this session. These are blockers, not successful test results.
+The migration draft initially contained malformed dollar-quote delimiters in three PL/pgSQL function definitions. Those source-level defects have now been corrected in commit 7ecfba16564c3bb1687089a983d48e390c5f5bb1. A static delimiter scan now reports zero single-dollar AS delimiters, zero single-dollar function closers and 26 balanced $ tokens. This is a source-level check only, not PostgreSQL parser or runtime validation. The current runtime has no Docker, Podman, Supabase CLI or PostgreSQL binaries, so database execution remains outstanding.
 
-## Confirmed source-level blockers
+## Remaining source-level and design blockers
 
-1. **Malformed function-body delimiters.** These function definitions use `AS $` and close with `$;` rather than a valid matching dollar-quoted body such as `AS $$ ... $$;`:
-   - `private.validate_assessment_lineage()`
-   - `private.protect_course_module_course_change()`
-   - `public.create_assessment_question(...)`
-   
-   The complete file should be scanned for every `AS $` occurrence and corrected consistently before any parser test. Do not perform a broad blind replacement without reviewing each function body.
+1. **Function-body delimiters — source fix applied, parser test outstanding.** The three malformed definitions were corrected to use `AS $ ... $;`. The file-wide static scan is now clean. A PostgreSQL parser/runtime test is still required. Do not perform a broad blind replacement without reviewing each function body.
 
-2. **Stale precondition comment.** The SQL header says AssessmentManager still publishes with a direct update and inserts question/key rows separately. The branch frontend has since been changed to call `create_assessment_question`, `create_assessment_version` and `publish_assessment_version`. Update the header so it describes the current branch and keeps the app/database compatibility gate explicit.
+2. **Frontend/database compatibility.** The SQL header now reflects the branch AssessmentManager calls to `create_assessment_question`, `create_assessment_version` and `publish_assessment_version`. They still require an integrated test against the actual schema before release.
 
 3. **Account deletion semantics remain unresolved.** The immutable trigger on `quiz_attempts` rejects DELETE, while the existing `quiz_attempts.user_id -> auth.users.id` foreign key cascades on Auth-user deletion. This will block normal user deletion. The snapshot FK also uses `ON DELETE RESTRICT`. The product/legal retention rule must be decided and the database design adjusted before testing user deletion.
 
@@ -41,7 +36,7 @@ The migration draft is not ready for PostgreSQL execution. A source-level inspec
 
 The user has rejected paid Supabase development branches. Current account project inventory shows two active projects (Academy and v100) and one inactive unrelated project (Soul Internet). Do not repurpose or restore the unrelated project. Do not use either active project as staging.
 
-The preferred route is a disposable GitHub Actions runner with a local Supabase/PostgreSQL test stack, or a developer's local Supabase CLI stack. The current agent runtime does not have Docker, Podman, Supabase CLI or PostgreSQL binaries installed, so no database execution was performed in this session.
+The preferred route is a disposable GitHub Actions runner with a local Supabase/PostgreSQL test stack, or a developer's local Supabase CLI stack. The current agent runtime does not have Docker, Podman, Supabase CLI or PostgreSQL binaries installed, so no database execution was performed in this session. The corrected SQL remains review-only; do not promote it into `supabase/migrations` until the complete schema and retention-policy tests pass.
 
 ## Release decision
 

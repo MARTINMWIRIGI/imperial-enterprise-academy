@@ -201,3 +201,14 @@ All 21 Entrepreneurs lessons across Modules 1–7 now pass the structural checkl
 The 90-day SME AI adoption roadmap with a controlled first 30-day pilot remains the capstone specification. Cost, tax, market and customer claims are explicitly treated as assumptions until verified. No production course or learner data was changed.
 
 The first four priority courses now pass the structural checklist: Website 21/21, AI Skills 45/45, Productivity 21/21 and Entrepreneurs 21/21 (**108/108 lessons**). Next are Digital Marketing, ChatGPT Mastery and Prompt Engineering.
+
+
+### Digital Marketing course architecture remediation completed
+
+All 21 Digital Marketing lessons across Modules 1–7 now pass the structural checklist (**21/21**). The expanded content covers customer evidence, campaign objectives, channel adaptation, content calendars, SEO/local visibility, review authenticity, measurement and the 14-day campaign capstone with five channel-adapted assets.
+
+Google Search Central, Business Profile and Maps review-policy references were added where relevant. The lessons explicitly prohibit fabricated reviews, false business locations, unsupported service claims and unverified performance promises. All campaign assets require approved facts, rights/consent checks, a working contact route and measurement.
+
+No production lesson, assessment or learner record was changed.
+
+The first five course packages now pass the structural checklist: Website 21/21, AI Skills 45/45, Productivity 21/21, Entrepreneurs 21/21 and Digital Marketing 21/21 (**129/129 lessons**). Next are ChatGPT Mastery and Prompt Engineering.

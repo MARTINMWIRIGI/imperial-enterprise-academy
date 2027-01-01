@@ -43,10 +43,16 @@ jobs:
         env:
           PGPASSWORD: academy_test_password
         run: psql -h localhost -U postgres -d academy_test -v ON_ERROR_STOP=1 -f scripts/qa/fixtures/assessment_schema.sql
+      - name: Create isolated quiz RPC regression database
+        env:
+          PGPASSWORD: academy_test_password
+        run: |
+          createdb -h localhost -U postgres quiz_rpc_test
+          psql -h localhost -U postgres -d quiz_rpc_test -v ON_ERROR_STOP=1 -f scripts/qa/fixtures/assessment_schema.sql
       - name: Verify exact production quiz submission RPC behavior
         env:
           PGPASSWORD: academy_test_password
-        run: psql -h localhost -U postgres -d academy_test -v ON_ERROR_STOP=1 -f scripts/qa/tests/submit_course_quiz_regression.sql
+        run: psql -h localhost -U postgres -d quiz_rpc_test -v ON_ERROR_STOP=1 -f scripts/qa/tests/submit_course_quiz_regression.sql
       - name: Apply review-only migration to disposable PostgreSQL
         env:
           PGPASSWORD: academy_test_password

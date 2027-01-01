@@ -100,6 +100,14 @@ Do not claim that a small trial proves a permanent productivity improvement. Rep
 - Treating an AI output as approved or final.
 - Forgetting to include correction and review time.
 
+### Guided practice
+1. Select one bounded task from the approved examples.
+2. Write the current process and baseline evidence.
+3. Identify permitted and excluded inputs.
+4. Choose the seven portfolio artefacts that fit the task.
+5. Define one quality measure and one human approval point.
+6. Ask a reviewer to confirm the scope is achievable before building.
+
 ### Capstone planning prompt
 
 > Help me scope a small productivity improvement project for this task: [task]. Ask what outcome is required, how the task is done now, how often it occurs, what information is permitted, what could go wrong and how success can be measured. Do not invent baseline figures or promise time savings. Suggest a bounded trial and list the evidence I should collect.
@@ -282,6 +290,14 @@ Before submitting, confirm that you have all seven artefacts:
 5. Spreadsheet exercise.
 6. Privacy and approval checklist.
 7. Before/after measurement and reflection.
+
+### Guided practice
+1. Use the submission checklist to inspect each of the seven artefacts.
+2. Trace one important fact and one calculation to its source.
+3. Confirm that the measurement includes setup, review and correction time.
+4. Remove private information and verify that approvals are documented.
+5. Ask a reviewer to locate one limitation and one next step from your evidence.
+6. Update the handover where the reviewer cannot follow the process.
 
 ### 2. Explain your evidence
 

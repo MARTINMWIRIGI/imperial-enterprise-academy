@@ -8,6 +8,11 @@ on:
   push:
     branches:
       - "academy/**"
+    paths:
+      - '.github/workflows/assessment-sql-postgres-test.yml'
+      - '.github/workflows/assessment-sql-static-check.yml'
+      - 'supabase/review/**/*.sql'
+      - 'scripts/qa/**'
   workflow_dispatch:
 
 permissions:

@@ -1,6 +1,5 @@
 \set ON_ERROR_STOP on
 -- Apply the review-only migration to a production-shaped disposable schema.
-\ir supabase/review/certificate-eligibility-unification-draft.sql
 
 create or replace function public.check_course_certificate_eligibility_trigger()
 returns trigger language plpgsql security definer set search_path=public as $$
@@ -79,15 +78,20 @@ begin
   if coalesce((eligibility->>'eligible')::boolean,true) then raise exception 'Latest failed capstone did not block eligibility for % modules',n; end if;
  end loop;
 
- -- Verify the insert guard rejects an ineligible learner.
+ -- Verify the insert guard rejects an enrolled learner with incomplete lessons.
+ c:=gen_random_uuid();
+ insert into public.courses(id,title) values(c,'Incomplete learner fixture');
+ insert into public.course_enrollments(user_id,course_id,status) values(learner,c,'active');
+ m:=gen_random_uuid();
+ insert into public.course_modules(id,course_id,title,position) values(m,c,'Incomplete module',1);
+ insert into public.course_lessons(id,module_id,title,position) values(gen_random_uuid(),m,'Not completed',1);
  perform set_config('request.jwt.claim.sub',admin_user::text,true);
  begin
   insert into public.certificates(user_id,course_id,certificate_code)
-  select learner,c,'IEA-TEST-INVALID-'||replace(gen_random_uuid()::text,'-','')
-  from public.courses
-  where not exists(select 1 from public.course_enrollments e where e.user_id=learner and e.course_id=public.courses.id and e.status in ('active','completed'))
-  limit 1;
+  values(learner,c,'IEA-TEST-INVALID-'||replace(gen_random_uuid()::text,'-',''));
+  raise exception 'Insert guard unexpectedly allowed an ineligible certificate';
  exception when others then
+  if sqlerrm like 'Insert guard unexpectedly%' then raise; end if;
   if sqlerrm not like 'Certificate cannot be issued:%' then raise; end if;
  end;
 end

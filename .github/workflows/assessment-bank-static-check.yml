@@ -1,0 +1,38 @@
+name: Academy assessment bank static checks
+
+on:
+  push:
+    branches:
+      - "academy/**"
+    paths:
+      - "docs/course-drafts/assessment/**"
+      - "docs/course-drafts/productivity/**"
+      - "docs/course-drafts/prompt-engineering/**"
+      - "scripts/qa/check_assessment_banks.py"
+      - ".github/workflows/assessment-bank-static-check.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "docs/course-drafts/assessment/**"
+      - "docs/course-drafts/productivity/**"
+      - "docs/course-drafts/prompt-engineering/**"
+      - "scripts/qa/check_assessment_banks.py"
+      - ".github/workflows/assessment-bank-static-check.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-assessment-banks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate assessment bank structure
+        run: python scripts/qa/check_assessment_banks.py

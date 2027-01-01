@@ -148,3 +148,8 @@ This is an interim client-side safeguard, not database enforcement. Existing dat
 ## 9. Interim UI behaviour clarification
 
 The interim Assessment Studio does not offer unpublish or delete controls for published quizzes. A draft cannot be published while another published quiz exists in the same module. This deliberately prevents accidental duplicate live assessments until the version-replacement workflow can atomically publish a new version and retire the predecessor. Drafts with zero attempts remain editable; once published they are locked. This is a temporary conservative restriction, not the final version workflow.
+
+
+## 10. Additional database dependency discovered
+
+The live foreign-key graph shows `course_quizzes.module_id` references `course_modules(id) ON DELETE CASCADE`. Therefore, deleting a module can cascade into quiz deletion and, through `quiz_attempts.quiz_id ON DELETE CASCADE`, delete historical attempts. The final database guard must protect quiz deletion regardless of whether it is direct or caused by a parent-module cascade; the staging test suite must explicitly test attempted quiz → module deletion and verify the transaction is rejected. A future course/module archive process must be designed consistently with this rule.

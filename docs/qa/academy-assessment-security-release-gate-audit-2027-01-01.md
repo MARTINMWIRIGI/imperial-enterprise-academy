@@ -177,3 +177,8 @@ The user previously instructed that backup be skipped. No verified restorable pr
 Commit `5b3fd0b` removed quiz and question delete controls, added an admin-visible attempt count and prevented editing questions on published/attempted quizzes. Commit `c2903c6` further removed the unpublish action from published quiz rows and prevents publishing a second quiz in a module while an existing published quiz remains. Draft assessments with zero attempts can be edited and published. This intentionally conservative UI rule prevents duplicate live quizzes until a version-aware replacement workflow is implemented.
 
 These are branch-only frontend safeguards. They do not alter production database grants or prevent direct admin REST/API mutations; database triggers and versioned RPCs remain required before release.
+
+
+## 10. Additional cascade-delete risk
+
+A read-only foreign-key inspection confirmed `course_quizzes.module_id` uses `ON DELETE CASCADE` to `course_modules`, and `quiz_attempts.quiz_id` also uses `ON DELETE CASCADE` to `course_quizzes`. This means a module deletion can transitively delete quiz attempts unless database-level protection blocks it. The final protection design now requires testing and preventing both direct quiz deletion and parent-module cascade deletion for attempted/published assessments. No deletion was performed.

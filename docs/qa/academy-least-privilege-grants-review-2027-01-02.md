@@ -115,3 +115,10 @@ Anonymous curriculum compatibility: production RLS policies for `course_modules`
 - Both versions passed the least-privilege grants proposal, existing/future default ACL checks, trigger execution after direct EXECUTE revocation, anonymous RLS-filtered curriculum reads, authenticated answer-key/admin RLS boundary, the full assessment role matrix, quiz RPC regression and concurrency, certificate eligibility and concurrency, production-shaped certificate RPC/trigger/guard tests, and assessment-versioning/history safeguards.
 - This validates the SQL proposal mechanics against disposable synthetic schemas. It does not replace a full authenticated browser test with real test accounts, a final all-schema function-default review, independent migration review or explicit production release approval.
 - The production Supabase project was not used as the test database and received no grants or schema changes.
+
+
+## Latest PostgreSQL integration result
+
+The full integration run `53212529673` completed successfully on both PostgreSQL 16 and PostgreSQL 17. In both matrix jobs, the least-privilege test database was created, the review-only grants draft was applied, and the privilege/default-grant assertions passed. The same run also passed the existing RLS, quiz RPC/concurrency, certificate eligibility/concurrency and assessment-versioning checks.
+
+The migration remains review-only. No production grants, default privileges, policies, functions, triggers or data were changed.

@@ -16,6 +16,7 @@ select public.create_assessment_version('30000000-0000-4000-8000-000000000001') 
 select public.publish_assessment_version(:'new_quiz_id');
 create temporary table assessment_test_context(new_quiz_id uuid);
 insert into assessment_test_context values (:'new_quiz_id');
+grant select on assessment_test_context to authenticated;
 do $version$
 declare v_new uuid;
 begin

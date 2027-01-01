@@ -543,24 +543,54 @@ Use real marketing principles, not generic AI enthusiasm. AI can assist with res
 ### Lesson 19 — Capstone brief and success criteria
 **ID:** `40100659-6444-4f2c-999c-046b90b49331` · 20 minutes
 
-**Outcomes:** Understand the capstone requirements; define a campaign objective; assemble verified source information.
+**Learning outcomes:** Understand the capstone requirements; define a campaign objective; assemble verified source information.
+
+**Why it matters:** The capstone proves that the learner can turn customer evidence into a practical campaign, publish truthful channel-specific assets and measure a real customer action.
+
+**Worked example:** A fictional Nairobi laundry service creates a 14-day campaign around confirmed collection services and approved contact details. It labels the case as fictional, uses no invented reviews and tests the enquiry route before publication.
 
 **Brief:** Create a 14-day campaign pack for a real or fictional SME. Include customer insight and evidence; objective and baseline; offer and proof; message pillars; 14-day calendar; five channel-adapted assets (WhatsApp, Instagram, Facebook, Google Business Profile and SMS); a working contact route; privacy/rights/accessibility checks; and a measurement plan.
 
 **Success criteria:** The campaign is audience-specific, feasible, truthful, channel-appropriate, measurable and supported by verified business facts. Fictional case details must be labelled as fictional.
 
-**Activity:** Complete the campaign brief and asset inventory.
+**Verification and privacy:** Confirm customer insight, offer terms, prices, availability, service areas and contact details with approved sources. Use anonymised or consented customer evidence, authorised images and accurate opt-in/opt-out handling. Mark all fictional details clearly.
 
-**Deliverable:** Campaign objective, source-of-truth sheet, audience insight and 14-day calendar outline.
+**Common mistakes:** Inventing customer statistics or testimonials, using unapproved offers, copying one asset across channels, leaving no owner for approval and measuring only likes.
+
+**Guided practice:** Complete the campaign brief and asset inventory. For every asset, identify audience, purpose, verified claim, CTA, contact route, owner and approval.
+
+**Independent task:** Create a second campaign outline for a different fictional SME and explain how its audience and objective change the asset mix.
+
+**Knowledge check:** What must be verified before an asset is approved? **Answer:** Its claims, offer terms, audience fit, CTA destination, rights/consent and required approval.
+
+**Recap:** Start with evidence; set one objective; build a feasible calendar; adapt five assets; test the customer route.
+
+**Reflection:** Which campaign assumption is most likely to change after the first week?
 
 ### Lesson 20 — Build, test and document your project
 **ID:** `c97b4263-017e-485f-853a-feba57e0895b` · 20 minutes
 
-**Outcomes:** Produce the five assets; verify claims and links; test the campaign journey.
+**Learning outcomes:** Produce the five assets; verify claims and links; test the campaign journey.
+
+**Why it matters:** A campaign is not ready because the assets look complete. The customer must be able to understand the offer and reach a working, authorised next step.
+
+**Worked example:** A fictional promotion has an approved price and WhatsApp contact route, but stock availability is not confirmed. The assets may state the price only if the offer is valid, and must not promise immediate availability until the owner confirms it.
 
 **Teach:** Each asset must have a channel-specific role, CTA and owner. Test the destination: WhatsApp number, booking page, phone, website form or store details. Check mobile readability, alt text/captions where appropriate, rights and consent for images, opt-in/opt-out requirements for direct messaging, and the accuracy of offers.
 
-**Activity:** Produce the five assets from a single verified brief. Ask AI to check consistency, then manually test every factual claim and customer route.
+**Verification and privacy:** Check every factual claim against the source-of-truth sheet. Test all links and phone/contact routes with an authorised test. Confirm image and music rights, consent for identifiable people, accessibility and direct-message preferences. Use synthetic or anonymised data for tests.
+
+**Common mistakes:** Sending customers to a broken link, publishing unapproved price or stock claims, using unlicensed visuals, omitting captions/alt text and failing to respect opt-out requests.
+
+**Guided practice:** Produce the five assets from a single verified brief. Ask AI to check consistency, then manually test every factual claim and customer route.
+
+**Independent task:** Ask a reviewer to test one asset on each channel and record any unclear claim, inaccessible element or broken CTA before approval.
+
+**Knowledge check:** Does each asset send the customer to a real, working next step? **Answer:** It must; otherwise fix the route or remove the CTA before publication.
+
+**Recap:** Adapt for the channel; verify claims; test the route; check rights and accessibility; obtain approval.
+
+**Reflection:** Which asset is most likely to fail for a customer using a different device or access method? from a single verified brief. Ask AI to check consistency, then manually test every factual claim and customer route.
 
 **Deliverable:** Five assets, calendar, approved-facts sheet, link/contact test record and pre-publication checklist.
 
@@ -569,11 +599,27 @@ Use real marketing principles, not generic AI enthusiasm. AI can assist with res
 ### Lesson 21 — Submit, reflect and plan next steps
 **ID:** `677a78d8-96c4-4805-95f6-558ad2f02264` · 20 minutes
 
-**Outcomes:** Present the campaign; explain measurement; identify one evidence-based improvement.
+**Learning outcomes:** Present the campaign; explain measurement; identify one evidence-based improvement.
+
+**Why it matters:** A campaign presentation should make the evidence and next decision clear, including what did not work or remains uncertain.
+
+**Worked example:** A fictional campaign receives many social views but few enquiries. The learner reports the result honestly, checks the contact route and recommends testing a clearer CTA rather than claiming the campaign generated sales.
+
+**Verification and privacy:** Trace results to the measurement source and reporting period. Remove customer identifiers and private enquiry details from the presentation. Confirm permissions for all images, testimonials and user-generated content.
 
 **Submission structure:** (1) business and audience; (2) evidence and insight; (3) objective and baseline; (4) offer and proof; (5) 14-day calendar; (6) five channel assets; (7) contact/conversion route; (8) privacy, rights and accessibility checks; (9) measurement scorecard; (10) reflection and next test.
 
 **Reflection:** Which message is most evidence-based? Which claim required the most checking? What would you change after the first seven days?
+
+**Common mistakes:** Presenting reach as sales, hiding weak results, reporting unverified customer feedback, sharing personal data and recommending a change without a measurable hypothesis.
+
+**Guided practice:** Present the campaign to a reviewer. Ask them to challenge the audience evidence, offer proof, contact route, privacy controls and measurement plan; record the changes you accept or reject.
+
+**Independent task:** Write a one-page campaign decision memo with the strongest result, biggest limitation, one next test and the evidence required to judge it.
+
+**Knowledge check:** What is a defensible next step when views are high but enquiries are low? **Answer:** Verify tracking and the customer route, then test a specific hypothesis about audience, offer or CTA.
+
+**Recap:** Present the evidence; state limitations; protect customer information; choose one measurable next test.
 
 **Assessment rubric:** Audience insight and campaign objective 15; prompt quality and channel adaptation 25; content usefulness and accuracy 25; ethical/privacy/measurement controls 20; evidence-based improvement and reflection 15.
 

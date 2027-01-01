@@ -54,6 +54,7 @@ Each seven-minute lesson should include: one measurable outcome; a plain-languag
 **Guided practice:** Take a short sample answer, underline each factual claim, label it verified/unverified/opinion, then open the cited sources and correct the labels.  
 **Check:** What is a hallucination? An output that presents unsupported or false information as if it were true.
 **Why it matters:** An unsupported answer can lead to a wrong payment, missed deadline, poor business decision or unsafe action. Verification is part of using AI, not an optional extra.
+**Worked example:** A learner asks for an application deadline. The chatbot gives a confident date and a citation. When the learner opens the cited page, the date is not there. The date must be treated as unverified until an authoritative source confirms it.
 **Verification:** Open every cited source yourself. Check the publisher, date and exact passage; compare important claims with a second reliable source. If a source cannot be opened or does not support the claim, mark it unverified.
 **Privacy & safety:** Do not paste confidential documents, customer information, passwords or private messages merely to get an answer checked. Remove identifying details first.
 **Common mistake:** Trusting a citation because it looks formal. A model can invent a plausible-looking title, quote, link or date.

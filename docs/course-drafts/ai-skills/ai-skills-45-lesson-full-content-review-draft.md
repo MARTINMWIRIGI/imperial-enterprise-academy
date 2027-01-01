@@ -677,7 +677,7 @@ Each seven-minute lesson should include: one measurable outcome; a plain-languag
 **Common mistake:** Calling back the number in the suspicious message, trusting a familiar voice, or reversing a payment solely because someone sends a screenshot.
 **Independent task:** Create a family or workplace payment-verification checklist with pause, independent callback, official transaction check and reporting steps.
 **Recap:** Pause under pressure; verify through a separate trusted channel; keep PINs and codes secret; report suspected fraud.
-**References:** Safaricom, M-PESA security guidance in the Buy Goods guide, https://www.safaricom.co.ke/images/Downloads/Buy-goods-guides.pdf; Communications Authority of Kenya, cybersecurity and deepfake awareness, https://www.ca.go.ke/node/1046; National KE-CIRT/CC, https://ke-cirt.go.ke/.
+**References:** Safaricom, M-PESA security guidance in the Buy Goods guide, https://www.safaricom.co.ke/images/Downloads/Buy-goods-guides.pdf#page=24; Communications Authority of Kenya, cybersecurity and AI-enabled voice cloning/deepfake awareness, https://www.ca.go.ke/node/1046.
 
 ---
 

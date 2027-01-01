@@ -221,3 +221,27 @@ All 18 ChatGPT Mastery lessons across Modules 1–9 now pass the structural chec
 The review pass adds explicit purpose and worked examples, source verification, privacy safeguards, common mistakes, guided practice, independent transfer tasks, knowledge checks, recaps and reflection. The 30-day adoption plan remains supervised and evidence-led; no production customer systems or learner records are involved.
 
 The first six course packages now pass: Website 21/21, AI Skills 45/45, Productivity 21/21, Entrepreneurs 21/21, Digital Marketing 21/21 and ChatGPT Mastery 18/18 (**147/147 lessons**). Prompt Engineering is the final course in this seven-course editorial pass.
+
+
+### Prompt Engineering course architecture remediation completed
+
+All 21 Prompt Engineering lessons across Modules 1–7 now pass the structural checklist (**21/21**). The expanded course covers prompt foundations, staged prompts, context/examples/constraints, reusable prompt systems, output evaluation/refinement, research and supervised workflow prompting, and the five-prompt capstone portfolio.
+
+Each lesson now contains outcomes, why/when context, a worked example, verification, privacy/safety, common mistakes, guided practice, an independent task, knowledge check, recap and reflection.
+
+## Seven-course editorial architecture milestone
+
+All seven course packages now pass the first-pass lesson architecture checklist:
+
+| Course | Lessons passed |
+|---|---:|
+| Website | 21/21 |
+| AI Skills | 45/45 |
+| Productivity | 21/21 |
+| Entrepreneurs | 21/21 |
+| Digital Marketing | 21/21 |
+| ChatGPT Mastery | 18/18 |
+| Prompt Engineering | 21/21 |
+| **Total** | **168/168** |
+
+This is a structural/editorial validation of review drafts, not a claim that all content has received final subject-matter fact-checking or production approval. The next release gates are a full source review for time-sensitive and consequential claims, a final course/module/lesson ID-title-position-duration comparison against production, assessment-bank alignment, authenticated learner/admin QA, and explicit approval before any live content migration.

@@ -165,12 +165,10 @@ BEGIN
     RAISE EXCEPTION 'community post moderation contract failed';
   END IF;
 
-  IF has_function_privilege('anon','public.enforce_mpesa_stk_verification()','EXECUTE')
-     OR has_function_privilege('authenticated','public.enforce_mpesa_stk_verification()','EXECUTE')
-     OR has_function_privilege('anon','public.has_published_preview_lesson(uuid)','EXECUTE')
-     OR NOT has_function_privilege('authenticated','public.has_published_preview_lesson(uuid)','EXECUTE') THEN
-    RAISE EXCEPTION 'trigger-only M-Pesa and preview predicate function ACLs are incorrect';
-  END IF;
+  IF has_function_privilege('anon','public.enforce_mpesa_stk_verification()','EXECUTE') THEN RAISE EXCEPTION 'anon can execute trigger-only M-Pesa function'; END IF;
+  IF has_function_privilege('authenticated','public.enforce_mpesa_stk_verification()','EXECUTE') THEN RAISE EXCEPTION 'authenticated can execute trigger-only M-Pesa function'; END IF;
+  IF has_function_privilege('anon','public.has_published_preview_lesson(uuid)','EXECUTE') THEN RAISE EXCEPTION 'anon can execute preview predicate directly'; END IF;
+  IF NOT has_function_privilege('authenticated','public.has_published_preview_lesson(uuid)','EXECUTE') THEN RAISE EXCEPTION 'authenticated cannot execute preview predicate for RLS policy'; END IF;
 END $$;
 
 -- A pre-existing trigger must continue to fire after direct EXECUTE is revoked.

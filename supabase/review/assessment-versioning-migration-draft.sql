@@ -472,8 +472,9 @@ create trigger academy_account_delete_begin
 before delete on auth.users
 for each row execute function private.begin_account_assessment_anonymization();
 
-create trigger academy_account_delete_finish
+create constraint trigger academy_account_delete_finish
 after delete on auth.users
+deferrable initially deferred
 for each row execute function private.finish_account_assessment_anonymization();
 
 -- Row triggers do not protect TRUNCATE, so remove TRUNCATE from API roles.

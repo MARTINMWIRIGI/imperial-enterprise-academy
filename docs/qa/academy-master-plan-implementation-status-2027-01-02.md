@@ -271,3 +271,63 @@ The user previously waived the backup step. No verified restorable production ba
 - Before any account-deletion implementation can be considered safe, define retention/anonymisation behavior for every application-owned `auth.users` foreign key, including nullable constraints, certificate identity/verification, payment audit/legal retention, and restrictive reviewer references. Add disposable PostgreSQL regression coverage for the complete graph.
 - Preserve the Free plan. Do not create a Supabase development branch or new project without checking and confirming any associated cost first.
 - This audit supersedes any earlier implication that the account-deletion workflow is ready for staging or production. PR #31 remains draft and unmerged.
+
+
+## 2027-01-02 continuation — detailed account-deletion schema and retention audit
+
+### Read-only schema inspection
+A second read-only pass inspected the full FK definitions, source-column nullability, application table columns, table-to-table dependencies, triggers and aggregate row counts. No personal row values were selected.
+
+- Confirmed 32 direct foreign-key references to `auth.users`: 10 in the Supabase-managed `auth` schema and 22 in the application `public` schema.
+- Of the 22 application references, 19 are currently `ON DELETE CASCADE`, two are `ON DELETE SET NULL` (payment verifier and live-session creator), and one is default `NO ACTION` (`project_reviews.reviewer_id`). The count includes both `payments` references and both `ai_challenge_certificate_reviews` references.
+- All 19 application CASCADE columns are currently NOT NULL. Changing the FK action to SET NULL therefore also requires deliberate nullability and application/RLS/UI review; changing only the FK action is not sufficient.
+- The existing SET NULL references are nullable. The restrictive reviewer reference is NOT NULL and can block deletion if review rows exist.
+- Additional child dependencies exist: community replies/reports depend on posts/replies; AI challenge work/progress depend on challenge days; certificates/enrolments/live sessions/submissions depend on courses; lesson progress depends on lessons; payments RESTRICT course deletion; project reviews depend on submissions; quiz attempts depend on quizzes. These dependencies are distinct from the direct auth-user FK graph and must be considered when retaining records.
+- Existing triggers include certificate eligibility/issuance on lesson progress, quiz attempts, project submissions and project reviews, plus M-Pesa verification enforcement on payment changes. Any proposed anonymisation path must not accidentally invoke or bypass these business rules.
+
+### Current aggregate row counts (no row values read)
+| Application table | Rows |
+|---|---:|
+| profiles | 5 |
+| user_roles | 5 |
+| course_enrollments | 4 |
+| lesson_progress | 5 |
+| payments | 11 |
+| certificates | 0 |
+| quiz_attempts | 2 |
+| ai_challenge_enrollments | 4 |
+| ai_challenge_daily_work | 1 |
+| ai_challenge_progress | 11 |
+| learner_reader_data | 2 |
+| learner_weekly_missions | 1 |
+| learner_portfolio_items | 0 |
+| project_submissions | 0 |
+| project_reviews | 0 |
+| academy_community_posts / replies / reports | 0 each |
+| ai_challenge_certificate_reviews | 0 |
+| live_sessions | 0 |
+
+### Data classification and unresolved design questions
+- `profiles` contains a full name and optional phone number. Deleting the profile row currently follows the auth-user cascade.
+- `payments` contains payment references and M-Pesa fields including payer phone, receipt/reference identifiers, callback JSON, result details, learner/admin notes, amount, status and verification metadata. This is both financial evidence and potentially identifying/personal data. The FK alone does not define an appropriate retention/anonymisation policy; callback payload and free-text notes require field-level review.
+- `certificates` currently has no rows, but stores a user FK, course FK, certificate code, issue timestamp and optional file path. A file path may point to a document containing identifying information, so preserving the row alone may not preserve a usable or privacy-safe certificate record.
+- `learner_reader_data` includes JSONB reading progress, bookmarks and notes; free-text notes and community/project content may themselves contain personal information. Clearing an author FK does not remove identifying content embedded in the content.
+- `project_reviews.reviewer_id` is NOT NULL with NO ACTION. Although there are currently no review rows, a future review could block deletion unless a deliberate reviewer-attribution retention rule is defined.
+- Application data also has non-user foreign keys with CASCADE behavior. A future course/lesson/quiz deletion could remove history independently of account deletion; that is a separate retention/integrity policy and should not be silently altered as part of this account-deletion change.
+
+### Recommended technical direction (proposal only; not approved or implemented)
+1. Separate account deactivation/deletion of login identity from retention of academic and financial records. Prefer a controlled server-side account closure workflow rather than direct client-side deletion.
+2. Preserve stable course/module/lesson/quiz IDs and immutable historical references. Retained academic rows should reference a non-identifying tombstone/retention subject or use nullable user references only where all application queries and authorization rules are designed for that state.
+3. Treat each data family independently: academic history, certificates, payment evidence, learner-authored content, staff/reviewer attribution, preferences and authentication/session material. Define which fields are retained, pseudonymised, erased or detached, and for how long.
+4. For payment records, explicitly classify M-Pesa callback payloads, payer phone, receipt identifiers and free-text notes before deciding whether to retain raw values, redact selected fields or keep a restricted audit subset. Do not assume a generic anonymisation update is compliant.
+5. For certificates, define whether a verification record remains publicly verifiable, whether the holder's name remains visible, and how existing certificate files are handled. No certificate rows currently exist, but the design must cover future issuance.
+6. For community/project/reader content, define whether content is retained, deleted or redacted separately from its author reference. Inspect storage buckets and external file references before any final deletion policy.
+7. Resolve the reviewer FK with an explicit staff-attribution rule; do not simply cascade-delete reviews or silently set the reviewer to null.
+8. Build disposable PostgreSQL regression tests for every direct FK and all dependent child relationships, including both successful closure and expected blocking cases. Test RLS, RPCs, certificate issuance, M-Pesa audit access and re-login/session invalidation.
+9. Keep the implementation review-only until policy approval, production-shaped staging verification and recovery testing are complete.
+
+### Release and safety status
+- This second pass was read-only. No live schema, FK, function, trigger, policy, grant, row, account or migration was changed.
+- The earlier approval for anonymised quiz history remains limited to quiz attempts/snapshots; it does not approve the broader categories described above.
+- The account-deletion migration remains unsafe to apply as a standalone change. The product policy is still awaiting explicit scope approval.
+- Supabase Free remains unchanged. PR #31 remains draft/open/unmerged; no merge, deployment or production migration is authorised by this audit.

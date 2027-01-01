@@ -276,7 +276,9 @@ Use real marketing principles, not generic AI enthusiasm. AI can assist with res
 ### Lesson 10 — Understand: Build a Practical Content Calendar
 **ID:** `08c3ce3a-bf14-408b-b0a6-169f02918076` · 15 minutes
 
-**Outcomes:** Explain the components of a useful calendar; plan a sustainable publishing rhythm; assign production and approval responsibilities.
+**Learning outcomes:** Explain the components of a useful calendar; plan a sustainable publishing rhythm; assign production and approval responsibilities.
+
+**Why it matters:** A calendar is a capacity and approval plan as much as a publishing schedule. An unrealistic cadence creates missed posts, rushed checks and poor customer responses.
 
 **Teach:** A practical calendar includes date, audience, objective, pillar, topic, format, channel, asset, CTA, owner, approval status and tracking link. Cadence must fit available capacity. A small business publishing consistently with useful content is better than an unrealistic schedule that is abandoned.
 
@@ -286,31 +288,69 @@ Use real marketing principles, not generic AI enthusiasm. AI can assist with res
 
 **Prompt:** “Build a realistic 14-day calendar for [business] with [available capacity]. Include audience, objective, pillar, topic, format, channel, CTA, owner and proof needed. Do not invent events, discounts or business facts.”
 
-**Practice:** Draft a 14-day calendar and mark production dependencies.
+**Guided practice:** Draft a 14-day calendar and mark production dependencies. Assign an owner, asset, proof source, approval date and response cover for each item.
 
-**Check:** Why should the calendar reflect the team's actual capacity?
+**Verification and privacy:** Confirm campaign dates, stock, offers, holidays and events with the business owner and current sources. Use anonymised customer insights; obtain permission for photos, testimonials and user-generated content.
+
+**Common mistakes:** Scheduling more than the team can produce, publishing an unapproved discount, leaving no response cover and treating a calendar date as proof that an event or offer is confirmed.
+
+**Independent task:** Create a 14-day calendar for a second fictional business using its stated capacity and include a contingency for staff absence or delayed approval.
+
+**Knowledge check:** Why should the calendar reflect the team's actual capacity? **Answer:** So production, review and customer response remain reliable rather than rushed or abandoned.
+
+**Recap:** Plan to capacity; assign owners; verify dates and offers; allow time for approval and response.
+
+**Reflection:** Which item would you remove first if the team lost one production day?
 
 ### Lesson 11 — Apply: Build a Practical Content Calendar
 **ID:** `07402f70-1257-4438-9bb0-beb5d5afe6c9` · 15 minutes
 
-**Outcomes:** Create a balanced 14-day plan; use AI to repurpose responsibly; schedule review points.
+**Learning outcomes:** Create a balanced 14-day plan; use AI to repurpose responsibly; schedule review points.
+
+**Why it matters:** Repurposing saves effort only when the new version is useful in its own channel and does not distort the original meaning.
+
+**Worked example:** A verified maintenance FAQ becomes an Instagram carousel with short steps, a short video script showing the process and a WhatsApp reply with the approved enquiry route. Each format keeps the same facts and limitations.
 
 **Teach:** Repurposing means changing the format and emphasis, not blindly copying. One educational idea may become a carousel, short video, FAQ and WhatsApp explanation. Confirm that each version suits the channel and remains accurate. Build in review and response capacity.
+
+**Verification and privacy:** Check the source, date, product details and CTA in every adapted version. Use authorised visuals and obtain consent for customer examples; do not expose private messages or customer records.
 
 **Demonstration:** Turn a verified FAQ into multiple formats and compare whether each version adds value.
 
 **Prompt:** “Repurpose this verified source [source] into an Instagram carousel outline, short video script, Facebook post and WhatsApp message. Preserve meaning, adapt each format and flag where extra evidence or visuals are needed.”
 
-**Practice:** Build the final calendar with content owners, approval dates and asset requirements.
+**Guided practice:** Build the final calendar with content owners, approval dates and asset requirements. Compare the original source with each repurposed asset and record what changed for the channel.
 
-**Check:** What is the risk of repurposing without checking the channel context?
+**Common mistakes:** Copying the same text everywhere, removing important caveats, using a format the team cannot produce, and linking to an untested contact route.
+
+**Independent task:** Repurpose one verified FAQ for a fourth channel and explain why the format and CTA are suitable for that audience.
+
+**Knowledge check:** What is the risk of repurposing without checking the channel context? **Answer:** The message may be too long, unclear, inaccessible or misleading for the channel's audience and behaviour.
+
+**Recap:** Preserve the facts; adapt the format; verify each version; plan review and response capacity.
+
+**Reflection:** Which adapted asset adds the least value and should be removed?
 
 ### Lesson 12 — Guided practice: Build a Practical Content Calendar
 **ID:** `8775eaae-8933-4ef4-9cb5-66bd92cae0a6` · 15 minutes
 
-**Outcomes:** Test calendar feasibility; identify gaps and duplication; finalise a workable publishing plan.
+**Learning outcomes:** Test calendar feasibility; identify gaps and duplication; finalise a workable publishing plan.
 
-**Activity:** Conduct a calendar review: audience coverage, objective alignment, variety, proof, channel fit, asset readiness, staff capacity and response coverage. Use AI as a reviewer and decide which changes to accept.
+**Why it matters:** A final calendar should be achievable and approved, not merely full. Removing weak or unsupported items protects quality and team capacity.
+
+**Worked example:** A fictional retailer's draft calendar contains four posts promoting the same offer and a post for an event whose date is not confirmed. The reviewer removes duplicates and replaces the unconfirmed event with a useful FAQ.
+
+**Guided practice:** Conduct a calendar review: audience coverage, objective alignment, variety, proof, channel fit, asset readiness, staff capacity and response coverage. Use AI as a reviewer and decide which changes to accept.
+
+**Verification and privacy:** Confirm dates, prices, offers and asset rights before marking an item approved. Use anonymised customer insights and record permission for identifiable content.
+
+**Common mistakes:** Keeping duplicate posts to fill space, ignoring production capacity, leaving an owner blank and scheduling unverified promotions.
+
+**Independent task:** Ask a colleague to review a second calendar and identify one item to remove, one item to strengthen and one dependency to resolve.
+
+**Knowledge check:** What should happen to a calendar item whose offer or event details remain unconfirmed? **Answer:** Keep it out of the approved schedule or leave it clearly blocked until the owner verifies the facts.
+
+**Recap:** Audit relevance, variety, proof, capacity and approvals; remove weak items; finalise only what is ready.
 
 **Deliverable:** Final 14-day calendar, production checklist and approval schedule.
 

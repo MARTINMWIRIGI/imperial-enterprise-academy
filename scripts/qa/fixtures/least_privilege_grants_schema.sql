@@ -8,6 +8,7 @@ BEGIN
 END $$;
 
 GRANT USAGE ON SCHEMA public TO anon, authenticated, service_role;
+GRANT CREATE ON SCHEMA public TO supabase_admin;
 
 -- Simulate the broad defaults observed for both production object owners.
 ALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA public

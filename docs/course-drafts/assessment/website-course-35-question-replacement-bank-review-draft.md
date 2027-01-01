@@ -199,7 +199,7 @@
     - **Answer: C.** HTTPS protects data in transit but does not guarantee overall site security.
 
 27. What is the purpose of a page title and meta description?
-    - A. Help describe the page in search results and browser contexts
+    - A. Identify the page in browser contexts and provide a concise description that may inform search snippets
     - B. Replace useful page content
     - C. Guarantee a ranking position
     - D. Store private customer data

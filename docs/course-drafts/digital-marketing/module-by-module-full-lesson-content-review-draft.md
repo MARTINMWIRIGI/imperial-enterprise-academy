@@ -1,0 +1,345 @@
+# AI-Powered Digital Marketing for Small Businesses — Full Lesson Content Review Draft
+
+**Status:** Editorial review draft only; not production lesson content.  
+**Course slug:** `ai-powered-digital-marketing-small-business`  
+**Preservation:** Existing 21 lesson IDs, titles, order and 15/20-minute durations are retained.  
+**Capstone:** A 14-day SME campaign pack with five channel-adapted assets and a measurement plan.
+
+## Course-wide teaching rules
+
+Use real marketing principles, not generic AI enthusiasm. AI can assist with research planning, drafting, adaptation and analysis; it does not establish customer truth, guarantee reach or validate performance. Separate evidence, hypotheses and creative ideas. Verify every price, product claim, promotion, location, date, link and contact detail before publication. Use original/licensed assets, obtain consent for customer stories and images, and avoid uploading identifiable customer data into unapproved tools.
+
+---
+
+## Module 1 — Marketing Foundations and Customer Understanding
+
+### Lesson 1 — Understand: Marketing Foundations and Customer Understanding
+**ID:** `e84cc4ff-16c0-4b5d-8e6c-0c7cec01944d` · 15 minutes
+
+**Outcomes:** Distinguish marketing from posting; define a target audience using evidence; explain the role of customer needs and value propositions.
+
+**Teach:** Marketing connects a defined audience with a relevant offer through a channel and a clear next step. A useful foundation includes customer problem, buying situation, offer, proof, objection, channel and conversion action. AI-generated personas are hypotheses, not customer research. Use actual enquiries, interviews, sales patterns and search behaviour where lawfully available.
+
+**Kenyan SME example:** A Nairobi laundry service should distinguish apartment residents, busy professionals and short-stay hosts by their different needs and buying triggers rather than target “everyone”.
+
+**Demonstration:** Ask AI to turn anonymised customer notes into possible segments, needs, objections and questions for validation. Require it to label unsupported assumptions.
+
+**Prompt:** “Analyse these anonymised customer observations [notes]. Separate observed evidence from hypotheses. Suggest up to three useful segments, their likely jobs-to-be-done, objections and questions to validate. Do not invent customer statistics.”
+
+**Practice:** Write a one-sentence value proposition: for [audience], we help with [need] through [offer], supported by [proof].
+
+**Check:** Why is “everyone in Kenya” not a useful audience definition?
+
+### Lesson 2 — Apply: Marketing Foundations and Customer Understanding
+**ID:** `07fb0686-9613-4a41-818b-02c245759dfc` · 15 minutes
+
+**Outcomes:** Build an evidence-aware audience profile; define one campaign objective; connect a message to a customer action.
+
+**Teach:** Select one priority audience and one objective. Objectives should specify an outcome and period, such as qualified enquiries, bookings or store visits, not vague “awareness”. Identify a baseline and tracking method. Choose a single primary call to action that works on the intended channel.
+
+**Demonstration:** Generate three message angles for a verified offer and compare clarity, relevance, proof and action.
+
+**Prompt:** “Using this verified offer [offer] and evidence [evidence], propose three message angles for [audience]. For each state customer need, proof required, likely objection and one clear CTA. Label any unverified assumption.”
+
+**Practice:** Complete an audience-and-objective canvas with evidence source, message, proof, objection, CTA and metric.
+
+**Check:** Which is more measurable: “get more attention” or “receive 20 qualified enquiries in 14 days, tracked by source”?
+
+### Lesson 3 — Guided practice: Marketing Foundations and Customer Understanding
+**ID:** `15681564-199f-4a54-8b4a-ddaab24b6180` · 15 minutes
+
+**Outcomes:** Validate a segment hypothesis; prioritise a customer problem; prepare a concise campaign brief.
+
+**Activity:** Review a fictional SME's anonymised enquiry log. Group recurring questions, objections and buying triggers. Ask AI for alternative interpretations, then select the ones supported by evidence.
+
+**Deliverable:** One-page campaign brief containing audience, problem, offer, objective, evidence, message, CTA, channel and metric.
+
+**Check:** Which parts of the brief still need real customer validation?
+
+---
+
+## Module 2 — Plan Content Around Real Customer Needs
+
+### Lesson 4 — Understand: Plan Content Around Real Customer Needs
+**ID:** `458c2afb-b735-440c-8cef-a85cf0ab835f` · 15 minutes
+
+**Outcomes:** Explain content pillars and customer journey stages; match content to intent; distinguish useful content from filler.
+
+**Teach:** Content should help a customer understand a problem, evaluate an option, trust a provider or take the next step. Common pillars include education, product/service proof, process, customer questions and offer information. Map content to discovery, consideration, decision and retention. Do not invent testimonials or claim outcomes without evidence.
+
+**Example:** A water-treatment supplier can publish maintenance explainers, verified product specifications, installation-process content and real support FAQs.
+
+**Demonstration:** Use AI to classify a list of genuine customer questions into journey stages and propose useful content formats.
+
+**Prompt:** “Organise these anonymised customer questions [questions] by journey stage. Recommend a useful content format and next step for each. Identify claims that require proof; do not invent testimonials or results.”
+
+**Practice:** Create three content pillars and two customer questions under each.
+
+**Check:** Why should a post answer a real customer question rather than exist only to fill a calendar?
+
+### Lesson 5 — Apply: Plan Content Around Real Customer Needs
+**ID:** `9bef4c75-5d3c-46bb-aa30-5b86d45155ba` · 15 minutes
+
+**Outcomes:** Build a balanced content plan; select formats by channel and intent; write useful briefs for content production.
+
+**Teach:** A content brief should specify audience, purpose, key point, evidence, format, CTA, channel, owner and approval. A calendar is a production and consistency tool, not a guarantee of reach. Reuse a core idea only after adapting it to the channel's audience and behaviour.
+
+**Demonstration:** Ask AI to convert six customer questions into a two-week content outline, then remove duplicate or weak ideas.
+
+**Prompt:** “Create a two-week content outline from these customer questions [list]. For each item provide audience stage, useful answer, format, proof needed, CTA, channel and owner. Avoid repetitive topics and invented claims.”
+
+**Practice:** Draft a seven-item calendar with a deliberate balance of education, proof, offer and service information.
+
+**Check:** What must be added to a calendar entry before it is ready to publish?
+
+### Lesson 6 — Guided practice: Plan Content Around Real Customer Needs
+**ID:** `fd57807d-0ce3-4a62-a816-6e84fcaf9161` · 15 minutes
+
+**Outcomes:** Audit content relevance; identify gaps; revise a calendar around customer needs.
+
+**Activity:** Score a sample calendar for audience relevance, journey coverage, proof, variety, CTA and feasibility. Ask AI to identify gaps, but decide which recommendations fit the actual business.
+
+**Deliverable:** Revised content calendar and three content briefs.
+
+**Reflection:** Which planned post is least connected to a customer need, and what will replace it?
+
+---
+
+## Module 3 — Create Channel-Specific Content with AI
+
+### Lesson 7 — Understand: Create Channel-Specific Content with AI
+**ID:** `d7e8ae89-7864-46db-a444-3a86fade6f4a` · 15 minutes
+
+**Outcomes:** Explain why content must be adapted across channels; identify channel conventions; maintain consistent brand facts and voice.
+
+**Teach:** WhatsApp is conversational and action-oriented; Instagram is visual and discovery-led; Facebook can support community and local reach; Google Business Profile supports local discovery and factual business information; SMS should be concise and permission-based. Do not paste the same long caption everywhere. Adapt length, context, media, CTA and tracking while keeping claims consistent.
+
+**Demonstration:** Start with one verified offer and generate channel-specific outlines. Compare how the same benefit is presented without changing the facts.
+
+**Prompt:** “Adapt this verified offer [offer] for WhatsApp, Instagram, Facebook, Google Business Profile and SMS. Respect each channel's purpose and concise style. Keep all facts unchanged, flag missing information and provide a distinct CTA.”
+
+**Practice:** Choose one offer and map its channel roles.
+
+**Check:** What should remain consistent when wording changes between channels?
+
+### Lesson 8 — Apply: Create Channel-Specific Content with AI
+**ID:** `27316cdf-8eb2-4730-925c-f8b02e0311bb` · 15 minutes
+
+**Outcomes:** Draft a set of channel assets; use a brand voice guide; apply a quality and compliance check.
+
+**Teach:** Supply AI with approved brand voice, audience, product facts, proof, exclusions and CTA. Review factual accuracy, tone, accessibility, image rights, disclosure, spelling and destination links. Do not let AI add fake scarcity, discounts, reviews or unsupported guarantees.
+
+**Demonstration:** Generate one WhatsApp message, one social caption and one GBP update from the same verified brief. Edit each for channel fit.
+
+**Prompt:** “Create channel-ready drafts from this brief [brief] and voice guide [guide]. Use only approved facts. For each asset include a CTA, proof check, accessibility check and a list of facts requiring human verification.”
+
+**Practice:** Produce three drafts and mark every factual claim with its source.
+
+**Check:** Why should every claim about price, availability or performance be checked immediately before posting?
+
+### Lesson 9 — Guided practice: Create Channel-Specific Content with AI
+**ID:** `2468669c-1e4e-4b1c-be93-8d9ff532c9ed` · 15 minutes
+
+**Outcomes:** Compare channel fit; revise weak copy; prepare an approved asset pack.
+
+**Activity:** Review draft assets for clarity, customer relevance, brand consistency, proof, CTA, length and accessibility. Test whether each CTA leads to a functioning contact route.
+
+**Deliverable:** Three channel-adapted assets, an approved-facts sheet and a pre-publication checklist.
+
+**Reflection:** Which channel adaptation required the greatest change and why?
+
+---
+
+## Module 4 — Build a Practical Content Calendar
+
+### Lesson 10 — Understand: Build a Practical Content Calendar
+**ID:** `08c3ce3a-bf14-408b-b0a6-169f02918076` · 15 minutes
+
+**Outcomes:** Explain the components of a useful calendar; plan a sustainable publishing rhythm; assign production and approval responsibilities.
+
+**Teach:** A practical calendar includes date, audience, objective, pillar, topic, format, channel, asset, CTA, owner, approval status and tracking link. Cadence must fit available capacity. A small business publishing consistently with useful content is better than an unrealistic schedule that is abandoned.
+
+**Example:** A small retailer plans three core posts per week and adapts one useful idea for stories and WhatsApp status where appropriate.
+
+**Demonstration:** Ask AI to draft a calendar using the team's actual capacity and known dates; require it to flag missing campaign information.
+
+**Prompt:** “Build a realistic 14-day calendar for [business] with [available capacity]. Include audience, objective, pillar, topic, format, channel, CTA, owner and proof needed. Do not invent events, discounts or business facts.”
+
+**Practice:** Draft a 14-day calendar and mark production dependencies.
+
+**Check:** Why should the calendar reflect the team's actual capacity?
+
+### Lesson 11 — Apply: Build a Practical Content Calendar
+**ID:** `07402f70-1257-4438-9bb0-beb5d5afe6c9` · 15 minutes
+
+**Outcomes:** Create a balanced 14-day plan; use AI to repurpose responsibly; schedule review points.
+
+**Teach:** Repurposing means changing the format and emphasis, not blindly copying. One educational idea may become a carousel, short video, FAQ and WhatsApp explanation. Confirm that each version suits the channel and remains accurate. Build in review and response capacity.
+
+**Demonstration:** Turn a verified FAQ into multiple formats and compare whether each version adds value.
+
+**Prompt:** “Repurpose this verified source [source] into an Instagram carousel outline, short video script, Facebook post and WhatsApp message. Preserve meaning, adapt each format and flag where extra evidence or visuals are needed.”
+
+**Practice:** Build the final calendar with content owners, approval dates and asset requirements.
+
+**Check:** What is the risk of repurposing without checking the channel context?
+
+### Lesson 12 — Guided practice: Build a Practical Content Calendar
+**ID:** `8775eaae-8933-4ef4-9cb5-66bd92cae0a6` · 15 minutes
+
+**Outcomes:** Test calendar feasibility; identify gaps and duplication; finalise a workable publishing plan.
+
+**Activity:** Conduct a calendar review: audience coverage, objective alignment, variety, proof, channel fit, asset readiness, staff capacity and response coverage. Use AI as a reviewer and decide which changes to accept.
+
+**Deliverable:** Final 14-day calendar, production checklist and approval schedule.
+
+**Reflection:** What will you remove to make the calendar achievable?
+
+---
+
+## Module 5 — Improve Search and Social Visibility
+
+### Lesson 13 — Understand: Improve Search and Social Visibility
+**ID:** `3bb75446-c478-4e8f-81da-1661126bc987` · 15 minutes
+
+**Outcomes:** Distinguish search visibility from social reach; explain local SEO basics; identify profile and website consistency requirements.
+
+**Teach:** Search visibility helps people find relevant information when they have intent. Social content can build discovery, familiarity and interaction. Local search foundations include accurate business name, category, contact details, service areas, opening hours, useful photos, reviews gathered ethically and relevant website pages. Never create fake locations or reviews. Keywords should reflect real services and customer language.
+
+**Example:** A Thika service business uses clear service pages and an accurate business profile rather than repeating a city keyword unnaturally.
+
+**Demonstration:** Use AI to cluster genuine customer search phrases by intent and map them to relevant pages or profile information. Validate phrases with actual search data where possible.
+
+**Prompt:** “Cluster these customer search phrases [phrases] by intent. Suggest a relevant page or profile section for each, a natural title and questions to answer. Do not claim search volume or ranking difficulty without a source.”
+
+**Practice:** List five customer search phrases and map them to pages, profile sections or social content.
+
+**Check:** Why is an accurate business profile more valuable than keyword stuffing?
+
+### Lesson 14 — Apply: Improve Search and Social Visibility
+**ID:** `56ecc84a-e55e-49c2-9cb7-e4fcb9d70ca5` · 15 minutes
+
+**Outcomes:** Improve one business profile or page; write useful metadata and local content; plan ethical review and social proof collection.
+
+**Teach:** Optimise for people first. Use descriptive page titles, clear headings, useful service details, accurate contact routes and accessible images. A Google Business Profile should reflect genuine operations and eligibility. Ask real customers for honest feedback without incentives that breach platform rules. Social proof must be authentic and permissioned.
+
+**Demonstration:** Rewrite a weak service-page title and description using verified facts, then check that it matches the page.
+
+**Prompt:** “Improve this page/profile text [text] for clarity and relevant search intent. Use only the verified business facts [facts]. Suggest a title, description, headings and useful FAQ topics. Do not add locations, services, awards or claims not supplied.”
+
+**Practice:** Create an optimisation checklist for one page or eligible business profile.
+
+**Check:** What is the danger of publishing a location or service claim that the business cannot substantiate?
+
+### Lesson 15 — Guided practice: Improve Search and Social Visibility
+**ID:** `666272c1-6f26-4d0f-bf13-5fea37f758d7` · 15 minutes
+
+**Outcomes:** Audit visibility basics; prioritise fixes; define how to measure discovery and action.
+
+**Activity:** Review a fictional business page/profile for completeness, consistency, helpful content, contact route, accessibility and evidence. Rank issues by user impact and effort. Set a baseline using available Search Console, Analytics, profile insights or manual enquiry tracking.
+
+**Deliverable:** Prioritised visibility checklist and measurement baseline.
+
+**Reflection:** Which improvement helps a customer most even if rankings do not change immediately?
+
+---
+
+## Module 6 — Measure Results and Improve Campaigns
+
+### Lesson 16 — Understand: Measure Results and Improve Campaigns
+**ID:** `46d93889-d013-4872-a8c1-d373609766ea` · 15 minutes
+
+**Outcomes:** Match metrics to objectives; distinguish activity metrics from outcomes; understand attribution limits.
+
+**Teach:** Reach and impressions describe exposure; clicks and visits describe activity; enquiries, bookings and sales are closer to business outcomes. Track a small set of metrics tied to the objective. Use consistent UTM parameters or channel-specific contact prompts where appropriate. Do not claim causation from a simple before/after comparison without considering other factors.
+
+**Example:** A campaign may receive many views but few qualified enquiries; the next test should examine audience, offer, landing page and CTA rather than celebrate reach alone.
+
+**Demonstration:** Ask AI to interpret a small fictional campaign table and identify what cannot be concluded.
+
+**Prompt:** “Analyse this campaign data [table]. Calculate the supplied metrics, separate observations from explanations, identify data limitations and suggest two testable next steps. Do not infer causation or invent missing values.”
+
+**Practice:** Choose one primary outcome metric and three supporting/guardrail metrics for a campaign.
+
+**Check:** Why are likes not a sufficient measure of campaign success?
+
+### Lesson 17 — Apply: Measure Results and Improve Campaigns
+**ID:** `369a113c-b58f-4263-9551-8a52821ad22f` · 15 minutes
+
+**Outcomes:** Build a simple report; compare performance with a baseline; propose a controlled improvement.
+
+**Teach:** A useful report states objective, period, channels, spend if any, results, comparison, limitations and next action. Change one major variable at a time where practical. Test message, creative, audience or CTA. Record what changed and avoid overreacting to small samples.
+
+**Demonstration:** Use AI to draft a plain-language report from a fictional data table, then check every number against the source.
+
+**Prompt:** “Create a concise campaign report from this data [data]. Include objective, baseline, results, comparison, limitations and recommendations. Quote numbers exactly, show calculations and flag missing context.”
+
+**Practice:** Draft a one-page report and one next-step experiment.
+
+**Check:** Why should a business record what changed between campaign versions?
+
+### Lesson 18 — Guided practice: Measure Results and Improve Campaigns
+**ID:** `1eaf3ff5-e38f-4092-a383-0b8fc29d73b6` · 15 minutes
+
+**Outcomes:** Diagnose a campaign; identify a likely bottleneck; choose a proportionate next test.
+
+**Activity:** Review fictional funnel data: impressions, visits, enquiries and completed sales. Identify where the largest drop occurs, list plausible explanations and specify what additional evidence is needed before changing the campaign.
+
+**Deliverable:** Campaign scorecard, interpretation notes and one test plan.
+
+**Reflection:** What would you measure next week to know whether the change helped?
+
+---
+
+## Module 7 — Marketing Campaign Capstone and Next Steps
+
+### Lesson 19 — Capstone brief and success criteria
+**ID:** `40100659-6444-4f2c-999c-046b90b49331` · 20 minutes
+
+**Outcomes:** Understand the capstone requirements; define a campaign objective; assemble verified source information.
+
+**Brief:** Create a 14-day campaign pack for a real or fictional SME. Include customer insight and evidence; objective and baseline; offer and proof; message pillars; 14-day calendar; five channel-adapted assets (WhatsApp, Instagram, Facebook, Google Business Profile and SMS); a working contact route; privacy/rights/accessibility checks; and a measurement plan.
+
+**Success criteria:** The campaign is audience-specific, feasible, truthful, channel-appropriate, measurable and supported by verified business facts. Fictional case details must be labelled as fictional.
+
+**Activity:** Complete the campaign brief and asset inventory.
+
+**Deliverable:** Campaign objective, source-of-truth sheet, audience insight and 14-day calendar outline.
+
+### Lesson 20 — Build, test and document your project
+**ID:** `c97b4263-017e-485f-853a-feba57e0895b` · 20 minutes
+
+**Outcomes:** Produce the five assets; verify claims and links; test the campaign journey.
+
+**Teach:** Each asset must have a channel-specific role, CTA and owner. Test the destination: WhatsApp number, booking page, phone, website form or store details. Check mobile readability, alt text/captions where appropriate, rights and consent for images, opt-in/opt-out requirements for direct messaging, and the accuracy of offers.
+
+**Activity:** Produce the five assets from a single verified brief. Ask AI to check consistency, then manually test every factual claim and customer route.
+
+**Deliverable:** Five assets, calendar, approved-facts sheet, link/contact test record and pre-publication checklist.
+
+**Check:** Does each asset send the customer to a real, working next step?
+
+### Lesson 21 — Submit, reflect and plan next steps
+**ID:** `677a78d8-96c4-4805-95f6-558ad2f02264` · 20 minutes
+
+**Outcomes:** Present the campaign; explain measurement; identify one evidence-based improvement.
+
+**Submission structure:** (1) business and audience; (2) evidence and insight; (3) objective and baseline; (4) offer and proof; (5) 14-day calendar; (6) five channel assets; (7) contact/conversion route; (8) privacy, rights and accessibility checks; (9) measurement scorecard; (10) reflection and next test.
+
+**Reflection:** Which message is most evidence-based? Which claim required the most checking? What would you change after the first seven days?
+
+**Assessment rubric:** Audience insight and campaign objective 15; prompt quality and channel adaptation 25; content usefulness and accuracy 25; ethical/privacy/measurement controls 20; evidence-based improvement and reflection 15.
+
+---
+
+## Editorial acceptance checklist
+
+- Each lesson has a distinct, topic-specific teaching purpose.
+- Customer insight is grounded in evidence, not invented personas or unsupported market statistics.
+- Every campaign uses a clear objective, CTA and measurement plan.
+- Channel assets are adapted rather than copied verbatim.
+- Prices, availability, service areas, hours, testimonials and results are verified before publication.
+- Business profiles and location claims are accurate and platform-eligible.
+- Customer data, consent, opt-outs, image rights, accessibility and direct-message rules are checked.
+- Capstone, workbook, resource hub and reviewer rubric consistently require a 14-day campaign pack and five channel-adapted assets.
+- This document is review-only; no production lesson, quiz or learner record is changed.

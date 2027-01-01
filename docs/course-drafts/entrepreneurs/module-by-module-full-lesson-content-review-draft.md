@@ -16,7 +16,7 @@ Each 15-minute lesson should use a short concept explanation, one realistic Keny
 ### Lesson 1 — Understand: AI Opportunity Discovery
 **Lesson ID:** `4b91b3da-8ca4-4b5c-9b6c-0a5b79bf809d` · **15 minutes**
 
-**Outcomes:** Explain what AI can and cannot do; distinguish a business problem from an attractive technology; identify repeatable tasks that may benefit from AI.
+**Learning outcomes:** Explain what AI can and cannot do; distinguish a business problem from an attractive technology; identify repeatable tasks that may benefit from AI.
 
 **Teach:** Start with the work, not the tool. AI is most useful where a task involves language, classification, summarisation, pattern-finding or generating a first draft. It is less dependable where the task requires current ground truth, physical inspection, legal judgement, financial authorisation or accountability. A good opportunity has a clear user, recurring pain, available lawful inputs, a measurable result and a human owner.
 
@@ -26,14 +26,22 @@ Each 15-minute lesson should use a short concept explanation, one realistic Keny
 
 **Prompt:** “Act as an SME process analyst. Analyse this task: [fictional task]. Map its trigger, inputs, steps, decisions, output, owner and risks. Identify AI-assistable steps, steps that must remain human-controlled, and one measurable pilot outcome. State assumptions; do not invent facts.”
 
-**Practice:** List five recurring tasks in a business and score each for frequency, time consumed, error cost, data readiness and risk. Choose one candidate for further investigation.
+**Guided practice:** List five recurring tasks in a business and score each for frequency, time consumed, error cost, data readiness and risk. Choose one candidate for further investigation.
 
-**Check:** Why is a clearly defined business problem a better starting point than choosing a popular AI tool? A strong answer connects the problem to measurable value, suitability and risk.
+**Knowledge check:** Why is a clearly defined business problem a better starting point than choosing a popular AI tool? A strong answer connects the problem to measurable value, suitability and risk.
+
+**Why it matters:** Starting with a real business problem prevents wasted effort on tools that do not fit the work or create more risk than value.
+**Verification:** Confirm task frequency, time spent, error impact and process ownership with the people who perform the work. Treat estimates as estimates until measured.
+**Privacy & safety:** Use anonymised or synthetic task descriptions. Do not paste customer WhatsApp messages, phone numbers, prices under confidentiality or staff records into an unapproved AI tool.
+**Common mistakes:** Choosing AI because it is fashionable, assuming integrations exist, exaggerating savings and overlooking the human approval needed for prices, stock or commitments.
+**Independent task:** Write a one-page opportunity statement for a second task, including user, pain point, current workaround, evidence needed, risk and one measurable pilot outcome.
+**Recap:** Start with the task; test suitability; protect data; measure value; keep an accountable human owner.
+**Reflection:** What evidence would make you decide not to use AI for this task?
 
 ### Lesson 2 — Apply: AI Opportunity Discovery
 **Lesson ID:** `e38e736f-b603-4c34-b01b-19f64c3aafb8` · **15 minutes**
 
-**Outcomes:** Convert a vague AI idea into a problem statement; estimate a baseline; define a testable outcome.
+**Learning outcomes:** Convert a vague AI idea into a problem statement; estimate a baseline; define a testable outcome.
 
 **Teach:** Write the problem in observable terms: who experiences it, what happens, how often, what it costs and what evidence exists. Avoid unsupported claims such as “AI will double sales.” Use a baseline such as average handling minutes, rework rate, missed follow-ups or time to prepare a report. Separate measured facts from estimates.
 
@@ -43,22 +51,40 @@ Each 15-minute lesson should use a short concept explanation, one realistic Keny
 
 **Prompt:** “Improve this SME problem statement: [statement]. Return: affected user, observable problem, current evidence needed, baseline metric, proposed outcome metric, possible unintended effects, and questions the owner must answer. Do not supply made-up baseline figures.”
 
-**Practice:** Draft one problem statement and mark every sentence as observed fact, estimate or assumption. Define one primary and two guardrail metrics.
+**Guided practice:** Draft one problem statement and mark every sentence as observed fact, estimate or assumption. Define one primary and two guardrail metrics.
 
-**Check:** What is the difference between a target and a baseline? Learners should explain that the baseline describes current performance and the target describes the intended change.
+**Knowledge check:** What is the difference between a target and a baseline? Learners should explain that the baseline describes current performance and the target describes the intended change.
+
+**Why it matters:** A baseline makes improvement measurable and prevents a business from confusing an optimistic target with actual performance.
+**Verification:** Collect a representative sample using the same task definition and timing method. Check that the measure includes rework and review, not just first-draft time.
+**Privacy & safety:** Measure with aggregate or anonymised data. Do not upload individual customer conversations, employee performance records or financial details without an approved process.
+**Common mistakes:** Treating a guess as a measured baseline, changing the task during the trial, choosing only a flattering metric or ignoring quality and error rates.
+**Independent task:** Prepare a one-week baseline collection plan with sample size, data source, owner, measurement method and two guardrail metrics.
+**Recap:** Baseline is current evidence; target is intended change; guardrails prevent improvement in one metric from hiding harm elsewhere.
+**Reflection:** Which metric could improve while customer experience or quality gets worse?
 
 ### Lesson 3 — Guided practice: AI Opportunity Discovery
 **Lesson ID:** `691938d7-e21d-48bc-ab5d-06e0c63ee6a8` · **15 minutes**
 
-**Outcomes:** Complete a one-page opportunity canvas; select a low-risk pilot candidate; explain why alternatives were not selected.
+**Learning outcomes:** Complete a one-page opportunity canvas; select a low-risk pilot candidate; explain why alternatives were not selected.
 
-**Activity:** Use a fictional SME or a real business with sensitive details removed. Complete: task, user, frequency, pain point, current workaround, evidence, inputs, candidate AI role, human control, risks, baseline and success measure.
+**Guided practice:** Use a fictional SME or a real business with sensitive details removed. Complete: task, user, frequency, pain point, current workaround, evidence, inputs, candidate AI role, human control, risks, baseline and success measure.
 
 **Facilitator guidance:** Challenge solutions that depend on unavailable integrations, private customer data or autonomous financial decisions. Ask learners to compare a simple template or process change with an AI solution; AI is not automatically the best answer.
 
 **Deliverable:** One-page AI opportunity canvas plus a short justification for the selected pilot.
 
 **Reflection:** What evidence would make you abandon this idea?
+
+**Why it matters:** A documented canvas lets the owner compare options and reject a pilot that is too risky, too broad or impossible to measure.
+**Worked example:** A fictional wholesaler considers automating quotations. The canvas allows AI to draft from an approved price list, but stock availability, discounts and delivery promises remain human-confirmed.
+**Verification:** Check the source of every baseline and success measure. Confirm that the selected workflow can be tested with available data and a responsible owner.
+**Privacy & safety:** Do not use identifiable customer records or confidential price lists in an unapproved tool. Use a synthetic example or approved, minimised inputs.
+**Common mistakes:** Selecting a pilot before checking the data, treating AI output as final, omitting a fallback and failing to define a stop condition.
+**Knowledge check:** What must be true before a pilot begins? **Answer:** The task is bounded, inputs are approved, risks and human controls are defined, and success can be measured.
+**Recap:** Define the task, compare alternatives, choose a low-risk pilot and document the controls and evidence.
+**Independent task:** Complete a second opportunity canvas and ask a colleague to challenge its assumptions before proceeding.
+
 
 ---
 

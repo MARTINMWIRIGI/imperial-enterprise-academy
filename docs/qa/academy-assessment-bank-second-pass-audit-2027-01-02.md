@@ -1,0 +1,72 @@
+# Academy assessment-bank second-pass audit — 2027-01-02
+
+**Status:** Review-only QA findings committed to the implementation branch. No production assessment, learner or Supabase records were changed.
+
+## Scope and method
+
+Read the five current replacement-bank source files on `academy/course-excellence-phase-1`:
+
+- Website: 35 questions across 7 modules.
+- Productivity: 35 questions across 7 modules.
+- Entrepreneurs and Digital Marketing: 70 questions across 14 modules (two courses).
+- ChatGPT Mastery: 45 questions across 9 modules.
+- Prompt Engineering: 35 questions across 7 modules.
+
+Counted explicit answer-key labels in the authored Markdown. This is a static editorial-pattern check, not an independent subject-matter certification or runtime scoring test. The AI Skills targeted patch is excluded from the distribution totals because it is five one-for-one proposed replacements within an existing 50-question bank, not a full replacement bank.
+
+## 1. Correct-answer position distribution
+
+| Bank | Questions | A | B | C | D |
+|---|---:|---:|---:|---:|---:|
+| Website | 35 | 13 | 20 | 2 | 0 |
+| Productivity | 35 | 16 | 9 | 10 | 0 |
+| Entrepreneurs + Digital Marketing | 70 | 18 | 17 | 19 | 16 |
+| ChatGPT Mastery | 45 | 32 | 12 | 1 | 0 |
+| Prompt Engineering | 35 | 10 | 22 | 3 | 0 |
+| **Total** | **220** | **89** | **80** | **35** | **16** |
+
+Four of the five source files (150 questions) never key option D as correct. In ChatGPT Mastery, 32/45 answers are A and only one is C. In Website, 20/35 are B and only two are C. In Prompt Engineering, 22/35 are B and only three are C.
+
+### Finding: BLOCKER before publication
+
+This distribution creates a predictable answer-position cue. Learners can exploit test-taking patterns rather than demonstrate mastery. The answer positions must be deliberately balanced or at least varied within each module, without changing the correctness of the underlying content.
+
+Required correction:
+1. Reorder answer options question-by-question so the keyed position is varied across A–D.
+2. Preserve the exact meaning and correctness of each answer and all distractors.
+3. Recheck each explanation after option reordering.
+4. Add an automated per-module distribution guard (not just a bank-wide guard); allow small natural variation for five-question modules but reject zero use of D across an entire course bank and flag excessive concentration in any one position.
+5. Re-run the static validator and a separate reviewer check against the final option order.
+
+Do not simply rotate labels mechanically: some distractors may be grammatically or logically dependent on their original wording.
+
+## 2. Assessment format and pass-threshold change
+
+The live inventory snapshot records 3 questions in each module quiz for six courses and 5 questions for AI Skills. The proposed replacement banks use 5 questions per module. With the current 70% pass mark, the three-question quizzes effectively require 3/3 (2/3 is approximately 66.7%); five-question quizzes require 4/5 (80%) and 3/5 (60%) does not pass.
+
+This is a meaningful learner-experience change, even if the stored threshold remains 70. It requires product-owner approval and explicit learner-facing communication. Confirm actual rounding and pass/fail behaviour in the portal code and staging before release.
+
+## 3. Editorial findings and controls
+
+- The question banks are materially more module-specific than the repeated three-question production patterns described in the read-only inventory.
+- The existing static checker confirms counts, four A–D options, one keyed letter, explanation presence and duplicate stems. It does not verify the correctness of the keyed answer, the plausibility of distractors, curriculum coverage or option-position balance.
+- A human subject-matter reviewer who did not author the banks must sign off each course bank before import.
+- Review each module for at least one applied scenario, distinct outcome coverage, and its relevant safety/privacy boundary.
+- Verify current or changeable claims against authoritative sources immediately before publication.
+- Confirm that answer keys are not exposed to learner-readable client queries and that RLS is correct.
+- Confirm option order displayed in the learner UI maps to the stored zero-based correct-option index (A=0, B=1, C=2, D=3).
+
+## 4. Production and history safeguards
+
+- No production write is authorised by this audit.
+- Re-read quiz, question, answer-key and attempt counts immediately before any future migration.
+- Preserve the two historical AI Skills Module 1 attempts on their original assessment version.
+- Use reviewed assessment versioning; do not repoint old question IDs or rewrite historical answer meaning.
+- Keep Supabase Free. Do not introduce a paid project or paid staging dependency.
+- No production deployment or database migration is part of this audit.
+
+## 5. Next action
+
+Correct answer-position patterns in the four affected banks (Website, Productivity, ChatGPT Mastery and Prompt Engineering), then run a per-module answer-position validator and a fresh content review. Re-audit the balanced Entrepreneurs/Digital Marketing bank for any individual-module concentration even though its aggregate distribution is acceptable. Only after these checks should the independent subject-matter review and authenticated preview testing proceed.
+
+**Release status: NOT READY.** The answer-position pattern is a concrete release blocker; the five-question scoring change and independent educator sign-off remain approval gates.

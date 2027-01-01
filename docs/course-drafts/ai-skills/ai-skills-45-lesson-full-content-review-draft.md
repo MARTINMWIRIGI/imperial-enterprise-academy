@@ -607,36 +607,76 @@ Each seven-minute lesson should include: one measurable outcome; a plain-languag
 **ID:** `26643fd8-d81e-4793-a7be-8ea21dc9213e` · 7 min  
 **Outcome:** Recognise sensitive information and apply data minimisation.  
 **Teach:** Never paste passwords, PINs, one-time codes, full payment-card details, private keys or authentication secrets. Avoid uploading identity documents, private customer or employee records, medical records and confidential business information unless the service is explicitly approved and the processing is lawful and necessary. Redact or use synthetic examples.  
-**Try:** Review a fictional document and identify fields to remove before AI use.  
+**Guided practice:** Review a fictional invoice and customer enquiry. Mark credentials, identifiers, payment references, private contact details and confidential terms that should be removed or replaced with synthetic values.
 **Check:** What is data minimisation? Share only the information necessary for a legitimate task.
+**Why it matters:** Once sensitive information is uploaded, the user may not control how it is stored, reviewed or reused. Removing unnecessary details reduces exposure.
+**Worked example:** A fictional invoice is needed to test a summary. The learner replaces the customer's name, phone, account number and payment reference with synthetic placeholders while keeping the line items needed for the task.
+**Verification:** Before uploading, check the file, image, hidden text and metadata for identifiers, credentials and confidential details. Confirm that the tool is approved for the data and purpose.
+**Privacy & safety:** Apply data minimisation: share only what is necessary for a legitimate task. Never paste passwords, PINs, one-time codes, private keys or full payment-card details.
+**Common mistake:** Assuming that deleting a message later removes every copy or that a public/free tool is automatically approved for sensitive records.
+**Independent task:** Create a redaction checklist for a document, image and spreadsheet, with examples of what to remove or replace.
+**Recap:** Minimise data; redact identifiers and secrets; use only approved tools and purposes.
+**References:** ODPC, Guidance Note on Artificial Intelligence (2026), https://www.odpc.go.ke/wp-content/uploads/2026/11/GUIDANCE-NOTE-ON-ARTIFICIAL-INTELLIGENCE-.pdf; ODPC, Rights of a Data Subject, https://www.odpc.go.ke/rights-of-a-data-subject/.
 
 ### 40. Kenya's Data Protection Act and practical AI use
 **ID:** `7bbe585a-29ff-4e07-8cba-c850d19461f4` · 7 min  
 **Outcome:** Recognise practical data-protection responsibilities when using AI.  
 **Teach:** Personal data must be handled lawfully, fairly, transparently and for defined purposes, with appropriate security and retention. Businesses should assess the tool, data flows, lawful basis, notices, access and vendor terms. This lesson is educational, not legal advice; consult current guidance from Kenya's Office of the Data Protection Commissioner or qualified counsel for specific obligations.  
-**Try:** Create a checklist for a fictional business workflow that processes customer details.  
+**Guided practice:** Map a fictional customer-enquiry workflow. Record purpose, data categories, lawful basis to confirm, tool/provider, access, retention, notices, security and human review; flag questions that need ODPC guidance or qualified advice.
 **Check:** Why is “the AI tool accepts the upload” not proof that the upload is lawful?
+**Why it matters:** Using an AI tool does not remove an organisation's responsibility for the personal data it chooses to process.
+**Worked example:** A fictional shop wants AI to categorise customer enquiries. Before use, it records the purpose, data fields, provider, access, retention, customer notice, safeguards and human review. It tests with synthetic data first.
+**Verification:** Check the current Data Protection Act and regulations, the ODPC's AI guidance and the tool's actual data terms. Confirm the organisation's role, lawful basis, purpose, data minimisation, retention, security and any required assessment with a qualified adviser.
+**Privacy & safety:** Avoid sensitive or children's data unless there is a clear, lawful need and appropriate safeguards. Do not assume that removing a name makes a dataset anonymous.
+**Common mistake:** Treating user consent, a vendor checkbox or the ability to upload as automatic proof of legal compliance.
+**Independent task:** Complete a one-page AI data-use checklist for a fictional workflow and list the unresolved questions that require the organisation's data-protection lead or legal adviser.
+**Recap:** Define the purpose; assess data and provider; apply lawful safeguards; keep human accountability.
+**References:** ODPC, Guidance Note on Artificial Intelligence (2026), https://www.odpc.go.ke/wp-content/uploads/2026/11/GUIDANCE-NOTE-ON-ARTIFICIAL-INTELLIGENCE-.pdf; ODPC, Data Protection Laws in Kenya, https://www.odpc.go.ke/data-protection-laws-kenya. Educational material only; check current law and obtain qualified advice for a specific situation.
 
 ### 41. Verify facts, numbers, dates and sources
 **ID:** `60e19a51-7f9c-4a7a-9aa8-9fa440c1a71b` · 7 min  
 **Outcome:** Apply a repeatable verification routine.  
 **Teach:** Check names, dates, arithmetic, quotations, links, source authority and recency. Open cited sources; confirm that they actually support the claim. For important outputs, preserve the source and reviewer record.  
-**Try:** Audit a sample AI answer and mark each claim as supported, contradicted or unverified.  
+**Guided practice:** Audit a short answer with five claims. Open every source, check publisher and date, recalculate the numbers, and label each claim supported, contradicted or unverified.
 **Check:** Is a citation reliable just because it appears in the answer? No; it must be opened and checked.
+**Why it matters:** A small factual error can spread through a report, customer message or business decision when copied without review.
+**Worked example:** An AI answer gives a date, a total and a quotation. The learner opens the cited page, recalculates the total and discovers that the quote is not present in the source.
+**Verification:** Check the original publisher, publication date, exact passage, units and context. Recalculate numbers independently; compare important claims with a second authoritative source; preserve the source and reviewer record.
+**Privacy & safety:** Use public or synthetic material for practice. Do not upload confidential documents simply to verify an answer.
+**Common mistake:** Treating a citation, search snippet or agreement between two models as proof without opening the original evidence.
+**Independent task:** Create a verification log with claim, source, date checked, evidence, result and reviewer.
+**Recap:** Open sources; check dates and context; recalculate; record what remains unverified.
+**Reference:** NIST, Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile (NIST AI 600-1), https://doi.org/10.6028/NIST.AI.600-1.
 
 ### 42. Bias, fairness and human accountability
 **ID:** `de7564d4-f685-408c-bfc9-aec6bfba2038` · 7 min  
 **Outcome:** Identify possible bias and explain who remains accountable.  
 **Teach:** Outputs can reflect gaps or stereotypes in training data, instructions and context. Test examples across relevant groups, avoid using AI as the sole decision-maker for hiring, credit, education or other high-impact decisions, and provide human review and appeal.  
-**Try:** Review a fictional hiring summary for unsupported assumptions and missing evidence.  
+**Guided practice:** Review a fictional hiring summary using two comparable candidate profiles. Identify assumptions, missing evidence and whether the same criteria were applied consistently; recommend a human review and appeal route.
 **Check:** Who is accountable for a decision made using AI? The organisation and authorised human decision-makers, not the model.
+**Why it matters:** An AI-assisted decision can disadvantage people if its data, assumptions or evaluation criteria are incomplete or unfair.
+**Worked example:** A fictional hiring summary describes two candidates differently despite similar evidence. The reviewer checks whether the same job-related criteria were applied and removes unsupported assumptions.
+**Verification:** Test relevant cases across different names, languages and backgrounds without using sensitive personal data unnecessarily. Check the source evidence, document limitations and require an authorised human decision-maker.
+**Privacy & safety:** Do not use AI as the sole decision-maker for hiring, credit, education, health or other high-impact matters. Protect sensitive data and provide a route for human review and correction.
+**Common mistake:** Assuming that a model is neutral because the prompt does not mention a protected characteristic; proxy information can still produce unfair results.
+**Independent task:** Prepare a fairness review sheet with decision criteria, test cases, observed differences, evidence, reviewer and appeal route.
+**Recap:** Test for unfair patterns; use relevant evidence; keep consequential decisions accountable to people.
+**References:** ODPC, Guidance Note on Artificial Intelligence (2026), https://www.odpc.go.ke/wp-content/uploads/2026/11/GUIDANCE-NOTE-ON-ARTIFICIAL-INTELLIGENCE-.pdf; NIST AI 600-1, https://doi.org/10.6028/NIST.AI.600-1.
 
 ### 43. Deepfakes, cloned voices, M-Pesa fraud and honest use
 **ID:** `9acd52ed-add9-44ce-bb0b-2a3004914871` · 7 min  
 **Outcome:** Recognise synthetic-media and impersonation risks and apply verification habits.  
 **Teach:** Voice and image clones can impersonate people. Treat urgent payment requests and changed payment instructions as high risk. Independently confirm through a known, trusted channel; never disclose PINs or one-time codes. Label synthetic media where appropriate and obtain consent before using a person's likeness or voice.  
-**Try:** Create a fictional verification checklist for a payment-change request.  
+**Guided practice:** Use a fictional urgent payment-change request. Pause, verify through a previously known trusted contact route, check the official transaction record and refuse to share PINs or one-time codes.
 **Check:** What should you do if a familiar voice requests an urgent M-Pesa transfer? Verify through a separate trusted channel before acting.
+**Why it matters:** A familiar face or voice can be copied. Urgency and familiarity are not proof that a request is genuine.
+**Worked example:** A fictional voice message appears to come from a manager and asks for an urgent M-Pesa payment to a new number. The learner pauses and contacts the manager using a previously saved number, not the number or link in the message.
+**Verification:** Confirm payment changes through a separate, known channel. Check the transaction in the official account/app and verify reversal requests through the provider's established customer-care route. Do not rely on a screenshot or SMS displayed on another person's handset.
+**Privacy & safety:** Never disclose an M-Pesa PIN, password or one-time code. Obtain permission before generating or sharing a real person's voice or likeness; follow current platform disclosure rules for synthetic media.
+**Common mistake:** Calling back the number in the suspicious message, trusting a familiar voice, or reversing a payment solely because someone sends a screenshot.
+**Independent task:** Create a family or workplace payment-verification checklist with pause, independent callback, official transaction check and reporting steps.
+**Recap:** Pause under pressure; verify through a separate trusted channel; keep PINs and codes secret; report suspected fraud.
+**References:** Safaricom, M-PESA security guidance in the Buy Goods guide, https://www.safaricom.co.ke/images/Downloads/Buy-goods-guides.pdf; Communications Authority of Kenya, cybersecurity and deepfake awareness, https://www.ca.go.ke/node/1046; National KE-CIRT/CC, https://ke-cirt.go.ke/.
 
 ---
 

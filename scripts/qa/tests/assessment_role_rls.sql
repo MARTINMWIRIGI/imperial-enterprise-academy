@@ -14,8 +14,14 @@ begin
  if (select count(*) from public.course_modules) <> 0 then
   raise exception 'Anonymous visitor must not see course modules';
  end if;
+ if (select count(*) from public.course_lessons) <> 0 then
+  raise exception 'Anonymous visitor must not see course lessons';
+ end if;
  if (select count(*) from public.course_quizzes) <> 0 then
   raise exception 'Anonymous visitor must not see course assessments';
+ end if;
+ if (select count(*) from public.quiz_questions) <> 0 then
+  raise exception 'Anonymous visitor must not see assessment questions';
  end if;
  begin
   insert into public.course_lessons(id,module_id,is_preview)

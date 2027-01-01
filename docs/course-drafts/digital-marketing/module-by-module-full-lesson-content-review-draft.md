@@ -16,7 +16,7 @@ Use real marketing principles, not generic AI enthusiasm. AI can assist with res
 ### Lesson 1 — Understand: Marketing Foundations and Customer Understanding
 **ID:** `e84cc4ff-16c0-4b5d-8e6c-0c7cec01944d` · 15 minutes
 
-**Outcomes:** Distinguish marketing from posting; define a target audience using evidence; explain the role of customer needs and value propositions.
+**Learning outcomes:** Distinguish marketing from posting; define a target audience using evidence; explain the role of customer needs and value propositions.
 
 **Teach:** Marketing connects a defined audience with a relevant offer through a channel and a clear next step. A useful foundation includes customer problem, buying situation, offer, proof, objection, channel and conversion action. AI-generated personas are hypotheses, not customer research. Use actual enquiries, interviews, sales patterns and search behaviour where lawfully available.
 
@@ -26,35 +26,74 @@ Use real marketing principles, not generic AI enthusiasm. AI can assist with res
 
 **Prompt:** “Analyse these anonymised customer observations [notes]. Separate observed evidence from hypotheses. Suggest up to three useful segments, their likely jobs-to-be-done, objections and questions to validate. Do not invent customer statistics.”
 
-**Practice:** Write a one-sentence value proposition: for [audience], we help with [need] through [offer], supported by [proof].
+**Guided practice:** Write a one-sentence value proposition: for [audience], we help with [need] through [offer], supported by [proof].
 
-**Check:** Why is “everyone in Kenya” not a useful audience definition?
+**Knowledge check:** Why is “everyone in Kenya” not a useful audience definition?
+
+**Why it matters:** A clear audience and customer problem help a business spend effort on messages that are useful, credible and connected to a real action.
+**Verification:** Separate observed customer evidence from assumptions. Check that the notes are current, lawfully collected and representative enough for the decision; do not convert a small sample into a national market claim.
+**Privacy & rights:** Use anonymised customer observations and consented feedback. Do not paste phone numbers, private messages, customer names or purchase records into an unapproved AI tool.
+**Common mistakes:** Defining the audience as everyone, treating AI personas as research, inventing customer statistics and choosing a CTA that the business cannot fulfil.
+**Guided practice:** Use the laundry-service example to write an audience, need, offer, proof and next action. Mark each statement as observed, confirmed or hypothesised.
+**Independent task:** Create a one-page audience hypothesis for a second fictional SME with three validation questions and one evidence source.
+**Knowledge check:** Why is “everyone in Kenya” not a useful audience definition? **Answer:** It hides different needs and buying situations, making the offer and message too vague to test.
+**Recap:** Define a real audience; use evidence; state the customer need; support the offer; choose one clear next step.
+**Reflection:** Which assumption about your audience would you test first?
 
 ### Lesson 2 — Apply: Marketing Foundations and Customer Understanding
 **ID:** `07fb0686-9613-4a41-818b-02c245759dfc` · 15 minutes
 
-**Outcomes:** Build an evidence-aware audience profile; define one campaign objective; connect a message to a customer action.
+**Learning outcomes:** Build an evidence-aware audience profile; define one campaign objective; connect a message to a customer action.
 
 **Teach:** Select one priority audience and one objective. Objectives should specify an outcome and period, such as qualified enquiries, bookings or store visits, not vague “awareness”. Identify a baseline and tracking method. Choose a single primary call to action that works on the intended channel.
+
+**Why it matters:** A campaign objective gives the team a measurable outcome and makes it possible to decide whether a message and channel are working.
+
+**Worked example:** A fictional laundry service wants more weekday bookings from apartment residents. It sets a 14-day target for qualified enquiries and records the source of each enquiry; the number is a proposed target, not an existing result.
 
 **Demonstration:** Generate three message angles for a verified offer and compare clarity, relevance, proof and action.
 
 **Prompt:** “Using this verified offer [offer] and evidence [evidence], propose three message angles for [audience]. For each state customer need, proof required, likely objection and one clear CTA. Label any unverified assumption.”
 
-**Practice:** Complete an audience-and-objective canvas with evidence source, message, proof, objection, CTA and metric.
+**Guided practice:** Complete an audience-and-objective canvas with evidence source, message, proof, objection, CTA and metric.
 
-**Check:** Which is more measurable: “get more attention” or “receive 20 qualified enquiries in 14 days, tracked by source”?
+**Knowledge check:** Which is more measurable: “get more attention” or “receive 20 qualified enquiries in 14 days, tracked by source”?
+
+**Why it matters:** A campaign objective gives the team a measurable outcome and makes it possible to decide whether a message and channel are working.
+**Worked example:** A fictional laundry service wants more weekday bookings from apartment residents. It sets a 14-day target for qualified enquiries and records the source of each enquiry; the number is a proposed target, not an existing result.
+**Verification:** Confirm the offer, capacity, baseline, tracking method and conversion definition with the business owner. Do not count likes as bookings or treat a target as a forecast.
+**Privacy & rights:** Use aggregated or anonymised enquiry data. Obtain permission before using customer stories, photos or reviews; do not publish private messages as testimonials.
+**Common mistakes:** Setting an objective without a baseline, changing the CTA across every channel, claiming a result before measurement and using unapproved discounts or promises.
+**Guided practice:** Complete the audience-and-objective canvas and check that the objective, period, CTA and metric all describe the same outcome.
+**Independent task:** Write a campaign brief for a different fictional offer, including objective, baseline, proof, objection, CTA, metric and owner.
+**Knowledge check:** Which is more measurable: “get more attention” or “receive 20 qualified enquiries in 14 days, tracked by source”? **Answer:** The second; it names the outcome, period and measurement method.
+**Recap:** Set one objective; define the baseline; use proof; choose one CTA; track the outcome.
+**Reflection:** What result would make you change the message or channel?
 
 ### Lesson 3 — Guided practice: Marketing Foundations and Customer Understanding
 **ID:** `15681564-199f-4a54-8b4a-ddaab24b6180` · 15 minutes
 
-**Outcomes:** Validate a segment hypothesis; prioritise a customer problem; prepare a concise campaign brief.
+**Learning outcomes:** Validate a segment hypothesis; prioritise a customer problem; prepare a concise campaign brief.
 
-**Activity:** Review a fictional SME's anonymised enquiry log. Group recurring questions, objections and buying triggers. Ask AI for alternative interpretations, then select the ones supported by evidence.
+**Why it matters:** A campaign brief prevents a team from publishing content before it understands the customer, offer, evidence and intended action.
+
+**Worked example:** A fictional laundry service's enquiry log shows repeated questions about collection times. The brief can propose clearer collection information, but it must not claim that all customers share the same preference.
+
+**Guided practice:** Review a fictional SME's anonymised enquiry log. Group recurring questions, objections and buying triggers. Ask AI for alternative interpretations, then select the ones supported by evidence.
 
 **Deliverable:** One-page campaign brief containing audience, problem, offer, objective, evidence, message, CTA, channel and metric.
 
-**Check:** Which parts of the brief still need real customer validation?
+**Verification and privacy:** Check every pattern against the original anonymised log and record the sample period. Remove names and contact details; use only feedback collected with appropriate permission.
+
+**Common mistakes:** Treating repeated questions as proof of the whole market, ignoring negative feedback, inventing customer quotes and leaving the campaign objective or owner unclear.
+
+**Independent task:** Prepare a second brief for a different customer problem and ask a reviewer to identify one unsupported assumption.
+
+**Knowledge check:** Which parts of the brief still need real customer validation? **Answer:** Any hypothesis not supported by current, relevant customer evidence, including segment size, objections and buying triggers.
+
+**Recap:** Group evidence carefully; label hypotheses; choose one problem; define an offer and measurable action.
+
+**Reflection:** What evidence would cause you to change the campaign brief?
 
 ---
 

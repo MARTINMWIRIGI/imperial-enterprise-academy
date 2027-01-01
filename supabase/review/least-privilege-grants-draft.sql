@@ -4,7 +4,8 @@
 --
 -- This draft intentionally preserves authenticated SELECT access and the
 -- direct write paths currently used by the application. It does not change
--- RLS policies, table data, functions, triggers, or schema structure.
+-- RLS policies, table data, function definitions, triggers, or schema structure.
+-- It does tighten selected function EXECUTE ACLs.
 --
 -- Before adoption:
 -- 1. Run against a production-shaped disposable database.
@@ -36,9 +37,9 @@ ON TABLE public.quiz_questions,
 FROM authenticated;
 REVOKE UPDATE, DELETE ON TABLE public.project_submissions FROM authenticated;
 
--- Answer keys must never be queried or modified directly by browser roles.
--- Assessment authoring writes the key through create_assessment_question().
--- The admin publishing screen reads answer-key presence directly. The existing
+-- Learners must never be able to read answer keys. Assessment authoring writes
+-- keys through create_assessment_question(); the admin publishing screen reads
+-- answer-key presence directly. The existing
 -- RLS policy on quiz_answer_keys permits that read only to admins. Keep SELECT,
 -- but remove direct writes; question/key creation remains behind the RPC.
 REVOKE INSERT, UPDATE, DELETE

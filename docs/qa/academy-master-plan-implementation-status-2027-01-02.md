@@ -180,3 +180,27 @@ The user previously waived the backup step. No verified restorable production ba
 
 ### Current release decision
 **NOT READY FOR PRODUCTION.** Human educator/course-owner sign-off, scoring-policy approval, fresh preview deployment, authenticated learner/admin QA and explicit production release approval remain mandatory.
+## 2027-01-02 continuation — protected learner answer feedback
+
+### Implemented on the feature branch
+- Added `public.get_quiz_attempt_feedback(uuid)` to the review-only assessment versioning SQL draft. It is `SECURITY DEFINER` with an empty search path, requires `auth.uid()`, matches the attempt's `user_id`, requires a non-null `submitted_at`, and requires a captured snapshot.
+- The RPC returns only the authenticated learner's own submitted attempt feedback: prompt/options, selected option, correct option, correctness and explanation. It does not grant learners direct access to the answer-key table or snapshot table.
+- Kept `quiz_attempt_snapshots` behind the existing admin-only RLS policy. The feedback function revokes execution from `PUBLIC` and `anon`, granting execution to `authenticated`.
+- Updated `QuizPlayer.tsx` to retrieve feedback after a successful submission and display a collapsed “Review answers and explanations” section. No answer key is requested before submission.
+- Extended the disposable PostgreSQL smoke test to verify that a learner can retrieve their own submitted feedback and a different authenticated learner is denied.
+- Extended the SQL static validator to guard the feedback RPC's security and grant contract.
+
+### Automated verification
+- Static workflow run `53216498394`: passed.
+- PostgreSQL integration workflow run `53216498344`: PostgreSQL 16 passed (29/29 steps); PostgreSQL 17 passed (29/29 steps).
+- An earlier run exposed a malformed dollar-quote delimiter in the new RPC and then a test-fixture permission issue on the temporary context table. Both were corrected on the feature branch; the successful run above includes the corrected SQL and regression test.
+- These are disposable PostgreSQL integration tests, not a migration applied to Supabase production and not a staging-clone verification.
+
+### Remaining release gates
+- Frontend build/type-check for the latest QuizPlayer source and a fresh Vercel preview remain unverified. Vercel's previous daily deployment allowance blocked the latest preview; do not use an older preview as proof of the new feedback UI.
+- Authenticated browser testing with real learner/admin roles remains pending.
+- Independent educator/course-owner review of all assessment questions and keyed answers remains pending.
+- The account-deletion versus assessment-history retention decision remains unresolved.
+- The versioning migration remains review-only; no production schema, grants, policies, functions, attempts or learner records were changed.
+- Supabase Free remains the intended hosting tier. No paid Supabase branch or service was created.
+- PR #31 remains draft, open and unmerged. No production deployment or merge was performed.

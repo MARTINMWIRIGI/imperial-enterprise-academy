@@ -801,7 +801,76 @@ create trigger quiz_attempts_capture_snapshot
 after insert on public.quiz_attempts
 for each row execute function private.capture_quiz_attempt_snapshot();
 
--- H. Explicitly keep internal helper functions unavailable to API roles.
+-- H. Learner feedback is available only through this post-submission RPC.
+-- It returns the immutable snapshot for the authenticated attempt owner; it never
+-- grants learners SELECT access to quiz_answer_keys or quiz_attempt_snapshots.
+create or replace function public.get_quiz_attempt_feedback(p_attempt_id uuid)
+returns jsonb
+language plpgsql
+stable
+security definer
+set search_path = ''
+as $
+declare
+  v_actor uuid := auth.uid();
+  v_attempt public.quiz_attempts%rowtype;
+  v_snapshot jsonb;
+  v_feedback jsonb;
+begin
+  if v_actor is null then
+    raise exception 'Authentication required.';
+  end if;
+
+  select a.*, s.snapshot
+  into v_attempt, v_snapshot
+  from public.quiz_attempts a
+  join public.quiz_attempt_snapshots s on s.attempt_id = a.id
+  where a.id = p_attempt_id
+    and a.user_id = v_actor
+    and a.submitted_at is not null;
+
+  if not found then
+    raise exception 'Submitted attempt not found or access denied.';
+  end if;
+
+  select coalesce(
+    jsonb_agg(
+      jsonb_build_object(
+        'question_id', q.value -> 'question_id',
+        'prompt', q.value -> 'prompt',
+        'options', q.value -> 'options',
+        'selected_option', case
+          when jsonb_typeof(v_attempt.answers ->> (q.value ->> 'question_id')) = 'number'
+          then to_jsonb((v_attempt.answers ->> (q.value ->> 'question_id'))::integer)
+          else null
+        end,
+        'correct_option', q.value -> 'correct_option',
+        'is_correct', case
+          when v_attempt.answers ? (q.value ->> 'question_id')
+          then (v_attempt.answers ->> (q.value ->> 'question_id'))::integer = (q.value ->> 'correct_option')::integer
+          else false
+        end,
+        'explanation', q.value -> 'explanation'
+      ) order by (q.value ->> 'position')::integer
+    ),
+    '[]'::jsonb
+  )
+  into v_feedback
+  from jsonb_array_elements(v_snapshot -> 'questions') as q(value);
+
+  return jsonb_build_object(
+    'attempt_id', v_attempt.id,
+    'score', v_attempt.score,
+    'passed', v_attempt.passed,
+    'questions', v_feedback
+  );
+end;
+$;
+
+revoke all on function public.get_quiz_attempt_feedback(uuid) from public, anon;
+grant execute on function public.get_quiz_attempt_feedback(uuid) to authenticated;
+
+-- I. Explicitly keep internal helper functions unavailable to API roles.
 revoke all on function private.quiz_is_protected(uuid) from public, anon, authenticated, service_role;
 revoke all on function private.validate_assessment_lineage() from public, anon, authenticated, service_role;
 revoke all on function private.protect_course_quiz() from public, anon, authenticated, service_role;

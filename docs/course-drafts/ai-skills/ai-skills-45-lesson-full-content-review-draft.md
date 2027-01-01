@@ -20,32 +20,64 @@ Each seven-minute lesson should include: one measurable outcome; a plain-languag
 **Outcome:** Explain AI as software that performs tasks such as recognising patterns, generating language or making predictions, without treating it as a human mind.  
 **Teach:** Many AI systems learn statistical patterns from data and use those patterns to produce outputs. Generative AI can create text, images, audio or code. It can sound confident while being wrong. It does not automatically know the user's situation or verify every statement.  
 **Kenyan example:** A shop owner asks an AI assistant to draft a product description. The owner still checks the product specifications and price.  
-**Try:** Sort five examples into prediction, classification, generation or ordinary automation.  
+**Guided practice:** Sort five examples into prediction, classification, generation or ordinary automation.  
 **Check:** Does fluent language prove that an AI answer is true? No; evidence and verification are still required.
+**Why it matters:** Recognising what AI does helps you decide when it can assist and when a person, reliable source or ordinary tool is more appropriate.
+**Demonstration:** Ask an assistant to classify a fictional shop task as prediction, classification, generation or automation. Compare its explanation with the definitions in this lesson.
+**Verification:** Check that the output matches the task and the definitions. Ask what evidence supports the answer; fluent wording is not evidence.
+**Privacy & safety:** Practise with fictional or public information. Never paste passwords, M-Pesa PINs, ID numbers, private customer records or medical details into a general AI chat.
+**Common mistake:** Describing AI as if it thinks or understands exactly like a person, or assuming every automated feature uses AI.
+**Independent task:** Create a three-row table: one task, how AI might assist, and the human check needed before using the result.
+**Recap:** AI systems perform specific tasks; generative AI creates new content; people remain responsible for decisions and checks.
 
 ### 2. AI you already use in Kenya
 **ID:** `ed5238af-53c9-4bac-bb56-4c324189b662` · 7 min  
 **Outcome:** Identify everyday AI-enabled features and recognise when a feature may use automation rather than AI.  
 **Teach:** Examples can include spam filtering, map traffic estimates, recommendations, camera enhancements, speech-to-text and fraud-risk detection. A service may combine AI, rules and human review. Avoid assuming that every digital feature is AI.  
 **Example:** A map estimates a faster route from aggregated traffic patterns; the estimate may be wrong because of a road closure or incomplete data.  
-**Try:** List three features used on a phone and identify their likely input, output and possible error.  
+**Guided practice:** List three features used on a phone and identify their likely input, output and possible error.  
 **Check:** Why should an AI-generated route still be checked against current road conditions?
+**Why it matters:** Recognising AI-enabled features helps you use useful estimates and recommendations without treating them as guaranteed facts.
+**Demonstration:** Compare a map's suggested route with current road signs and conditions. Note what the app may not know, such as a new closure or an unsafe route.
+**Verification:** Check the time of the estimate, compare it with signs or reliable current updates, and use your judgement if conditions differ.
+**Privacy & safety:** Location history can reveal home, work, school and travel patterns. Review app permissions and share location only when necessary.
+**Common mistake:** Assuming every digital feature is AI, or that an AI-generated recommendation is always current.
+**Guided practice:** List three features on a phone. For each, write the likely input, output, one possible error and one way to check it.
+**Independent task:** Choose one feature you use and create a short input-output-risk-check note for a family member or colleague.
+**Recap:** Some familiar services use AI; features may combine rules and people; verify recommendations before acting.
 
 ### 3. How chatbots answer—and why they can be wrong
 **ID:** `32200abe-e03e-414e-9959-30e3cc170d33` · 7 min  
 **Outcome:** Explain that chatbots generate likely responses and identify common error types.  
 **Teach:** A language model predicts text based on patterns and context. It may fabricate sources, mix up dates, misunderstand a question or omit important conditions. It may also reflect outdated or biased information.  
 **Demonstration:** Ask a chatbot for a simple fact and then require a source, date and uncertainty statement. Check the source independently.  
-**Try:** Mark a sample answer's claims as verified, unverified or opinion.  
+**Guided practice:** Mark a sample answer's claims as verified, unverified or opinion.  
 **Check:** What is a hallucination? An output that presents unsupported or false information as if it were true.
+**Why it matters:** An unsupported answer can lead to a wrong payment, missed deadline, poor business decision or unsafe action. Verification is part of using AI, not an optional extra.
+**Verification:** Open every cited source yourself. Check the publisher, date and exact passage; compare important claims with a second reliable source. If a source cannot be opened or does not support the claim, mark it unverified.
+**Privacy & safety:** Do not paste confidential documents, customer information, passwords or private messages merely to get an answer checked. Remove identifying details first.
+**Common mistake:** Trusting a citation because it looks formal. A model can invent a plausible-looking title, quote, link or date.
+**Guided practice:** Take a short sample answer, underline each factual claim, label it verified/unverified/opinion, then open the cited sources and correct the labels.
+**Independent task:** Keep a five-claim verification log for a low-risk topic, recording the claim, source, date checked and result.
+**Recap:** Chatbots generate likely responses; confidence is not proof; important claims need independently checked evidence.
+**References:** OpenAI Help Center, “Does ChatGPT tell the truth?” https://help.openai.com/en/articles/8313428-does-chatgpt-tell-the-truth. NIST, “Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile” (NIST AI 600-1, 2024), https://doi.org/10.6028/NIST.AI.600-1. Recheck source versions before publication.
 
 ### 4. AI, jobs and the human advantage
 **ID:** `58df6eb5-df3d-4dd0-b7d3-2c88145655cc` · 7 min  
 **Outcome:** Describe how AI can change tasks and identify human skills that remain essential.  
 **Teach:** AI may automate parts of a task, augment a worker or change how work is organised. People remain responsible for judgement, relationships, accountability, context, ethical decisions and quality.  
 **Example:** A receptionist uses AI to draft a reply but personally checks the booking and handles an upset customer.  
-**Try:** Choose one role and divide its tasks into automate cautiously, assist with AI and human-led.  
+**Guided practice:** Choose one role and divide its tasks into automate cautiously, assist with AI and human-led.  
 **Check:** Why is it more useful to analyse tasks than to claim that an entire job will disappear?
+**Why it matters:** Looking at tasks rather than job titles helps people and organisations identify useful assistance without making unsupported promises about employment.
+**Demonstration:** Ask an AI assistant to divide a fictional receptionist's work into routine drafting, tasks where AI may assist, and decisions that require a person. Treat the result as a discussion draft, not an employment forecast.
+**Verification:** Check the task map with someone who understands the actual role, customer needs and workplace rules. Do not use a generic AI response as evidence that a role will disappear.
+**Privacy & fairness:** Do not upload identifiable employee records or performance reviews to a public AI tool. Review recommendations for unfair assumptions and keep consequential employment decisions under accountable human control.
+**Common mistake:** Claiming that AI will certainly replace an entire occupation based on a generic answer or headline.
+**Guided practice:** Choose a familiar role and list five tasks under “human-led”, “AI-assisted with review” or “automation only after testing”.
+**Independent task:** Produce a one-page task map with one safe AI-assistance opportunity, the human approval point and a risk to monitor.
+**Recap:** AI changes tasks in different ways; human judgement and accountability remain essential; assess evidence before making workforce claims.
+**Reference:** NIST, “Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile” (NIST AI 600-1, 2024), https://doi.org/10.6028/NIST.AI.600-1.
 
 ---
 

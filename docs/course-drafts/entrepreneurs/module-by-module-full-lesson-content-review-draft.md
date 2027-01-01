@@ -530,39 +530,85 @@ Each 15-minute lesson should use a short concept explanation, one realistic Keny
 ### Lesson 19 — Capstone brief and success criteria
 **Lesson ID:** `46645f49-0ecf-4664-b862-907e90511fe1` · **20 minutes**
 
-**Outcomes:** Understand the capstone brief; choose a real or fictional SME; define a defensible opportunity and evidence plan.
+**Learning outcomes:** Understand the capstone brief; choose a real or fictional SME; define a defensible opportunity and evidence plan.
+
+**Why it matters:** The capstone tests whether the learner can turn business evidence into a feasible, safe and measurable adoption decision—not just write an enthusiastic AI proposal.
+
+**Worked example:** A fictional distributor proposes AI-assisted enquiry classification. The first 30 days use a controlled test on synthetic or approved, minimised enquiries; stock, prices and customer commitments remain human-confirmed. The 90-day roadmap expands only if quality, cost and privacy guardrails pass.
 
 **Brief:** Prepare a 90-day AI adoption roadmap for one SME opportunity, beginning with a controlled 30-day pilot. Include: business problem and evidence; current workflow; candidate AI role; human responsibilities; data and privacy controls; baseline and success metrics; cost assumptions; risk register; milestones; training; fallback; and go/no-go decision.
 
 **Success criteria:** The proposal is specific, evidence-aware, feasible for an SME, transparent about assumptions and safe enough to test. It must not promise guaranteed savings or claim that an AI output is verified simply because a model produced it.
 
-**Activity:** Select a use case and complete the capstone scope canvas.
+**Verification and privacy:** Check the problem evidence with the business owner and process users. Label each baseline and cost as measured, quoted, estimated or unknown. Use synthetic or authorised data; define access, retention, human review and a manual fallback before any pilot.
 
-**Deliverable:** One-page scope, baseline plan and evidence checklist.
+**Common mistakes:** Choosing a tool before defining the problem, treating AI-generated market claims as evidence, omitting a stop condition and promising savings before a baseline exists.
+
+**Guided practice:** Select a use case and complete the capstone scope canvas. Identify the source for each claim, the owner for each risk and the measure that will decide whether the pilot continues.
+
+**Independent task:** Prepare a second one-page opportunity brief for a different SME workflow and explain why it is more or less suitable than the first.
+
+**Knowledge check:** What is required before the pilot can begin? **Answer:** A bounded task, approved inputs, baseline, human owner, verification, risk controls and stop/fallback criteria.
+
+**Recap:** Choose an evidenced problem; define a controlled pilot; protect data; measure results; make a conditional decision.
+
+**Reflection:** Which assumption is most likely to change your go/no-go decision?
 
 ### Lesson 20 — Build, test and document your project
 **Lesson ID:** `a9d52114-51c4-4937-b3db-a118e4a849fd` · **20 minutes**
 
-**Outcomes:** Build the roadmap; test the proposed workflow; document evidence and revisions.
+**Learning outcomes:** Build the roadmap; test the proposed workflow; document evidence and revisions.
+
+**Why it matters:** A roadmap becomes credible when another person can follow the workflow, reproduce the test and see how the learner handled failure or uncertainty.
+
+**Worked example:** A fictional wholesaler tests an AI-generated first draft of an enquiry response. The normal case uses approved product information; the incomplete case leaves the delivery date unknown; the exception case escalates a payment dispute to a person.
 
 **Teach:** Include a workflow diagram, sample prompt or configuration, test cases, expected outputs, human review checklist and failure handling. Test at least one normal case, one incomplete-information case and one exception. Keep sample data fictional or anonymised. Record changes and reasons.
 
-**Activity:** Build the pilot plan and test it with three scenarios. Use AI as a critic to find missing assumptions, but validate each recommendation yourself.
+**Verification and privacy:** Use synthetic or approved, minimised test inputs. Check each output against the source and record the reviewer, result and correction. Never use real customer, employee or financial records in an unapproved tool.
+
+**Common mistakes:** Testing only a normal case, failing to record failed tests, treating an AI critique as an audit, omitting owners and forgetting the manual fallback.
+
+**Guided practice:** Build the pilot plan and test it with three scenarios. Use AI as a critic to find missing assumptions, but validate each recommendation yourself.
+
+**Independent task:** Add a fourth edge case involving conflicting or sensitive information and show how the workflow stops, protects the data and escalates.
 
 **Deliverable:** Roadmap, workflow, test record, cost assumptions, risk controls and measurement plan.
 
-**Check:** Can another person understand who is responsible at each step and when the workflow must stop?
+**Knowledge check:** Can another person understand who is responsible at each step and when the workflow must stop? **Answer:** They should be able to identify the owner, source, reviewer, exception route and fallback at every consequential step.
+
+**Recap:** Build a reproducible workflow; test normal and exception cases; document evidence and revisions; preserve human control.
+
+**Reflection:** Which test result required the biggest change to your original plan?
 
 ### Lesson 21 — Submit, reflect and plan next steps
 **Lesson ID:** `9beaf737-2c7f-48b6-81ec-3604530ab10c` · **20 minutes**
 
-**Outcomes:** Present a defensible adoption recommendation; reflect on limitations; identify the next evidence-gathering step.
+**Learning outcomes:** Present a defensible adoption recommendation; reflect on limitations; identify the next evidence-gathering step.
+
+**Why it matters:** A clear presentation lets a business owner decide whether to proceed, revise or stop based on evidence rather than presentation polish.
+
+**Worked example:** A fictional pilot reduces drafting time but increases correction time and has one unresolved privacy risk. The recommendation is to revise the workflow, not claim success or expand it.
+
+**Verification and privacy:** Trace the recommendation to the test record, baseline and cost assumptions. Remove personal and confidential information from the presentation. Confirm that all evidence is authorised and that no AI-generated claim is presented as independently verified.
 
 **Submission structure:** (1) executive summary; (2) business problem and evidence; (3) workflow map; (4) selected AI role and alternatives; (5) 30-day pilot; (6) 90-day roadmap; (7) cost assumptions; (8) risk and privacy controls; (9) metrics and decision gates; (10) reflection and next steps.
 
 **Reflection prompts:** Which assumption remains least certain? What evidence will you collect first? What will remain human-controlled? What would make you stop the pilot?
 
+**Common mistakes:** Hiding negative results, overstating savings, presenting assumptions as facts, exposing private data and recommending scale-up without passing guardrails.
+
+**Guided practice:** Present the roadmap to a reviewer. Ask them to challenge one assumption, one risk, one metric and one stop condition; record and respond to the feedback.
+
+**Independent task:** Write a one-page decision memo for the business owner that recommends proceed, revise or stop and cites the evidence behind the recommendation.
+
+**Knowledge check:** What is the strongest basis for a go/no-go recommendation? **Answer:** Verified results against baseline and guardrails, known costs, resolved risks, user feedback and accountable approval.
+
+**Recap:** Present evidence honestly; explain limits; protect information; make a conditional recommendation and name the next test.
+
 **Assessment rubric:** Problem evidence and fit 15; workflow and pilot design 25; adoption roadmap and implementation 25; cost, risk, privacy and human controls 20; measurement and go/no-go decision 15.
+
+**Reflection:** What would you change if the pilot failed its most important quality guardrail?
 
 ---
 

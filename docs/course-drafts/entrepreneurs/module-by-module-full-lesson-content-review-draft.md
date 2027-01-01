@@ -445,7 +445,9 @@ Each 15-minute lesson should use a short concept explanation, one realistic Keny
 ### Lesson 16 — Understand: AI Adoption Roadmap
 **Lesson ID:** `b12e079a-c782-44a9-ad63-1b00ba2901b9` · **15 minutes**
 
-**Outcomes:** Explain staged adoption; identify readiness requirements; distinguish a pilot from full deployment.
+**Learning outcomes:** Explain staged adoption; identify readiness requirements; distinguish a pilot from full deployment.
+
+**Why it matters:** A staged roadmap limits risk and gives the business evidence before it commits to wider deployment, new subscriptions or integrations.
 
 **Teach:** A sensible roadmap starts with one workflow, one accountable owner and a limited group. The first 30 days establish baseline, configure the workflow, train users and test exceptions. Later phases expand only after evidence supports it. Readiness includes process clarity, approved data, staff capability, governance and support.
 
@@ -455,33 +457,69 @@ Each 15-minute lesson should use a short concept explanation, one realistic Keny
 
 **Prompt:** “Create a staged 90-day AI adoption roadmap for [SME]. Start with a controlled 30-day pilot. Include readiness checks, owner, milestones, evidence, risk gates and go/no-go decisions. Mark dependencies and assumptions.”
 
-**Practice:** Identify what must be true before the pilot begins.
+**Guided practice:** Identify what must be true before the pilot begins. Check process ownership, baseline, permitted data, staff readiness, approval and manual fallback.
 
-**Check:** Why should a pilot have an explicit stop condition?
+**Verification and privacy:** Confirm readiness facts with the process owner and current provider documentation. Use only approved data, restrict access and document any consent or data-protection requirements before testing.
+
+**Common mistakes:** Scaling before evidence, assuming integrations exist, treating training as optional, omitting support and having no stop or rollback condition.
+
+**Independent task:** Prepare a one-page readiness checklist for a second workflow with owner, evidence, risk gate and decision date.
+
+**Knowledge check:** Why should a pilot have an explicit stop condition? **Answer:** It protects the business and users if quality, risk or cost falls outside acceptable limits.
+
+**Recap:** Start small; confirm readiness; measure the pilot; scale only when evidence and controls support it.
+
+**Reflection:** Which readiness gap would make you delay the pilot?
 
 ### Lesson 17 — Apply: AI Adoption Roadmap
 **Lesson ID:** `c19099f1-3c0c-47c0-9377-262a9392fcfb` · **15 minutes**
 
-**Outcomes:** Build a 30/60/90-day plan; assign owners; define reporting and change management.
+**Learning outcomes:** Build a 30/60/90-day plan; assign owners; define reporting and change management.
+
+**Why it matters:** A roadmap turns an intention into accountable work, with evidence and decision gates that prevent expansion by momentum alone.
 
 **Teach:** A roadmap should name activities, owners, dependencies, dates, evidence and decision gates. The first 30 days should be small enough to supervise. Days 31–60 may refine or extend the validated workflow. Days 61–90 may consider scaling, procurement or integration only if the business case and controls remain sound.
+
+**Worked example:** A fictional distributor spends the first 30 days measuring and testing enquiry classification with two staff. Days 31–60 improve the workflow only if accuracy and handling time meet agreed thresholds. Days 61–90 consider wider use only after a formal review.
+
+**Verification and privacy:** Confirm named owners, available capacity, provider costs and dependencies. Use approved, minimised data and keep access and review responsibilities clear. Dates and resource estimates must be agreed by the business, not invented by AI.
 
 **Demonstration:** Convert a pilot outline into a milestone table and ask AI to identify resource conflicts and missing owners.
 
 **Prompt:** “Turn this approved pilot outline [outline] into a 30/60/90-day plan. For each milestone specify accountable owner, supporting roles, deliverable, evidence, dependency, risk and decision gate. Do not invent team members or dates.”
 
-**Practice:** Create a roadmap and a weekly review agenda.
+**Guided practice:** Create a roadmap and a weekly review agenda. For each phase, identify the deliverable, evidence, owner, dependency, risk and go/no-go decision.
 
-**Check:** What evidence should be required before moving from pilot to wider rollout?
+**Common mistakes:** Assigning unconfirmed people or dates, scaling before guardrails pass, ignoring training and support, and treating an AI-generated timeline as an approved commitment.
+
+**Independent task:** Prepare a 30/60/90-day roadmap for a second fictional SME workflow and ask a reviewer to challenge its dependencies and resource assumptions.
+
+**Knowledge check:** What evidence should be required before moving from pilot to wider rollout? **Answer:** Measured results against baseline and guardrails, confirmed costs, user feedback, resolved risks and an accountable approval.
+
+**Recap:** Assign owners; phase work; measure evidence; review risks; require approval before expansion.
+
+**Reflection:** Which milestone should be delayed if the pilot's quality measure fails?
 
 ### Lesson 18 — Guided practice: AI Adoption Roadmap
 **Lesson ID:** `325f1abe-5fc3-4699-99d8-4b9dd7bb37d7` · **15 minutes**
 
-**Outcomes:** Stress-test a roadmap; define training and support; prepare a go/no-go recommendation.
+**Learning outcomes:** Stress-test a roadmap; define training and support; prepare a go/no-go recommendation.
 
-**Activity:** Review the plan against five questions: Is the problem evidenced? Is the workflow bounded? Are data and permissions appropriate? Can outcomes and guardrails be measured? Is there a rollback or manual fallback? Use AI to challenge the plan, then document which suggestions were accepted or rejected.
+**Why it matters:** A roadmap is useful only if it can withstand failure, incomplete data, staff concerns and changes in cost or capability.
 
-**Deliverable:** Draft 90-day roadmap, pilot charter, risk register, metric sheet and go/no-go criteria.
+**Worked example:** A fictional pilot meets its time target but produces too many incorrect classifications. The recommendation is to pause expansion, investigate the error pattern and keep the manual process until the quality guardrail passes.
+
+**Guided practice:** Review the plan against five questions: Is the problem evidenced? Is the workflow bounded? Are data and permissions appropriate? Can outcomes and guardrails be measured? Is there a rollback or manual fallback? Use AI to challenge the plan, then document which suggestions were accepted or rejected.
+
+**Verification and privacy:** Check that every roadmap claim has evidence, every data source is approved and each metric can be measured. Confirm the rollback restores the previous process and does not leave unauthorised access or data copies behind.
+
+**Common mistakes:** Accepting AI's positive assessment without challenge, overlooking staff training, ignoring manual fallback and scaling because a calendar milestone has arrived rather than because evidence supports it.
+
+**Independent task:** Write a one-page go/no-go recommendation for a second pilot, including the strongest reason to proceed and the strongest reason to stop.
+
+**Knowledge check:** If a pilot meets its speed target but fails its accuracy guardrail, what should happen? **Answer:** Pause expansion, investigate and correct the failure before reconsidering.
+
+**Recap:** Stress-test the plan; protect data; train people; measure guardrails; and make the go/no-go decision from evidence.
 
 **Reflection:** What would cause you to pause or roll back the pilot?
 

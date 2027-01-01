@@ -103,7 +103,7 @@ The application compatibility checks confirmed the browser uses the M-Pesa Edge 
 
 Earlier full PostgreSQL integration run `53213993926` passed on PostgreSQL 16 and 17, including the prior grants proposal, RLS role matrix, quiz RPC/concurrency, certificate eligibility/concurrency, production-shaped certificate migration and assessment-versioning safeguards.
 
-The latest grants revision now preserves the preview SELECT/RLS contract, admin-only answer-key SELECT and service-role payment insertion. Its updated disposable-database assertions are **awaiting the next PostgreSQL 16/17 CI result**; do not treat the earlier green run as validation of this latest revision.
+The latest grants revision preserves the preview SELECT/RLS contract, admin-only answer-key SELECT and service-role payment insertion. Full integration run `53214791559` passed on both PostgreSQL 16 and 17, including the revised grant assertions, preview RLS and anonymous/learner/admin role matrix.
 
 Assessment-bank static CI and manifest validation passed in run `53214011121`.
 

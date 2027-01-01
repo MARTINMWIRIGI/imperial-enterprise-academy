@@ -737,7 +737,11 @@
 }
 @media (max-width:1024px) {
   .academy-dashboard .academy-portal-drawer,
-  .academy-public .academy-public-drawer { position:fixed!important;inset:0!important; }
+  .academy-public .academy-public-drawer {
+    display:block!important;
+    position:fixed!important;
+    inset:0!important;
+  }
   .academy-dashboard .academy-portal-panel,
   .academy-public .academy-public-panel {
     width:min(88vw,390px)!important;

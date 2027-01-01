@@ -264,3 +264,22 @@ Remaining release gates:
 6. Obtain a separate explicit release decision before staging or production database writes, merging PR #31 or deploying.
 
 **Production safety:** No production schema or learner data was changed by this milestone. The assessment SQL remains review-only, PR #31 remains open/draft/unmerged, and no production deployment or alias promotion was performed. The user's Supabase Free requirement remains in force. No verified restorable production backup is claimed.
+
+
+## PostgreSQL 16/17 and live schema comparison — 2 January 2027
+
+The isolated SQL workflow now passes in both PostgreSQL 16 and PostgreSQL 17. [Run #53199902281](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53199902281) completed successfully across both matrix jobs, including quiz RPC regression, coordinated concurrent attempt-limit enforcement, review-only migration smoke tests, and assessment history safeguards.
+
+Read-only production inspection confirmed the live engine is PostgreSQL 17.12, the current quiz RPC security configuration and behavior, and all six relevant assessment/course foreign keys use ON DELETE CASCADE.
+
+A material test-fidelity gap was identified: the synthetic fixture does not reproduce all live RLS policies. Production `course_modules`, for example, includes an additional enrolled-learner/preview SELECT policy that calls `has_published_preview_lesson(id)`; the fixture does not model that policy or helper. Consequently, SQL migration/RPC tests are green, but production-schema/RLS compatibility remains an open gate.
+
+### Next actions
+1. Expand the synthetic fixture to match live columns, constraints, triggers, RLS policies, grants and relevant dependent functions, using read-only catalog results as the source of truth.
+2. Add role tests for learner, admin, anon and service_role using production-equivalent RLS policies; specifically preserve and test preview-module access.
+3. Inspect and test the complete certificate eligibility function chain, not only the test stub.
+4. Resolve account-erasure versus immutable assessment-history retention before designing any FK/trigger change.
+5. Test the final Assessment Studio flow and authenticated portal against the reviewed migration in a disposable environment.
+6. Keep the migration review-only and do not apply it to production or merge PR #31 until all gates pass and the user explicitly authorizes release.
+
+No production database writes, learner data changes, migration applications, merges or deployments occurred during these checks. Supabase Free remains the required plan.

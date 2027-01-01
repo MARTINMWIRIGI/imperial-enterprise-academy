@@ -39,6 +39,12 @@ The companion file `supabase/review/least-privilege-grants-draft.sql` proposes:
 
 The draft deliberately keeps authenticated CRUD on course content tables used by the admin curriculum manager, and keeps the current direct write paths for learner/admin features. It does not attempt to solve every grant at once.
 
+## Automated disposable-database coverage
+
+- Added `scripts/qa/fixtures/least_privilege_grants_schema.sql` and `scripts/qa/tests/least_privilege_grants.sql`.
+- The PostgreSQL 16/17 integration workflow now applies the review draft to a separate disposable database and checks anonymous restrictions, authenticated workflow grants, answer-key isolation, trigger-only function access, and existing/future sequence/table defaults.
+- This test validates the proposed ACL mechanics, not the complete production application or a production migration. Authenticated browser/API regression with test accounts remains required.
+
 ## Required validation before any production application
 
 - Apply the draft only to a disposable PostgreSQL 16 and 17 database built from the production-shaped schema.

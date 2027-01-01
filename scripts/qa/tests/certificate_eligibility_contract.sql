@@ -27,6 +27,12 @@ begin
   if not public.proposed_certificate_eligible(u,c) then
    raise exception 'Eligible % module course incorrectly rejected',n;
   end if;
+  -- A lesson progress row without completed_at must not count as complete.
+  update public.lesson_progress set completed_at=null where user_id=u and lesson_id=l;
+  if public.proposed_certificate_eligible(u,c) then
+   raise exception 'Incomplete lesson progress incorrectly passed for % module course',n;
+  end if;
+  update public.lesson_progress set completed_at=now() where user_id=u and lesson_id=l;
   -- A newly published quiz without a passing attempt must block eligibility.
   insert into public.course_quizzes values(gen_random_uuid(),m,true);
   if public.proposed_certificate_eligible(u,c) then
@@ -52,4 +58,4 @@ begin
  -- Incomplete lesson must block eligibility.
 end
 $tests$;
-select 'PASS: proposed certificate eligibility is independent of 7/9/10 module counts and enforces lesson, published-quiz and latest-capstone requirements' as result;
+select 'PASS: proposed certificate eligibility is independent of 7/9/10 module counts and enforces completed lessons, active enrolment, published-quiz passes and latest-capstone review' as result;

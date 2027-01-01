@@ -204,3 +204,10 @@ The user previously waived the backup step. No verified restorable production ba
 - The versioning migration remains review-only; no production schema, grants, policies, functions, attempts or learner records were changed.
 - Supabase Free remains the intended hosting tier. No paid Supabase branch or service was created.
 - PR #31 remains draft, open and unmerged. No production deployment or merge was performed.
+
+### Frontend build verification added
+- Added `.github/workflows/academy-frontend-build.yml` to run dependency installation and the repository's `npm run build` (TypeScript project build plus Vite production build) on feature-branch pushes and PR changes to frontend/config files.
+- Frontend workflow run `53216764060` completed successfully: dependency installation passed and the `Type-check and build` step passed.
+- The build verifies compilation and bundling only. It does not replace a fresh Vercel preview, responsive browser QA or authenticated learner/admin testing.
+- Vercel deployment history still has no deployment for the updated learner feedback UI source commit `d69372ea808225a1f0b1ff53dabdc96f097af39b` or later commits. The latest listed READY preview is for the earlier commit `5ea2cebecd9739dfe9b92295039ade556ad7cb94`; it must not be used to validate the new feedback UI.
+- Latest code/build workflow commit at the time of this note: `d6ec11d70397b3ed82b9e85d649210a90100804b`. Documentation changes may advance the PR head without changing the tested frontend source.

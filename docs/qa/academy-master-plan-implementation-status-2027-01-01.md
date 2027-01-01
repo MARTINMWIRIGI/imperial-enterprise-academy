@@ -188,3 +188,20 @@ The user confirmed that the Academy must remain on Supabase Free. No paid Supaba
 - The new GitHub Actions static-check job passed.
 - The Vercel status on the same commit still reports the build-rate-limit failure; the successful static-check job does not constitute a successful application build or deployment.
 - Production Supabase schema and learner data were not changed by this continuation.
+
+
+## Disposable PostgreSQL migration smoke test — 1 January 2027
+
+The free GitHub Actions test harness is now implemented and has passed on a disposable PostgreSQL 16.16 service container. No Supabase branch or additional hosted database was created.
+
+- Added synthetic schema fixture: `scripts/qa/fixtures/assessment_schema.sql`.
+- Added versioning/history smoke tests: `scripts/qa/tests/assessment_versioning_smoke.sql`.
+- Added workflow: `.github/workflows/assessment-sql-postgres-test.yml`.
+- Test run [#53193079356](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53193079356) passed on code commit `a519c5fbbd392f73f2eaefee0daba6f9a38ad032`.
+- Static check [#53193079358](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53193079358) also passed on that commit.
+- Tests verified migration application, legacy attempt preservation without fabricated snapshots, new version cloning with fresh question IDs, predecessor retirement, snapshot capture, learner/admin snapshot visibility, protected question/attempt mutation, module deletion protection, and the expected Auth-user deletion cascade conflict.
+- The first smoke-test run exposed a psql variable interpolation mistake in a DO block; this was corrected and the subsequent PostgreSQL test passed.
+
+Detailed report: `docs/qa/assessment-versioning-postgres-test-report-2027-01-01.md`.
+
+**Scope limitation:** this uses a deliberately minimal synthetic schema, not a clone of the production Supabase schema. It is a meaningful PostgreSQL integration smoke test, but not yet production-schema validation or approval to stage/release. Still required: compare the fixture with actual production schema/policies/grants; resolve account-erasure retention; implement cross-family replacement; test concurrency, scoring, attempt limits and invalid payloads; and run full role-based RLS and authenticated portal tests. SQL remains review-only, PR remains draft/unmerged, and production remains untouched.

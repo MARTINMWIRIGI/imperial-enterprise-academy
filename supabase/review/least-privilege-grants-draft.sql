@@ -48,7 +48,8 @@ FROM authenticated;
 
 -- Preserve current app writes, but remove unused destructive operations from
 -- tables whose UI uses insert/update or upsert only.
-REVOKE DELETE ON TABLE public.payments, public.live_sessions,
+REVOKE INSERT, DELETE ON TABLE public.payments;
+REVOKE DELETE ON TABLE public.live_sessions,
                          public.academy_community_reports,
                          public.project_reviews
 FROM authenticated;

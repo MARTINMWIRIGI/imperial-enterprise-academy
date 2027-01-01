@@ -154,36 +154,68 @@ Each seven-minute lesson should include: one measurable outcome; a plain-languag
 **Outcome:** Use all six IMPACT elements correctly.  
 **Teach:** **Intent** states the task and desired outcome. **Material** supplies source information. **Perspective** gives a useful role or viewpoint. **Audience** identifies who the result is for. **Constraints** set limits, tone, length and exclusions. **Template** specifies the output structure. These elements make instructions clearer; they do not guarantee correctness.  
 **Example:** A market trader asks for a short customer notice based on supplied opening hours and product details, for customers, in friendly language, as a WhatsApp message.  
-**Try:** Annotate a prompt with the six labels.  
+**Guided practice:** Annotate a prompt with all six labels. Check that Intent states the outcome, Material contains the source facts, Perspective is a viewpoint rather than a credential, Audience is clear, Constraints are testable and Template describes the format.
 **Check:** Which IMPACT element tells the model what information to use? Material.
+**Why it matters:** A structured prompt makes the task and its boundaries visible, so the learner can review what the model was asked to do.
+**Verification:** Treat Material as the source of truth. Check every important statement in the output against the supplied material and mark missing evidence rather than filling gaps.
+**Privacy & safety:** Use fictional or public examples. Remove customer names, account details and confidential business information before using Material.
+**Common mistake:** Assuming that a complete IMPACT prompt guarantees a correct answer, or treating Perspective as proof of professional qualifications.
+**Independent task:** Create one reusable IMPACT prompt for a low-risk task and label all six elements in the saved version.
+**Recap:** Intent, Material, Perspective, Audience, Constraints and Template make a prompt clearer; they do not replace verification.
 
 ### 10. Give context, examples and a useful role
 **ID:** `c4891911-678f-407e-b4be-df13b0e410ae` · 7 min  
 **Outcome:** Add relevant context and examples without overloading a prompt.  
 **Teach:** Context should change the answer: audience, situation, available resources and source facts. A role such as “proofreader” or “tutor” can guide perspective but does not grant real credentials. Examples demonstrate desired style or structure; they should not be mistaken for evidence.  
-**Try:** Rewrite a vague request by adding a real audience, source material and one short example of the desired output.  
+**Guided practice:** Rewrite a vague request by adding a real audience, relevant source material and one short style example. Remove any context that does not change the answer.
 **Check:** Why should a role prompt not be treated as proof that the AI is a qualified professional?
+**Why it matters:** Relevant context helps the model understand the situation, while unnecessary details can distract it or expose information that should remain private.
+**Worked example:** A fictional shop asks for a short opening-hours notice. The shop supplies the confirmed hours and audience; an example shows the desired friendly tone. The example is not evidence that the hours are correct.
+**Verification:** Check names, dates, prices and claims against the supplied source. Confirm that a role such as “tutor” or “proofreader” has not led the model to invent credentials or authority.
+**Privacy & safety:** Share only context needed for the task. Use fictional or anonymised examples when practising.
+**Common mistake:** Adding a long backstory that does not affect the answer, or assuming a role prompt makes the model an expert.
+**Independent task:** Save a before-and-after prompt showing which context improved the output and which details were deliberately excluded.
+**Recap:** Add relevant context, use examples to show format, and treat role instructions as style guidance—not evidence.
 
 ### 11. Break complex tasks into stages
 **ID:** `184b84ea-445e-44fa-9d5d-ea06912bf20a` · 7 min  
 **Outcome:** Decompose a large task into manageable, reviewable steps.  
 **Teach:** Separate planning, drafting, checking and final formatting. Confirm important assumptions before moving to the next stage. For high-impact tasks, keep human review between stages rather than asking for one giant final answer.  
-**Try:** Break “prepare a job application” into role analysis, evidence selection, draft, accuracy check and final edit.  
+**Guided practice:** Break “prepare a job application” into role analysis, evidence selection, draft, accuracy check and final edit. Add a human checkpoint before the final version is used.
 **Check:** What is the benefit of staged prompting? Errors and assumptions become easier to detect and correct.
+**Why it matters:** Stages make errors easier to locate and let a person approve important decisions before the work moves forward.
+**Verification:** At each stage, compare the output with the source and the agreed success criteria. Do not carry an unverified assumption into the next stage.
+**Privacy & safety:** Use fictional or redacted CVs and job details. Do not upload identity numbers, private references or confidential employer information.
+**Common mistake:** Asking for one finished result, accepting every step automatically and discovering a major error only at the end.
+**Independent task:** Draw a five-step workflow for a low-risk task. Mark the input, expected output, verification check and human approval point for each stage.
+**Recap:** Break the task down; check between stages; keep human approval at consequential decision points.
 
 ### 12. Ask clarifying questions before drafting
 **ID:** `2623768c-c627-4964-a813-a351441cf9af` · 7 min  
 **Outcome:** Instruct AI to ask for missing information instead of guessing.  
 **Teach:** Missing audience, dates, prices, location, policy or source details can materially change an answer. Ask the model to list unknowns and request only necessary clarification. If a fact is unavailable, use a clear placeholder.  
-**Try:** Give AI an incomplete event announcement and ask it to identify what must be confirmed before drafting.  
+**Guided practice:** Give AI an incomplete event announcement. Ask it to list missing facts, request only the necessary clarifications and use visible placeholders for anything still unknown.
 **Check:** What should happen when a key date is missing? Ask for clarification or leave a visible placeholder.
+**Why it matters:** A missing date, price, location or policy can change the meaning of a message. Asking first is safer than letting AI invent details.
+**Worked example:** An event announcement lacks a confirmed venue and start time. The correct draft uses visible placeholders until the organiser confirms both details.
+**Verification:** Check each clarified fact with the responsible person or source before replacing a placeholder. Keep unresolved items visible.
+**Privacy & safety:** Ask only for information needed to complete the task. Do not request identity documents, private contact details or payment information when a simple clarification will do.
+**Common mistake:** Replacing a placeholder with a plausible guess, or forgetting to resolve placeholders before publication.
+**Independent task:** Create a pre-draft checklist of five facts that must be confirmed for an announcement, quotation or customer message.
+**Recap:** Identify unknowns; ask focused questions; use placeholders until facts are confirmed.
 
 ### 13. Fix weak answers and build a prompt library
 **ID:** `a9993545-de3d-46df-bd28-d55b5ca982f7` · 7 min  
 **Outcome:** Diagnose a weak output and save reusable prompts with notes.  
 **Teach:** Identify whether the problem is unclear intent, missing material, wrong audience, loose constraints or unsuitable format. Improve one element at a time. A prompt library should record task, version, inputs, expected output, test case and limitations.  
-**Try:** Improve a weak prompt and test it with two different examples.  
+**Guided practice:** Improve a weak prompt by changing one element at a time. Test it with two different examples and record which change improved or weakened the result.
 **Check:** Why should a saved prompt include limitations and a last-tested date?
+**Why it matters:** Testing makes prompts more repeatable and helps learners understand when a saved instruction is likely to fail.
+**Verification:** Compare each test output against clear success criteria and the original source. Record errors, omissions and cases where a human must intervene.
+**Privacy & safety:** Store reusable instructions and fictional test inputs, not passwords, customer records, confidential documents or personal data.
+**Common mistake:** Changing many prompt elements at once, saving an untested prompt or assuming it will work for every audience and task.
+**Independent task:** Create one prompt-library entry with task, version, approved inputs, expected output, two test cases, limitations and last-tested date.
+**Recap:** Diagnose the failure; change one variable; test more than one case; record limitations and version history.
 
 ---
 

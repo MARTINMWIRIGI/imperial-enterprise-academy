@@ -39,3 +39,54 @@ returns boolean language sql stable as $$
    and s.id=(select s2.id from public.project_submissions s2 where s2.user_id=p_user and s2.course_id=p_course order by s2.submitted_at desc,s2.created_at desc,s2.id desc limit 1)
   );
 $$;
+
+
+-- Disposable issuance-chain model. The unique key is the final duplicate guard;
+-- the transaction advisory lock serializes automatic/manual issuance attempts.
+create table public.certificates(
+ id uuid primary key default gen_random_uuid(),
+ user_id uuid not null references auth.users(id),
+ course_id uuid not null references public.courses(id),
+ issued_at timestamptz not null default now(),
+ unique(user_id,course_id)
+);
+create or replace function public.guard_proposed_certificate_insert()
+returns trigger language plpgsql as $$
+begin
+ if not public.proposed_certificate_eligible(new.user_id,new.course_id) then
+  raise exception 'Certificate eligibility requirements are not satisfied';
+ end if;
+ return new;
+end;
+$$;
+create trigger proposed_certificate_eligibility_guard
+before insert on public.certificates
+for each row execute function public.guard_proposed_certificate_insert();
+
+create or replace function public.issue_proposed_course_certificate(p_user uuid,p_course uuid)
+returns uuid language plpgsql as $$
+declare v_id uuid;
+begin
+ perform pg_advisory_xact_lock(hashtextextended(p_user::text||':'||p_course::text,0));
+ if not public.proposed_certificate_eligible(p_user,p_course) then
+  return null;
+ end if;
+ insert into public.certificates(user_id,course_id)
+ values(p_user,p_course)
+ on conflict(user_id,course_id) do nothing;
+ select id into v_id from public.certificates
+ where user_id=p_user and course_id=p_course;
+ return v_id;
+end;
+$$;
+
+-- These wrappers represent the two application entry points. Both delegate
+-- to the same canonical issuance routine.
+create or replace function public.automatic_certificate_path(p_user uuid,p_course uuid)
+returns uuid language sql as $$
+ select public.issue_proposed_course_certificate(p_user,p_course)
+$$;
+create or replace function public.manual_certificate_path(p_user uuid,p_course uuid)
+returns uuid language sql as $$
+ select public.issue_proposed_course_certificate(p_user,p_course)
+$$;

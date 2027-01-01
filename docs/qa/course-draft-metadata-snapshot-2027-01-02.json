@@ -146,6 +146,186 @@
       "module_id": "f3d7ea0b-5146-4a54-8a6d-a64aa8ae3762",
       "module_position": 7,
       "module_title": null
+    },
+    {
+      "course_slug": "ai-for-entrepreneurs-smes",
+      "module_id": null,
+      "module_position": 1,
+      "module_title": "AI Opportunity Discovery"
+    },
+    {
+      "course_slug": "ai-for-entrepreneurs-smes",
+      "module_id": null,
+      "module_position": 2,
+      "module_title": "Customer Discovery and Business Planning"
+    },
+    {
+      "course_slug": "ai-for-entrepreneurs-smes",
+      "module_id": null,
+      "module_position": 3,
+      "module_title": "Operations, Marketing and Support"
+    },
+    {
+      "course_slug": "ai-for-entrepreneurs-smes",
+      "module_id": null,
+      "module_position": 4,
+      "module_title": "Sales and Customer Experience"
+    },
+    {
+      "course_slug": "ai-for-entrepreneurs-smes",
+      "module_id": null,
+      "module_position": 5,
+      "module_title": "Costs, Risks and Business Impact"
+    },
+    {
+      "course_slug": "ai-for-entrepreneurs-smes",
+      "module_id": null,
+      "module_position": 6,
+      "module_title": "AI Adoption Roadmap"
+    },
+    {
+      "course_slug": "ai-for-entrepreneurs-smes",
+      "module_id": null,
+      "module_position": 7,
+      "module_title": "SME AI Strategy Capstone"
+    },
+    {
+      "course_slug": "ai-powered-digital-marketing-small-business",
+      "module_id": null,
+      "module_position": 1,
+      "module_title": "Marketing Foundations and Customer Understanding"
+    },
+    {
+      "course_slug": "ai-powered-digital-marketing-small-business",
+      "module_id": null,
+      "module_position": 2,
+      "module_title": "Plan Content Around Real Customer Needs"
+    },
+    {
+      "course_slug": "ai-powered-digital-marketing-small-business",
+      "module_id": null,
+      "module_position": 3,
+      "module_title": "Create Channel-Specific Content with AI"
+    },
+    {
+      "course_slug": "ai-powered-digital-marketing-small-business",
+      "module_id": null,
+      "module_position": 4,
+      "module_title": "Build a Practical Content Calendar"
+    },
+    {
+      "course_slug": "ai-powered-digital-marketing-small-business",
+      "module_id": null,
+      "module_position": 5,
+      "module_title": "Improve Search and Social Visibility"
+    },
+    {
+      "course_slug": "ai-powered-digital-marketing-small-business",
+      "module_id": null,
+      "module_position": 6,
+      "module_title": "Measure Results and Improve Campaigns"
+    },
+    {
+      "course_slug": "ai-powered-digital-marketing-small-business",
+      "module_id": null,
+      "module_position": 7,
+      "module_title": "Marketing Campaign Capstone and Next Steps"
+    },
+    {
+      "course_slug": "chatgpt-mastery-kenyan-small-business-owners",
+      "module_id": "9aa2fb00-7768-4da9-993e-1911c6ef3360",
+      "module_position": 1,
+      "module_title": null
+    },
+    {
+      "course_slug": "chatgpt-mastery-kenyan-small-business-owners",
+      "module_id": "b6ac1acf-90dc-4e3e-a513-276b8b2f88a5",
+      "module_position": 2,
+      "module_title": null
+    },
+    {
+      "course_slug": "chatgpt-mastery-kenyan-small-business-owners",
+      "module_id": "bbe4475c-f224-40d1-b5d4-be5ac8e4fac4",
+      "module_position": 3,
+      "module_title": null
+    },
+    {
+      "course_slug": "chatgpt-mastery-kenyan-small-business-owners",
+      "module_id": "8cec7507-56cc-4583-8f02-416ee94d62af",
+      "module_position": 4,
+      "module_title": null
+    },
+    {
+      "course_slug": "chatgpt-mastery-kenyan-small-business-owners",
+      "module_id": "9245969e-537e-4812-aac1-b5c18228d6b9",
+      "module_position": 5,
+      "module_title": null
+    },
+    {
+      "course_slug": "chatgpt-mastery-kenyan-small-business-owners",
+      "module_id": "a2cf1c39-92fe-4a08-9996-493f31815c51",
+      "module_position": 6,
+      "module_title": null
+    },
+    {
+      "course_slug": "chatgpt-mastery-kenyan-small-business-owners",
+      "module_id": "81137464-6453-429d-b632-b2c9dfda7a76",
+      "module_position": 7,
+      "module_title": null
+    },
+    {
+      "course_slug": "chatgpt-mastery-kenyan-small-business-owners",
+      "module_id": "3cd90364-511b-4d83-bb02-91618bc1a720",
+      "module_position": 8,
+      "module_title": null
+    },
+    {
+      "course_slug": "chatgpt-mastery-kenyan-small-business-owners",
+      "module_id": "ebc5b576-864b-44a6-aea0-cc3fe8997869",
+      "module_position": 9,
+      "module_title": null
+    },
+    {
+      "course_slug": "prompt-engineering-masterclass",
+      "module_id": "287ddccb-2457-4274-91dc-5938ea629d3f",
+      "module_position": 1,
+      "module_title": null
+    },
+    {
+      "course_slug": "prompt-engineering-masterclass",
+      "module_id": "fd796d63-9b05-43fe-bdb4-5bf26d97a091",
+      "module_position": 2,
+      "module_title": null
+    },
+    {
+      "course_slug": "prompt-engineering-masterclass",
+      "module_id": "bc9b770e-bf30-4300-8cf5-315f18d9d2af",
+      "module_position": 3,
+      "module_title": null
+    },
+    {
+      "course_slug": "prompt-engineering-masterclass",
+      "module_id": "476cc9e4-27d5-49c4-a69a-642afb89767f",
+      "module_position": 4,
+      "module_title": null
+    },
+    {
+      "course_slug": "prompt-engineering-masterclass",
+      "module_id": "eb18ac95-8106-4354-9868-5492df49bfeb",
+      "module_position": 5,
+      "module_title": null
+    },
+    {
+      "course_slug": "prompt-engineering-masterclass",
+      "module_id": "fd79a54b-20dd-46a7-a87c-8d5000737cf1",
+      "module_position": 6,
+      "module_title": null
+    },
+    {
+      "course_slug": "prompt-engineering-masterclass",
+      "module_id": "cb6cdfc3-267c-4d3e-a95b-4de6a84044f7",
+      "module_position": 7,
+      "module_title": null
     }
   ],
   "lessons": [
@@ -1015,6 +1195,816 @@
       "module_position": 7,
       "module_title": null,
       "lesson_id": "0f92fe51-518e-4625-9543-22c0d830d781",
+      "lesson_title": "Submit, reflect and plan next steps",
+      "lesson_position": 3,
+      "duration_minutes": 20
+    },
+    {
+      "course_slug": "ai-for-entrepreneurs-smes",
+      "module_id": null,
+      "module_position": 1,
+      "module_title": "AI Opportunity Discovery",
+      "lesson_id": "4b91b3da-8ca4-4b5c-9b6c-0a5b79bf809d",
+      "lesson_title": "Understand: AI Opportunity Discovery",
+      "lesson_position": 1,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "ai-for-entrepreneurs-smes",
+      "module_id": null,
+      "module_position": 1,
+      "module_title": "AI Opportunity Discovery",
+      "lesson_id": "e38e736f-b603-4c34-b01b-19f64c3aafb8",
+      "lesson_title": "Apply: AI Opportunity Discovery",
+      "lesson_position": 2,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "ai-for-entrepreneurs-smes",
+      "module_id": null,
+      "module_position": 1,
+      "module_title": "AI Opportunity Discovery",
+      "lesson_id": "691938d7-e21d-48bc-ab5d-06e0c63ee6a8",
+      "lesson_title": "Guided practice: AI Opportunity Discovery",
+      "lesson_position": 3,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "ai-for-entrepreneurs-smes",
+      "module_id": null,
+      "module_position": 2,
+      "module_title": "Customer Discovery and Business Planning",
+      "lesson_id": "c775d4a0-97e1-40aa-80ad-87402cf6f558",
+      "lesson_title": "Understand: Customer Discovery and Business Planning",
+      "lesson_position": 1,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "ai-for-entrepreneurs-smes",
+      "module_id": null,
+      "module_position": 2,
+      "module_title": "Customer Discovery and Business Planning",
+      "lesson_id": "07acf4e1-175d-49ee-8abc-effac4920240",
+      "lesson_title": "Apply: Customer Discovery and Business Planning",
+      "lesson_position": 2,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "ai-for-entrepreneurs-smes",
+      "module_id": null,
+      "module_position": 2,
+      "module_title": "Customer Discovery and Business Planning",
+      "lesson_id": "262f2595-3fb0-4a44-883f-0eaf55462b09",
+      "lesson_title": "Guided practice: Customer Discovery and Business Planning",
+      "lesson_position": 3,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "ai-for-entrepreneurs-smes",
+      "module_id": null,
+      "module_position": 3,
+      "module_title": "Operations, Marketing and Support",
+      "lesson_id": "0c0ca2e5-be4d-4f19-8030-cfddf9acc92a",
+      "lesson_title": "Understand: Operations, Marketing and Support",
+      "lesson_position": 1,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "ai-for-entrepreneurs-smes",
+      "module_id": null,
+      "module_position": 3,
+      "module_title": "Operations, Marketing and Support",
+      "lesson_id": "cfed7566-a1d7-4179-8a09-f4cd19ae3371",
+      "lesson_title": "Apply: Operations, Marketing and Support",
+      "lesson_position": 2,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "ai-for-entrepreneurs-smes",
+      "module_id": null,
+      "module_position": 3,
+      "module_title": "Operations, Marketing and Support",
+      "lesson_id": "6b38bae1-5c9d-44e0-aa61-2d5e4705c5df",
+      "lesson_title": "Guided practice: Operations, Marketing and Support",
+      "lesson_position": 3,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "ai-for-entrepreneurs-smes",
+      "module_id": null,
+      "module_position": 4,
+      "module_title": "Sales and Customer Experience",
+      "lesson_id": "e039dc02-f52d-4655-bffc-6f7c00b03f4a",
+      "lesson_title": "Understand: Sales and Customer Experience",
+      "lesson_position": 1,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "ai-for-entrepreneurs-smes",
+      "module_id": null,
+      "module_position": 4,
+      "module_title": "Sales and Customer Experience",
+      "lesson_id": "768ead6a-19a4-424c-b597-f28e36766b14",
+      "lesson_title": "Apply: Sales and Customer Experience",
+      "lesson_position": 2,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "ai-for-entrepreneurs-smes",
+      "module_id": null,
+      "module_position": 4,
+      "module_title": "Sales and Customer Experience",
+      "lesson_id": "976b9176-1671-40d1-a7cf-befc3c5e617b",
+      "lesson_title": "Guided practice: Sales and Customer Experience",
+      "lesson_position": 3,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "ai-for-entrepreneurs-smes",
+      "module_id": null,
+      "module_position": 5,
+      "module_title": "Costs, Risks and Business Impact",
+      "lesson_id": "f06f4f65-598f-4449-b1a0-60e61fd89dc3",
+      "lesson_title": "Understand: Costs, Risks and Business Impact",
+      "lesson_position": 1,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "ai-for-entrepreneurs-smes",
+      "module_id": null,
+      "module_position": 5,
+      "module_title": "Costs, Risks and Business Impact",
+      "lesson_id": "b905e608-ce31-4882-bb1e-392929f49427",
+      "lesson_title": "Apply: Costs, Risks and Business Impact",
+      "lesson_position": 2,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "ai-for-entrepreneurs-smes",
+      "module_id": null,
+      "module_position": 5,
+      "module_title": "Costs, Risks and Business Impact",
+      "lesson_id": "76c8069b-8dc4-41a5-8222-f202375512ae",
+      "lesson_title": "Guided practice: Costs, Risks and Business Impact",
+      "lesson_position": 3,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "ai-for-entrepreneurs-smes",
+      "module_id": null,
+      "module_position": 6,
+      "module_title": "AI Adoption Roadmap",
+      "lesson_id": "b12e079a-c782-44a9-ad63-1b00ba2901b9",
+      "lesson_title": "Understand: AI Adoption Roadmap",
+      "lesson_position": 1,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "ai-for-entrepreneurs-smes",
+      "module_id": null,
+      "module_position": 6,
+      "module_title": "AI Adoption Roadmap",
+      "lesson_id": "c19099f1-3c0c-47c0-9377-262a9392fcfb",
+      "lesson_title": "Apply: AI Adoption Roadmap",
+      "lesson_position": 2,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "ai-for-entrepreneurs-smes",
+      "module_id": null,
+      "module_position": 6,
+      "module_title": "AI Adoption Roadmap",
+      "lesson_id": "325f1abe-5fc3-4699-99d8-4b9dd7bb37d7",
+      "lesson_title": "Guided practice: AI Adoption Roadmap",
+      "lesson_position": 3,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "ai-for-entrepreneurs-smes",
+      "module_id": null,
+      "module_position": 7,
+      "module_title": "SME AI Strategy Capstone",
+      "lesson_id": "46645f49-0ecf-4664-b862-907e90511fe1",
+      "lesson_title": "Capstone brief and success criteria",
+      "lesson_position": 1,
+      "duration_minutes": 20
+    },
+    {
+      "course_slug": "ai-for-entrepreneurs-smes",
+      "module_id": null,
+      "module_position": 7,
+      "module_title": "SME AI Strategy Capstone",
+      "lesson_id": "a9d52114-51c4-4937-b3db-a118e4a849fd",
+      "lesson_title": "Build, test and document your project",
+      "lesson_position": 2,
+      "duration_minutes": 20
+    },
+    {
+      "course_slug": "ai-for-entrepreneurs-smes",
+      "module_id": null,
+      "module_position": 7,
+      "module_title": "SME AI Strategy Capstone",
+      "lesson_id": "9beaf737-2c7f-48b6-81ec-3604530ab10c",
+      "lesson_title": "Submit, reflect and plan next steps",
+      "lesson_position": 3,
+      "duration_minutes": 20
+    },
+    {
+      "course_slug": "ai-powered-digital-marketing-small-business",
+      "module_id": null,
+      "module_position": 1,
+      "module_title": "Marketing Foundations and Customer Understanding",
+      "lesson_id": "e84cc4ff-16c0-4b5d-8e6c-0c7cec01944d",
+      "lesson_title": "Understand: Marketing Foundations and Customer Understanding",
+      "lesson_position": 1,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "ai-powered-digital-marketing-small-business",
+      "module_id": null,
+      "module_position": 1,
+      "module_title": "Marketing Foundations and Customer Understanding",
+      "lesson_id": "07fb0686-9613-4a41-818b-02c245759dfc",
+      "lesson_title": "Apply: Marketing Foundations and Customer Understanding",
+      "lesson_position": 2,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "ai-powered-digital-marketing-small-business",
+      "module_id": null,
+      "module_position": 1,
+      "module_title": "Marketing Foundations and Customer Understanding",
+      "lesson_id": "15681564-199f-4a54-8b4a-ddaab24b6180",
+      "lesson_title": "Guided practice: Marketing Foundations and Customer Understanding",
+      "lesson_position": 3,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "ai-powered-digital-marketing-small-business",
+      "module_id": null,
+      "module_position": 2,
+      "module_title": "Plan Content Around Real Customer Needs",
+      "lesson_id": "458c2afb-b735-440c-8cef-a85cf0ab835f",
+      "lesson_title": "Understand: Plan Content Around Real Customer Needs",
+      "lesson_position": 1,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "ai-powered-digital-marketing-small-business",
+      "module_id": null,
+      "module_position": 2,
+      "module_title": "Plan Content Around Real Customer Needs",
+      "lesson_id": "9bef4c75-5d3c-46bb-aa30-5b86d45155ba",
+      "lesson_title": "Apply: Plan Content Around Real Customer Needs",
+      "lesson_position": 2,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "ai-powered-digital-marketing-small-business",
+      "module_id": null,
+      "module_position": 2,
+      "module_title": "Plan Content Around Real Customer Needs",
+      "lesson_id": "fd57807d-0ce3-4a62-a816-6e84fcaf9161",
+      "lesson_title": "Guided practice: Plan Content Around Real Customer Needs",
+      "lesson_position": 3,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "ai-powered-digital-marketing-small-business",
+      "module_id": null,
+      "module_position": 3,
+      "module_title": "Create Channel-Specific Content with AI",
+      "lesson_id": "d7e8ae89-7864-46db-a444-3a86fade6f4a",
+      "lesson_title": "Understand: Create Channel-Specific Content with AI",
+      "lesson_position": 1,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "ai-powered-digital-marketing-small-business",
+      "module_id": null,
+      "module_position": 3,
+      "module_title": "Create Channel-Specific Content with AI",
+      "lesson_id": "27316cdf-8eb2-4730-925c-f8b02e0311bb",
+      "lesson_title": "Apply: Create Channel-Specific Content with AI",
+      "lesson_position": 2,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "ai-powered-digital-marketing-small-business",
+      "module_id": null,
+      "module_position": 3,
+      "module_title": "Create Channel-Specific Content with AI",
+      "lesson_id": "2468669c-1e4e-4b1c-be93-8d9ff532c9ed",
+      "lesson_title": "Guided practice: Create Channel-Specific Content with AI",
+      "lesson_position": 3,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "ai-powered-digital-marketing-small-business",
+      "module_id": null,
+      "module_position": 4,
+      "module_title": "Build a Practical Content Calendar",
+      "lesson_id": "08c3ce3a-bf14-408b-b0a6-169f02918076",
+      "lesson_title": "Understand: Build a Practical Content Calendar",
+      "lesson_position": 1,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "ai-powered-digital-marketing-small-business",
+      "module_id": null,
+      "module_position": 4,
+      "module_title": "Build a Practical Content Calendar",
+      "lesson_id": "07402f70-1257-4438-9bb0-beb5d5afe6c9",
+      "lesson_title": "Apply: Build a Practical Content Calendar",
+      "lesson_position": 2,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "ai-powered-digital-marketing-small-business",
+      "module_id": null,
+      "module_position": 4,
+      "module_title": "Build a Practical Content Calendar",
+      "lesson_id": "8775eaae-8933-4ef4-9cb5-66bd92cae0a6",
+      "lesson_title": "Guided practice: Build a Practical Content Calendar",
+      "lesson_position": 3,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "ai-powered-digital-marketing-small-business",
+      "module_id": null,
+      "module_position": 5,
+      "module_title": "Improve Search and Social Visibility",
+      "lesson_id": "3bb75446-c478-4e8f-81da-1661126bc987",
+      "lesson_title": "Understand: Improve Search and Social Visibility",
+      "lesson_position": 1,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "ai-powered-digital-marketing-small-business",
+      "module_id": null,
+      "module_position": 5,
+      "module_title": "Improve Search and Social Visibility",
+      "lesson_id": "56ecc84a-e55e-49c2-9cb7-e4fcb9d70ca5",
+      "lesson_title": "Apply: Improve Search and Social Visibility",
+      "lesson_position": 2,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "ai-powered-digital-marketing-small-business",
+      "module_id": null,
+      "module_position": 5,
+      "module_title": "Improve Search and Social Visibility",
+      "lesson_id": "666272c1-6f26-4d0f-bf13-5fea37f758d7",
+      "lesson_title": "Guided practice: Improve Search and Social Visibility",
+      "lesson_position": 3,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "ai-powered-digital-marketing-small-business",
+      "module_id": null,
+      "module_position": 6,
+      "module_title": "Measure Results and Improve Campaigns",
+      "lesson_id": "46d93889-d013-4872-a8c1-d373609766ea",
+      "lesson_title": "Understand: Measure Results and Improve Campaigns",
+      "lesson_position": 1,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "ai-powered-digital-marketing-small-business",
+      "module_id": null,
+      "module_position": 6,
+      "module_title": "Measure Results and Improve Campaigns",
+      "lesson_id": "369a113c-b58f-4263-9551-8a52821ad22f",
+      "lesson_title": "Apply: Measure Results and Improve Campaigns",
+      "lesson_position": 2,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "ai-powered-digital-marketing-small-business",
+      "module_id": null,
+      "module_position": 6,
+      "module_title": "Measure Results and Improve Campaigns",
+      "lesson_id": "1eaf3ff5-e38f-4092-a383-0b8fc29d73b6",
+      "lesson_title": "Guided practice: Measure Results and Improve Campaigns",
+      "lesson_position": 3,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "ai-powered-digital-marketing-small-business",
+      "module_id": null,
+      "module_position": 7,
+      "module_title": "Marketing Campaign Capstone and Next Steps",
+      "lesson_id": "40100659-6444-4f2c-999c-046b90b49331",
+      "lesson_title": "Capstone brief and success criteria",
+      "lesson_position": 1,
+      "duration_minutes": 20
+    },
+    {
+      "course_slug": "ai-powered-digital-marketing-small-business",
+      "module_id": null,
+      "module_position": 7,
+      "module_title": "Marketing Campaign Capstone and Next Steps",
+      "lesson_id": "c97b4263-017e-485f-853a-feba57e0895b",
+      "lesson_title": "Build, test and document your project",
+      "lesson_position": 2,
+      "duration_minutes": 20
+    },
+    {
+      "course_slug": "ai-powered-digital-marketing-small-business",
+      "module_id": null,
+      "module_position": 7,
+      "module_title": "Marketing Campaign Capstone and Next Steps",
+      "lesson_id": "677a78d8-96c4-4805-95f6-558ad2f02264",
+      "lesson_title": "Submit, reflect and plan next steps",
+      "lesson_position": 3,
+      "duration_minutes": 20
+    },
+    {
+      "course_slug": "chatgpt-mastery-kenyan-small-business-owners",
+      "module_id": "9aa2fb00-7768-4da9-993e-1911c6ef3360",
+      "module_position": 1,
+      "module_title": null,
+      "lesson_id": "c48792ff-e91f-4670-9717-dc6897045ae8",
+      "lesson_title": "Welcome: What ChatGPT Can Do for Your Business",
+      "lesson_position": 1,
+      "duration_minutes": 12
+    },
+    {
+      "course_slug": "chatgpt-mastery-kenyan-small-business-owners",
+      "module_id": "9aa2fb00-7768-4da9-993e-1911c6ef3360",
+      "module_position": 1,
+      "module_title": null,
+      "lesson_id": "0889f407-9cc6-4b41-ba5b-51d19e548317",
+      "lesson_title": "Set Up Your First Useful ChatGPT Session",
+      "lesson_position": 2,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "chatgpt-mastery-kenyan-small-business-owners",
+      "module_id": "b6ac1acf-90dc-4e3e-a513-276b8b2f88a5",
+      "module_position": 2,
+      "module_title": null,
+      "lesson_id": "9ed7d2bb-ef32-4268-9357-949c5e6baba8",
+      "lesson_title": "Create a Safe AI Routine for Your Business",
+      "lesson_position": 1,
+      "duration_minutes": 14
+    },
+    {
+      "course_slug": "chatgpt-mastery-kenyan-small-business-owners",
+      "module_id": "b6ac1acf-90dc-4e3e-a513-276b8b2f88a5",
+      "module_position": 2,
+      "module_title": null,
+      "lesson_id": "c10b6514-f2dd-47e5-add2-7ef4403c8a96",
+      "lesson_title": "Build a Repeatable Business Prompt Library",
+      "lesson_position": 2,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "chatgpt-mastery-kenyan-small-business-owners",
+      "module_id": "bbe4475c-f224-40d1-b5d4-be5ac8e4fac4",
+      "module_position": 3,
+      "module_title": null,
+      "lesson_id": "5e95eed1-9757-4559-9095-1d7b21407fae",
+      "lesson_title": "The Business Prompt Formula: Task, Context and Constraints",
+      "lesson_position": 1,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "chatgpt-mastery-kenyan-small-business-owners",
+      "module_id": "bbe4475c-f224-40d1-b5d4-be5ac8e4fac4",
+      "module_position": 3,
+      "module_title": null,
+      "lesson_id": "2203baf2-1573-4e38-82fd-f90d29432710",
+      "lesson_title": "Give Context, Examples and Feedback",
+      "lesson_position": 2,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "chatgpt-mastery-kenyan-small-business-owners",
+      "module_id": "8cec7507-56cc-4583-8f02-416ee94d62af",
+      "module_position": 4,
+      "module_title": null,
+      "lesson_id": "ae4d4ad9-af06-4948-9e92-ec52758c7b44",
+      "lesson_title": "Plan a Week of Useful Marketing Content",
+      "lesson_position": 1,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "chatgpt-mastery-kenyan-small-business-owners",
+      "module_id": "8cec7507-56cc-4583-8f02-416ee94d62af",
+      "module_position": 4,
+      "module_title": null,
+      "lesson_id": "8a4464dd-8444-406c-9888-0c285de872eb",
+      "lesson_title": "Write Better Product Descriptions and Social Posts",
+      "lesson_position": 2,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "chatgpt-mastery-kenyan-small-business-owners",
+      "module_id": "9245969e-537e-4812-aac1-b5c18228d6b9",
+      "module_position": 5,
+      "module_title": null,
+      "lesson_id": "a55e304b-49d0-4aac-9197-f4acdcca9bb2",
+      "lesson_title": "Build Helpful Customer Service Responses",
+      "lesson_position": 1,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "chatgpt-mastery-kenyan-small-business-owners",
+      "module_id": "9245969e-537e-4812-aac1-b5c18228d6b9",
+      "module_position": 5,
+      "module_title": null,
+      "lesson_id": "31c898ed-bbc4-4734-ac30-7545d2854a9a",
+      "lesson_title": "Prepare Sales Questions, Proposals and Follow-Ups",
+      "lesson_position": 2,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "chatgpt-mastery-kenyan-small-business-owners",
+      "module_id": "a2cf1c39-92fe-4a08-9996-493f31815c51",
+      "module_position": 6,
+      "module_title": null,
+      "lesson_id": "105d59cc-1d86-4e5d-b34c-6727cdf9d6cf",
+      "lesson_title": "Organise Business Procedures and Documents",
+      "lesson_position": 1,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "chatgpt-mastery-kenyan-small-business-owners",
+      "module_id": "a2cf1c39-92fe-4a08-9996-493f31815c51",
+      "module_position": 6,
+      "module_title": null,
+      "lesson_id": "e9f819c1-fd47-4461-903c-9298ce2e9823",
+      "lesson_title": "Understand Simple Spreadsheets with AI",
+      "lesson_position": 2,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "chatgpt-mastery-kenyan-small-business-owners",
+      "module_id": "81137464-6453-429d-b632-b2c9dfda7a76",
+      "module_position": 7,
+      "module_title": null,
+      "lesson_id": "4ba328cb-6aeb-44be-bee8-cc1ea809a421",
+      "lesson_title": "Plan Your Week and Prioritise Work",
+      "lesson_position": 1,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "chatgpt-mastery-kenyan-small-business-owners",
+      "module_id": "81137464-6453-429d-b632-b2c9dfda7a76",
+      "module_position": 7,
+      "module_title": null,
+      "lesson_id": "fda07d5e-d6dd-4e33-8416-c3eff31db35e",
+      "lesson_title": "Map a Safe Workflow Before Automating",
+      "lesson_position": 2,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "chatgpt-mastery-kenyan-small-business-owners",
+      "module_id": "3cd90364-511b-4d83-bb02-91618bc1a720",
+      "module_position": 8,
+      "module_title": null,
+      "lesson_id": "b9648035-3afe-4027-9265-9b24e95fd6dd",
+      "lesson_title": "Create Your Business AI Playbook",
+      "lesson_position": 1,
+      "duration_minutes": 18
+    },
+    {
+      "course_slug": "chatgpt-mastery-kenyan-small-business-owners",
+      "module_id": "3cd90364-511b-4d83-bb02-91618bc1a720",
+      "module_position": 8,
+      "module_title": null,
+      "lesson_id": "f8d52f00-0656-40bd-95da-564c68b1f6fe",
+      "lesson_title": "Test, Review and Improve Your AI Workflow",
+      "lesson_position": 2,
+      "duration_minutes": 18
+    },
+    {
+      "course_slug": "chatgpt-mastery-kenyan-small-business-owners",
+      "module_id": "ebc5b576-864b-44a6-aea0-cc3fe8997869",
+      "module_position": 9,
+      "module_title": null,
+      "lesson_id": "dd3922e4-a97e-47c9-aa64-84240ee08657",
+      "lesson_title": "Capstone Brief: Solve One Real Business Problem",
+      "lesson_position": 1,
+      "duration_minutes": 18
+    },
+    {
+      "course_slug": "chatgpt-mastery-kenyan-small-business-owners",
+      "module_id": "ebc5b576-864b-44a6-aea0-cc3fe8997869",
+      "module_position": 9,
+      "module_title": null,
+      "lesson_id": "99035871-c158-438b-9c5a-152cc0bbb442",
+      "lesson_title": "Your 30-Day Business AI Action Plan",
+      "lesson_position": 2,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "prompt-engineering-masterclass",
+      "module_id": "287ddccb-2457-4274-91dc-5938ea629d3f",
+      "module_position": 1,
+      "module_title": null,
+      "lesson_id": "560a6261-2cb9-45a1-b0a8-961e687ce7ea",
+      "lesson_title": "Understand: Prompt Engineering Foundations",
+      "lesson_position": 1,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "prompt-engineering-masterclass",
+      "module_id": "287ddccb-2457-4274-91dc-5938ea629d3f",
+      "module_position": 1,
+      "module_title": null,
+      "lesson_id": "5301bdeb-2661-46c2-8e10-6babcb2de51d",
+      "lesson_title": "Apply: Prompt Engineering Foundations",
+      "lesson_position": 2,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "prompt-engineering-masterclass",
+      "module_id": "287ddccb-2457-4274-91dc-5938ea629d3f",
+      "module_position": 1,
+      "module_title": null,
+      "lesson_id": "25f8908c-ba09-441c-b53d-344a06f769f0",
+      "lesson_title": "Guided practice: Prompt Engineering Foundations",
+      "lesson_position": 3,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "prompt-engineering-masterclass",
+      "module_id": "fd796d63-9b05-43fe-bdb4-5bf26d97a091",
+      "module_position": 2,
+      "module_title": null,
+      "lesson_id": "b6f943f4-5f61-43d6-9fde-c28f9868b343",
+      "lesson_title": "Understand: Structured Prompts for Complex Tasks",
+      "lesson_position": 1,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "prompt-engineering-masterclass",
+      "module_id": "fd796d63-9b05-43fe-bdb4-5bf26d97a091",
+      "module_position": 2,
+      "module_title": null,
+      "lesson_id": "0c643a8c-83a4-4695-a6cf-361dfa9a7e26",
+      "lesson_title": "Apply: Structured Prompts for Complex Tasks",
+      "lesson_position": 2,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "prompt-engineering-masterclass",
+      "module_id": "fd796d63-9b05-43fe-bdb4-5bf26d97a091",
+      "module_position": 2,
+      "module_title": null,
+      "lesson_id": "945762cd-10c5-4a72-82ac-8280a12cbda7",
+      "lesson_title": "Guided practice: Structured Prompts for Complex Tasks",
+      "lesson_position": 3,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "prompt-engineering-masterclass",
+      "module_id": "bc9b770e-bf30-4300-8cf5-315f18d9d2af",
+      "module_position": 3,
+      "module_title": null,
+      "lesson_id": "a6b90a9a-5873-4a2f-9c16-d3549b737668",
+      "lesson_title": "Understand: Context, Examples and Constraints",
+      "lesson_position": 1,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "prompt-engineering-masterclass",
+      "module_id": "bc9b770e-bf30-4300-8cf5-315f18d9d2af",
+      "module_position": 3,
+      "module_title": null,
+      "lesson_id": "e7c9c4e2-5bbb-4b7a-9af3-ac4da4e32d79",
+      "lesson_title": "Apply: Context, Examples and Constraints",
+      "lesson_position": 2,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "prompt-engineering-masterclass",
+      "module_id": "bc9b770e-bf30-4300-8cf5-315f18d9d2af",
+      "module_position": 3,
+      "module_title": null,
+      "lesson_id": "dbdd8b42-3a1f-47b6-bd62-9ab4481f0852",
+      "lesson_title": "Guided practice: Context, Examples and Constraints",
+      "lesson_position": 3,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "prompt-engineering-masterclass",
+      "module_id": "476cc9e4-27d5-49c4-a69a-642afb89767f",
+      "module_position": 4,
+      "module_title": null,
+      "lesson_id": "a30e7606-87b1-4013-8eac-dbd91954ae28",
+      "lesson_title": "Understand: Reusable Prompt Systems",
+      "lesson_position": 1,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "prompt-engineering-masterclass",
+      "module_id": "476cc9e4-27d5-49c4-a69a-642afb89767f",
+      "module_position": 4,
+      "module_title": null,
+      "lesson_id": "3e3faa53-8498-4565-bc68-1bead934b289",
+      "lesson_title": "Apply: Reusable Prompt Systems",
+      "lesson_position": 2,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "prompt-engineering-masterclass",
+      "module_id": "476cc9e4-27d5-49c4-a69a-642afb89767f",
+      "module_position": 4,
+      "module_title": null,
+      "lesson_id": "c1b03e8c-4996-48bc-8d61-40c2cfbc3c8e",
+      "lesson_title": "Guided practice: Reusable Prompt Systems",
+      "lesson_position": 3,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "prompt-engineering-masterclass",
+      "module_id": "eb18ac95-8106-4354-9868-5492df49bfeb",
+      "module_position": 5,
+      "module_title": null,
+      "lesson_id": "0e348689-8c97-4ee9-a97b-1d6bf3ac195c",
+      "lesson_title": "Understand: Evaluate and Refine AI Outputs",
+      "lesson_position": 1,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "prompt-engineering-masterclass",
+      "module_id": "eb18ac95-8106-4354-9868-5492df49bfeb",
+      "module_position": 5,
+      "module_title": null,
+      "lesson_id": "f6bf3070-b72b-4d43-b2e3-677243f73e4c",
+      "lesson_title": "Apply: Evaluate and Refine AI Outputs",
+      "lesson_position": 2,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "prompt-engineering-masterclass",
+      "module_id": "eb18ac95-8106-4354-9868-5492df49bfeb",
+      "module_position": 5,
+      "module_title": null,
+      "lesson_id": "fa2f0f02-91fa-484d-a734-c15568fb2ace",
+      "lesson_title": "Guided practice: Evaluate and Refine AI Outputs",
+      "lesson_position": 3,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "prompt-engineering-masterclass",
+      "module_id": "fd79a54b-20dd-46a7-a87c-8d5000737cf1",
+      "module_position": 6,
+      "module_title": null,
+      "lesson_id": "36cb663a-baec-41ec-9eb9-a96dc38bfa35",
+      "lesson_title": "Understand: Prompting Across Text, Research and Workflows",
+      "lesson_position": 1,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "prompt-engineering-masterclass",
+      "module_id": "fd79a54b-20dd-46a7-a87c-8d5000737cf1",
+      "module_position": 6,
+      "module_title": null,
+      "lesson_id": "83abae20-240d-44c2-8b39-f88330ef6523",
+      "lesson_title": "Apply: Prompting Across Text, Research and Workflows",
+      "lesson_position": 2,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "prompt-engineering-masterclass",
+      "module_id": "fd79a54b-20dd-46a7-a87c-8d5000737cf1",
+      "module_position": 6,
+      "module_title": null,
+      "lesson_id": "c2fe9850-f342-4f0f-a8b8-b05b15168d63",
+      "lesson_title": "Guided practice: Prompting Across Text, Research and Workflows",
+      "lesson_position": 3,
+      "duration_minutes": 15
+    },
+    {
+      "course_slug": "prompt-engineering-masterclass",
+      "module_id": "cb6cdfc3-267c-4d3e-a95b-4de6a84044f7",
+      "module_position": 7,
+      "module_title": null,
+      "lesson_id": "1f38df5a-8f3b-452c-bfc9-0ecdd533cc7a",
+      "lesson_title": "Capstone brief and success criteria",
+      "lesson_position": 1,
+      "duration_minutes": 20
+    },
+    {
+      "course_slug": "prompt-engineering-masterclass",
+      "module_id": "cb6cdfc3-267c-4d3e-a95b-4de6a84044f7",
+      "module_position": 7,
+      "module_title": null,
+      "lesson_id": "c3037117-22df-41a9-bbf4-98124028b8f4",
+      "lesson_title": "Build, test and document your project",
+      "lesson_position": 2,
+      "duration_minutes": 20
+    },
+    {
+      "course_slug": "prompt-engineering-masterclass",
+      "module_id": "cb6cdfc3-267c-4d3e-a95b-4de6a84044f7",
+      "module_position": 7,
+      "module_title": null,
+      "lesson_id": "c4d43bbd-da14-46e2-92c0-17fa39e9a16c",
       "lesson_title": "Submit, reflect and plan next steps",
       "lesson_position": 3,
       "duration_minutes": 20

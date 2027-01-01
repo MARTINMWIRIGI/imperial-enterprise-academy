@@ -9,6 +9,8 @@ on:
       - "docs/course-drafts/productivity/**"
       - "docs/course-drafts/prompt-engineering/**"
       - "scripts/qa/check_assessment_banks.py"
+      - "docs/qa/assessment-import-manifest-review-draft.json"
+      - "docs/qa/course-quiz-production-snapshot-2027-01-02.json"
       - ".github/workflows/assessment-bank-static-check.yml"
   pull_request:
     branches:

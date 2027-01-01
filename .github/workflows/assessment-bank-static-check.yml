@@ -1,4 +1,5 @@
 name: Academy assessment bank static checks
+# Includes per-module A–D answer-position distribution checks in the Python validator.
 
 on:
   push:

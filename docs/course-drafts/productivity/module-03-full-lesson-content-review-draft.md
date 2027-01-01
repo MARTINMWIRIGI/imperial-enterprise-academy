@@ -27,6 +27,9 @@ By the end of this lesson, learners can:
 
 Professional writing is not simply about sounding formal. It is about helping a reader understand something, make a decision or take an appropriate next step.
 
+### Why this matters
+A clear document reduces misunderstanding and helps the reader act on verified information rather than assumptions or polished but unsupported language.
+
 An email, report, proposal and presentation have different purposes. AI can help create a first draft or improve wording, but it must not manufacture facts, promises, prices, legal terms or evidence.
 
 ### 1. Start with the reader and purpose
@@ -69,6 +72,9 @@ When using AI, provide an approved source brief. Tell the assistant to use only 
 
 A polished sentence can still change the meaning. For example, “we aim to deliver next week” is not the same as “we guarantee delivery next week”. Do not let a rewrite turn an intention into a promise.
 
+### Privacy and safety
+Use only approved source material. Remove names, contact details, customer records and confidential commercial terms from practice examples unless the organisation has approved the tool and process. Check who is authorised to receive the final document.
+
 ### 5. Make the document accessible
 
 Use descriptive headings in a logical order. Prefer readable font sizes and strong contrast. Do not rely on colour alone to communicate meaning. Add useful alternative text to meaningful images and use descriptive link text. Keep tables simple and give them clear headings.
@@ -91,6 +97,12 @@ The email should explain the change, apologise appropriately and state that the 
 ### Demonstration prompt
 
 > Draft a [document type] for [audience] using only this approved brief: [brief]. Preserve all facts and their level of certainty. Put missing information in [brackets]. Do not create prices, promises, legal terms, quotations, dates or deadlines. Use clear headings and plain language. Finish with a checklist of facts and approvals that a person must verify.
+
+### Guided practice
+Choose a document type for a fictional work scenario. Write the audience, purpose, source facts, unknowns and required approval before drafting a short outline.
+
+### Independent task
+Create a one-page document for a different audience and purpose. Include a source note for each factual claim and a final review checklist.
 
 ### Knowledge check
 
@@ -132,6 +144,15 @@ Think of a message you recently wrote. What did the reader need to know, and wha
 
 Create two different documents from one approved fictional brief while preserving the same facts and adapting the detail to each audience.
 
+### Learning outcomes
+Learners can extract source facts, draft an external message and an internal update, preserve uncertainty, adapt detail to the audience and complete a human fact-check.
+
+### Why this matters
+The same event or service issue may require different documents, but the underlying facts and certainty must remain consistent.
+
+### Worked example
+The fictional printer-service scenario below has a confirmed delay but no confirmed replacement date. The external message explains the impact and next step; the internal update adds operational status without inventing a deadline.
+
 ### Approved fictional brief
 
 A fictional company, Kipepeo Office Services, has been asked to service office printers.
@@ -166,6 +187,9 @@ Prompt:
 >
 > Approved facts: [insert the six facts].
 
+### Privacy and safety
+Use only the fictional brief or approved, redacted work material. Do not upload confidential customer correspondence, contracts, employee records or private attachments to an unapproved tool. Verify the recipient and approval route before sending or circulating either document.
+
 ### Step 3 — Draft the internal update
 
 Prompt:
@@ -198,6 +222,18 @@ Before sending or circulating:
 
 > Rewrite this draft for [audience] and [purpose]. Keep every factual statement, date, number and commitment unchanged. Improve clarity and structure only. Mark unsupported or missing information for confirmation. Return a short list of changes and a fact-check checklist.
 
+### Common mistakes
+Changing “not confirmed” into a date, adding an unapproved discount or guarantee, including internal details in a customer email and assuming the same tone fits every audience.
+
+### Guided practice
+Complete the five steps in order: extract facts, draft for the client, draft for the team, compare both versions and complete the human quality check.
+
+### Independent task
+Use a second fictional brief to create two documents for different audiences. Include a fact list and explain which details belong in each version and why.
+
+### Reflection
+Which sentence in your drafts carries the greatest risk if it is inaccurate or sounds like a promise?
+
 ### Instructor checkpoint
 
 Ask learners why the client email and internal update should not be identical. Then ask them to identify any sentence that changes “not confirmed” into a promise.
@@ -228,6 +264,15 @@ One source brief can support several documents, but each audience needs differen
 ### Your challenge
 
 Prepare a small professional document pack from a short, fictional or authorised brief. You will create one external message and one internal update.
+
+### Learning outcomes
+Learners can prepare a source brief, write two audience-specific documents, improve clarity with AI where suitable, verify every claim and identify the approval point.
+
+### Why this matters
+A document pack should help people act without changing the facts or exposing information they are not authorised to see.
+
+### Worked example
+A fictional supplier reports that a replacement item has not arrived. The customer email explains the delay and next update; the internal note records the dependency and the person who must confirm the new delivery date.
 
 Do not use confidential client records or private correspondence. If you use a real work task, remove identifying details and use only information you are authorised to share.
 
@@ -276,6 +321,9 @@ If appropriate, use this prompt:
 
 Compare the AI revision with your originals. Accept only changes that improve clarity without changing meaning.
 
+### Privacy and safety
+Use fictional or authorised redacted information. Do not paste private emails, customer contact details, employee records or confidential contracts into an unapproved AI tool. Share the final drafts only with the intended, authorised recipients.
+
 ### Part E — Verify
 
 Check:
@@ -285,6 +333,20 @@ Check:
 - Whether the message makes any unauthorised promise.
 - Whether the next step is clear.
 - Whether approval is required before circulation.
+
+### Common mistakes
+Mixing audiences, changing facts during rewriting, hiding unknowns, sharing private source material and sending a polished draft without approval.
+
+### Independent task
+Prepare a short third document type—such as a report summary or proposal outline—from the same source brief. Preserve all facts and mark which details need additional approval.
+
+### Knowledge check
+**Question 1:** If a source brief does not confirm a delivery date, what should the draft say? **Correct answer:** Mark the date as unconfirmed and state who will provide an update.
+
+**Question 2:** Can two audience-specific documents use different detail while preserving the same facts? **Correct answer:** Yes; adapt the detail, not the truth or certainty.
+
+### Recap
+Start with the source brief; adapt detail to the reader; preserve uncertainty; verify and obtain approval before sharing.
 
 ### Submission evidence
 

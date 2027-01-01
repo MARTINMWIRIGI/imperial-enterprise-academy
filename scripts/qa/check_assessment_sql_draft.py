@@ -36,6 +36,15 @@ if MIGRATIONS_DIR.exists():
     if draft_files:
         fail("Assessment versioning draft must remain outside executable migrations.")
 
+# The authoring contract requires a meaningful explanation for every question.
+question_rpc = sql.split("create or replace function public.create_assessment_question(", 1)[1].split("\n$;", 1)[0]
+if "p_explanation text default" in question_rpc:
+    fail("Question RPC must not silently default an explanation.")
+if "nullif(btrim(p_explanation),'') is null" not in question_rpc:
+    fail("Question RPC must reject missing or blank explanations.")
+if "btrim(p_explanation)" not in question_rpc:
+    fail("Question RPC must persist a trimmed, non-empty explanation.")
+
 required_rpcs = (
     "public.create_assessment_question(",
     "public.create_assessment_version(",

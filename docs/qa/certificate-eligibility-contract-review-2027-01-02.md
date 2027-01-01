@@ -32,3 +32,43 @@ The new isolated fixture exercises 7-, 9-, and 10-module course shapes, full les
 ## Release restrictions
 
 Keep this document and SQL under QA/review paths. Do not apply to Supabase production, do not issue or delete certificates, do not alter Auth deletion behaviour, and do not merge/deploy until the actual function chain is reconciled, authenticated role tests pass, and the policy questions are approved.
+
+
+## Live implementation comparison (read-only inspection, 2027-01-02)
+
+The five live certificate-related functions and their trigger wiring were inspected without changing production.
+
+### Confirmed inconsistencies
+
+| Path | Current live behaviour | Risk |
+|---|---|---|
+| issue_course_certificate_if_eligible (automatic) | Requires exactly nine modules at positions 1–9, a published quiz in each, passing attempt in each, every lesson completed, and the latest submission review passed with safety score >=12. | Seven- and ten-module courses cannot satisfy the hard-coded module test. |
+| get_certificate_eligibility (learner/admin read) | Counts any lesson_progress row as completed; it does not check completed_at. Uses the latest submission review, but does not require safety_score >=12. | Can report lesson completion for an incomplete progress row and can report eligible when safety threshold is not met. |
+| issue_course_certificate (admin manual) | Calls the read RPC, then inserts if eligible; returns existing certificate if found. | Inherits the read RPC's incomplete-progress and missing safety-threshold checks. |
+| enforce_course_certificate_eligibility (BEFORE INSERT guard) | Checks every lesson has a progress row, every published quiz has a passing attempt, and any capstone submission has a passed review with safety_score >=12. It does not restrict the review to the latest submission. | Allows issuance based on an older passing submission even if the latest submission failed; does not check completed_at. |
+| check_course_certificate_eligibility_trigger | Calls the automatic function after lesson progress, quiz attempt, submission, and review events. | Trigger path inherits the automatic nine-module limitation. |
+
+### Trigger wiring observed
+
+- lesson_progress: automatic certificate eligibility check (as defined in the trigger function; verify the actual table trigger inventory in the next schema pass).
+- quiz_attempts: AFTER INSERT.
+- project_submissions: AFTER INSERT.
+- project_reviews: AFTER INSERT and AFTER UPDATE.
+- certificates: BEFORE INSERT eligibility guard.
+
+The automatic helper is idempotent through a user_id/course_id conflict guard and existing-certificate check. The manual RPC also returns an existing certificate. Concurrency/idempotency still needs a dedicated simultaneous issuance test.
+
+### Access-control observation
+
+The inspected learning tables have RLS enabled, but relforcerowsecurity=false. PostgreSQL reports broad table privileges for anon and authenticated on several tables (including insert/update/delete privileges inherited through grants); row access remains governed by RLS policies for non-owner roles. This is not evidence that anonymous writes succeed, but it is broader table-level privilege exposure than a least-privilege design. A dedicated role test must verify effective operations, and a separate reviewed migration should consider revoking unnecessary anon/PUBLIC table privileges without disrupting Supabase service-role or application flows.
+
+### Required canonical behaviour before production changes
+
+The proposed course-structure-independent contract above should be implemented once in a shared eligibility function, then used by automatic issuance, manual issuance, and the insert guard. The function must:
+- count only completed lesson progress (completed_at IS NOT NULL);
+- require all currently published assessments to have a passing attempt;
+- apply the same latest-capstone decision and safety threshold on every path;
+- remain course-structure-independent (no fixed module count/position);
+- prevent duplicate issuance under concurrent trigger/manual calls.
+
+No live function, trigger, grant, policy, table, or learner/certificate record was changed during this inspection. The proposed contract remains review-only; do not apply until policy choices and regression tests are approved.

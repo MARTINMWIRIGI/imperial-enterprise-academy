@@ -50,7 +50,7 @@ The five live certificate-related functions and their trigger wiring were inspec
 
 ### Trigger wiring observed
 
-- lesson_progress: automatic certificate eligibility check (as defined in the trigger function; verify the actual table trigger inventory in the next schema pass).
+- lesson_progress: AFTER INSERT and AFTER UPDATE.
 - quiz_attempts: AFTER INSERT.
 - project_submissions: AFTER INSERT.
 - project_reviews: AFTER INSERT and AFTER UPDATE.

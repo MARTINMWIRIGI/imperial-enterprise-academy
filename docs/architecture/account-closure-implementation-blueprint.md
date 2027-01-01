@@ -155,3 +155,36 @@ Required scenarios:
 7. Synthetic test schema and fixtures; no production copy or user rows.
 
 Until these gates are met, an executable migration would be premature and unsafe. This document deliberately does not contain production DDL.
+
+
+## 12. Complete direct Auth foreign-key inventory from the latest read-only catalog query
+
+The latest catalog query returned 32 direct FK constraints. This list is authoritative for the inspected schema snapshot and supersedes any abbreviated table list above.
+
+### Supabase-managed `auth` schema (10)
+- `identities.user_id` — CASCADE, NOT NULL.
+- `mfa_factors.user_id` — CASCADE, NOT NULL.
+- `mfa_recovery_code_sets.user_id` — CASCADE, NOT NULL.
+- `oauth_authorizations.user_id` — CASCADE, nullable.
+- `oauth_consents.user_id` — CASCADE, NOT NULL.
+- `one_time_tokens.user_id` — CASCADE, NOT NULL.
+- `scim_users.user_id` — SET NULL, nullable.
+- `sessions.user_id` — CASCADE, NOT NULL.
+- `webauthn_challenges.user_id` — CASCADE, nullable.
+- `webauthn_credentials.user_id` — CASCADE, NOT NULL.
+
+Do not alter these Supabase-managed Auth constraints directly.
+
+### Application `public` schema (22)
+- Learner-owned CASCADE, NOT NULL: `academy_community_posts.user_id`, `academy_community_replies.user_id`, `academy_community_reports.reporter_id`, `ai_challenge_certificate_reviews.user_id`, `ai_challenge_daily_work.user_id`, `ai_challenge_enrollments.user_id`, `ai_challenge_progress.user_id`, `certificates.user_id`, `course_enrollments.user_id`, `learner_portfolio_items.user_id`, `learner_reader_data.user_id`, `learner_weekly_missions.user_id`, `lesson_progress.user_id`, `payments.user_id`, `profiles.id`, `project_submissions.user_id`, `quiz_attempts.user_id`, `user_roles.user_id`.
+- Existing SET NULL, nullable staff/system attribution: `ai_challenge_certificate_reviews.reviewed_by`, `live_sessions.created_by`, `payments.verified_by`.
+- Existing NO ACTION, NOT NULL staff attribution: `project_reviews.reviewer_id`.
+
+The three SET NULL columns must not automatically be treated as learner ownership: reviewer, creator and verifier references are attribution. `project_reviews.reviewer_id` must block staff deletion until reassigned through a reviewed staff-offboarding workflow. The two learner-owned review tables require distinct treatment for subject versus reviewer identity.
+
+## 13. Newly explicit table exceptions
+
+- `ai_challenge_certificate_reviews` has both learner `user_id` and staff `reviewed_by`; retain the learner review record through the retained subject, redact `review_notes` if identifying, and preserve staff attribution under a separate policy.
+- `live_sessions.created_by` is nullable SET NULL creator attribution; do not convert it to retained learner ownership. Staff offboarding may clear this only under a separate, audited policy.
+- `profiles.id` and `user_roles.user_id` are intentional identity/access records and should be removed with Auth deletion, not retained as learner-history rows.
+- The `auth` schema is managed by Supabase; the closure workflow must call supported Auth deletion and allow Supabase to clean its own auth records.

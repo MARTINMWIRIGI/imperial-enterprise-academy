@@ -171,3 +171,14 @@ The manifest contains exact live module/quiz IDs from the read-only snapshot and
 
 
 The latest static run `53214011121` also validates the import manifest against the read-only production quiz snapshot: all 54 quiz IDs match, the 48/6 replacement/retention split is correct, the 270-question proposal is consistent, and the two AI Skills Module 1 attempts are explicitly protected.
+
+
+## 12. Learner quiz UI compatibility review
+
+Read-only source review of `src/components/QuizPlayer.tsx` confirms:
+- the learner UI loads all published questions for a quiz and renders them dynamically; it does not hard-code three questions;
+- each option's displayed array index is submitted as the answer value, matching the production zero-based A=0, B=1, C=2, D=3 convention;
+- the browser does not query `quiz_answer_keys`, so answer keys remain outside direct learner reads;
+- the learner sees the overall score and pass/fail result, but not per-question correctness or the stored explanation.
+
+**Finding:** Five-question banks are compatible with the current dynamic quiz layout. However, the proposed explanations will not be shown to learners with the current UI. A future learning-experience improvement could return safe per-question feedback from the protected quiz-submission RPC after submission, rather than granting browser access to answer keys. This would require a backward-compatible RPC contract, UI changes and PostgreSQL 16/17 regression tests. It is not included in the current assessment import and has not been implemented.

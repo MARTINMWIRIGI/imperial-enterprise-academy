@@ -821,17 +821,23 @@ begin
     raise exception 'Authentication required.';
   end if;
 
-  select a.*, s.snapshot
-  into v_attempt, v_snapshot
+  select a.*
+  into v_attempt
   from public.quiz_attempts a
-  join public.quiz_attempt_snapshots s on s.attempt_id = a.id
   where a.id = p_attempt_id
     and a.user_id = v_actor
-    and a.submitted_at is not null;
+    and a.submitted_at is not null
+    and exists (
+      select 1 from public.quiz_attempt_snapshots s where s.attempt_id = a.id
+    );
 
   if not found then
     raise exception 'Submitted attempt not found or access denied.';
   end if;
+
+  select s.snapshot into v_snapshot
+  from public.quiz_attempt_snapshots s
+  where s.attempt_id = v_attempt.id;
 
   select coalesce(
     jsonb_agg(
@@ -840,7 +846,7 @@ begin
         'prompt', q.value -> 'prompt',
         'options', q.value -> 'options',
         'selected_option', case
-          when jsonb_typeof(v_attempt.answers ->> (q.value ->> 'question_id')) = 'number'
+          when jsonb_typeof(v_attempt.answers -> (q.value ->> 'question_id')) = 'number'
           then to_jsonb((v_attempt.answers ->> (q.value ->> 'question_id'))::integer)
           else null
         end,

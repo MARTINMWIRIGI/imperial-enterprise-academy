@@ -6,6 +6,7 @@ correct-option semantics, production compatibility, or approval to import.
 """
 from __future__ import annotations
 
+import json
 import re
 import sys
 from pathlib import Path
@@ -146,6 +147,56 @@ def validate_ai_skills_patch() -> list[str]:
     return [f"{heading}: 1 targeted replacement" for heading, _ in replacements]
 
 
+def validate_import_manifest() -> list[str]:
+    manifest_rel = "docs/qa/assessment-import-manifest-review-draft.json"
+    snapshot_rel = "docs/qa/course-quiz-production-snapshot-2027-01-02.json"
+    manifest_path = ROOT / manifest_rel
+    snapshot_path = ROOT / snapshot_rel
+    if not manifest_path.is_file() or not snapshot_path.is_file():
+        fail("Assessment import manifest or production snapshot is missing")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    snapshot = json.loads(snapshot_path.read_text(encoding="utf-8"))
+    rows = manifest.get("rows", [])
+    snapshot_rows = snapshot.get("rows", [])
+    if manifest.get("status") != "review_only_not_approved":
+        fail("Import manifest must remain explicitly review-only")
+    if len(rows) != 54 or len(snapshot_rows) != 54:
+        fail(f"Expected 54 quiz rows in manifest and snapshot; found {len(rows)} and {len(snapshot_rows)}")
+    quiz_ids = [row.get("quiz_id") for row in rows]
+    if len(set(quiz_ids)) != 54 or None in quiz_ids:
+        fail("Manifest quiz IDs must be present and unique")
+    snapshot_ids = {row.get("quiz_id") for row in snapshot_rows}
+    if set(quiz_ids) != snapshot_ids:
+        fail("Manifest quiz IDs do not exactly match the read-only production snapshot")
+
+    replace_rows = [row for row in rows if row.get("proposed_action") == "replace_version"]
+    retain_rows = [row for row in rows if row.get("proposed_action") == "retain_current"]
+    if len(replace_rows) != 48 or len(retain_rows) != 6:
+        fail(f"Expected 48 version replacements and 6 retained quizzes; found {len(replace_rows)} and {len(retain_rows)}")
+    if any(not row.get("bank_source") or not row.get("requires_assessment_version") for row in replace_rows):
+        fail("Every replacement row needs a bank source and versioning flag")
+    if any(row.get("bank_source") is not None or row.get("requires_assessment_version") for row in retain_rows):
+        fail("Retained rows must not claim a replacement bank or require a new version")
+    if any(row.get("proposed_question_count") != 5 for row in rows):
+        fail("Every proposed module quiz must contain five questions")
+    if any(row.get("passing_score") != 70 or row.get("attempts_allowed") != 0 or not row.get("is_published") for row in rows):
+        fail("Manifest scoring/publication settings differ from the production snapshot")
+    if sum(row.get("question_count", 0) for row in rows) != 182:
+        fail("Expected 182 current production questions")
+    if sum(row.get("answer_key_count", 0) for row in rows) != 182:
+        fail("Expected 182 current production answer keys")
+    if sum(row.get("attempt_count", 0) for row in rows) != 2:
+        fail("Expected two historical attempts in the snapshot")
+    if sum((5 if row.get("proposed_action") == "replace_version" else row.get("question_count", 0)) for row in rows) != 270:
+        fail("Expected 270 questions in the proposed final banks")
+
+    historical = [row for row in rows if row.get("attempt_count", 0) > 0]
+    if len(historical) != 1 or historical[0].get("course_slug") != "ai-skills-everyday-life-work-business" or historical[0].get("module_position") != 1 or historical[0].get("attempt_count") != 2 or not historical[0].get("historical_attempts_protection"):
+        fail("Historical-attempt protection must identify AI Skills Module 1's two attempts")
+    if any(row.get("attempt_count", 0) > 0 and row.get("proposed_action") != "replace_version" for row in rows):
+        fail("A quiz with historical attempts must use a versioned replacement, not an in-place edit")
+    return ["54 quiz IDs match the read-only snapshot", "48 versioned replacements and 6 retained quizzes", "270 proposed questions; two historical attempts protected"]
+
 def main() -> int:
     specs = [
         ("docs/course-drafts/assessment/website-course-35-question-replacement-bank-review-draft.md", 7, 5, r"^## Module \d+", r"^\d+\.\s+\S", r"\*\*Answer:\s*([A-D])\.\*\*", 35),
@@ -161,6 +212,8 @@ def main() -> int:
             print(f"PASS {spec[0]} ({spec[-1]} questions)")
         ai_summary = validate_ai_skills_patch()
         print(f"PASS AI Skills targeted patch ({len(ai_summary)} replacements)")
+        for line in validate_import_manifest():
+            print(f"PASS import manifest: {line}")
     except BankError as exc:
         print(f"FAIL: {exc}", file=sys.stderr)
         return 1

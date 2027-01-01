@@ -18,6 +18,9 @@ All scenarios and figures are fictional training examples.
 ### Learning outcomes
 By the end, learners can define prompt engineering, distinguish task/context/constraints/output requirements, and evaluate a response against observable success criteria.
 
+### Why this matters
+A well-specified prompt makes expectations visible, but only testing and review show whether it is suitable for the task.
+
 ### The core idea
 
 Prompt engineering is the deliberate design and testing of instructions given to an AI system so that its output better fits a defined task. It is not magic wording, a secret phrase or simply making a prompt longer. A prompt is an input specification. The result still depends on the model, available context, tools, ambiguity and the quality of the source information.
@@ -31,7 +34,7 @@ A useful starting structure is:
 - **Output:** what form should the response take?
 - **Review:** how will a person judge whether it is acceptable?
 
-### Example
+### Worked example
 
 A fictional analyst needs a one-page summary of three publicly available reports. A vague request such as “research this market” leaves the market, period, sources and output unclear.
 
@@ -62,6 +65,9 @@ Before running a prompt, define what a good output must do. Criteria might inclu
 - Treating a confident answer as evidence.
 - Changing many prompt elements at once and not knowing what helped.
 - Reusing a prompt without testing new cases.
+
+### Independent task
+Create a prompt card for a second low-risk task. Include task, context, approved inputs, constraints, output format, review criteria and a source-check step. Test it with one normal case and one incomplete case.
 
 ### Knowledge check
 
@@ -105,7 +111,7 @@ Show a controlled before-and-after prompt test using the same task and input.
 ### Learning outcomes
 Learners can create a baseline prompt, add one useful prompt element, compare outputs fairly and record limitations.
 
-### Demonstration scenario
+### Worked example
 
 A fictional analyst is preparing a comparison of three public service providers. The analyst has a short fact sheet containing service categories and published contact channels. The exercise does not require personal data or invented market rankings.
 
@@ -116,6 +122,9 @@ This is underspecified. It does not say which aspects to compare, which informat
 
 **Improved prompt:**  
 “Compare the three providers using only the supplied fact sheet. Task: create a neutral comparison for a reader deciding which provider to contact for more information. Compare service category, published contact channel and any stated service limitation. Do not rank providers or infer quality. Mark missing details as ‘not stated in the supplied material’. Output a table followed by three questions the reader should ask each provider.”
+
+### Verification and privacy
+Use only the fixed, approved source pack and compare claims with the original material. Keep personal or confidential information out of the test. Record source names, dates, prompt version and any unsupported claim; remove or verify unsupported output before use.
 
 ### Run a controlled test
 
@@ -192,6 +201,17 @@ Which one prompt change produced a measurable improvement? What test would chall
 ### Your challenge
 Build and test a prompt for a fictional analyst who needs a structured brief from supplied public information.
 
+### Learning outcomes
+Learners can define a prompt task, prepare a safe source pack, build a structured prompt, test it fairly, verify claims and document limitations.
+
+### Why this matters
+A prompt experiment develops repeatable judgement: the learner must show why the prompt is suitable and what evidence would cause it to be revised or rejected.
+
+### Worked example
+A fictional analyst compares three public programme notices. The prompt asks for dates, eligibility and contact routes, but instructs the model to mark missing details rather than infer them. The learner opens each notice to verify the extracted facts.
+
+### Guided practice
+
 ### Part A — Define
 Write the exact task, intended reader and expected deliverable. State three success criteria and one failure the prompt must prevent.
 
@@ -219,6 +239,9 @@ Submit the task statement, baseline and revised prompts, test input description,
 
 ### Success criteria
 A clear task; relevant inputs; explicit boundaries; a usable output; evidence of controlled testing; visible human verification; and honest limitations.
+
+### Common mistakes
+Changing the input and prompt at the same time, scoring only writing style, hiding failed test cases, accepting a citation without opening it and claiming that one successful test proves reliability.
 
 ### Knowledge check
 

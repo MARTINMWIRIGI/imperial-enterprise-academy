@@ -95,7 +95,7 @@ Total: 100 points. A critical issue such as exposed credentials, a broken primar
 Ask a second person to complete the key visitor journey without guidance. Record one point of confusion, the change made and the retest result, then add the evidence to the handover.
 
 ### References
-W3C WCAG 2.2 Quick Reference: https://www.w3.org/WAI/WCAG22/quickref/; OWASP Web Security Testing Guide: https://owasp.org/projects/web-security-testing-guide; ODPC Data Protection Laws in Kenya: https://www.odpc.go.ke/data-protection-laws-kenya/. Check current versions and apply only the requirements relevant to the actual project.
+W3C WCAG 2.2 Quick Reference: https://www.w3.org/WAI/WCAG22/quickref/; OWASP Web Security Testing Guide: https://owasp.org/projects/web-security-testing-guide (versioned v4.2 is available; v5.0 is in development, so check the current stable release before use); ODPC Data Protection Laws in Kenya: https://www.odpc.go.ke/data-protection-laws-kenya/. Check current versions and apply only the requirements relevant to the actual project.
 
 ### Knowledge check
 

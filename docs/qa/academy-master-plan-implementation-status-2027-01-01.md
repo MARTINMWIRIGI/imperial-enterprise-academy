@@ -283,3 +283,19 @@ A material test-fidelity gap was identified: the synthetic fixture does not repr
 6. Keep the migration review-only and do not apply it to production or merge PR #31 until all gates pass and the user explicitly authorizes release.
 
 No production database writes, learner data changes, migration applications, merges or deployments occurred during these checks. Supabase Free remains the required plan.
+
+
+## Certificate eligibility dependency review — 2 January 2027
+
+A read-only inspection of the live certificate function chain identified an additional pre-existing compatibility risk that must be addressed before release:
+
+- `issue_course_certificate_if_eligible(p_user_id,p_course_id)` is the automatic issuance path called by the existing `check_course_certificate_eligibility_trigger()`.
+- Its current logic requires exactly nine modules at positions 1–9, a published quiz in each of those positions, and a passing attempt in each module, in addition to lesson completion and a passing latest capstone review.
+- The Academy catalogue being remediated includes courses with 7 modules and one course with 10 modules. Therefore this automatic function's hard-coded nine-module rule does not match the current catalogue shape.
+- `get_certificate_eligibility` and admin-only `issue_course_certificate` are separate paths with different eligibility calculations. They should not be assumed equivalent to automatic issuance.
+- The test fixture currently stubs `issue_course_certificate_if_eligible` and only verifies that the existing quiz-attempt trigger dispatches the learner/course identifiers. It does not verify the actual automatic issuance criteria or certificate creation.
+
+This is a release blocker for certificate-path sign-off. Next work must define one course-structure-independent eligibility contract, test all current course module counts and assessment layouts, and verify lesson completion, passing each required published assessment, latest capstone review, duplicate prevention, and trigger paths (lesson progress, quiz attempt, submission/review as applicable). Do not change the live functions or issue/delete certificates as part of this review.
+
+
+The automatic certificate path has an explicit catalogue mismatch: `issue_course_certificate_if_eligible` requires exactly nine modules and quizzes in positions 1–9, while the current Academy catalogue contains 7-module and 10-module courses. The test harness stubs this function, so prior passing SQL tests do not validate automatic certificate issuance. Treat this as a release blocker; design a course-structure-independent eligibility contract and comprehensive disposable regression tests before any live change.

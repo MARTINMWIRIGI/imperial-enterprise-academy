@@ -19,8 +19,8 @@ Plan: preserve Supabase Free; no additional hosted project.
 - Learner progress, reader data, challenge daily work, challenge enrolments/progress and weekly missions use insert/update or upsert. Portfolio items use insert/delete.
 - Community posts and replies use insert/update/delete; community reports use insert/update. Project reviews use upsert.
 - The curriculum manager directly manages course modules and lessons. AssessmentManager creates draft quizzes directly, reads quiz questions, and uses RPCs to create question/answer-key pairs and publish versions.
-- Existing anonymous RPC execution is limited to `enforce_mpesa_stk_verification`, `has_published_preview_lesson` and `verify_course_certificate`. The first is a trigger-only function and is not a browser RPC. Authenticated RPCs include certificate eligibility/issuance, quiz submission and certificate verification.
-- Default privileges for both `postgres` and `supabase_admin` currently grant broad table privileges and function EXECUTE to API roles in `public`. Future objects could inherit the same overbroad access unless defaults are corrected.
+- Existing anonymous RPC execution is limited to `enforce_mpesa_stk_verification`, `has_published_preview_lesson` and `verify_course_certificate`. The first is a trigger-only function and is not a browser RPC; its current ACL also includes PUBLIC EXECUTE. The SQL draft revokes PUBLIC/anon/authenticated EXECUTE on that trigger-only function. Authenticated RPCs include certificate eligibility/issuance, quiz submission and certificate verification.
+- Default privileges for both `postgres` and `supabase_admin` currently grant broad table privileges and function EXECUTE to API roles in `public`. PostgreSQL also has a global default `PUBLIC EXECUTE` for new functions; schema-specific revokes cannot remove that global default. Both issues need explicit treatment.
 
 ### Important interpretation
 
@@ -34,7 +34,7 @@ The companion file `supabase/review/least-privilege-grants-draft.sql` proposes:
 2. Remove `TRUNCATE`, `REFERENCES` and `TRIGGER` from authenticated API clients.
 3. Remove authenticated direct DML from answer keys, quiz questions, quiz attempts, certificates, project submissions and user roles, while retaining the SELECT access used by the app where appropriate.
 4. Remove only the unused destructive operations identified by reviewed UI call sites (for example DELETE from payments and live sessions).
-5. Remove anonymous default table and sequence grants and anonymous/authenticated default function EXECUTE grants for both observed object owners.
+5. Remove anonymous and authenticated default table grants, and anonymous default sequence grants, for both observed object owners. Leave function defaults unchanged in this scoped draft: removing PostgreSQL's default `PUBLIC EXECUTE` requires a global per-owner change that could affect other schemas.
 6. Leave existing RPC ACLs, RLS policies, table data and authenticated sequence grants unchanged.
 
 The draft deliberately keeps authenticated CRUD on course content tables used by the admin curriculum manager, and keeps the current direct write paths for learner/admin features. It does not attempt to solve every grant at once.
@@ -48,7 +48,7 @@ The draft deliberately keeps authenticated CRUD on course content tables used by
 - Assert admin operations still work: course/module/lesson CRUD, quiz draft creation, question creation via RPC, publishing via RPC, payment verification, live-session create/update, project review upsert, community moderation, certificate eligibility and issuance RPCs.
 - Assert anon certificate verification and preview-detection RPC behaviour remains correct; anon cannot execute the trigger-only M-Pesa function.
 - Assert answer keys remain inaccessible to anon and authenticated roles except within approved SECURITY DEFINER assessment RPC execution.
-- Assert new tables/functions created by either owner no longer receive broad API-role defaults, and explicitly test migration ordering/default-grant behaviour.
+- Assert new tables created by either owner no longer receive anon/authenticated table defaults, and new sequences no longer receive anon sequence defaults. Audit all schemas and explicitly decide whether to remove global `PUBLIC EXECUTE` for new functions; do not claim the current draft solves that separate exposure.
 - Inspect sequence defaults and every identity/serial-backed insert path before tightening authenticated sequence privileges.
 - Run the existing integration suite on PostgreSQL 16 and 17, then a browser/API regression suite with real test accounts before considering production rollout.
 
@@ -57,3 +57,8 @@ The draft deliberately keeps authenticated CRUD on course content tables used by
 No production grants, default privileges, policies, functions, triggers, schemas or data were changed during this audit. The existing Academy PR remains open, draft and unmerged. No production deployment or Supabase paid feature was used.
 
 No learner, enrolment, payment, progress, attempt, submission, review or certificate record was modified.
+
+
+## Scope limitation: function default EXECUTE
+
+The production default ACL inventory shows function EXECUTE grants to API roles and PostgreSQL's global default PUBLIC EXECUTE. A schema-scoped `ALTER DEFAULT PRIVILEGES ... IN SCHEMA public REVOKE EXECUTE ... FROM PUBLIC` cannot subtract a global default grant. This proposal therefore does not alter function defaults. A separate all-schema function inventory and owner-by-owner decision is required before any global default change. The existing trigger-only M-Pesa function is explicitly revoked from PUBLIC, anon and authenticated in the review SQL; trigger execution itself remains to be regression-tested.

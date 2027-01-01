@@ -281,7 +281,6 @@ export function StudentLearning({ section = 'overview', onNavigate, basePath = '
       setActiveLesson(null)
       setPreviewCourseInfo(null)
       setIsPreview(false)
-      setImmersive(false)
     }
     window.addEventListener('academy-workspace-navigation', leaveCourseForWorkspace)
     return () => window.removeEventListener('academy-workspace-navigation', leaveCourseForWorkspace)

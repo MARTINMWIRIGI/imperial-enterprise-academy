@@ -71,8 +71,8 @@ if "revoke all on function public.get_quiz_attempt_feedback(uuid) from public, a
     fail("Feedback RPC must revoke PUBLIC and anon execution.")
 if "grant execute on function public.get_quiz_attempt_feedback(uuid) to authenticated;" not in sql:
     fail("Feedback RPC must grant execution only to authenticated users.")
-if "grant select on public.quiz_attempt_snapshots to authenticated;" not in sql:
-    fail("Snapshot table must not be granted to learners.")
+if 'create policy "Admins view quiz attempt snapshots"' not in sql or "ur.role = 'admin'" not in sql:
+    fail("Snapshot table SELECT must remain protected by the admin-only RLS policy.")
 
 print("PASS: assessment SQL draft static safety checks")
 print(f"PASS: {delimiter_count} balanced $$ delimiter tokens")

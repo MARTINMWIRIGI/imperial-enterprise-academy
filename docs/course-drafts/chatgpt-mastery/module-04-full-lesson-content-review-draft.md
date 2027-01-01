@@ -24,7 +24,7 @@ By the end of this lesson, a learner can:
 3. Build a balanced seven-day content plan for the channels the business actually uses.
 4. Use ChatGPT to draft a calendar while verifying every factual claim and call to action.
 
-### Why a content plan helps
+### Why this matters
 
 Posting whenever inspiration arrives can make communication inconsistent and difficult to measure. A small plan helps a business decide what it wants customers to understand, what useful information it can share and what action it wants people to take.
 
@@ -55,7 +55,7 @@ Useful themes can include:
 
 Choose themes that match the business and available evidence. Do not invent testimonials, customer results, certifications, scarcity or product benefits.
 
-### Example: a fictional Nairobi home-and-kitchen shop
+### Worked example: fictional Nairobi home-and-kitchen shop
 
 Assume a fictional shop wants to help customers understand a kitchen storage product. The shop has confirmed the product material and dimensions from its supplier, but has not verified claims about food safety or dishwasher use.
 
@@ -152,6 +152,9 @@ Which customer question could your business answer more clearly this week? What 
 
 Show how to use ChatGPT to turn verified product information into a clear product description and channel-specific social post without adding unsupported claims.
 
+### Why this matters
+Product copy can influence purchasing decisions. A clear description helps customers understand what is known while preventing unsupported safety, performance, warranty or availability claims.
+
 ### Learning outcomes
 
 By the end of this lesson, a learner can:
@@ -188,7 +191,7 @@ A useful product description answers:
 
 Avoid empty superlatives such as “the best in Kenya” unless there is credible, current evidence and permission to make that comparison. Do not claim medical, safety, environmental, performance or certification benefits without suitable evidence.
 
-### Step 3: Demonstration using fictional information
+### Step 3: Worked example — fictional reusable water bottle
 
 For this exercise only, imagine a fictional reusable water bottle with these made-up facts:
 - capacity: 750 ml;

@@ -225,3 +225,39 @@ A follow-up read-only inventory inspected the current public table columns, the 
 - Treat M-Pesa callback processing as a financial workflow that must settle before the user FK is detached.
 - Add tests for closure during pending STK, callback success/failure/manual-review, duplicate callback idempotency, and retry after closure.
 - Test that retained payment data does not expose payer phone or raw callback JSON to learners or anon users.
+
+
+### Exact application Auth-FK inventory (read-only, 2 January 2027)
+
+| Table.column | Current delete action | Current nullable? | Proposed handling category |
+|---|---|---:|---|
+| academy_community_posts.user_id | CASCADE | No | Retain post; anonymise author and redact body |
+| academy_community_replies.user_id | CASCADE | No | Retain reply; anonymise author and redact body |
+| academy_community_reports.reporter_id | CASCADE | No | Retain restricted report only if moderation purpose remains; anonymise reporter and redact details |
+| ai_challenge_certificate_reviews.reviewed_by | SET NULL | Yes | Staff attribution; separate staff offboarding |
+| ai_challenge_certificate_reviews.user_id | CASCADE | No | Retain learner review outcome; anonymise subject and review notes |
+| ai_challenge_daily_work.user_id | CASCADE | No | Retain completion; redact reflection |
+| ai_challenge_enrollments.user_id | CASCADE | No | Retain challenge enrolment and dates |
+| ai_challenge_progress.user_id | CASCADE | No | Retain progress/answer index/result/date |
+| certificates.user_id | CASCADE | No | Retain verification record; redact holder identity subject to approved exception |
+| course_enrollments.user_id | CASCADE | No | Retain enrolment and status |
+| learner_portfolio_items.user_id | CASCADE | No | Retain only if title/skill/outcome content is redacted and approved |
+| learner_reader_data.user_id | CASCADE | No | Retain progress; clear notes/bookmarks containing PII |
+| learner_weekly_missions.user_id | CASCADE | No | Retain completion dates; redesign key for anonymised subject |
+| lesson_progress.user_id | CASCADE | No | Retain lesson completion history |
+| live_sessions.created_by | SET NULL | Yes | Staff creator attribution; separate staff offboarding |
+| payments.user_id | CASCADE | No | Retain transaction evidence; redact direct payer identifiers |
+| payments.verified_by | SET NULL | Yes | Staff verifier attribution; separate staff offboarding |
+| profiles.id | CASCADE | No | Delete profile row and direct identifiers |
+| project_reviews.reviewer_id | NO ACTION | No | Staff reviewer attribution; block learner closure only if target is reviewer; staff offboarding required |
+| project_submissions.user_id | CASCADE | No | Retain approved work evidence; redact content and links |
+| quiz_attempts.user_id | CASCADE | No | Retain immutable anonymised attempts and snapshots |
+| user_roles.user_id | CASCADE | No | Remove learner role; staff roles must be routed separately |
+
+The matrix is a proposed handling classification, not a statement that every text field is safe to retain. In particular, content redaction and staff attribution must be implemented and tested before changing the corresponding FK action.
+
+### Schema-shape consequences
+- learner_reader_data and learner_weekly_missions currently use user_id as part of their primary key. A retained-subject design must deliberately redesign those keys or use separate retention tables; simply setting user_id to NULL will fail.
+- ai_challenge_certificate_reviews.user_id is NOT NULL and UNIQUE. It needs a retained-subject relation or a carefully designed nullable/partial unique strategy.
+- academy_community_reports.reporter_id is NOT NULL; moderation evidence needs an anonymised reporter reference without making reports public.
+- project_reviews.reviewer_id is a staff attribution, not a learner author FK. It must not be cleared as part of a learner closure unless the same account is explicitly being processed through staff offboarding.

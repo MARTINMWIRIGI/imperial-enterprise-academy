@@ -36,7 +36,7 @@ List the questions a visitor is likely to ask:
 
 Group content by visitor need, not by internal department names that customers may not understand.
 
-### Example sitemap
+### Worked example: fictional home-repair service sitemap
 
 For a fictional home-repair service:
 - Home
@@ -138,6 +138,9 @@ A journey map exposes missing pages, confusing links and form failures before a 
 
 ### Learning outcomes
 Learners can draft page hierarchy, define page purpose, connect pages with contextual links and identify journey failures.
+
+### Worked example: fictional Kenyan training provider
+A fictional training provider has confirmed three programme categories and an enquiry email. Course dates, fees, trainer profiles and accreditation claims remain owner questions until verified. The sitemap can show a Programmes page, but it must not publish unconfirmed details.
 
 ### Demonstration scenario
 

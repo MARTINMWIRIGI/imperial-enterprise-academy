@@ -1,0 +1,157 @@
+# Account-closure implementation blueprint and schema mapping
+
+**Status:** Review-only engineering blueprint  
+**Policy approval:** 2 January 2027  
+**Branch:** `academy/course-excellence-phase-1`  
+**Production status:** No schema or data changes authorised or performed
+
+## 1. Decision
+
+Do not implement account closure as a generic cascade rewrite. The live schema has learner-owned records, staff attribution, financial evidence, content fields and business-rule triggers mixed across its foreign keys. A single nullable auth FK is not sufficient.
+
+The proposed architecture is a pseudonymous retained-subject model plus a privileged, atomic closure RPC. It is not yet safe to write a deployable migration because several table definitions, application call paths, storage references and trigger behaviours still need to be fully enumerated and the intended data-retention exceptions need legal review.
+
+## 2. Live schema findings confirmed read-only
+
+The current live Academy Supabase project is PostgreSQL 17.12 and remains on Supabase Free. The audit found 32 direct references to `auth.users`: 10 Supabase-managed Auth references and 22 application references. Of the application references, 19 are `ON DELETE CASCADE`, two are `ON DELETE SET NULL`, and one is `NO ACTION`. The 19 cascade columns are NOT NULL.
+
+RLS is enabled (but not forced) on the 19 inspected application tables. Current learner policies generally compare a direct owner column to `auth.uid()`; admin policies generally consult `user_roles`. A retained-subject implementation must explicitly replace these access predicates and verify table-owner, service-role, anon and authenticated behaviour.
+
+Business-rule triggers confirmed:
+- Certificate eligibility triggers on `lesson_progress`, `quiz_attempts`, `project_submissions` and `project_reviews`.
+- Certificate insert eligibility enforcement on `certificates`.
+- M-Pesa verification enforcement on `payments`.
+
+The account-closure workflow must not accidentally issue certificates, mutate assessment outcomes or bypass payment verification.
+
+## 3. Retained-subject architecture
+
+Proposed private table (names illustrative until migration review):
+
+```sql
+private.retained_subjects (
+  id uuid primary key default gen_random_uuid(),
+  auth_user_id uuid unique null references auth.users(id) on delete set null,
+  state text not null check (state in ('active','closing','closed')),
+  created_at timestamptz not null default now(),
+  closed_at timestamptz null
+)
+```
+
+The random UUID is independent of user identity. It is not derived from email, phone, Auth UUID or any other personal attribute. After closure, clear `auth_user_id`; do not preserve a reverse mapping to the deleted identity.
+
+Add `retained_subject_id uuid not null` to each learner-owned record family, backfill it for all active users, validate coverage, then add FK constraints. Only after that should learner-owned `user_id` references be made nullable and changed from CASCADE to SET NULL. Profile and learner role rows remain intentional Auth-cascade records. Staff attribution columns are not part of the learner conversion.
+
+A closed retained subject is not a login identity. Learner-facing RLS must not allow a signed-in user to select a closed subject or another learner's retained rows. Admin reporting access must be explicitly authorised and logged.
+
+## 4. Table-by-table mapping
+
+| Table family | Learner ownership / retained data | Required treatment |
+|---|---|---|
+| `course_enrollments` | Course, status, enrolment timestamp | Preserve; add retained subject; nullable Auth FK; unique active identity constraint must be redesigned |
+| `lesson_progress` | Lesson completion timestamps | Preserve; add retained subject; review uniqueness on user+lesson; avoid firing certificate eligibility on anonymisation |
+| `quiz_attempts` + snapshots | Score, selected answers, submitted time, quiz version snapshot | Preserve immutable attempt and snapshot; owner feedback must be denied after closure; quiz cascade protection remains separate |
+| `ai_challenge_enrollments` | Start/completion metadata | Preserve; replace unique user key with retained-subject uniqueness |
+| `ai_challenge_daily_work` | Task completion and reflection | Preserve completion metadata; redact reflection; replace unique user+day with retained-subject+day |
+| `ai_challenge_progress` | Answer index, correctness, completion | Preserve; replace unique user+day with retained-subject+day |
+| `ai_challenge_certificate_reviews` | Learner review status, notes, staff reviewer | Preserve status; redact learner-identifying review notes; learner FK becomes nullable; staff `reviewed_by` remains a distinct staff-attribution reference |
+| `learner_reader_data` | Reading progress, bookmarks, notes and preferences | Preserve non-identifying progress/preferences; clear notes and bookmark labels/URLs if identifying; replace PK(user_id) with PK(retained_subject_id) |
+| `learner_weekly_missions` | Week and completion timestamp | Preserve; replace PK(user_id,week_start) with PK(retained_subject_id,week_start) |
+| `learner_portfolio_items` | Title, skill, outcome | Redact or remove free-text identifying content; preserve safe metadata only |
+| `project_submissions` | Problem, prompts, output, links, fact checks, reflection | Clear/redact personal text and external links; preserve safe course/submission metadata |
+| `project_reviews` | Reviewer, scores, feedback | Preserve scoring evidence; redact feedback where identifying; reviewer is staff attribution and must block staff closure until reassigned |
+| `academy_community_posts/replies` | User-authored body | Clear/redact identifying body; preserve status and timestamps only if appropriate; preserve thread references without exposing author identity |
+| `academy_community_reports` | Reporter, details, target and moderation state | Preserve moderation state where justified; redact report details; anonymise reporter separately from staff handling |
+| `payments` | Amount, course, status, receipt/reference, M-Pesa payload and payer phone | Preserve minimal transaction evidence; redact payer phone, raw callback JSON, free-text notes and unnecessary provider details; keep staff verifier attribution separate |
+| `certificates` | Certificate code, course, issue date, file path | Preserve verification metadata; remove public identifying file path or replace with sanitised private artifact; preserve revocation status if/when schema supports it |
+| `live_class_sessions` and other staff-owned records | Creator/moderator attribution | Do not treat as learner-owned; block staff deletion until separately reassigned/reviewed |
+| `profiles`, `user_roles` | Direct identity and access role | Delete with Auth identity; do not use as retained academic storage |
+
+The table mapping is a design classification, not an executable migration. Every row's complete live columns, indexes, triggers, dependent foreign keys and frontend consumers must be verified before SQL is authored.
+
+## 5. Key and uniqueness redesign
+
+The live catalog confirms these constraints need deliberate redesign:
+- `learner_reader_data`: primary key currently `(user_id)`; proposed primary key `(retained_subject_id)`.
+- `learner_weekly_missions`: primary key currently `(user_id, week_start)`; proposed `(retained_subject_id, week_start)`.
+- `course_enrollments`: unique `(course_id,user_id)`; use a partial unique index for active non-null user ownership and a separate retained-subject constraint appropriate to historical rows.
+- `lesson_progress`: unique `(user_id,lesson_id)`; replace with partial unique index for non-null active users and retained-subject+lesson uniqueness.
+- `ai_challenge_enrollments`: unique `(user_id)`; replace with unique retained-subject ownership.
+- `ai_challenge_daily_work`: unique `(user_id,day_id)`; replace with `(retained_subject_id,day_id)`.
+- `ai_challenge_progress`: unique `(user_id,day_id)`; replace with `(retained_subject_id,day_id)`.
+- `ai_challenge_certificate_reviews`: unique `(user_id)`; replace with unique retained-subject ownership.
+- `certificates`: unique `(user_id,course_id)`; use retained-subject+course uniqueness while retaining unique certificate code.
+- `project_reviews`: primary key is `submission_id`; preserve it. `reviewer_id` is staff attribution and must not be nulled by learner closure.
+
+All proposed indexes require duplicate detection and a safe backfill plan before constraints are switched.
+
+## 6. Closure RPC sequence
+
+The server-side closure RPC should execute as a single transaction and require a trusted, narrowly scoped service path. It should:
+
+1. Lock the active retained-subject row and the target Auth identity to prevent concurrent closure/replay.
+2. Verify caller is authorised for the closure operation; never trust a client-supplied target user ID.
+3. Confirm the subject is active and has no pending, unresolved or disputed M-Pesa transaction, callback, manual-review case or certificate investigation.
+4. Verify no staff/admin/reviewer/verifier role or staff-owned references exist. If found, stop and require a separate staff offboarding workflow.
+5. Confirm every retained learner row has a valid retained-subject ID and that no unsupported learner-owned table remains.
+6. Redact personal free-text, notes, external links, payer phone and raw callback payload according to the approved field matrix. Keep only minimal financial evidence justified by the retention schedule.
+7. Remove or sanitise certificate files and any external artifact links after inventory and private-storage checks.
+8. Set subject state to closing, clear learner ownership links in a controlled order and delete the Auth identity through the supported Auth deletion path.
+9. Confirm the Auth reference is null, the retained subject is closed, and all required academic/financial/certificate rows remain.
+10. Write a minimal audit event without email, phone, Auth UUID or a reversible mapping.
+
+Do not manually delete or update Supabase-managed `auth` tables. Avoid updating tables with certificate or payment triggers unless a tested, narrow trigger-safe strategy exists.
+
+## 7. M-Pesa mandatory gate
+
+The deployed STK/callback implementation uses payment.user_id and payer phone during reconciliation and enrolment activation. Closure must stop while payment status is pending or callback/manual review is unresolved. A verified or rejected payment may proceed only after all callback processing and enrolment activation effects are complete and reconciled.
+
+Preserve transaction amount, currency (where represented), receipt/reference, status, course association, verification result and timestamps. Payer phone, raw callback JSON and free text must be redacted unless legal/accounting review approves a specific exception and retention period.
+
+## 8. Certificate and file handling
+
+The private Academy storage bucket had zero objects at the read-only inspection. This is not proof that no certificate files exist: `certificates.file_path`, external URLs, generated PDFs and project submission links need a complete inventory. Certificate verification must not expose name, email, phone or other identity after closure. Retain certificate code, course and issuance/verification facts only as justified.
+
+## 9. RLS and grants
+
+RLS is enabled but not forced on the inspected application tables. Existing owner predicates use direct Auth IDs, which will stop matching once the user ID is cleared. The migration must:
+- Replace owner policies with active-subject-only predicates.
+- Keep closed subjects invisible to ordinary authenticated learners.
+- Keep finance, snapshots, answer keys and moderation content inaccessible to anon and ordinary learners.
+- Retain admin policies only for verified active admins; do not rely on a deleted user's role row.
+- Explicitly review grants for anon, authenticated, service_role and table-owner paths.
+- Test SECURITY DEFINER functions with fixed search_path, explicit auth/role checks and least-privilege execute grants.
+
+RLS is not a substitute for grants, and table owners may bypass RLS unless FORCE RLS or a safe ownership arrangement is used. Do not force RLS indiscriminately without evaluating service and trigger behaviour.
+
+## 10. Disposable regression suite requirements
+
+The test harness must create synthetic identities and synthetic records only. It must run in PostgreSQL 16 and 17, and must not connect to production.
+
+Required scenarios:
+- Full successful closure with every retained table family represented.
+- Pending, unresolved callback, disputed payment and certificate investigation all block closure.
+- Verified and rejected settled payments retain minimum evidence with sensitive fields redacted.
+- Certificate code/course/date/verification survives; identity-bearing file reference is removed or sanitised.
+- Assessment attempt/snapshot/score survives; feedback RPC denies closed learner and cross-subject reads.
+- Enrolment, lesson progress, AI challenge progress and mission history survive.
+- Reader notes/bookmarks, portfolio, project, AI reflection, community and review text are redacted.
+- Staff verifier/reviewer/admin account closure blocks until reassignment; no staff attribution silently changes.
+- Direct Auth deletion cannot bypass the closure RPC or cascade-delete retained rows.
+- RLS tests cover anon, active learner A, active learner B, active admin and service role.
+- Attempted direct mutation, replay, concurrent closure, mid-transaction error and rollback preserve atomicity.
+- Certificate/payment triggers do not run unintended issuance or verification side effects.
+- No re-identification map, PII, external identity URL or public certificate artifact remains after closure.
+- Existing assessment immutability and answer-key privacy tests remain green.
+
+## 11. Current blockers before executable migration
+
+1. Full catalog export for every 22 application Auth FK targets, including exact missing tables/columns not yet in the inspected table list.
+2. Complete PK/unique/index inventory and duplicate preflight for every affected table.
+3. Complete RLS policies, table grants, function grants, triggers and dependent trigger function definitions for all affected tables.
+4. Full deployed edge-function and frontend consumer review, including auth deletion call paths and certificate URL generation/verification.
+5. Full storage and external artifact inventory.
+6. Independent review of Kenyan legal/accounting retention requirements and exact retention periods.
+7. Synthetic test schema and fixtures; no production copy or user rows.
+
+Until these gates are met, an executable migration would be premature and unsafe. This document deliberately does not contain production DDL.

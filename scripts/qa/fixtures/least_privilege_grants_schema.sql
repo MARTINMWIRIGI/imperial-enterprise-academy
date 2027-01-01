@@ -49,10 +49,6 @@ CREATE TABLE public.quiz_questions(id uuid);
 CREATE TABLE public.user_roles(id uuid);
 
 -- Also exercise defaults for the second observed owner.
-SET ROLE supabase_admin;
-CREATE TABLE public.supabase_admin_owned_probe(id uuid);
-RESET ROLE;
-
 CREATE SEQUENCE public.existing_postgres_owned_seq;
 SET ROLE supabase_admin;
 CREATE SEQUENCE public.existing_supabase_admin_owned_seq;

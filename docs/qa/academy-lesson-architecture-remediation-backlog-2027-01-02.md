@@ -1,0 +1,139 @@
+# Academy lesson architecture remediation backlog — 2027-01-02
+
+**Priority:** Website course and AI Skills course first, followed by the remaining five courses.
+**Status:** First-pass structural audit of review drafts. This is a correction backlog, not final editorial approval. No production lesson data was changed.
+
+## Method and interpretation
+
+The scan checks explicit headings/labels and topic terms against `docs/ACADEMY_COURSE_QUALITY_STANDARD.md`. It can miss equivalent wording inside prose; each item should be confirmed during editorial review before adding or changing content. The standard requires outcomes, why/when, topic-specific teaching, a Kenyan example, AI demonstration, verification, relevant privacy/safety, common mistakes, guided practice, independent task, knowledge check/reflection, recap and references for changing/consequential claims.
+
+## Website course — 21 lessons
+
+First-pass structural indicators:
+
+- Explicit learning outcomes: 15/21.
+- Verification/human review/limitations/test language: 19/21.
+- Privacy/safety/accessibility/security language: 17/21.
+- Common mistakes/troubleshooting: 15/21.
+- Explicit independent task/deliverable/submission: 8/21.
+- Knowledge check/reflection: 21/21.
+- Recap: 21/21.
+- Explicit references/sources: 4/21.
+- Guided-practice heading: 21/21.
+
+| Lesson | Explicit gaps to confirm and correct |
+|---|---|
+| Lesson 1 — Understand: Website Planning and AI Foundations | independent, references |
+| Lesson 2 — Apply: Website Planning and AI Foundations | privacy, independent, references |
+| Lesson 3 — Guided practice: Website Planning and AI Foundations | outcomes, privacy, mistakes, references |
+| Lesson 4 — Understand: Write a Website Brief | independent |
+| Lesson 6 — Guided practice: Write a Website Brief | outcomes, mistakes, references |
+| Lesson 7 — Understand: Plan Pages and User Journeys | verification, privacy, independent, references |
+| Lesson 8 — Apply: Plan Pages and User Journeys | independent, references |
+| Lesson 9 — Guided practice: Plan Pages and User Journeys | outcomes, privacy, mistakes, references |
+| Lesson 10 — Understand: Website Copy and Visual Direction | independent, references |
+| Lesson 11 — Apply: Website Copy and Visual Direction | independent, references |
+| Lesson 12 — Guided practice: Website Copy and Visual Direction | outcomes, verification, mistakes, references |
+| Lesson 13 — Understand: Build and Test Responsive Websites | independent |
+| Lesson 14 — Apply: Build and Test Responsive Websites | independent, references |
+| Lesson 15 — Guided practice: Build and Test Responsive Websites | outcomes, mistakes, references |
+| Lesson 16 — Understand: Publish, Secure and Maintain | independent |
+| Lesson 17 — Apply: Publish, Secure and Maintain | independent, references |
+| Lesson 18 — Guided practice: Publish, Secure and Maintain | outcomes, mistakes, references |
+| Lesson 19 — Capstone brief and success criteria | references |
+| Lesson 20 — Build, test and document your project | independent, references |
+| Lesson 21 — Submit, reflect and plan next steps | independent, references |
+
+### Website course correction priorities
+
+1. Add measurable outcomes to each guided-practice lesson and make the independent deliverable distinct from the guided activity.
+2. Add an explicit human verification/checkpoint section to every lesson that teaches AI-generated copy, code, page structure, platform choice, forms or deployment.
+3. Ensure privacy, accessibility and security guidance is specific to the activity: forms and personal data; analytics/cookies; images and copyright; accounts and authentication; payments; hosting, backups and updates.
+4. Include a topic-specific worked example in every lesson. Keep the Nairobi repair-service example clearly fictional; do not imply it is a real client.
+5. Add authoritative references where current platform pricing/features, security recommendations, privacy law or accessibility requirements are discussed. Date-stamp changeable platform guidance.
+6. For the six guided-practice lessons, add required inputs, numbered steps, success criteria, evidence to submit and reflection. For Apply lessons, show expected output, review checkpoints and at least one failure/recovery case.
+
+## AI Skills course — 45 lessons
+
+The consolidated draft currently uses a compact micro-lesson structure. Explicit label coverage:
+- outcome: 45/45.
+- teach: 45/45.
+- example: 3/45.
+- try: 44/45.
+- check: 45/45.
+- verification: 27/45.
+- privacy: 8/45.
+- mistakes: 4/45.
+- independent: 6/45.
+- recap: 0/45.
+- references: 19/45.
+- Each lesson has an ID, Outcome, Teach and Check label; 44/45 have a Try label.
+- Only a small number have a clearly labelled worked-example section; many lessons do not have a separate recap, common-mistakes, privacy/safety or independent-task section.
+
+| Lesson | Explicit gaps to add or verify |
+|---|---|
+| 1. AI in everyday language | example, privacy, mistakes, independent, recap, references |
+| 2. AI you already use in Kenya | privacy, independent, recap, references |
+| 3. How chatbots answer—and why they can be wrong | example, privacy, mistakes, recap |
+| 4. AI, jobs and the human advantage | verification, privacy, mistakes, independent, recap, references |
+| 5. Choose an AI assistant for the task | example, mistakes, independent, recap, references |
+| 6. Create an account and understand free plans | example, mistakes, independent, recap, references |
+| 7. Use text, voice, photos and files on a phone | example, verification, privacy, mistakes, independent, recap, references |
+| 8. Build better conversations and compare tools | example, privacy, mistakes, independent, recap |
+| 9. The IMPACT formula | privacy, mistakes, independent, recap |
+| 10. Give context, examples and a useful role | example, privacy, independent, recap |
+| 11. Break complex tasks into stages | example, privacy, mistakes, independent, recap, references |
+| 12. Ask clarifying questions before drafting | example, privacy, mistakes, independent, recap |
+| 13. Fix weak answers and build a prompt library | example, verification, privacy, mistakes, independent, recap, references |
+| 14. Plan meals and shopping on a budget | example, verification, mistakes, independent, recap |
+| 15. Household budgeting and savings goals | example, verification, privacy, mistakes, independent, recap, references |
+| 16. Study support and helping children learn | example, privacy, mistakes, recap, references |
+| 17. Letters, travel and personal schedules | example, privacy, mistakes, independent, recap |
+| 18. Health and legal questions: use AI carefully | example, privacy, mistakes, independent, recap, references |
+| 19. Write clear emails and difficult messages | example, verification, privacy, mistakes, independent, recap, references |
+| 20. Turn meeting notes into minutes and actions | example, verification, privacy, mistakes, independent, recap, references |
+| 21. Summarise documents and check the summary | example, privacy, mistakes, independent, recap |
+| 22. Use AI with spreadsheets and simple data | example, verification, mistakes, independent, recap, references |
+| 23. Create reports and presentations | example, privacy, mistakes, independent, recap |
+| 24. Improve CVs, cover letters and interviews | example, verification, privacy, mistakes, independent, recap, references |
+| 25. Test a business idea and challenge assumptions | example, verification, privacy, mistakes, independent, recap, references |
+| 26. Understand customers and competitors | example, privacy, mistakes, independent, recap |
+| 27. Costing, pricing and break-even | example, privacy, mistakes, independent, recap, references |
+| 28. Write a one-page business plan | example, privacy, independent, recap |
+| 29. Customer replies, sales follow-up and records | example, verification, privacy, mistakes, independent, recap, references |
+| 30. Find your audience and brand voice | example, verification, privacy, mistakes, independent, recap |
+| 31. Build a practical 30-day content calendar | example, verification, privacy, mistakes, independent, recap, references |
+| 32. Write captions, posts and blog outlines | example, verification, privacy, mistakes, independent, recap, references |
+| 33. Create posters and graphics with Canva or image tools | example, verification, privacy, mistakes, independent, recap, references |
+| 34. Write short video scripts and voice-overs | example, verification, privacy, mistakes, independent, recap, references |
+| 35. Map a task from trigger to verified output | example, privacy, mistakes, independent, recap |
+| 36. Create reusable templates and instructions | example, privacy, mistakes, independent, recap |
+| 37. Design a safe customer enquiry workflow | example, mistakes, independent, recap |
+| 38. Design a content or job-search workflow | example, privacy, mistakes, recap |
+| 39. What never to paste into an AI chat | example, verification, privacy, mistakes, independent, recap, references |
+| 40. Kenya's Data Protection Act and practical AI use | example, verification, mistakes, independent, recap, references |
+| 41. Verify facts, numbers, dates and sources | example, privacy, mistakes, independent, recap |
+| 42. Bias, fairness and human accountability | example, privacy, mistakes, independent, recap, references |
+| 43. Deepfakes, cloned voices, M-Pesa fraud and honest use | example, privacy, recap, references |
+| 44. Choose and scope your real-world AI project | example, mistakes, recap |
+| 45. Build, test, present and reflect | example, try, mistakes, recap |
+
+### AI Skills topic-specific correction priorities
+
+- **Lessons 1–4 (AI foundations):** add a short worked example, when-to-use guidance, a simple verification routine, common misconceptions and a three-point recap. Avoid unsupported claims about job displacement or AI capability.
+- **Lessons 5–8 (tools and mobile use):** cite current official tool documentation for account setup, free-plan limits and phone features; add account security, file/photo permission and sensitive-data checks.
+- **Lessons 9–13 (IMPACT and prompting):** show each IMPACT element in a worked prompt, include a before/after comparison, test criteria, failure case and a reusable prompt deliverable.
+- **Lessons 14–18 (everyday life):** keep budgeting examples illustrative, verify local prices and calculations, protect household/student information, and clearly direct health/legal questions to qualified professionals and current Kenyan sources.
+- **Lessons 19–24 (professional work):** include confidentiality/consent for emails, meetings and documents; verify names, dates, figures and formulas; keep CV and interview claims truthful.
+- **Lessons 25–30 (business):** distinguish assumptions from verified market facts; include source checks for customer/competitor research, costing, pricing and break-even calculations; protect customer records.
+- **Lessons 31–38 (content and workflows):** include copyright/licensing, image/voice consent, disclosure where needed, platform policy checks, human approval points and a documented failure/escalation path.
+- **Lessons 39–43 (responsible use):** cite current ODPC and applicable Kenyan legal guidance, add privacy/data-minimisation scenarios, source-backed verification methods and current fraud/deepfake reporting guidance. Avoid unsourced M-Pesa fraud statistics or claims.
+- **Lessons 44–45 (capstone):** define project scope, success measures, safety review, evidence to submit, presentation criteria and reflection. Ensure the three-task portfolio matches the learner portal rubric.
+
+## Release gates
+
+- Keep the 168 production lesson records and all stable IDs unchanged while improving review drafts.
+- Do not shorten or lengthen production durations as part of editorial drafting; if a lesson genuinely needs more time, propose the duration change separately.
+- Re-run the UUID/title/duration/position comparison after every metadata edit.
+- Review sources for time-sensitive platform, legal, security and fraud guidance immediately before publication.
+- Do not migrate content or alter live quizzes until the full editorial, assessment, authenticated QA and explicit release gates pass.

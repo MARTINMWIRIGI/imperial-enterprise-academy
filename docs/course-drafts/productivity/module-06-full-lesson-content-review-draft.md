@@ -13,6 +13,7 @@ Keep existing lesson IDs, titles, order, 15-minute durations and publication set
 ## Lesson 16 — Understand: Safe Repeatable Work Routines
 
 **Lesson ID:** `8fafc4ae-1aef-4619-904b-2d74ca128740`
+**Duration:** 15 minutes
 
 ### Learning outcomes
 
@@ -118,9 +119,10 @@ Which step in a recurring process should never happen without a person checking 
 
 ---
 
-## Lesson 17 — Apply: Build a human-reviewed workflow
+## Lesson 17 — Apply: Safe Repeatable Work Routines
 
 **Lesson ID:** `f6ea1f10-90d4-4aa0-abd6-3cd5f6e8338f`
+**Duration:** 15 minutes
 
 ### Demonstration goal
 
@@ -192,9 +194,10 @@ A human-reviewed workflow has clear inputs, steps, approval, exception handling 
 
 ---
 
-## Lesson 18 — Guided practice: Map and control one repeatable process
+## Lesson 18 — Guided practice: Safe Repeatable Work Routines
 
 **Lesson ID:** `991219e8-e5d4-4d8d-b455-7b5771f6004d`
+**Duration:** 15 minutes
 
 ### Your challenge
 

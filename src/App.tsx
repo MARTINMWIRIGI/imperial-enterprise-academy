@@ -4,6 +4,7 @@ import { ArrowRight, BarChart3, BookOpen, CheckCircle2, ChevronLeft, ChevronRigh
 import { supabase } from './lib/supabase'
 import './learner-portal-theme.css'
 import './learner-page-redesign.css'
+import './learner-responsive-fixes.css'
 import { MarketingPages } from './components/MarketingPages'
 import { PublicFooter } from './components/PublicFooter'
 const LearningManager = lazy(() => import('./components/LearningManager').then(m => ({ default: m.LearningManager })))

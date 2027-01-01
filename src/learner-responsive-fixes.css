@@ -574,3 +574,13 @@
     min-height:190px!important;padding:23px 18px!important;border-radius:0 0 24px 24px!important;
   }
 }
+
+
+/* Final hierarchy details: dark label with gold type; exactly three white stat tiles. */
+.academy-dashboard main .learner-command-hero > .relative.grid > div:first-child > span:first-child {
+  background:#071827!important;
+  border-color:rgba(255,214,107,.55)!important;
+  color:#ffd66b!important;
+}
+.academy-dashboard main .learner-command-hero > .relative.grid > div:first-child > span:first-child svg { color:#ffd66b!important; }
+.academy-dashboard main .learner-command-hero .learner-hero-footer > div:nth-child(4) { display:none!important; }

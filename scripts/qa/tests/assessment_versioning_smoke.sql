@@ -14,9 +14,12 @@ end $baseline$;
 select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000001',false);
 select public.create_assessment_version('30000000-0000-4000-8000-000000000001') as new_quiz_id \gset
 select public.publish_assessment_version(:'new_quiz_id');
+create temporary table assessment_test_context(new_quiz_id uuid);
+insert into assessment_test_context values (:'new_quiz_id');
 do $version$
-declare v_new uuid := :'new_quiz_id';
+declare v_new uuid;
 begin
+ select new_quiz_id into v_new from assessment_test_context;
  if not (select is_published from public.course_quizzes where id=v_new) then raise exception 'New version not published'; end if;
  if not (select retired_at is not null and not is_published from public.course_quizzes where id='30000000-0000-4000-8000-000000000001') then raise exception 'Previous version not retired'; end if;
  if (select count(*) from public.quiz_questions where quiz_id=v_new) <> 1 then raise exception 'Question clone missing'; end if;
@@ -24,7 +27,8 @@ begin
  if (select id from public.quiz_questions where quiz_id=v_new) = '40000000-0000-4000-8000-000000000001' then raise exception 'Question ID was reused'; end if;
 end $version$;
 insert into public.quiz_attempts(quiz_id,user_id,score)
-values (:'new_quiz_id','00000000-0000-4000-8000-000000000002',100);
+insert into public.quiz_attempts(quiz_id,user_id,score)
+select new_quiz_id,'00000000-0000-4000-8000-000000000002',100 from assessment_test_context;
 do $snapshot$
 begin
  if (select count(*) from public.quiz_attempt_snapshots) <> 1 then raise exception 'New attempt snapshot missing'; end if;

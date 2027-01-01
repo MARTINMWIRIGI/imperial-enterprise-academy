@@ -205,3 +205,24 @@ The free GitHub Actions test harness is now implemented and has passed on a disp
 Detailed report: `docs/qa/assessment-versioning-postgres-test-report-2027-01-01.md`.
 
 **Scope limitation:** this uses a deliberately minimal synthetic schema, not a clone of the production Supabase schema. It is a meaningful PostgreSQL integration smoke test, but not yet production-schema validation or approval to stage/release. Still required: compare the fixture with actual production schema/policies/grants; resolve account-erasure retention; implement cross-family replacement; test concurrency, scoring, attempt limits and invalid payloads; and run full role-based RLS and authenticated portal tests. SQL remains review-only, PR remains draft/unmerged, and production remains untouched.
+
+
+## Production-shaped assessment fixture and certificate-trigger check — 1 January 2027
+
+This section supersedes the earlier note that the PostgreSQL harness was only a minimal synthetic schema.
+
+- Read-only production inspection confirmed the relevant assessment table columns, constraints, foreign-key delete rules, RLS policies, table grants, `submit_course_quiz` definition and the existing quiz-attempt certificate trigger.
+- The fixture was upgraded to match the inspected assessment-table shape more closely: `quiz_answer_keys.question_id` is the primary key (no synthetic `id`); `quiz_attempts` includes `answers`, `score`, `total_questions`, `passed` and `submitted_at`; course/module/quiz/question columns, defaults and relevant checks/relationships are represented.
+- The fixture now includes the principal assessment admin/enrolled-learner/own-attempt policy pattern and represents the existing `issue_certificate_after_quiz_attempt` trigger. The downstream eligibility function is a test stub that records the learner/course pair; the test confirms trigger dispatch and mapping, not actual certificate eligibility or issuance.
+- The revised disposable PostgreSQL 16 workflow [#53193832142](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53193832142) passed on commit `06768b16426c62153c7f462b30bc631e0e7cf519`. The static safety workflow passed on the corresponding revision.
+- Detailed updated report: `docs/qa/assessment-versioning-postgres-test-report-2027-01-01.md`.
+
+### What remains open
+
+- The fixture is not a full production database clone: other tables, all grants/policies and the full certificate eligibility function are not reproduced.
+- The exact production `submit_course_quiz` function has been read and documented but is not yet executed in a faithful isolated test. Its scoring, malformed/missing payload handling, attempt limits and concurrent submissions remain to be tested.
+- The Auth-user FK still cascades to attempts; the proposed immutability trigger blocks that deletion path. Account-erasure and assessment-history retention need an explicit policy decision.
+- Cross-family replacement still needs a safe admin workflow that retires/replaces a different active family atomically.
+- Assessment Studio frontend integration, full role tests and authenticated learner/admin portal QA remain outstanding.
+
+No production SQL writes, data changes, migrations, deployments or PR merges were made. Supabase Free remains the target; all new PostgreSQL integration testing uses disposable GitHub Actions service containers. PR #31 remains open, draft and unmerged. The assessment migration remains under `supabase/review/` and is not approved for staging or production.

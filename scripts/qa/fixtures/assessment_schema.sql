@@ -190,7 +190,7 @@ returns boolean language sql stable security definer set search_path=public as $
   join public.course_lessons l on l.module_id=m.id
   where m.id=p_module_id and c.status='published' and l.is_preview is true
  );
-$;
+$preview_fn$;
 create policy "Enrolled learners and preview modules view course modules" on public.course_modules
 for select to authenticated using (
  exists(select 1 from public.course_enrollments e where e.course_id=course_modules.course_id

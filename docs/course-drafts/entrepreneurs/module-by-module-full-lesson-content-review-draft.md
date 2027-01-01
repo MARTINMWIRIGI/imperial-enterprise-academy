@@ -184,7 +184,9 @@ Each 15-minute lesson should use a short concept explanation, one realistic Keny
 ### Lesson 7 — Understand: Operations, Marketing and Support
 **Lesson ID:** `0c0ca2e5-be4d-4f19-8030-cfddf9acc92a` · **15 minutes**
 
-**Outcomes:** Identify AI use cases across operations, marketing and customer support; distinguish drafting from execution; identify controls for each.
+**Learning outcomes:** Identify AI use cases across operations, marketing and customer support; distinguish drafting from execution; identify controls for each.
+
+**Why it matters:** The same AI tool can create very different risks across stock control, marketing claims and customer support. Each workflow needs its own source of truth and approval boundary.
 
 **Teach:** Operations use cases include SOP drafts, stock exception summaries and scheduling support. Marketing use cases include content variations and campaign planning. Support use cases include response suggestions and ticket categorisation. Each needs accurate source information, approval rules and a route to a person. AI must not invent stock, warranties, delivery dates or policy terms.
 
@@ -194,33 +196,71 @@ Each 15-minute lesson should use a short concept explanation, one realistic Keny
 
 **Prompt:** “For this SME [description], propose two AI-assist use cases each for operations, marketing and support. For each state required source data, human approval, failure mode, privacy risk and a measurable pilot metric. Do not assume integrations exist.”
 
-**Practice:** Select one use case in each function and assign a human owner.
+**Guided practice:** Select one use case in each function and assign a human owner. For each, list approved inputs, expected output, one failure mode and one metric.
 
-**Check:** Why should an AI support assistant not independently promise a refund or delivery date?
+**Verification:** Confirm stock, prices, warranty, delivery, campaign claims and support policies against current approved sources before any output is used.
+
+**Privacy & safety:** Use only authorised and minimised data. Do not paste customer contact details, payment references or private support conversations into an unapproved AI service.
+
+**Common mistakes:** Allowing auto-send without approval, using outdated product sheets, inventing discounts or guarantees and failing to name a human owner.
+
+**Independent task:** Write a one-page use-case proposal for one function with scope, source, owner, approval, failure path and pilot measure.
+
+**Knowledge check:** Why should an AI support assistant not independently promise a refund or delivery date? **Answer:** Those commitments require current policy and authorised human approval.
+
+**Recap:** Separate drafting from execution; use approved sources; define owners, checks and escalation.
+
+**Reflection:** Which of the three functions has the greatest cost of an incorrect AI output in your chosen example?
 
 ### Lesson 8 — Apply: Operations, Marketing and Support
 **Lesson ID:** `cfed7566-a1d7-4179-8a09-f4cd19ae3371` · **15 minutes**
 
-**Outcomes:** Design an assisted workflow; prepare approved source material; create escalation rules.
+**Learning outcomes:** Design an assisted workflow; prepare approved source material; create escalation rules.
+
+**Why it matters:** A workflow with clear source material, approval and stop conditions is easier to test and safer to improve than an open-ended AI assistant.
 
 **Teach:** Reliable workflows define what the model receives, what it may produce, which sources it must use, what it must not decide, who approves the result and what happens when information is missing. Use a controlled knowledge pack with owner, date and version. Do not treat generated content as a live system of record.
+
+**Worked example:** A fictional hardware shop uses a versioned product sheet to draft an enquiry reply. If the sheet does not confirm stock or delivery, the workflow stops and routes the question to the responsible staff member.
 
 **Demonstration:** Draft an SOP for turning an enquiry into an approved response: receive, classify, retrieve approved facts, draft, check, send, log and escalate.
 
 **Prompt:** “Draft a human-supervised workflow for [task]. Include trigger, approved inputs, steps, decision boundaries, approval, escalation, recordkeeping, quality checks and exception handling. Flag missing information rather than inventing it.”
 
-**Practice:** Draw a workflow and add a stop condition for missing or conflicting information.
+**Guided practice:** Draw a workflow and add a stop condition for missing or conflicting information. Test the steps using one complete request and one request with a missing policy detail.
 
-**Check:** What should the assistant do when two approved documents disagree? Stop and escalate to the named owner.
+**Verification and privacy:** Keep the knowledge pack versioned with an owner and review date. Check each response against the approved source before sending. Use synthetic or anonymised enquiries during practice and restrict access to real customer data.
+
+**Common mistakes:** Treating a generated answer as a live record, using an outdated knowledge pack, allowing an assistant to send or change records without approval and having no escalation route.
+
+**Independent task:** Create a workflow test plan with normal, missing-data and conflicting-source cases, including expected result and reviewer.
+
+**Knowledge check:** What should the assistant do when two approved documents disagree? **Answer:** Stop and escalate to the named owner.
+
+**Recap:** Use versioned sources; set decision boundaries; verify before action; stop and escalate on uncertainty.
+
+**Reflection:** What information must the human owner review before approving a response?
 
 ### Lesson 9 — Guided practice: Operations, Marketing and Support
 **Lesson ID:** `6b38bae1-5c9d-44e0-aa61-2d5e4705c5df` · **15 minutes**
 
-**Outcomes:** Test a workflow with normal and exceptional cases; document defects; improve the process.
+**Learning outcomes:** Test a workflow with normal and exceptional cases; document defects; improve the process.
 
-**Activity:** Test the proposed workflow with three fictional cases: complete information, missing information and conflicting information. Record whether the AI output stays within scope and whether escalation works.
+**Why it matters:** A workflow that works only with perfect information is not ready for real use. Exception testing shows whether the process stops safely.
 
-**Deliverable:** Workflow map, approved source checklist, three test cases and a short change log.
+**Worked example:** A fictional customer asks whether a product is available. The normal case uses an approved stock record; the missing-data case triggers a human check; the conflicting-source case pauses the response until the owner resolves it.
+
+**Guided practice:** Test the proposed workflow with three fictional cases: complete information, missing information and conflicting information. Record whether the AI output stays within scope and whether escalation works.
+
+**Verification and privacy:** Use fictional or anonymised test cases. Compare every output with the approved source and confirm that escalation works. Do not use real customer records or private conversations without authorisation.
+
+**Common mistakes:** Testing only the happy path, accepting an unsupported answer, failing to record a defect and treating a stop condition as a workflow failure rather than a safety control.
+
+**Independent task:** Create a fourth test case for an urgent or sensitive enquiry and define who must receive it and what the AI must not do.
+
+**Knowledge check:** What is the safest outcome when a required source is missing? **Answer:** Stop, mark the information as unknown and escalate to the responsible person.
+
+**Recap:** Test normal and exceptional cases; verify outputs; protect customer information; improve the process from recorded defects.
 
 **Reflection:** Which failure would cause the greatest harm if it reached a customer?
 

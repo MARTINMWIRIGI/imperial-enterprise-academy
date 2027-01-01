@@ -144,3 +144,14 @@ The sample production quiz rows also retain a separate explanation field in `qui
 ## 9. Latest automated assessment-bank check
 
 The latest static run `53213608788` passed after the answer-explanation requirement was added. The check covers all six bank artefacts, including the five targeted AI Skills replacements. The result validates structure and the presence of explanatory feedback only; substantive answer correctness remains a separate educator-review gate.
+
+
+## 10. First-pass editorial review of proposed questions
+
+A first-pass editorial review has now been completed across the five full replacement banks and the targeted AI Skills patch. The review checked whether questions align with the revised module topics, whether each keyed answer is defensible, whether distractors are distinguishable and whether the explanations teach the underlying principle.
+
+Small corrections made during review:
+- ChatGPT Mastery Module 4 question 18 now uses a clear complaint-handling sequence (receive, acknowledge, check policy, resolve/escalate and record) and corrects a spelling error.
+- AI Skills Module 1 replacement now tests the foundational meaning and limits of generative AI, avoiding overlap with Module 9's procurement-deadline verification scenario.
+
+No other material answer-key ambiguity was identified in this first pass. This is an editorial review, not a substitute for an independent instructor/subject-matter reviewer. The banks remain review-only until that review and release approval are complete.

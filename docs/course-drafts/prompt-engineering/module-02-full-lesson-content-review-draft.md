@@ -18,7 +18,7 @@ All examples are fictional training scenarios.
 ### Learning outcomes
 Learners can decompose a complex request into objectives, inputs, stages, constraints and deliverables; identify dependencies; and define acceptance criteria for each stage.
 
-### Why structure matters
+### Why this matters
 
 A complex request often combines several different jobs. Asking a model to “research, analyse, recommend and prepare a launch plan” in one sentence can lead to skipped steps, blended assumptions and an answer that is difficult to verify.
 
@@ -36,7 +36,7 @@ Use this sequence:
 6. **Deliverables:** define the format and level of detail.
 7. **Acceptance criteria:** state how a person will judge each output.
 
-### Example: fictional service launch brief
+### Worked example: fictional service launch brief
 
 A fictional training provider wants to prepare an information pack for a new short course. The work can be divided into:
 - Stage 1: organise the confirmed course facts.
@@ -113,7 +113,7 @@ Build a staged prompt and show how to stop, review and correct the work between 
 ### Learning outcomes
 Learners can write a staged prompt, define a checkpoint between stages and prevent unverified assumptions from carrying forward.
 
-### Demonstration scenario
+### Worked example
 
 A fictional analyst must prepare a short briefing from three public documents. The final briefing should include an executive summary, a comparison table and open questions. The analyst does not want the model to fill gaps from memory.
 
@@ -205,6 +205,18 @@ What is the most important checkpoint in your staged workflow, and what evidence
 ### Your challenge
 Design a staged prompt for a fictional analyst preparing a structured comparison brief from supplied public documents.
 
+### Learning outcomes
+Learners can define a staged task, map dependencies, specify allowed inputs and outputs, set acceptance criteria, use stop conditions and review evidence before continuing.
+
+### Why this matters
+Complex prompting is successful when each stage is independently reviewable and errors are prevented from propagating into later decisions.
+
+### Worked example
+A fictional analyst compares three public programme notices. Stage 1 extracts dates and eligibility with source locators; the reviewer corrects one misread date before Stage 2 groups the information. The final brief keeps unresolved details visible.
+
+### Guided practice
+Follow Parts A–D in order. Use the same source pack for each stage, record each checkpoint and do not proceed until the previous stage meets its acceptance criteria.
+
 ### Part A — Define
 State the final deliverable, intended reader and three success criteria. Identify one critical error that must stop the workflow.
 
@@ -230,6 +242,12 @@ Run only the first stage and review it before continuing.
 
 ### Part D — Check and improve
 Record omissions, unsupported claims and source errors. Revise one instruction and rerun the same stage. Compare the results against the same criteria.
+
+### Common mistakes
+Proceeding after an unresolved source error, using different inputs for each stage, failing to define a stop condition, losing source locators and treating a polished recommendation as proof that the earlier extraction was correct.
+
+### Independent task
+Design a second staged prompt for a different low-risk task. Ask a reviewer to identify one missing dependency and one condition that should stop the workflow.
 
 ### Submission evidence
 Submit the task statement, stage map, full prompt, first-stage output excerpt, review notes, revisions and final reflection.

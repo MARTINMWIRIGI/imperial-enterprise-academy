@@ -77,7 +77,7 @@ When AI suggests a formula, verify:
 - Whether the formula matches the question.
 - Whether a small known test case produces the expected result.
 
-### 5. Protect data
+### 5. Privacy and safety
 
 Do not paste payroll, customer contact details, bank information, identity documents or confidential company data into a general AI assistant without an authorised secure process. Use fictional or anonymised sample data for learning.
 
@@ -258,6 +258,15 @@ Describe the data, ask a precise question, test the formula and interpret only w
 ### Your challenge
 
 Use this fictional sample dataset to calculate a total and average, inspect data quality and create a short summary.
+
+### Learning outcomes
+Learners can inspect a simple dataset, calculate and verify totals and averages, identify data-quality issues and write a summary that does not exceed the evidence.
+
+### Why this matters
+A correct calculation is only useful when the data is fit for purpose and the conclusion matches what was actually measured.
+
+### Worked example
+For a fictional five-day sample with 6, 9, 5, 8 and 7 orders, the total is 35 and the average is 7 orders per day. This describes the sample only; it does not forecast next week.
 
 | Day | Orders |
 |---|---:|

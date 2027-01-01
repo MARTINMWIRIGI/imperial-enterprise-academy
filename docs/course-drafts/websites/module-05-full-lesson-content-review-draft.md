@@ -18,6 +18,9 @@ Technical instructions must be checked against the current platform and browser 
 ### Learning outcomes
 Learners can explain responsive design, identify core page components, understand semantic HTML and describe a practical testing process for layout, functionality and accessibility.
 
+### Why this matters
+Visitors use different screens, input methods and assistive technologies. A responsive page must preserve the content and actions they need instead of merely shrinking a desktop layout.
+
 ### What responsive design means
 
 A responsive website adapts its layout and content to different screen sizes and input methods. It should remain usable on a small phone, tablet, laptop and large display without forcing visitors to zoom or scroll sideways.
@@ -59,6 +62,9 @@ Check:
 - errors that are explained in text;
 - reduced-motion preferences where animation is used.
 
+### Worked example
+A fictional repair service hero section has a heading, one-sentence service explanation, authorised image and enquiry link. On a narrow screen the content stacks without hiding the image or action; on a wider screen it can sit in two columns while preserving reading order.
+
 ### AI-generated code needs review
 
 AI may produce code that appears correct but contains broken interactions, inaccessible controls, unsafe handling of input or dependencies that are unsuitable. Read the code, test it and understand the parts you intend to maintain.
@@ -75,6 +81,15 @@ AI may produce code that appears correct but contains broken interactions, inacc
 5. Ask AI to review a component or code excerpt.
 6. Apply one fix at a time and retest.
 7. Record remaining issues.
+
+### Verification, privacy and safety
+Check the link destination, image source and alternative text, form labels, focus order and actual keyboard/touch behaviour. Use only authorised images and approved business copy. Never paste private customer details, credentials or confidential source code into an unapproved AI service.
+
+### Independent task
+Choose a second component and write a test card with expected mobile/desktop behaviour, keyboard steps, image or form checks, result and unresolved defects.
+
+### References
+W3C WCAG 2.2 Quick Reference: https://www.w3.org/WAI/WCAG22/quickref/. Use manual testing as well; automated checks do not prove that every user journey works.
 
 ### Common mistakes
 - Designing only for a desktop screenshot.
@@ -123,6 +138,9 @@ Which part of your page is most likely to fail on a narrow screen, and how will 
 ### Demonstration goal
 Build or adapt a simple page section and test its layout and functionality across viewport sizes.
 
+### Why this matters
+A component that looks correct in one screenshot may still fail when a visitor uses a different screen, keyboard or assistive technology.
+
 ### Learning outcomes
 Learners can use AI to assist with a responsive component, preserve the approved content and verify the component's behaviour.
 
@@ -166,6 +184,12 @@ Test:
 
 Use browser developer tools or actual devices. A screenshot alone cannot prove the link, keyboard or form works.
 
+### Worked example
+A fictional repair service hero section uses an approved heading and contact link. The learner tests a long heading, a missing image and keyboard navigation, then records whether the layout and action remain usable.
+
+### Verification, privacy and safety
+Confirm the link reaches the approved route, the image is authorised, alt text matches its purpose and focus remains visible. Do not use real customer images or private information without permission; use sample content in AI prompts.
+
 ### Step 4 — Fix the root cause
 
 If a heading overflows, inspect fixed widths, font sizing and text wrapping. If the image distorts, use an appropriate aspect ratio and fit rule. If the button is difficult to tap, adjust size and spacing. Avoid hiding overflow as a quick fix when it conceals content.
@@ -178,6 +202,9 @@ If a heading overflows, inspect fixed widths, font sizing and text wrapping. If 
 5. Test keyboard focus and link destinations.
 6. Fix one issue at a time.
 7. Record screenshots and functional test notes.
+
+### Independent task
+Create a separate test plan for a navigation menu or contact form, including expected behaviour, keyboard path, error state, approved destination and evidence to capture.
 
 ### Common mistakes
 - Hard-coded widths.
@@ -226,6 +253,15 @@ What is one interaction that a screenshot cannot prove is working?
 ### Your challenge
 Build or adapt one responsive page section and document its tests.
 
+### Learning outcomes
+Learners can state expected responsive behaviour, implement or adapt a component, test interactions and document defects and fixes.
+
+### Why this matters
+A component should be considered ready only when visitors can see, understand and operate it across the intended devices and input methods.
+
+### Worked example
+A fictional contact form is tested at narrow and wide widths. Required fields have visible labels, errors are explained in text, keyboard focus is visible and a test enquiry reaches the approved recipient.
+
 ### Part A — Define
 Choose a component such as navigation, hero, service card, FAQ or contact form. State expected behaviour at mobile and desktop widths.
 
@@ -238,11 +274,23 @@ Build the component with semantic structure and responsive layout. Keep the exis
 ### Part D — Check and improve
 Test at narrow, medium and wide widths. Check keyboard operation, focus, text contrast, labels, links, image alternatives and horizontal overflow. Record defects and retest after changes.
 
+### Verification, privacy and safety
+Use approved content and authorised images. For forms, use synthetic test submissions, verify the approved recipient and do not collect unnecessary personal information. Confirm that error messages do not expose sensitive values.
+
+### Common mistakes
+Testing only one screen size, relying on screenshots, removing focus indicators, using unlabeled fields, hiding overflow instead of fixing it and failing to retest after a change.
+
 ### Submission evidence
 Submit a component preview, brief code or implementation notes, viewport test evidence, interaction test notes and remaining issues.
 
 ### Success criteria
 Responsive layout; working interactions; readable content; semantic structure; accessible controls; and documented tests.
+
+### Independent task
+Ask a second person to complete the component's main task using a different input method. Record the result, one issue found and the fix or follow-up action.
+
+### References
+W3C WCAG 2.2 Quick Reference: https://www.w3.org/WAI/WCAG22/quickref/. Validate the implemented page against the relevant criteria and user tasks.
 
 ### Knowledge check
 

@@ -48,21 +48,21 @@ The proposed questions below are a review set. They are not inserted into produc
 
 **Q1.** A team produces a fixed weekly report using the same headings and simple totals. What should it consider before adding AI?
 
-A. Whether a template and verified formulas already meet the need.  
-B. Whether every step can be automated.  
-C. Whether confidential files can be uploaded.  
+A. Whether every step can be automated.  
+B. Whether confidential files can be uploaded.  
+C. Whether a template and verified formulas already meet the need.  
 D. Whether AI can approve the report.
 
-**Correct:** A. A simple template and fixed formulas may be more reliable and efficient for predictable work.
+**Correct:** C. A simple template and fixed formulas may be more reliable and efficient for predictable work.
 
 **Q2.** A model produces a confident answer with a date that does not appear in the supplied notes. What is the right response?
 
 A. Keep the date because it sounds plausible.  
 B. Ask the model to choose a likely date.  
-C. Remove or mark the date as unconfirmed and check an authoritative source.  
-D. Publish the answer and correct it later.
+C. Publish the answer and correct it later.
+D. Remove or mark the date as unconfirmed and check an authoritative source.  
 
-**Correct:** C. Missing facts must remain visible and be checked against an authoritative source.
+**Correct:** D. Missing facts must remain visible and be checked against an authoritative source.
 
 **Q3.** Which factor is most important when deciding whether a task is suitable for AI assistance?
 
@@ -76,58 +76,58 @@ D. Whether a colleague has used AI before.
 **Q4.** A task involves a sensitive employment decision. What is the safest approach?
 
 A. Let AI make the decision.  
-B. Use a public chatbot with employee details.  
-C. Keep the decision under authorised human judgement and follow approved procedures.  
+B. Keep the decision under authorised human judgement and follow approved procedures.  
+C. Use a public chatbot with employee details.  
 D. Ask AI to approve the decision after a short prompt.
 
-**Correct:** C. Sensitive, high-impact decisions require authorised human oversight and approved processes.
+**Correct:** B. Sensitive, high-impact decisions require authorised human oversight and approved processes.
 
 **Q5.** A learner wants to know whether AI improved a workflow. What should be measured?
 
-A. Only the time taken to generate the first draft.  
-B. Total task time including setup, review and correction, plus output quality.  
+A. Total task time including setup, review and correction, plus output quality.  
+B. Only the time taken to generate the first draft.  
 C. The number of prompts used.  
 D. The length of the AI response.
 
-**Correct:** B. Productivity must account for the complete workflow and quality.
+**Correct:** A. Productivity must account for the complete workflow and quality.
 
 ### Module 2 — Organise Tasks, Meetings and Projects
 
 **Q1.** A registration form must be tested before the public registration link is shared. What does this represent?
 
-A. A task dependency.  
-B. An unrelated activity.  
-C. A completed decision.  
-D. A reason to remove the form.
+A. An unrelated activity.  
+B. A completed decision.  
+C. A reason to remove the form.
+D. A task dependency.  
 
-**Correct:** A. The form test must happen before the dependent task.
+**Correct:** D. The form test must happen before the dependent task.
 
 **Q2.** Meeting notes say, “We could ask Amina to prepare the draft.” What should the action register show?
 
 A. Amina is confirmed as owner.  
-B. The task is complete.  
-C. This is a proposal; the owner needs confirmation.  
+B. This is a proposal; the owner needs confirmation.  
+C. The task is complete.  
 D. A due date should be invented.
 
-**Correct:** C. A suggestion is not an agreed commitment.
+**Correct:** B. A suggestion is not an agreed commitment.
 
 **Q3.** A team has 12 hours available but estimates 18 hours of work. What should the planner do?
 
-A. Schedule all 18 hours anyway.  
-B. Ignore the estimates.  
-C. Reprioritise, reduce scope or obtain more capacity.  
+A. Reprioritise, reduce scope or obtain more capacity.  
+B. Schedule all 18 hours anyway.  
+C. Ignore the estimates.  
 D. Ask AI to hide the capacity problem.
 
-**Correct:** C. A realistic plan must fit available capacity or explicitly change the scope/resources.
+**Correct:** A. A realistic plan must fit available capacity or explicitly change the scope/resources.
 
 **Q4.** Which information should be included in an action register?
 
-A. Action, owner where confirmed, due date where confirmed, dependency and status.  
-B. Guessed owners and dates.  
-C. Only meeting discussion.  
+A. Guessed owners and dates.  
+B. Only meeting discussion.  
+C. Action, owner where confirmed, due date where confirmed, dependency and status.  
 D. Personal opinions about attendees.
 
-**Correct:** A. An action register makes responsibilities and status clear without inventing missing details.
+**Correct:** C. An action register makes responsibilities and status clear without inventing missing details.
 
 **Q5.** What is the difference between a decision and an open question?
 
@@ -170,58 +170,58 @@ D. A final contract whether accepted or not.
 **Q4.** An AI rewrite changes “we aim to deliver” to “we guarantee delivery”. What should the reviewer do?
 
 A. Keep the stronger phrase.  
-B. Restore the original level of certainty.  
-C. Add a deadline.  
-D. Remove the source brief.
+B. Add a deadline.  
+C. Remove the source brief.
+D. Restore the original level of certainty.  
 
-**Correct:** B. The rewrite must not turn an intention into an unauthorised promise.
+**Correct:** D. The rewrite must not turn an intention into an unauthorised promise.
 
 **Q5.** Which practice improves document accessibility?
 
-A. Use headings in a logical order and descriptive link text.  
-B. Use colour as the only way to communicate meaning.  
+A. Use colour as the only way to communicate meaning.  
+B. Use headings in a logical order and descriptive link text.  
 C. Put all information in one image.  
 D. Remove labels from forms.
 
-**Correct:** A. Semantic structure and descriptive links help readers navigate and understand the document.
+**Correct:** B. Semantic structure and descriptive links help readers navigate and understand the document.
 
 ### Module 4 — Summarise Documents and Research
 
 **Q1.** A report says 40 people responded to a survey. Which statement is supported?
 
 A. Everyone agrees.  
-B. Forty people responded to the survey.  
-C. Every customer wants the same thing.  
+B. Every customer wants the same thing.  
+C. Forty people responded to the survey.  
 D. The survey represents all age groups equally.
 
-**Correct:** B. The statement preserves the scope of the reported sample.
+**Correct:** C. The statement preserves the scope of the reported sample.
 
 **Q2.** An AI-generated citation appears in a summary. What should happen before relying on it?
 
-A. Check that the source exists and supports the claim.  
-B. Assume it is correct.  
+A. Assume it is correct.  
+B. Check that the source exists and supports the claim.  
 C. Copy it into more documents.  
 D. Remove the original source.
 
-**Correct:** A. Citations must be verified against the actual source.
+**Correct:** B. Citations must be verified against the actual source.
 
 **Q3.** A source does not state whether a provider is accredited. What should the summary say?
 
 A. The provider is accredited.  
 B. Accreditation is guaranteed.  
-C. The source does not establish the provider's accreditation status.  
-D. Accreditation can be assumed from the provider's website design.
+C. Accreditation can be assumed from the provider's website design.
+D. The source does not establish the provider's accreditation status.  
 
-**Correct:** C. Do not infer a status the source does not establish.
+**Correct:** D. Do not infer a status the source does not establish.
 
 **Q4.** Which is an interpretation rather than a direct source fact?
 
-A. “The report states that the programme lasts six weeks.”  
-B. “The document was published in March.”  
-C. “The programme is relatively short.”  
+A. “The programme is relatively short.”  
+B. “The report states that the programme lasts six weeks.”  
+C. “The document was published in March.”  
 D. “The table lists 40 respondents.”
 
-**Correct:** C. “Relatively short” is an interpretation that depends on a comparison or judgement.
+**Correct:** A. “Relatively short” is an interpretation that depends on a comparison or judgement.
 
 **Q5.** Two sources disagree. What should the learner compare?
 
@@ -237,11 +237,11 @@ D. Which summary was generated first.
 **Q1.** A spreadsheet contains 10, 12 and 8 units sold. What is the total?
 
 A. 10  
-B. 20  
-C. 30  
+B. 30  
+C. 20  
 D. 40
 
-**Correct:** C. The total is 10 + 12 + 8 = 30.
+**Correct:** B. The total is 10 + 12 + 8 = 30.
 
 **Q2.** A cell expected to contain a number is stored as text. What should happen before relying on a formula?
 
@@ -254,50 +254,50 @@ D. Replace every value with zero.
 
 **Q3.** A formula returns a total that is higher than the manual check. What should be inspected first?
 
-A. The range, duplicate rows and included values.  
-B. The spreadsheet theme.  
-C. The file name only.  
+A. The spreadsheet theme.  
+B. The file name only.  
+C. The range, duplicate rows and included values.  
 D. The number of colours in the table.
 
-**Correct:** A. The selected range and underlying records are common sources of errors.
+**Correct:** C. The selected range and underlying records are common sources of errors.
 
 **Q4.** A blank cell appears in a sales table. What is the safest interpretation?
 
-A. It definitely means zero sales.  
-B. It must be replaced with the average.  
-C. Its meaning must be confirmed before calculating or interpreting.  
+A. Its meaning must be confirmed before calculating or interpreting.  
+B. It definitely means zero sales.  
+C. It must be replaced with the average.  
 D. The whole dataset is invalid.
 
-**Correct:** C. A blank may mean missing, not recorded or zero; confirm its meaning.
+**Correct:** A. A blank may mean missing, not recorded or zero; confirm its meaning.
 
 **Q5.** A five-day sample shows an average of eight orders per day. What does this prove?
 
 A. The business will receive eight orders every day.  
-B. The five-day sample average is eight orders per day.  
-C. Profit is eight currency units per day.  
-D. Future demand is guaranteed.
+B. Profit is eight currency units per day.  
+C. Future demand is guaranteed.
+D. The five-day sample average is eight orders per day.  
 
-**Correct:** B. The conclusion must stay within the sample and measure.
+**Correct:** D. The conclusion must stay within the sample and measure.
 
 ### Module 6 — Safe Repeatable Work Routines
 
 **Q1.** What should be mapped before automating a recurring process?
 
-A. Trigger, owner, inputs, steps, decisions, output and approval.  
-B. Only the final output.  
-C. Only the AI prompt.  
-D. The software colour scheme.
+A. Only the final output.  
+B. Only the AI prompt.  
+C. The software colour scheme.
+D. Trigger, owner, inputs, steps, decisions, output and approval.  
 
-**Correct:** A. A process must be understood before it is automated.
+**Correct:** D. A process must be understood before it is automated.
 
 **Q2.** An AI-assisted workflow receives a sensitive complaint. What should happen?
 
-A. AI decides the outcome.  
-B. The case follows the defined human escalation route.  
+A. The case follows the defined human escalation route.  
+B. AI decides the outcome.  
 C. The complaint is deleted.  
 D. AI invents a policy response.
 
-**Correct:** B. Sensitive or high-impact exceptions need an appropriate person.
+**Correct:** A. Sensitive or high-impact exceptions need an appropriate person.
 
 **Q3.** Why is a manual fallback important?
 
@@ -311,20 +311,20 @@ D. It bypasses access controls.
 **Q4.** The source totals do not reconcile. What should the workflow do?
 
 A. Ask AI to adjust the numbers.  
-B. Stop and route the discrepancy for human checking.  
-C. Publish the summary anyway.  
+B. Publish the summary anyway.  
+C. Stop and route the discrepancy for human checking.  
 D. Delete the source.
 
-**Correct:** B. The process must not hide or guess through a data discrepancy.
+**Correct:** C. The process must not hide or guess through a data discrepancy.
 
 **Q5.** Which is an appropriate AI role in a low-risk workflow?
 
-A. Drafting a summary from approved aggregate data for human review.  
-B. Sending a sensitive message without approval.  
+A. Sending a sensitive message without approval.  
+B. Drafting a summary from approved aggregate data for human review.  
 C. Approving a refund automatically.  
 D. Changing financial records without an authorised person.
 
-**Correct:** A. A bounded drafting step with human review is a proportionate use.
+**Correct:** B. A bounded drafting step with human review is a proportionate use.
 
 ### Module 7 — Personal Productivity Capstone
 
@@ -357,21 +357,21 @@ D. An estimated saving without observation.
 
 **Q4.** A trial shows that a template is faster and more reliable than AI for a fixed report. What is the sound conclusion?
 
-A. The trial failed because AI was not used.  
-B. The template is currently more suitable for that task.  
+A. The template is currently more suitable for that task.  
+B. The trial failed because AI was not used.  
 C. AI must be used anyway.  
 D. The results should be changed.
 
-**Correct:** B. Choosing the better method is evidence of sound judgement.
+**Correct:** A. Choosing the better method is evidence of sound judgement.
 
 **Q5.** A learner's AI output contains an error that was corrected before use. What should the portfolio record?
 
 A. Hide the error.  
-B. Record the error, correction and verification method.  
-C. Claim that no errors can occur.  
-D. Delete the test evidence.
+B. Claim that no errors can occur.  
+C. Delete the test evidence.
+D. Record the error, correction and verification method.  
 
-**Correct:** B. Documenting errors and corrections demonstrates responsible evaluation.
+**Correct:** D. Documenting errors and corrections demonstrates responsible evaluation.
 
 ---
 

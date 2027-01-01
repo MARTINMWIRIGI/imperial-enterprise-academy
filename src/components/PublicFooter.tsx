@@ -5,6 +5,11 @@ type Props = { onSignup: () => void }
 const groups = [
   { title: 'LEARN', links: [{ label: 'All programmes', href: '/programmes' }, { label: 'How it works', href: '/how-it-works' }, { label: '28-Day AI Challenge', href: '/ai-challenge' }] },
   { title: 'THE ACADEMY', links: [{ label: 'About us', href: '/about' }, { label: 'Home', href: '/' }] },
+  { title: 'IMPERIAL ENTERPRISE', links: [
+    { label: 'Main website', href: 'https://imperialenterprise.co.ke/' },
+    { label: 'Technology & digital services', href: 'https://imperialenterprise.co.ke/services' },
+    { label: 'About Imperial Enterprise Kenya', href: 'https://imperialenterprise.co.ke/about' },
+  ] },
 ]
 
 export function PublicFooter({ onSignup }: Props) {
@@ -38,7 +43,7 @@ export function PublicFooter({ onSignup }: Props) {
     </div>
     <div className="academy-footer-bottom">
       <span>© {new Date().getFullYear()} Imperial Enterprise Kenya. All rights reserved.</span>
-      <a href="/">Imperial Enterprise Academy <span aria-hidden="true">↗</span></a>
+      <a href="https://imperialenterprise.co.ke/">Imperial Enterprise Kenya <span aria-hidden="true">↗</span></a>
     </div>
   </footer>
 }

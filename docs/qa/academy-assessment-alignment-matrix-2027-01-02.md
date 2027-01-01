@@ -168,3 +168,6 @@ It proposes:
 - preservation of the two historical AI Skills Module 1 attempts on the old quiz version.
 
 The manifest contains exact live module/quiz IDs from the read-only snapshot and the relevant bank source for each module. It is not executable and has not been approved for production.
+
+
+The latest static run `53214011121` also validates the import manifest against the read-only production quiz snapshot: all 54 quiz IDs match, the 48/6 replacement/retention split is correct, the 270-question proposal is consistent, and the two AI Skills Module 1 attempts are explicitly protected.

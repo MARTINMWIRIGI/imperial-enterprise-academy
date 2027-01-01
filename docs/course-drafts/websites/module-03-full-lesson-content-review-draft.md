@@ -16,6 +16,9 @@
 ### Learning outcomes
 Learners can explain information architecture, build a simple sitemap, map a visitor journey and organise navigation around visitor tasks.
 
+### Why this matters
+A visitor-centred structure helps people find answers and complete tasks without guessing where information is hidden.
+
 ### Information architecture
 
 Information architecture (IA) is the way a website's content is organised and labelled so visitors can find what they need. It includes page hierarchy, navigation labels, relationships between pages and the way information is grouped.
@@ -60,6 +63,9 @@ A user journey shows the steps a visitor takes to complete a task. For an enquir
 
 At each step, ask what information is needed, what might confuse the visitor and what happens if the action fails.
 
+### Verification, privacy and safety
+Confirm that every listed service and page reflects approved business information. If a journey uses a form, collect only the details needed for the stated purpose, identify the recipient and test the confirmation/error states. Do not place private customer details in sample journeys or AI prompts.
+
 ### Navigation and page hierarchy
 
 Keep the main navigation short and descriptive. Use labels such as Services, About and Contact rather than vague labels such as Discover or Explore when the visitor's task is clear. Ensure the same page can be reached through relevant contextual links without creating duplicate or confusing routes.
@@ -76,6 +82,9 @@ Keep the main navigation short and descriptive. Use labels such as Services, Abo
 5. Identify missing information and possible dead ends.
 6. Ask AI to critique the sitemap.
 7. Check the result with a real or representative user.
+
+### Independent task
+Create a sitemap for a second fictional business and explain how its audience and main visitor task change the page hierarchy and navigation labels.
 
 ### Common mistakes
 - Organising pages around internal jargon.
@@ -124,6 +133,9 @@ Where might a first-time visitor get stuck on your proposed website?
 ### Demonstration goal
 Turn a business brief into a sitemap and a tested visitor journey.
 
+### Why this matters
+A journey map exposes missing pages, confusing links and form failures before a visitor encounters them.
+
 ### Learning outcomes
 Learners can draft page hierarchy, define page purpose, connect pages with contextual links and identify journey failures.
 
@@ -161,6 +173,9 @@ Visitor opens Home → selects Programmes → reviews course information → che
 
 Test the journey on mobile. Make sure navigation, forms and buttons are usable by keyboard and screen-reader users as well as touch users.
 
+### Verification, privacy and accessibility
+Confirm all programme categories and claims with the owner before publishing. Test navigation, forms, error messages and confirmation states on mobile and desktop. Enquiry forms should collect only necessary information and send it to an approved recipient. Check keyboard access, focus order, labels and screen-reader output against recognised accessibility guidance.
+
 ### Step 4 — Ask AI to find gaps
 
 Prompt:
@@ -174,6 +189,9 @@ Prompt:
 5. Ask AI to identify gaps.
 6. Walk through the journey on a phone-sized screen.
 7. Record improvements and unresolved owner questions.
+
+### Independent task
+Create a second journey for a different visitor goal, such as finding service-area information or checking a support question. State the expected page, action, success state and failure recovery.
 
 ### Common mistakes
 - Publishing unconfirmed programme or service details.
@@ -222,6 +240,15 @@ Which page or link is most important to the primary visitor journey, and how wil
 ### Your challenge
 Create a sitemap and map two visitor journeys for a fictional or authorised business website.
 
+### Learning outcomes
+Learners can organise pages into a clear hierarchy, label navigation for visitors, map two complete tasks and test the journeys for accessibility and dead ends.
+
+### Why this matters
+The sitemap explains where information lives; the journey proves whether a visitor can actually reach it and complete a task.
+
+### Worked example
+A fictional Nairobi home-repair service has confirmed plumbing and appliance-repair services. A visitor journey starts on Home, opens the relevant service page, checks the process and uses the approved enquiry route. A service the business has not confirmed is left out of the sitemap.
+
 ### Part A — Define
 Choose the primary visitor and identify two tasks they need to complete.
 
@@ -240,11 +267,23 @@ Create:
 ### Part D — Check and improve
 Walk through each journey on mobile and desktop. Check keyboard access, link clarity, form path, confirmation state and dead ends. Ask a reviewer to complete the journey without guidance.
 
+### Verification, privacy and safety
+Confirm all page content and service claims with the owner. Use only fictional or authorised information in practice. Forms should collect the minimum details needed, state what happens next and send submissions to an approved recipient. Do not include passwords, payment credentials or private customer records.
+
+### Common mistakes
+Creating pages for unconfirmed services, using internal jargon in navigation, leaving a journey without a confirmation state, and testing only with the person who designed it.
+
 ### Submission evidence
 Submit the sitemap, page-purpose table, two user journeys, test notes and a list of unresolved questions.
 
 ### Success criteria
 Clear hierarchy; visitor-centred labels; complete journeys; no unsupported content; and accessible next actions.
+
+### Independent task
+Ask a second person to complete one journey without help. Record one point of confusion, the correction made and the result of the retest.
+
+### References
+W3C Web Accessibility Initiative, WCAG 2.2 Quick Reference: https://www.w3.org/WAI/WCAG22/quickref/. Use the current standard and test the actual implementation; a checklist alone does not prove conformance.
 
 ### Knowledge check
 

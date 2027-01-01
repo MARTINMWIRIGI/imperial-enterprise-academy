@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-: "\${PGHOST:?PGHOST is required}"
-: "\${PGUSER:?PGUSER is required}"
-: "\${PGDATABASE:?PGDATABASE is required}"
-: "\${PGPASSWORD:?PGPASSWORD is required}"
+: "${PGHOST:?PGHOST is required}"
+: "${PGUSER:?PGUSER is required}"
+: "${PGDATABASE:?PGDATABASE is required}"
+: "${PGPASSWORD:?PGPASSWORD is required}"
 
 psql -v ON_ERROR_STOP=1 <<'SQL'
 insert into auth.users(id) values ('91000000-0000-4000-8000-000000000001');

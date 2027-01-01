@@ -32,8 +32,6 @@ CREATE TABLE public.certificates(id uuid);
 CREATE TABLE public.course_enrollments(id uuid);
 CREATE TABLE public.course_modules(id uuid);
 CREATE TABLE public.course_lessons(id uuid);
-CREATE TABLE public.course_lessons(id uuid);
-CREATE TABLE public.course_modules(id uuid);
 CREATE TABLE public.course_quizzes(id uuid);
 CREATE TABLE public.courses(id uuid);
 CREATE TABLE public.learner_portfolio_items(id uuid);

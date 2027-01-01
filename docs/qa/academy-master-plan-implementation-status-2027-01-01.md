@@ -226,3 +226,15 @@ This section supersedes the earlier note that the PostgreSQL harness was only a 
 - Assessment Studio frontend integration, full role tests and authenticated learner/admin portal QA remain outstanding.
 
 No production SQL writes, data changes, migrations, deployments or PR merges were made. Supabase Free remains the target; all new PostgreSQL integration testing uses disposable GitHub Actions service containers. PR #31 remains open, draft and unmerged. The assessment migration remains under `supabase/review/` and is not approved for staging or production.
+
+
+## Atomic cross-family assessment replacement tested — 1 January 2027
+
+- Added review-only RPC `public.replace_published_assessment_family(p_new_quiz_id, p_current_quiz_id)` to handle replacing a currently published quiz with a different assessment family in the same module.
+- The RPC uses a module-level transaction advisory lock, validates the current and replacement quizzes, checks the replacement is complete, and retires/publishes in one transaction. It rejects ambiguous modules and preserves attempts on the old quiz.
+- Extended the disposable PostgreSQL smoke test to prove the normal same-family publish RPC rejects a cross-family publish, then the replacement RPC switches active families atomically while preserving the previous attempt.
+- PostgreSQL integration [#53194256989](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53194256989) and static safety check [#53194256955](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53194256955) both passed on commit `ca98b5b7271f21dbe676ca0f2c20e401ff19a155`.
+- The test is still on a disposable, production-shaped assessment fixture, not a full production clone. The actual certificate eligibility implementation and exact `submit_course_quiz` end-to-end path still require isolated regression coverage.
+- Account deletion remains intentionally unresolved: production's `quiz_attempts.user_id` FK cascades on Auth-user deletion, while the immutable-attempt guard rejects deletion. No retention policy has been assumed or implemented.
+
+The cross-family replacement workflow is therefore implemented and smoke-tested in review-only SQL, but it is not a production migration. PR #31 remains draft/unmerged; no staging/production SQL, deployments or learner data changes were made. Supabase Free remains in use.

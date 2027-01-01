@@ -28,8 +28,26 @@ Week 2: prepare safe sample data and test.
 Week 3: compare outputs and correct issues.
 Week 4: decide whether to stop, revise or expand.
 
-### Capstone — 30-day AI adoption plan
-Submit problem statement, evidence, workflow map, pilot scope, cost assumptions, risk register, human checkpoints, success measures and a go/no-go decision.
+### Capstone — 90-day SME AI adoption roadmap
 
-### Rubric (100)
-Problem evidence 15; opportunity selection 15; workflow design 15; pilot design 15; cost/benefit reasoning 15; risk and privacy 15; measurement and decision 10.
+Present an actionable, evidence-aware 90-day AI adoption roadmap for one real customer or operational problem and one low-risk, measurable pilot.
+
+Include:
+1. **Problem and evidence:** identify the affected customer/team and distinguish real evidence from assumptions.
+2. **Baseline:** describe the current process, frequency, time, errors or delays.
+3. **Opportunity selection:** compare possible tasks by value, effort, frequency, risk, data sensitivity and reviewability.
+4. **Workflow map:** show trigger, inputs, steps, owner, decision points, hand-offs, exception path and outcome.
+5. **Pilot design:** define scope, owner, approved tool, safe inputs, expected output, human review, fallback and stop conditions.
+6. **Cost and benefit assumptions:** include subscription, implementation, training, integration, staff review and correction costs. Separate known figures from estimates.
+7. **Risk register:** cover privacy, security, accuracy, bias, vendor dependency, adoption, customer impact and accountability, with mitigations.
+8. **90-day roadmap:** days 1–30 baseline and controlled pilot; days 31–60 conditional refinement/rollout; days 61–90 measurement and stop/revise/scale decision.
+9. **Measures and decision:** define baseline, target, actual result or clearly labelled forecast, owner and go/no-go rationale.
+
+No generated market-size estimate or forecast may be presented as verified evidence. Use fictional or authorised non-sensitive information.
+
+### Rubric (100 points)
+- Problem evidence and fit — 15
+- Workflow and pilot design — 25
+- Adoption roadmap and implementation — 25
+- Cost, risk, privacy and human controls — 20
+- Measurement and go/no-go decision — 15

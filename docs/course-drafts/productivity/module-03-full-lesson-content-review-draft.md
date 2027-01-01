@@ -122,7 +122,7 @@ Think of a message you recently wrote. What did the reader need to know, and wha
 
 ---
 
-## Lesson 8 — Apply: Draft and refine a document pack
+## Lesson 8 — Apply: Draft Professional Documents
 
 **Lesson ID:** `f173a8c8-a7ff-454c-9261-e4869f02ffc7`  
 **Duration:** 15 minutes  
@@ -219,7 +219,7 @@ One source brief can support several documents, but each audience needs differen
 
 ---
 
-## Lesson 9 — Guided practice: Produce a professional document pack
+## Lesson 9 — Guided practice: Draft Professional Documents
 
 **Lesson ID:** `6e6b29f4-69a6-432a-b47d-baf93d1c3731`  
 **Duration:** 15 minutes  

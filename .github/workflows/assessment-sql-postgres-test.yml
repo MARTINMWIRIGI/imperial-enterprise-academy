@@ -16,11 +16,16 @@ permissions:
 
 jobs:
   assessment-sql-postgres:
+    name: PostgreSQL ${{ matrix.postgres-version }} integration
+    strategy:
+      fail-fast: false
+      matrix:
+        postgres-version: [16, 17]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     services:
       postgres:
-        image: postgres:16
+        image: postgres:${{ matrix.postgres-version }}
         env:
           POSTGRES_USER: postgres
           POSTGRES_PASSWORD: academy_test_password

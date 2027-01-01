@@ -54,10 +54,6 @@ SET ROLE supabase_admin;
 CREATE SEQUENCE public.existing_supabase_admin_owned_seq;
 RESET ROLE;
 
-CREATE FUNCTION public.has_published_preview_lesson(p_course_id uuid)
-RETURNS boolean LANGUAGE sql AS $ SELECT false $;
-GRANT EXECUTE ON FUNCTION public.has_published_preview_lesson(uuid) TO anon, authenticated;
-
 CREATE FUNCTION public.enforce_mpesa_stk_verification()
 RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN

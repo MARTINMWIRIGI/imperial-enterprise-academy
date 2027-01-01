@@ -629,6 +629,102 @@ $$;
 revoke all on function public.publish_assessment_version(uuid) from public, anon;
 grant execute on function public.publish_assessment_version(uuid) to authenticated;
 
+-- F2. Atomically replace a published assessment from a different family.
+-- The prior family is retired in the same transaction that publishes the replacement.
+-- Historical attempts remain attached to the exact prior quiz/version.
+create or replace function public.replace_published_assessment_family(
+  p_new_quiz_id uuid,
+  p_current_quiz_id uuid
+)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $
+declare
+  v_actor uuid := auth.uid();
+  v_new public.course_quizzes%rowtype;
+  v_current public.course_quizzes%rowtype;
+  v_question_count integer;
+  v_key_count integer;
+begin
+  if v_actor is null or not exists (
+    select 1 from public.user_roles ur
+    where ur.user_id = v_actor and ur.role = 'admin'
+  ) then
+    raise exception 'Administrator access required.';
+  end if;
+
+  select * into v_new
+  from public.course_quizzes
+  where id = p_new_quiz_id;
+  if not found then raise exception 'Replacement assessment not found.'; end if;
+
+  perform pg_advisory_xact_lock(hashtextextended(v_new.module_id::text, 1));
+
+  select * into v_new
+  from public.course_quizzes
+  where id = p_new_quiz_id
+  for update;
+  select * into v_current
+  from public.course_quizzes
+  where id = p_current_quiz_id
+  for update;
+
+  if not found then raise exception 'Current published assessment not found.'; end if;
+  if v_new.id = v_current.id
+     or v_new.module_id <> v_current.module_id
+     or v_new.assessment_family_id = v_current.assessment_family_id then
+    raise exception 'Replacement and current assessments must be different families in the same module.';
+  end if;
+  if v_current.is_published is not true or v_current.retired_at is not null then
+    raise exception 'The selected current assessment is not the active published version.';
+  end if;
+  if v_new.is_published or v_new.published_at is not null or v_new.retired_at is not null
+     or exists (select 1 from public.quiz_attempts a where a.quiz_id = v_new.id) then
+    raise exception 'Replacement assessment must be an unpublished draft with no attempts.';
+  end if;
+  if exists (
+    select 1 from public.course_quizzes q
+    where q.module_id = v_new.module_id
+      and q.is_published = true
+      and q.id <> v_current.id
+  ) then
+    raise exception 'More than one active assessment exists in this module; resolve the conflict before replacement.';
+  end if;
+
+  select count(*) into v_question_count
+  from public.quiz_questions where quiz_id = v_new.id;
+  select count(*) into v_key_count
+  from public.quiz_questions q
+  join public.quiz_answer_keys k on k.question_id = q.id
+  where q.quiz_id = v_new.id;
+  if v_question_count = 0 or v_question_count <> v_key_count then
+    raise exception 'Replacement assessment is incomplete: every question must have one answer key.';
+  end if;
+
+  insert into private.assessment_write_context(transaction_id,actor_id,operation)
+  values (txid_current(),v_actor,'publish_version')
+  on conflict do nothing;
+
+  update public.course_quizzes
+  set is_published = false, retired_at = coalesce(retired_at,now()), updated_at = now()
+  where id = v_current.id;
+
+  update public.course_quizzes
+  set is_published = true, published_at = now(), retired_at = null, updated_at = now()
+  where id = v_new.id;
+
+  delete from private.assessment_write_context
+  where transaction_id = txid_current()
+    and actor_id = v_actor
+    and operation = 'publish_version';
+end;
+$;
+
+revoke all on function public.replace_published_assessment_family(uuid,uuid) from public, anon;
+grant execute on function public.replace_published_assessment_family(uuid,uuid) to authenticated;
+
 -- G. Capture every NEW attempt with an answer-bearing snapshot via a database
 -- AFTER INSERT trigger. This keeps the existing submit_course_quiz RPC byte-for-byte
 -- unchanged (including row lock, attempt limit, score rounding, return JSON and grants).

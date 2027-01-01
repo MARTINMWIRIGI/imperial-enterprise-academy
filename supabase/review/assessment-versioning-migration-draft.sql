@@ -437,6 +437,7 @@ begin
      or p_correct_option is null
      or p_position is null
      or p_position < 1
+     or nullif(btrim(p_explanation),'') is null
      or jsonb_typeof(p_options) <> 'array'
      or jsonb_array_length(p_options) < 2
      or p_correct_option < 0

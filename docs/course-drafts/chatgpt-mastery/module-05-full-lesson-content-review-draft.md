@@ -133,6 +133,9 @@ Which customer-service situation in your business needs a clearer escalation rul
 
 Show how ChatGPT can help prepare discovery questions, organise a proposal and draft a follow-up while keeping the business's offer, prices, scope and commitments under human control.
 
+### Why this matters
+A proposal is a business commitment. Clear discovery and careful drafting reduce misunderstandings about scope, price, timing and responsibilities.
+
 ### Learning outcomes
 
 By the end of this lesson, a learner can:

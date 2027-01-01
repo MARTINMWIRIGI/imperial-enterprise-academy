@@ -166,8 +166,10 @@ BEGIN
   END IF;
 
   IF has_function_privilege('anon','public.enforce_mpesa_stk_verification()','EXECUTE')
-     OR has_function_privilege('authenticated','public.enforce_mpesa_stk_verification()','EXECUTE') THEN
-    RAISE EXCEPTION 'trigger-only M-Pesa function must not be callable by API roles';
+     OR has_function_privilege('authenticated','public.enforce_mpesa_stk_verification()','EXECUTE')
+     OR has_function_privilege('anon','public.has_published_preview_lesson(uuid)','EXECUTE')
+     OR NOT has_function_privilege('authenticated','public.has_published_preview_lesson(uuid)','EXECUTE') THEN
+    RAISE EXCEPTION 'trigger-only M-Pesa and preview predicate function ACLs are incorrect';
   END IF;
 END $$;
 

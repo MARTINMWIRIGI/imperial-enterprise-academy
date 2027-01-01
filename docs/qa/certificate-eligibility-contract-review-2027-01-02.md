@@ -88,3 +88,27 @@ The disposable fixture now includes:
 The new concurrency test is `scripts/qa/tests/certificate_issuance_concurrency.sh`; it runs in a separate disposable database on PostgreSQL 16 and 17. Workflow execution is pending at the time of this documentation update.
 
 **Important limitation:** these are contract-level disposable tests of the proposed shared issuance design. They do not replace the live production RPC/trigger functions and do not prove the production chain is corrected. The live functions remain unchanged. Production implementation still requires approved policy decisions, full schema-specific function rewrites, and review of trigger event coverage and execution privileges.
+
+
+## Production-shaped migration draft (2027-01-02)
+
+Created `supabase/review/certificate-eligibility-unification-draft.sql`. This is still review-only and is not in the executable migrations directory. It preserves the public RPC signatures and existing trigger wiring while routing the read RPC, automatic issuer, manual issuer, and certificate insert guard through one shared eligibility predicate. The shared issuer takes a transaction advisory lock per learner/course pair and relies on the existing unique `(user_id, course_id)` constraint as a final duplicate guard. It retains existing certificate rows and does not rewrite, delete, or backfill learner records.
+
+The draft is based on read-only inspection of the actual production definitions, table columns, unique indexes, trigger definitions, and function ACLs. It uses the real `certificates` fields (`certificate_code`, `issued_at`, etc.) and real capstone review fields. It keeps the existing public JSON eligibility keys and adds diagnostic fields for the latest capstone review. The automatic trigger dispatcher itself does not need a signature or wiring change.
+
+### Explicit defaults represented in the draft (not yet product-approved)
+
+- The latest capstone submission controls eligibility; a newer failed or unreviewed submission blocks future eligibility even if an older submission passed.
+- The latest review must have `passed = true` and `safety_score >= 12`.
+- Every currently published quiz must have a passing attempt. If a course has zero published quizzes, the assessment condition is vacuously satisfied; this should be confirmed before production release.
+- Courses with at least one module require a capstone submission and review.
+- An already-issued certificate is not revoked when a learner later submits a failed capstone; the read eligibility result may become false, but the historical certificate remains. A formal revocation policy is still needed before any certificate-revocation feature is built.
+
+### Production-shaped QA added
+
+- `scripts/qa/fixtures/certificate_production_schema.sql` models the actual production table columns and constraints used by the migration.
+- `scripts/qa/tests/certificate_production_migration.sql` applies the migrated functions to the disposable schema and tests 7/9/10-module automatic issuance, manual idempotency, learner read RPC, latest-capstone handling, and the insert guard.
+- `scripts/qa/tests/certificate_production_concurrency.sh` races two calls through the shared production-shaped issuer and checks for one shared certificate ID and exactly one persisted row.
+- The PostgreSQL workflow now runs these checks on both PostgreSQL 16 and 17 in isolated databases.
+
+No production migration, function replacement, trigger change, ACL change, or certificate mutation has been performed. The next gate is successful execution of the new production-shaped tests on both PostgreSQL versions, followed by an independent review of the SQL and product-policy decisions.

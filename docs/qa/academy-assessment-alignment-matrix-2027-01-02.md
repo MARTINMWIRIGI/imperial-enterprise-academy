@@ -128,3 +128,14 @@ The GitHub Actions run on the Academy feature branch passed after the explanatio
 - no duplicate question stems within each bank.
 
 This is a structural check only. It does not establish that the keyed answer is substantively correct, that distractors are pedagogically sound, or that every question fully covers its lesson outcome. Those still require educator/subject-matter review and a final answer-index check against the displayed order.
+
+
+## 8. Production answer-index convention confirmed
+
+A read-only inspection of existing `quiz_questions.options` and `quiz_answer_keys.correct_option` confirms that the stored correct-option index is **zero-based**:
+- A → 0
+- B → 1
+- C → 2
+- D → 3
+
+The sample production quiz rows also retain a separate explanation field in `quiz_answer_keys.explanation`. Any future importer must preserve the exact option order and convert the bank's answer letter to the matching zero-based index. This mapping must be tested in a disposable database before production use.

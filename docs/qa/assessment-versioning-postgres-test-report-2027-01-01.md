@@ -145,3 +145,21 @@ The GitHub Actions workflow now separates three disposable PostgreSQL databases/
 This verifies the concurrency property in the disposable PostgreSQL fixture. It does not establish full production schema fidelity, full RLS/grant coverage, or correctness of the complete certificate eligibility implementation.
 
 No production Supabase writes, migrations, learner data changes, deployments or PR merges were made. The migration remains in `supabase/review/`; PR #31 remains open, draft and unmerged. Supabase Free remains the target and no additional hosted database was provisioned.
+
+
+## PostgreSQL 16/17 matrix and live schema comparison — 2 January 2027
+
+The updated workflow completed successfully on both PostgreSQL major versions:
+
+- [GitHub Actions run #53199902281](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53199902281): overall **success**.
+- PostgreSQL 16 integration: **success** — synthetic schema, quiz RPC regression, coordinated concurrency test, review-only migration, and version/history smoke tests.
+- PostgreSQL 17 integration: **success** — same full test sequence.
+- Static review-only SQL safety checks also passed on the tested commit.
+
+A read-only inspection of the live Supabase project confirmed PostgreSQL 17.12 and the production `submit_course_quiz(uuid,jsonb)` function's SECURITY DEFINER setting, `search_path=public`, and authenticated/service_role execute ACL. Its inspected scoring, enrollment, published-quiz, row-lock, and attempt-limit logic matches the tested logic; the fixture expresses the equivalent regex end anchor with `chr(36)`.
+
+The six relevant production foreign keys were also inspected and all use ON DELETE CASCADE: course_modules→courses, course_quizzes→course_modules, quiz_questions→course_quizzes, quiz_answer_keys→quiz_questions, quiz_attempts→course_quizzes, and quiz_attempts→auth.users.
+
+**Important compatibility limitation found:** the synthetic fixture is not a complete reproduction of production RLS. For example, production `course_modules` has an additional learner/preview SELECT policy that permits enrolled learners and calls `has_published_preview_lesson(id)`; the fixture only models the simpler admin policy there. Other production tables and dependent objects also need a full policy/grant/dependency comparison. Therefore, the passing PostgreSQL matrix establishes migration and RPC logic compatibility in the synthetic harness, not complete production RLS equivalence or an end-to-end proof against the live schema.
+
+No production SQL was written. The live inspection used read-only catalog queries. The migration remains review-only and no production deployment or merge was performed.

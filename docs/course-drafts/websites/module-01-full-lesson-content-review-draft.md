@@ -18,6 +18,9 @@ Examples use fictional Kenyan small businesses. Tool capabilities, pricing and p
 ### Learning outcomes
 Learners can explain the purpose of a business website, distinguish common website types, identify the information needed before choosing a platform and describe where AI can assist without replacing human review.
 
+### Why this matters
+A clear plan prevents wasted build time, unnecessary features and a website that looks attractive but does not help visitors complete an important task.
+
 ### What a website should do
 
 A website is a public digital space that helps visitors understand an organisation, find useful information and take an intended action. Depending on the business, that action may be making an enquiry, requesting a quotation, booking an appointment, viewing a catalogue or completing a purchase.
@@ -61,6 +64,9 @@ AI can assist with:
 - reviewing content for clarity.
 
 AI output must be checked. It may invent features, use insecure code, produce inaccessible markup or suggest a platform capability that is not included in the chosen plan.
+
+### Human verification and safety
+Check important business facts with the owner, test generated code rather than assuming it works, and verify accessibility with actual keyboard and mobile checks. Use fictional or authorised content during practice; never paste passwords, private customer records, payment credentials or identity documents into a general AI tool.
 
 ### Worked example: fictional Nairobi repair service
 
@@ -133,6 +139,9 @@ What is the single most important action a visitor should be able to complete on
 ### Demonstration goal
 Turn a rough business idea into a concise website requirements brief and compare a simple website approach with a more complex option.
 
+### Why this matters
+A requirements brief gives the owner and builder a shared definition of the first release, reducing scope creep and unsupported promises.
+
 ### Learning outcomes
 Learners can define visitor needs, list minimum features, compare platform approaches and identify questions that need owner confirmation.
 
@@ -164,6 +173,9 @@ A hosted website builder may reduce technical setup but can have plan limits and
 
 Do not make a final platform decision from a model's unsupported price or feature claim. Check current official provider information.
 
+### Verification and privacy
+Record the date when you check provider pricing, features and plan limits; confirm the chosen plan supports the required forms, hosting and integrations. If the site collects enquiries, decide what personal information is necessary, who can access it and how it will be protected. Do not collect sensitive information without a clear need and approved handling process.
+
 ### Demonstration prompt
 
 “Create a website requirements brief for a fictional Nairobi cleaning service. Confirmed facts: the business provides cleaning services and has an approved contact email. Unknown: exact service areas, pricing, staff qualifications, customer reviews and booking availability. Propose a simple first release with essential pages and features. Separate must-have, should-have and later features. Do not invent facts. Compare a hosted builder, a content-management system and custom development by setup effort, flexibility, maintenance and likely cost drivers, without quoting unverified current prices.”
@@ -175,6 +187,9 @@ Do not make a final platform decision from a model's unsupported price or featur
 4. Review the feature list and remove unjustified complexity.
 5. Identify which platform questions need current provider research.
 6. Present the brief to the business owner or a knowledgeable reviewer.
+
+### Independent task
+Produce a one-page platform comparison for the fictional cleaning service. State the preferred first-release option, the reason for the choice, the main maintenance responsibility and two questions that still require confirmation.
 
 ### Common mistakes
 - Treating an AI platform comparison as current pricing research.
@@ -222,6 +237,12 @@ Which proposed feature could be deferred without preventing visitors from achiev
 ### Your challenge
 Prepare a website planning brief for a fictional or authorised small business.
 
+### Learning outcomes
+By the end, the learner can define an audience and goal, separate confirmed facts from assumptions, prioritise requirements and submit a brief that a builder can act on.
+
+### Why this matters
+A written brief makes scope, responsibilities and unanswered questions visible before money or time is committed.
+
 ### Part A — Define
 Describe the business, audience, primary goal and three visitor tasks. Clearly label fictional details.
 
@@ -240,6 +261,12 @@ Do not let AI invent credentials, reviews, prices, guarantees or service areas.
 
 ### Part D — Check and improve
 Check the plan against the business goal. Remove features without a clear user need. Confirm all unknown facts and identify which platform claims require current official verification.
+
+### Verification, privacy and safety
+Ask the owner to confirm every business claim, contact detail, service area and price before publication. Use fictional data or authorised business information during AI practice; do not include passwords, payment credentials, private customer messages or identity documents. Any enquiry form should collect only information needed to respond.
+
+### Common mistakes
+Inventing reviews or qualifications, treating assumptions as facts, choosing a platform from outdated pricing, and adding forms or payments without an owner and a safe handling process.
 
 ### Submission evidence
 Submit a one-page website planning brief, page and feature list, visitor tasks, assumptions register and review notes.
@@ -275,3 +302,6 @@ A website project begins with a clear plan. Define the audience, goal, visitor t
 
 ### Reflection
 What is the biggest unanswered question in your website brief, and who can confirm it?
+
+### References to verify before publication
+Use the current official documentation and pricing pages for whichever platform is actually selected. If the course gives legal guidance about collecting personal information, cite current Office of the Data Protection Commissioner guidance and applicable Kenyan law; do not rely on a generic AI summary.

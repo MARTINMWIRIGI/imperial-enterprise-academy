@@ -16,7 +16,7 @@ export function PublicFooter({ onSignup }: Props) {
   return <footer className="academy-public-footer">
     <div className="academy-footer-main">
       <div className="academy-footer-brand">
-        <a href="/" className="academy-footer-logo" aria-label="Imperial Enterprise Academy home">
+        <a href="/" className="academy-footer-logo">
           <span className="academy-footer-mark"><GraduationCap size={25}/></span>
           <span><strong>IMPERIAL ENTERPRISE</strong><small>ACADEMY</small></span>
         </a>

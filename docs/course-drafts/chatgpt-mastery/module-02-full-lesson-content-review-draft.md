@@ -27,6 +27,9 @@ A useful AI routine should protect your business and your customers. Before you 
 
 A small business does not need a complicated policy to start responsibly. It needs clear rules that staff and the owner can follow.
 
+### Why this matters
+A simple, consistent routine reduces accidental disclosure and prevents AI drafts from becoming unapproved customer commitments or changes to business records.
+
 ### 1. Use only the information needed
 
 For a general product description, the model may need the product name, confirmed features, price and audience. It does not need a customer's phone number, M-Pesa message, identity document or private conversation.
@@ -89,6 +92,19 @@ A fictional salon wants a reusable reply to the question “Do you have an appoi
 - Escalate: [complaints, payments, safety, legal or unusual requests].
 - Manual fallback: [process when AI is unavailable].
 
+### Common mistakes
+
+- Assuming that changing a person's name makes every detail anonymous.
+- Pasting a whole conversation when a short, redacted summary is enough.
+- Treating the model's output as approval to send a refund or delivery promise.
+- Forgetting who is responsible for checking and escalating unusual requests.
+
+### Guided practice
+Choose a low-risk customer enquiry and create a safe routine: identify permitted inputs, remove unnecessary details, draft a response, check it against an approved source and name the person who approves it.
+
+### Independent task
+Complete the simple business AI rule sheet for a fictional SME. Include approved tasks, prohibited inputs, source of truth, reviewer, escalation triggers and manual fallback.
+
 ### Knowledge check
 
 **Question 1:** A customer sends a private message containing their phone number and payment details. You want help writing a general response template. What should you do?
@@ -136,6 +152,9 @@ Learners can:
 If you repeatedly ask ChatGPT to do the same kind of task, you can save a good prompt and reuse it. A prompt library is a small collection of tested instructions for specific business activities.
 
 It is not a folder of random prompts. Each prompt should have a clear purpose, required inputs, constraints, output format and review steps.
+
+### Why this matters
+A tested prompt card reduces repeated setup and helps different staff members follow the same safeguards, while making updates and failures easier to trace.
 
 ### 1. Choose a recurring task
 
@@ -187,7 +206,9 @@ Start with three useful prompts. Store them in a notes app or document that the 
 
 Do not store customer secrets in the prompt itself. Keep sensitive data out of reusable templates.
 
-### Demonstration prompt card
+### Worked example: product description prompt card
+
+A fictional stationery shop uses a reusable card to draft descriptions from a verified catalogue. The prompt contains placeholders for product name, features, approved price and audience; it prohibits invented stock, warranty and delivery claims.
 
 **Name:** Product description — verified facts  
 **Purpose:** Draft a concise product description.  
@@ -198,6 +219,19 @@ Do not store customer secrets in the prompt itself. Keep sensitive data out of r
 
 **Verification:** Confirm product details, price and every claim against the current catalogue before publishing.  
 **Version:** 1.0 — [date tested].
+
+### Common mistakes
+
+- Saving a prompt that contains real customer or account details.
+- Reusing an old price or policy without checking its source.
+- Testing only one complete input and ignoring missing or unusual cases.
+- Saving a prompt without an owner, version or review date.
+
+### Guided practice
+Choose one recurring low-risk task, complete a prompt card and test it with a normal input, a missing detail and an unusual case. Record any change required.
+
+### Independent task
+Create a second prompt card for a different workflow. Include purpose, inputs, placeholders, constraints, output format, verification, owner and last-tested date.
 
 ### Knowledge check
 

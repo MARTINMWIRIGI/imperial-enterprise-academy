@@ -108,7 +108,7 @@ Anonymous curriculum compatibility: production RLS policies for `course_modules`
 
 ## Latest automated test result
 
-<badge color="success">Passed PostgreSQL 16 and 17</badge>
+**Passed on PostgreSQL 16 and 17.**
 
 - Static checks passed on commit `cd77dd90740487e4dfd9912d054d2a5a9cfb4ad6`.
 - Integration run [#53208073362](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53208073362) completed successfully on both PostgreSQL 16 and 17.

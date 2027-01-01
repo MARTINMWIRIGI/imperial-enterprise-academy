@@ -72,3 +72,19 @@ The proposed course-structure-independent contract above should be implemented o
 - prevent duplicate issuance under concurrent trigger/manual calls.
 
 No live function, trigger, grant, policy, table, or learner/certificate record was changed during this inspection. The proposed contract remains review-only; do not apply until policy choices and regression tests are approved.
+
+
+## Issuance-chain test expansion (2027-01-02)
+
+The disposable fixture now includes:
+- A certificates table with a unique `(user_id, course_id)` constraint.
+- A BEFORE INSERT guard that rejects ineligible certificates.
+- One shared issuance routine with a transaction advisory lock and idempotent return of the existing certificate.
+- Automatic and manual entry-point wrappers that both delegate to the same routine.
+- Sequential tests asserting both entry points return the same certificate ID and exactly one row exists.
+- A negative insert-guard test after the latest capstone review fails.
+- A two-session concurrency test that invokes issuance simultaneously and asserts both callers receive the same certificate ID and exactly one row is persisted.
+
+The new concurrency test is `scripts/qa/tests/certificate_issuance_concurrency.sh`; it runs in a separate disposable database on PostgreSQL 16 and 17. Workflow execution is pending at the time of this documentation update.
+
+**Important limitation:** these are contract-level disposable tests of the proposed shared issuance design. They do not replace the live production RPC/trigger functions and do not prove the production chain is corrected. The live functions remain unchanged. Production implementation still requires approved policy decisions, full schema-specific function rewrites, and review of trigger event coverage and execution privileges.

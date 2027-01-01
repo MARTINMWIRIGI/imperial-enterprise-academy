@@ -20,7 +20,7 @@ Keep lessons readable on a phone. Use short sections, descriptive headings, exam
 ### 1. AI for Entrepreneurs and SMEs
 - Build around one fictional Kenyan SME throughout the course so learners can see how decisions connect.
 - Use practical activities for opportunity scoring, customer interview synthesis, workflow mapping, marketing drafts, sales follow-up, cost-benefit estimation and risk review.
-- Capstone: a one-page AI adoption plan with the business problem, baseline, proposed workflow, expected benefit, risks, human checkpoints and a 30-day pilot.
+- Capstone: a 90-day SME AI adoption roadmap with a controlled 30-day pilot, workflow map, baseline and target measures, cost assumptions, risk register, human checkpoints, milestones and a documented go/no-go decision.
 - Assessment should test judgement: when to use AI, when not to use it, how to validate outputs and how to measure value.
 
 ### 2. AI for Productivity and Professional Work
@@ -38,13 +38,13 @@ Keep lessons readable on a phone. Use short sections, descriptive headings, exam
 ### 4. AI-Powered Digital Marketing for Small Businesses
 - Follow one sample local business from audience research through content planning, channel-specific creation, search/social visibility and measurement.
 - Activities: customer persona, offer clarity, content calendar, post adaptation, landing-page critique, campaign tracking and improvement.
-- Capstone: a seven-day campaign pack containing audience, objective, content calendar, sample creatives/copy, call to action, measurement plan and review.
+- Capstone: a 14-day campaign pack containing verified customer insight, audience, objective, content themes and calendar, five channel-adapted assets, call to action, measurement plan and review.
 - Distinguish vanity metrics from business outcomes such as enquiries, qualified leads and sales.
 
 ### 5. Build Websites with AI: From Idea to Launch
 - Use a single sample-business brief to teach planning, page structure, copy, visual direction, build, responsive testing, publishing and maintenance.
 - Activities: write a brief, sketch a sitemap, test a user journey, review copy, check mobile layout, test forms and create a launch checklist.
-- Capstone: a responsive website prototype with a clear audience, working navigation, accurate contact details, usable mobile layout and documented QA.
+- Capstone: a working, responsive business website with a clear audience, working navigation and contact journey, accurate contact details, usable mobile layout, accessibility/security checks and documented launch evidence. Do not claim the site is live unless its actual deployment and routes have been verified.
 - Do not imply AI-generated code or content is automatically secure, accessible, accurate or production-ready.
 
 ### 6. ChatGPT Mastery for Kenyan Small Business Owners

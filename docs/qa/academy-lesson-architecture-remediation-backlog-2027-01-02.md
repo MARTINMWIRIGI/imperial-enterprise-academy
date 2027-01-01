@@ -192,3 +192,12 @@ All 21 Productivity lessons across Modules 1–7 have now been expanded and stru
 The earlier metadata correction remains intact: nine draft headings now use exact production lesson titles, and nine missing 15-minute duration annotations were restored in Modules 4–6. The course's 21 lesson IDs, titles, durations and positions, and all seven module IDs/titles/positions, match production. No production course or learner data was changed.
 
 The first three priority courses now pass the architecture checklist: Website 21/21, AI Skills 45/45 and Productivity 21/21 (**87/87 lessons**). Next are Entrepreneurs, Digital Marketing, ChatGPT Mastery and Prompt Engineering.
+
+
+### Entrepreneurs course architecture remediation completed
+
+All 21 Entrepreneurs lessons across Modules 1–7 now pass the structural checklist (**21/21**). The additions cover opportunity discovery, customer research, business models, operations, sales/customer experience, costing, risk, the 90-day adoption roadmap and capstone evidence. Each lesson now has outcomes, why/when context, an example, verification, privacy/safety, common mistakes, guided practice, independent task, knowledge check, recap and reflection.
+
+The 90-day SME AI adoption roadmap with a controlled first 30-day pilot remains the capstone specification. Cost, tax, market and customer claims are explicitly treated as assumptions until verified. No production course or learner data was changed.
+
+The first four priority courses now pass the structural checklist: Website 21/21, AI Skills 45/45, Productivity 21/21 and Entrepreneurs 21/21 (**108/108 lessons**). Next are Digital Marketing, ChatGPT Mastery and Prompt Engineering.

@@ -79,6 +79,8 @@ export function ProjectReviewManager() {
   const isProductivityCourse = active?.course_title.toLowerCase().includes('productivity') ?? false
   const isEntrepreneursCourse = active?.course_title.toLowerCase().includes('entrepreneurs') ?? false
   const isMarketingCourse = active?.course_title.toLowerCase().includes('marketing') ?? false
+  const isChatGPTMasteryCourse = active?.course_title.toLowerCase().includes('chatgpt mastery') ?? false
+  const isPromptEngineeringCourse = active?.course_title.toLowerCase().includes('prompt engineering') ?? false
   const productivityRubricRows = [
     ['problem_score','Workflow clarity and baseline',15],
     ['prompt_score','Prompt quality and practical fit',25],
@@ -100,6 +102,20 @@ export function ProjectReviewManager() {
     ['safety_score','Ethical, privacy and measurement controls',20],
     ['reflection_score','Evidence-based improvement and reflection',15],
   ] as const
+  const chatgptRubricRows = [
+    ['problem_score','Business task fit and outcome',15],
+    ['prompt_score','Prompt library design and testing',25],
+    ['usefulness_score','Business workflow and customer usefulness',25],
+    ['safety_score','Privacy, accuracy and human approval',20],
+    ['reflection_score','Documentation and 30-day adoption',15],
+  ] as const
+  const promptEngineeringRubricRows = [
+    ['problem_score','Task definition and success criteria',15],
+    ['prompt_score','Prompt structure, context and constraints',25],
+    ['usefulness_score','Testing, refinement and output evaluation',25],
+    ['safety_score','Safety and documentation',20],
+    ['reflection_score','Reflection and limitations',15],
+  ] as const
   const standardRubricRows = [
     ['problem_score','Problem clarity',15],
     ['prompt_score','Prompt quality',25],
@@ -107,7 +123,7 @@ export function ProjectReviewManager() {
     ['safety_score','Fact-checking and data safety',20],
     ['reflection_score','Reflection and next steps',15],
   ] as const
-  const rubricRows = isProductivityCourse ? productivityRubricRows : isEntrepreneursCourse ? entrepreneurRubricRows : isMarketingCourse ? marketingRubricRows : standardRubricRows
+  const rubricRows = isProductivityCourse ? productivityRubricRows : isEntrepreneursCourse ? entrepreneurRubricRows : isMarketingCourse ? marketingRubricRows : isChatGPTMasteryCourse ? chatgptRubricRows : isPromptEngineeringCourse ? promptEngineeringRubricRows : standardRubricRows
   const pending = items.filter(item => !item.review).length
 
   return <section className="space-y-5">

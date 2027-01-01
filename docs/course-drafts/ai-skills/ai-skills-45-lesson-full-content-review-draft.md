@@ -35,14 +35,13 @@ Each seven-minute lesson should include: one measurable outcome; a plain-languag
 **Outcome:** Identify everyday AI-enabled features and recognise when a feature may use automation rather than AI.  
 **Teach:** Examples can include spam filtering, map traffic estimates, recommendations, camera enhancements, speech-to-text and fraud-risk detection. A service may combine AI, rules and human review. Avoid assuming that every digital feature is AI.  
 **Example:** A map estimates a faster route from aggregated traffic patterns; the estimate may be wrong because of a road closure or incomplete data.  
-**Guided practice:** List three features used on a phone and identify their likely input, output and possible error.  
+**Guided practice:** List three features on a phone. For each, write the likely input, output, one possible error and one way to check it. Compare your notes with the route example above.  
 **Check:** Why should an AI-generated route still be checked against current road conditions?
 **Why it matters:** Recognising AI-enabled features helps you use useful estimates and recommendations without treating them as guaranteed facts.
 **Demonstration:** Compare a map's suggested route with current road signs and conditions. Note what the app may not know, such as a new closure or an unsafe route.
 **Verification:** Check the time of the estimate, compare it with signs or reliable current updates, and use your judgement if conditions differ.
 **Privacy & safety:** Location history can reveal home, work, school and travel patterns. Review app permissions and share location only when necessary.
 **Common mistake:** Assuming every digital feature is AI, or that an AI-generated recommendation is always current.
-**Guided practice:** List three features on a phone. For each, write the likely input, output, one possible error and one way to check it.
 **Independent task:** Choose one feature you use and create a short input-output-risk-check note for a family member or colleague.
 **Recap:** Some familiar services use AI; features may combine rules and people; verify recommendations before acting.
 
@@ -181,6 +180,7 @@ Each seven-minute lesson should include: one measurable outcome; a plain-languag
 **ID:** `184b84ea-445e-44fa-9d5d-ea06912bf20a` · 7 min  
 **Outcome:** Decompose a large task into manageable, reviewable steps.  
 **Teach:** Separate planning, drafting, checking and final formatting. Confirm important assumptions before moving to the next stage. For high-impact tasks, keep human review between stages rather than asking for one giant final answer.  
+**Worked example:** A fictional shop quotation is prepared in stages: confirm the approved price list, draft the offer, check quantities and terms, then ask the owner to approve before sending.  
 **Guided practice:** Break “prepare a job application” into role analysis, evidence selection, draft, accuracy check and final edit. Add a human checkpoint before the final version is used.
 **Check:** What is the benefit of staged prompting? Errors and assumptions become easier to detect and correct.
 **Why it matters:** Stages make errors easier to locate and let a person approve important decisions before the work moves forward.
@@ -208,6 +208,7 @@ Each seven-minute lesson should include: one measurable outcome; a plain-languag
 **ID:** `a9993545-de3d-46df-bd28-d55b5ca982f7` · 7 min  
 **Outcome:** Diagnose a weak output and save reusable prompts with notes.  
 **Teach:** Identify whether the problem is unclear intent, missing material, wrong audience, loose constraints or unsuitable format. Improve one element at a time. A prompt library should record task, version, inputs, expected output, test case and limitations.  
+**Worked example:** Replace “write a good advert” with a prompt that names the audience, uses approved product facts, sets a truthful tone and requests a short caption with one clear CTA.  
 **Guided practice:** Improve a weak prompt by changing one element at a time. Test it with two different examples and record which change improved or weakened the result.
 **Check:** Why should a saved prompt include limitations and a last-tested date?
 **Why it matters:** Testing makes prompts more repeatable and helps learners understand when a saved instruction is likely to fail.

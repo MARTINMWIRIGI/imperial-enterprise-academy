@@ -147,3 +147,11 @@ The first remediation pass has now been applied to review drafts only:
 - **Website Module 1 (Lessons 1–3):** added explicit purpose, verification, privacy/security, independent transfer tasks and owner-confirmation steps. The guided-practice lesson now includes learning outcomes, required inputs, steps, verification, success criteria, submission evidence, independent task and reflection. Existing lesson IDs, titles, order and durations are unchanged.
 
 These are editorial draft improvements, not production content changes. The remaining Website lessons and AI Skills Modules 2–10 remain in the backlog and require the same topic-specific review. After the next batch, rerun the production metadata comparison before preparing any content migration.
+
+
+### Additional AI Skills progress — Modules 2–4
+
+- **Module 2 (Lessons 5–8):** expanded tool selection, account security/free-plan verification, mobile input and file privacy, and comparison workflows. Each lesson now has guided practice, verification, privacy/safety, common mistakes, an independent task and a recap, with official provider documentation identified for changeable features and plans.
+- **Module 3 (Lessons 9–13):** expanded the IMPACT method, context/role use, staged tasks, clarification and prompt-library iteration. Added source-of-truth checks, privacy safeguards, test criteria and reusable deliverables.
+- **Module 4 (Lessons 14–18):** expanded everyday-life examples covering meal planning, household budgeting, study support, travel and high-stakes health/legal boundaries. Added privacy protections, calculation/fact checks, independent tasks and Kenya-specific official references for curriculum, health, law and data protection.
+- **Preservation:** all 17 lesson IDs, titles, positions and seven-minute durations remain unchanged. Only review-draft teaching content was expanded.

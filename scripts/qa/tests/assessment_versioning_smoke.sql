@@ -63,6 +63,49 @@ begin
  end if;
 end $admin_snapshot$;
 reset role;
+-- Cross-family replacement is rejected by the normal same-family publication RPC,
+-- then succeeds atomically through the dedicated replacement RPC.
+insert into public.course_quizzes(module_id,title,description,passing_score,attempts_allowed,is_published,position)
+values ('20000000-0000-4000-8000-000000000001','Replacement family draft','Synthetic replacement',70,2,false,2)
+returning id as replacement_quiz_id \gset
+insert into public.quiz_questions(quiz_id,prompt,options,position)
+values (:'replacement_quiz_id','Replacement question?','["Yes","No"]',1)
+returning id as replacement_question_id \gset
+insert into public.quiz_answer_keys(question_id,correct_option,explanation)
+values (:'replacement_question_id',0,'Synthetic replacement key');
+do $cross_family_guard$
+declare v_replacement uuid;
+begin
+ select id into v_replacement from public.course_quizzes where title='Replacement family draft';
+ begin
+   perform public.publish_assessment_version(v_replacement);
+   raise exception 'Expected cross-family publication guard';
+ exception when others then
+   if sqlerrm = 'Expected cross-family publication guard' then raise; end if;
+   if sqlerrm not like 'Another assessment family is already published%' then raise; end if;
+ end;
+end $cross_family_guard$;
+select id as current_active_quiz_id from public.course_quizzes where module_id='20000000-0000-4000-8000-000000000001' and is_published \gset
+select id as replacement_quiz_id from public.course_quizzes where title='Replacement family draft' \gset
+select public.replace_published_assessment_family(:'replacement_quiz_id',:'current_active_quiz_id');
+do $cross_family_result$
+declare v_replacement uuid; v_previous uuid;
+begin
+ select id into v_replacement from public.course_quizzes where title='Replacement family draft';
+ select id into v_previous from public.course_quizzes where id <> v_replacement and module_id='20000000-0000-4000-8000-000000000001' and retired_at is not null order by retired_at desc limit 1;
+ if not (select is_published and published_at is not null and retired_at is null from public.course_quizzes where id=v_replacement) then
+   raise exception 'Cross-family replacement was not published';
+ end if;
+ if v_previous is null or not (select not is_published and retired_at is not null from public.course_quizzes where id=v_previous) then
+   raise exception 'Previous family was not retired';
+ end if;
+ if (select count(*) from public.course_quizzes where module_id='20000000-0000-4000-8000-000000000001' and is_published) <> 1 then
+   raise exception 'Module must have exactly one active published assessment after replacement';
+ end if;
+ if (select count(*) from public.quiz_attempts where quiz_id=v_previous) <> 1 then
+   raise exception 'Historical attempt was not retained on the replaced quiz';
+ end if;
+end $cross_family_result$;
 do $immutability$
 begin
  begin

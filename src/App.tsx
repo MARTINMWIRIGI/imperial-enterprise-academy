@@ -543,7 +543,7 @@ function App() {
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
           <a href="/" className="flex items-center gap-3" aria-label="Imperial Enterprise Academy home">
             <span className="academy-footer-mark academy-header-mark"><GraduationCap size={25}/></span>
-            <div className="academy-brand-wordmark"><div className="academy-brand-primary">IMPERIAL<span className="academy-brand-accent">.</span></div><div className="academy-brand-secondary">ENTERPRISE <span>ACADEMY</span></div></div>
+            <div className="academy-brand-wordmark"><div className="academy-brand-primary">IMPERIAL<span className="academy-brand-accent">.</span></div><div className="academy-brand-secondary">ENTERPRISE <span className="academy-brand-academy">ACADEMY</span></div></div>
           </a>
           <nav className="academy-main-nav hidden items-center gap-2 text-sm font-semibold text-slate-600 md:flex" aria-label="Main navigation">
             <a className="academy-nav-link" href="/">Home</a>
@@ -570,39 +570,50 @@ function App() {
       </header>
         {menuOpen && <div id="academy-mobile-navigation" className="academy-public-drawer fixed inset-0 z-[100] md:hidden" role="dialog" aria-modal="true" aria-label="Main navigation">
           <button type="button" className="academy-drawer-scrim absolute inset-0 h-full w-full bg-[#101D36]/35 backdrop-blur-sm" onClick={closeMenu} aria-label="Close navigation"/>
-          <aside className="academy-public-panel absolute inset-y-0 left-0 z-10 flex w-[min(88vw,390px)] flex-col overflow-y-auto bg-white text-[#101D36] shadow-2xl">
-            <div className="relative overflow-hidden border-b border-white/10 px-6 pb-6 pt-7">
-              <div className="academy-drawer-orbit pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full border-[22px] border-[#2457E6]/15"/>
+          <aside className="academy-portal-panel academy-public-panel pointer-events-auto absolute inset-y-0 left-0 z-10 flex w-[min(88vw,390px)] flex-col overflow-y-auto border-r border-white/10 bg-[#080B16] text-white shadow-2xl">
+            <div className="relative overflow-hidden border-b border-white/10 px-5 pb-6 pt-6">
+              <div className="pointer-events-none absolute -right-10 -top-12 h-40 w-40 rounded-full border-[18px] border-[#FFD400]/10"/>
               <div className="relative flex items-start justify-between gap-3">
                 <a href="/" onClick={closeMenu} className="flex items-center gap-3">
                   <span className="academy-footer-mark academy-drawer-brand-mark"><GraduationCap size={25}/></span>
-                  <span><span className="block text-xs font-black tracking-[0.14em]">IMPERIAL ENTERPRISE</span><span className="mt-1 block text-[10px] font-black tracking-[0.2em] text-[#FFD66B]">ACADEMY · LEARN BUILD GROW</span></span>
+                  <span className="block">
+                    <span className="block text-xs font-black tracking-[0.14em] text-white">IMPERIAL ENTERPRISE</span>
+                    <span className="mt-1 block text-[10px] font-black tracking-[0.2em] text-[#FFD400]">ACADEMY</span>
+                    <span className="mt-1 block text-[9px] tracking-[0.16em] text-slate-400">LEARN · BUILD · GROW</span>
+                  </span>
                 </a>
-                <button onClick={closeMenu} className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-white transition hover:border-[#FFD400]/50 hover:bg-[#FFD400]/10 hover:text-[#FFD400]" aria-label="Close menu"><X size={19}/></button>
+                <button onClick={closeMenu} className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-white transition hover:border-[#FFD400] hover:bg-[#FFD400]/10 hover:text-[#FFD400]" aria-label="Close menu"><X size={18}/></button>
               </div>
-              <div className="relative mt-6 rounded-2xl border border-[#2457E6]/25 bg-gradient-to-r from-[#1746D1]/25 to-white/[0.03] p-4">
-                <p className="text-[9px] font-black tracking-[0.22em] text-[#FFD400]">YOUR NEXT CHAPTER STARTS HERE</p>
-                <p className="mt-2 text-lg font-extrabold leading-snug">Turn curiosity into practical skills.</p>
-                <p className="mt-1 text-xs leading-5 text-blue-100/60">Explore, learn and put knowledge to work.</p>
+              <div className="relative mt-5 flex items-center gap-2 rounded-xl border border-[#FFD400]/20 bg-white/[0.05] px-3 py-2">
+                <span className="h-2 w-2 rounded-full bg-[#FFD400]"/>
+                <span className="text-[10px] font-bold tracking-[0.15em] text-[#FFD400]">ACADEMY ONLINE</span>
+                <span className="ml-auto text-[10px] text-slate-400">PUBLIC LEARNING</span>
               </div>
             </div>
-            <nav className="academy-mobile-links px-4 py-5" aria-label="Mobile main navigation">
-              <p className="px-3 text-[9px] font-black tracking-[0.22em] text-blue-100/40">START LEARNING</p>
-              <div className="mt-3 space-y-2">
+            <div className="px-4 pt-5">
+              <p className="px-3 text-[9px] font-black tracking-[0.22em] text-slate-400">START LEARNING</p>
+              <nav className="relative z-10 mt-3 space-y-1.5" aria-label="Mobile main navigation">
                 <a href="/" onClick={closeMenu} className="academy-drawer-link"><span className="academy-drawer-icon"><GraduationCap size={18}/></span><span><strong>Home</strong><small>Discover the Academy</small></span><ArrowRight size={16}/></a>
-                <div className="academy-mobile-subgroup"><p>LEARN</p>
+                <div className="academy-mobile-subgroup">
+                  <p>LEARN</p>
                   <a href="/programmes" onClick={closeMenu} className="academy-drawer-link"><span className="academy-drawer-icon"><BookOpen size={18}/></span><span><strong>Programmes</strong><small>Browse courses and skills paths</small></span><ArrowRight size={16}/></a>
                   <a href="/how-it-works" onClick={closeMenu} className="academy-drawer-link"><span className="academy-drawer-icon"><Sparkles size={18}/></span><span><strong>How it works</strong><small>Your learning journey, step by step</small></span><ArrowRight size={16}/></a>
                   <a href="/ai-challenge" onClick={closeMenu} className="academy-drawer-link"><span className="academy-drawer-icon"><Sparkles size={18}/></span><span><strong>28-Day AI Challenge</strong><small>Build practical AI confidence</small></span><ArrowRight size={16}/></a>
                 </div>
-                <div className="academy-mobile-subgroup"><p>DISCOVER THE ACADEMY</p>
+                <div className="academy-mobile-subgroup">
+                  <p>DISCOVER THE ACADEMY</p>
                   <a href="/about" onClick={closeMenu} className="academy-drawer-link"><span className="academy-drawer-icon"><GraduationCap size={18}/></span><span><strong>About us</strong><small>Our mission and approach</small></span><ArrowRight size={16}/></a>
                 </div>
+              </nav>
+            </div>
+            <div className="mt-auto p-4">
+              <div className="relative overflow-hidden rounded-2xl border border-[#FFD400]/15 bg-gradient-to-br from-[#101D36] to-[#080B16] p-4">
+                <div className="relative flex items-center gap-2 text-[#FFD400]"><Sparkles size={16}/><span className="text-[9px] font-black tracking-[0.18em]">THE IMPERIAL EDGE</span></div>
+                <p className="relative mt-3 text-sm font-extrabold text-white">Turn curiosity into practical skills.</p>
+                <p className="relative mt-1 text-[11px] leading-5 text-slate-400">Learn. Build. Grow — wherever you are.</p>
               </div>
-            </nav>
-            <div className="mt-auto border-t border-white/10 p-5">
-              {session ? <button onClick={() => { openWorkspace(); closeMenu() }} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-[#FFD400] px-5 text-sm font-extrabold text-[#080B16] shadow-lg shadow-[#FFD400]/10 transition hover:bg-white"><UserRound size={17}/> Open my dashboard <ArrowRight size={16}/></button> : <button onClick={() => { setAuthMode('signin'); setError(''); setNotice(''); closeMenu() }} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-[#2457E6] px-5 text-sm font-extrabold text-white shadow-lg shadow-[#2457E6]/20 transition hover:bg-[#FFD400] hover:text-[#080B16]"><LogIn size={17}/> Sign in / Create account <ArrowRight size={16}/></button>}
-              <p className="mt-4 text-center text-[9px] font-semibold tracking-[0.18em] text-white/30">IMPERIAL ENTERPRISE KENYA</p>
+              <button onClick={() => { setAuthMode('signin'); setError(''); setNotice(''); closeMenu() }} className="mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#FFD400] px-5 text-xs font-extrabold text-[#080B16] transition hover:bg-white"><LogIn size={16}/> Sign in / Create account <ArrowRight size={15}/></button>
+              <p className="mt-4 text-center text-[9px] font-semibold tracking-[0.18em] text-white/35">IMPERIAL ENTERPRISE KENYA</p>
             </div>
           </aside>
         </div>}

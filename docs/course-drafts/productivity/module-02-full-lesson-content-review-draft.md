@@ -124,7 +124,7 @@ Which task in your current workload is blocked by another task? What information
 
 ---
 
-## Lesson 5 — Apply: AI-assisted planning and meeting follow-up
+## Lesson 5 — Apply: Organise Tasks, Meetings and Projects
 
 **Lesson ID:** `9f6b9c69-7e81-41ac-9938-772fa4d43c51`  
 **Duration:** 15 minutes  
@@ -219,7 +219,7 @@ Use AI to organise notes, not to fill gaps. Preserve the distinction between dec
 
 ---
 
-## Lesson 6 — Guided practice: Build a realistic weekly plan
+## Lesson 6 — Guided practice: Organise Tasks, Meetings and Projects
 
 **Lesson ID:** `3a19157a-a648-4d3e-a74a-b1229cdc9e30`  
 **Duration:** 15 minutes  

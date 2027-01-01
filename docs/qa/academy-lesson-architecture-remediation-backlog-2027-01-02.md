@@ -212,3 +212,12 @@ Google Search Central, Business Profile and Maps review-policy references were a
 No production lesson, assessment or learner record was changed.
 
 The first five course packages now pass the structural checklist: Website 21/21, AI Skills 45/45, Productivity 21/21, Entrepreneurs 21/21 and Digital Marketing 21/21 (**129/129 lessons**). Next are ChatGPT Mastery and Prompt Engineering.
+
+
+### ChatGPT Mastery course architecture remediation completed
+
+All 18 ChatGPT Mastery lessons across Modules 1–9 now pass the structural checklist (**18/18**). The course includes safe first-session use, privacy rules, prompt cards, context and iteration, content creation, customer responses, proposal writing, document handling, spreadsheet support, planning, workflow testing and the five-workflow capstone playbook.
+
+The review pass adds explicit purpose and worked examples, source verification, privacy safeguards, common mistakes, guided practice, independent transfer tasks, knowledge checks, recaps and reflection. The 30-day adoption plan remains supervised and evidence-led; no production customer systems or learner records are involved.
+
+The first six course packages now pass: Website 21/21, AI Skills 45/45, Productivity 21/21, Entrepreneurs 21/21, Digital Marketing 21/21 and ChatGPT Mastery 18/18 (**147/147 lessons**). Prompt Engineering is the final course in this seven-course editorial pass.

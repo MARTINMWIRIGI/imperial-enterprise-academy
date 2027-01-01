@@ -1,0 +1,65 @@
+\set ON_ERROR_STOP on
+do $baseline$
+begin
+ if (select count(*) from public.quiz_attempts where quiz_id='30000000-0000-4000-8000-000000000001') <> 2 then
+   raise exception 'Legacy attempt baseline changed';
+ end if;
+ if (select count(*) from public.quiz_attempt_snapshots) <> 0 then
+   raise exception 'Legacy attempts must not receive fabricated snapshots';
+ end if;
+ if (select assessment_family_id from public.course_quizzes where id='30000000-0000-4000-8000-000000000001') <> '30000000-0000-4000-8000-000000000001' then
+   raise exception 'Legacy assessment family backfill failed';
+ end if;
+end $baseline$;
+select set_config('request.jwt.claim.sub','00000000-0000-4000-8000-000000000001',false);
+select public.create_assessment_version('30000000-0000-4000-8000-000000000001') as new_quiz_id \gset
+select public.publish_assessment_version(:'new_quiz_id');
+do $version$
+declare v_new uuid := :'new_quiz_id';
+begin
+ if not (select is_published from public.course_quizzes where id=v_new) then raise exception 'New version not published'; end if;
+ if not (select retired_at is not null and not is_published from public.course_quizzes where id='30000000-0000-4000-8000-000000000001') then raise exception 'Previous version not retired'; end if;
+ if (select count(*) from public.quiz_questions where quiz_id=v_new) <> 1 then raise exception 'Question clone missing'; end if;
+ if (select count(*) from public.quiz_answer_keys k join public.quiz_questions q on q.id=k.question_id where q.quiz_id=v_new) <> 1 then raise exception 'Answer-key clone missing'; end if;
+ if (select id from public.quiz_questions where quiz_id=v_new) = '40000000-0000-4000-8000-000000000001' then raise exception 'Question ID was reused'; end if;
+end $version$;
+insert into public.quiz_attempts(quiz_id,user_id,score)
+values (:'new_quiz_id','00000000-0000-4000-8000-000000000002',100);
+do $snapshot$
+begin
+ if (select count(*) from public.quiz_attempt_snapshots) <> 1 then raise exception 'New attempt snapshot missing'; end if;
+ if not exists (select 1 from public.quiz_attempt_snapshots where snapshot @> '{"questions":[{"correct_option":1}]}'::jsonb) then raise exception 'Snapshot does not contain answer key'; end if;
+ if (select count(*) from public.quiz_attempts where quiz_id='30000000-0000-4000-8000-000000000001') <> 2 then raise exception 'Legacy attempt rows changed'; end if;
+end $snapshot$;
+do $immutability$
+begin
+ begin
+   update public.quiz_questions set prompt='tampered' where quiz_id='30000000-0000-4000-8000-000000000001';
+   raise exception 'Expected legacy question update rejection';
+ exception when others then
+   if sqlerrm = 'Expected legacy question update rejection' then raise; end if;
+ end;
+ begin
+   delete from public.course_modules where id='20000000-0000-4000-8000-000000000001';
+   raise exception 'Expected protected module deletion rejection';
+ exception when others then
+   if sqlerrm = 'Expected protected module deletion rejection' then raise; end if;
+ end;
+ begin
+   update public.quiz_attempts set score=0 where id='60000000-0000-4000-8000-000000000001';
+   raise exception 'Expected attempt update rejection';
+ exception when others then
+   if sqlerrm = 'Expected attempt update rejection' then raise; end if;
+ end;
+end $immutability$;
+do $account_delete$
+begin
+ begin
+   delete from auth.users where id='00000000-0000-4000-8000-000000000002';
+   raise exception 'Expected account deletion cascade conflict to block deletion';
+ exception when others then
+   if sqlerrm = 'Expected account deletion cascade conflict to block deletion' then raise; end if;
+ end;
+ if not exists (select 1 from auth.users where id='00000000-0000-4000-8000-000000000002') then raise exception 'Account deletion rollback failed'; end if;
+end $account_delete$;
+select 'PASS: migration applied to synthetic PostgreSQL schema; versioning, snapshot, immutability and known account-deletion conflict verified' as result;

@@ -27,7 +27,6 @@ begin
  if (select id from public.quiz_questions where quiz_id=v_new) = '40000000-0000-4000-8000-000000000001' then raise exception 'Question ID was reused'; end if;
 end $version$;
 insert into public.quiz_attempts(quiz_id,user_id,score)
-insert into public.quiz_attempts(quiz_id,user_id,score)
 select new_quiz_id,'00000000-0000-4000-8000-000000000002',100 from assessment_test_context;
 do $snapshot$
 begin

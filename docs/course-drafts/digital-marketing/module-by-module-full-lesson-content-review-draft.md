@@ -389,6 +389,8 @@ Use real marketing principles, not generic AI enthusiasm. AI can assist with res
 
 **Reflection:** Which profile detail would most mislead a customer if it were inaccurate?
 
+**References:** Google Search Central, SEO Starter Guide: https://developers.google.com/search/docs/fundamentals/seo-starter-guide; Google Business Profile, Guidelines for representing your business: https://support.google.com/business/answer/3038177; Google Maps, Prohibited and restricted content (including fake engagement and reviews): https://support.google.com/contributionpolicy/answer/7400114. Recheck current policies before publication.
+
 ### Lesson 14 — Apply: Improve Search and Social Visibility
 **ID:** `56ecc84a-e55e-49c2-9cb7-e4fcb9d70ca5` · 15 minutes
 
@@ -417,6 +419,8 @@ Use real marketing principles, not generic AI enthusiasm. AI can assist with res
 **Recap:** Optimise for people; use real business facts; respect profile eligibility; request honest feedback ethically.
 
 **Reflection:** Which improvement would help a customer even if rankings did not change?
+
+**References:** Google Search Central, SEO Starter Guide: https://developers.google.com/search/docs/fundamentals/seo-starter-guide; Google Business Profile, Guidelines for representing your business: https://support.google.com/business/answer/3038177; Google Maps, Prohibited and restricted content (including fake engagement and reviews): https://support.google.com/contributionpolicy/answer/7400114. Recheck current policies before publication.
 
 ### Lesson 15 — Guided practice: Improve Search and Social Visibility
 **ID:** `666272c1-6f26-4d0f-bf13-5fea37f758d7` · 15 minutes

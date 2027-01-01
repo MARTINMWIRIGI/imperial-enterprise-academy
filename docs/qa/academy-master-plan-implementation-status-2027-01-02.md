@@ -258,7 +258,7 @@ The user previously waived the backup step. No verified restorable production ba
 - Read-only row counts at inspection: `auth.users` 5; `profiles` 5; `course_enrollments` 4; `lesson_progress` 5; `payments` 11; `certificates` 0; `quiz_attempts` 2; `ai_challenge_progress` 11; `project_submissions` 0.
 
 ### Critical finding
-- Live foreign-key inspection found 27 references to `auth.users` across auth and public schemas. Most application-owned user references currently use `ON DELETE CASCADE`.
+- Live foreign-key inspection found 32 references to `auth.users` across auth and public schemas. Most application-owned user references currently use `ON DELETE CASCADE`.
 - Public cascade targets include community posts/replies/reports, AI challenge certificate reviews, AI challenge daily work/enrolments/progress, certificates, course enrolments, learner portfolio/reader/weekly mission data, lesson progress, payments, profiles, project submissions, quiz attempts and user roles.
 - `payments.user_id` currently cascades; `certificates.user_id` currently cascades; `course_enrollments.user_id`, `lesson_progress.user_id`, `ai_challenge_progress.user_id`, and several other learner-history references also cascade.
 - `project_reviews.reviewer_id` currently uses the default NO ACTION behavior and can block auth-user deletion if a user has reviewer records.

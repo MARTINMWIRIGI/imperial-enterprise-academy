@@ -314,7 +314,7 @@ Correct environment; no exposed secrets; tested key routes; clear ownership; doc
 Ask a reviewer to run one key journey using the handover checklist. Record what they could not complete independently and improve the handover instructions.
 
 ### References
-Use current provider documentation for domain, DNS and deployment settings. For security testing, consult OWASP Web Security Testing Guide: https://owasp.org/projects/web-security-testing-guide.
+Use current provider documentation for domain, DNS and deployment settings. For security testing, consult OWASP Web Security Testing Guide: https://owasp.org/projects/web-security-testing-guide (versioned v4.2 is available; v5.0 is in development, so check the current stable release before use).
 
 ### Knowledge check
 

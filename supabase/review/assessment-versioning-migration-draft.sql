@@ -403,7 +403,7 @@ create or replace function public.create_assessment_question(
   p_options jsonb,
   p_position integer,
   p_correct_option integer,
-  p_explanation text default ''
+  p_explanation text
 )
 returns uuid
 language plpgsql
@@ -446,7 +446,7 @@ begin
        where jsonb_typeof(e.value) <> 'string'
           or nullif(btrim(e.value #>> '{}'),'') is null
      ) then
-    raise exception 'Question prompt, options, or correct answer are invalid.';
+    raise exception 'Question prompt, options, correct answer, or explanation are invalid.';
   end if;
 
   insert into public.quiz_questions(quiz_id,prompt,options,position)
@@ -454,7 +454,7 @@ begin
   returning id into v_question_id;
 
   insert into public.quiz_answer_keys(question_id,correct_option,explanation)
-  values (v_question_id,p_correct_option,coalesce(p_explanation,''));
+  values (v_question_id,p_correct_option,btrim(p_explanation));
 
   return v_question_id;
 end;

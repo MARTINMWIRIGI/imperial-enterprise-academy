@@ -166,13 +166,33 @@ begin
  end;
 end $immutability$;
 do $account_delete$
+declare v_attempt_count integer; v_score integer; v_anonymized timestamptz; v_feedback jsonb;
 begin
+ delete from auth.users where id='00000000-0000-4000-8000-000000000002';
+ if exists (select 1 from auth.users where id='00000000-0000-4000-8000-000000000002') then
+   raise exception 'Account deletion did not remove the auth user';
+ end if;
+ select count(*),max(score),max(anonymized_at)
+ into v_attempt_count,v_score,v_anonymized
+ from public.quiz_attempts a
+ join assessment_test_context c on c.new_quiz_id=a.quiz_id
+ where a.user_id is null;
+ if v_attempt_count <> 1 then raise exception 'Assessment history was not retained as one anonymised attempt'; end if;
+ if v_score <> 100 or v_anonymized is null then raise exception 'Anonymised attempt did not preserve score or anonymization timestamp'; end if;
+ if (select count(*) from public.quiz_attempt_snapshots) <> 1 then
+   raise exception 'Answer-bearing snapshot was lost during account deletion';
+ end if;
+ select public.get_quiz_attempt_feedback(id) into v_feedback
+ from public.quiz_attempts a join assessment_test_context c on c.new_quiz_id=a.quiz_id
+ where a.user_id is null;
+ if v_feedback is not null then raise exception 'Deleted account must not retain authenticated learner feedback access'; end if;
  begin
-   delete from auth.users where id='00000000-0000-4000-8000-000000000002';
-   raise exception 'Expected account deletion cascade conflict to block deletion';
+   update public.quiz_attempts set score=0
+   where quiz_id=(select new_quiz_id from assessment_test_context);
+   raise exception 'Expected anonymised attempt immutability guard';
  exception when others then
-   if sqlerrm = 'Expected account deletion cascade conflict to block deletion' then raise; end if;
+   if sqlerrm = 'Expected anonymised attempt immutability guard' then raise; end if;
+   if sqlerrm not like 'Quiz attempt records are immutable%' then raise; end if;
  end;
- if not exists (select 1 from auth.users where id='00000000-0000-4000-8000-000000000002') then raise exception 'Account deletion rollback failed'; end if;
 end $account_delete$;
-select 'PASS: production-shaped assessment schema migration, versioning, snapshot, attempt immutability, certificate-trigger invocation and known account-deletion conflict verified' as result;
+select 'PASS: versioning, immutable snapshots, protected feedback, anonymised account-deletion history retention and certificate-trigger invocation verified' as result;

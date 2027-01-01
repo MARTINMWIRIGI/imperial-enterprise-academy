@@ -13,6 +13,7 @@ Keep existing lesson IDs, titles, order, 15-minute durations and publication set
 ## Lesson 13 — Understand: AI with Spreadsheets and Data
 
 **Lesson ID:** `0f999860-cff9-4cb2-8ef1-1ca52b443513`
+**Duration:** 15 minutes
 
 ### Learning outcomes
 
@@ -136,6 +137,7 @@ What is one data-quality issue that could make a spreadsheet total misleading?
 ## Lesson 14 — Apply: AI with Spreadsheets and Data
 
 **Lesson ID:** `718fe1c1-4294-4fe6-acfb-71fba47da402`
+**Duration:** 15 minutes
 
 ### Demonstration goal
 
@@ -215,9 +217,10 @@ Describe the data, ask a precise question, test the formula and interpret only w
 
 ---
 
-## Lesson 15 — Guided practice: Analyse a small sample dataset
+## Lesson 15 — Guided practice: AI with Spreadsheets and Data
 
 **Lesson ID:** `9099b6cb-3951-4742-9ec7-372dd62b30ff`
+**Duration:** 15 minutes
 
 ### Your challenge
 

@@ -213,3 +213,19 @@ no database migration was executed, and no PostgreSQL execution test has passed.
 The SQL draft still requires independent review and staging tests covering
 RLS, function ownership/grants, cascades, concurrency, score boundaries,
 snapshot privacy and rollback behaviour. No production DDL or data changed.
+
+## 11. Approved account-deletion policy — anonymised assessment-history retention
+
+**Decision:** The product owner approved anonymised retention of assessment history when a learner account is deleted (2 January 2027).
+
+The review-only SQL draft now implements the proposed policy as follows:
+- `quiz_attempts.user_id` becomes nullable and its foreign key to `auth.users(id)` changes to `ON DELETE SET NULL`.
+- A private transaction context is opened by a `BEFORE DELETE` trigger on `auth.users`. The context authorises only the referential-action update that clears the matching attempt's `user_id`.
+- A deferred cleanup trigger removes that private context after the account deletion and its foreign-key actions complete.
+- The attempt immutability trigger continues to reject all other updates and all deletes. It stamps `anonymized_at` when the approved user-link clearing occurs.
+- Scores, submitted answer indexes, attempt timestamps, quiz/version links and answer-bearing snapshots are retained. The deleted learner cannot retrieve feedback because the attempt is no longer associated with their authenticated user ID.
+- The answer-bearing snapshot contains assessment content and answer explanations, not a learner profile. No email, name or auth metadata is copied into the snapshot.
+
+The disposable PostgreSQL regression test now verifies that deleting a learner auth row succeeds, the attempt and snapshot survive, the user link is null, the anonymization timestamp is set, score/history remain unchanged, and the deleted learner cannot retrieve feedback. It also verifies the anonymised attempt remains immutable.
+
+This remains a review-only migration draft. The policy has product-owner approval, but execution still requires staging-clone verification, privacy/legal retention review where applicable, backup/recovery validation and explicit production migration approval. No live user or attempt has been anonymised by this branch change.

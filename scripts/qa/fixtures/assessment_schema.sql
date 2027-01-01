@@ -216,7 +216,6 @@ insert into public.quiz_attempts(id,quiz_id,user_id,answers,score,total_question
  ('60000000-0000-4000-8000-000000000001','30000000-0000-4000-8000-000000000001','00000000-0000-4000-8000-000000000002','{"40000000-0000-4000-8000-000000000001":1}',100,1,true,now()),
  ('60000000-0000-4000-8000-000000000002','30000000-0000-4000-8000-000000000001','00000000-0000-4000-8000-000000000003','{"40000000-0000-4000-8000-000000000001":0}',0,1,false,now());
 
-    and (p_answers ->> q.id::text)::integer = k.correct_option;
 
   v_score := round((v_correct::numeric / v_total::numeric) * 100)::integer;
   v_passed := v_score >= v_quiz.passing_score;

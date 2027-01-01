@@ -135,7 +135,7 @@ Previously completed public-route QA covered five public routes across desktop, 
 
 Authenticated learner/admin browser QA remains unverified because no test credentials were available. No account was created and no credentials were submitted.
 
-A Vercel preview was previously READY for an earlier branch commit, but it is not evidence that the latest branch head has a current preview. No production alias was promoted.
+A Vercel preview is READY for branch `academy/course-excellence-phase-1` at commit `e28f16eaa272f5c8f76cd8395021ab5d4b0b749c`: https://imperial-enterprise-academy-9fntvnfzf-martins-projects-63b021e5.vercel.app. A GitHub compare from that commit to the current branch head shows no `src/` changes; the later commits are documentation, QA scripts/workflows and review-only SQL, so the preview contains the current application source. The web retrieval tool could not open the protected preview URL directly, but Vercel reports the deployment as READY. No production alias was promoted.
 
 ## 7. Release position and remaining gates
 
@@ -146,7 +146,7 @@ A Vercel preview was previously READY for an earlier branch commit, but it is no
 2. Confirm the proposed five-question format and 70% threshold as a learner-facing assessment policy.
 3. Finish PostgreSQL 16/17 tests for the latest least-privilege grant revision.
 4. Complete authenticated learner/admin browser/API QA with approved test accounts.
-5. Build and verify a preview from the latest branch head.
+5. Use the READY preview for current application-source review; rebuild from the latest commit only if application source changes.
 6. Re-read live metadata, quiz/question/answer-key counts and attempts immediately before migration.
 7. Test the actual versioned import in a disposable/staging environment.
 8. Obtain explicit production release approval.

@@ -183,3 +183,12 @@ The first-priority Website and AI Skills architecture pass is now complete: **66
 - Modules 1–7, 21 lessons: 21/21 passed the structural checklist.
 - No production lesson ID, title, duration or position changed.
 - The review drafts now include owner-confirmation, privacy, security, accessibility, testing, rights/consent, launch evidence and maintenance guidance appropriate to the lesson topic.
+
+
+### Productivity course architecture remediation completed
+
+All 21 Productivity lessons across Modules 1–7 have now been expanded and structurally validated. **21/21** lessons contain explicit outcomes, why/when context, a worked example, verification, privacy/safety, common mistakes, guided practice, an independent task, a knowledge check, a recap and reflection.
+
+The earlier metadata correction remains intact: nine draft headings now use exact production lesson titles, and nine missing 15-minute duration annotations were restored in Modules 4–6. The course's 21 lesson IDs, titles, durations and positions, and all seven module IDs/titles/positions, match production. No production course or learner data was changed.
+
+The first three priority courses now pass the architecture checklist: Website 21/21, AI Skills 45/45 and Productivity 21/21 (**87/87 lessons**). Next are Entrepreneurs, Digital Marketing, ChatGPT Mastery and Prompt Engineering.

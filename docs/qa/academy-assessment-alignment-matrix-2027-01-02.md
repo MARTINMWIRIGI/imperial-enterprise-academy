@@ -155,3 +155,16 @@ Small corrections made during review:
 - AI Skills Module 1 replacement now tests the foundational meaning and limits of generative AI, avoiding overlap with Module 9's procurement-deadline verification scenario.
 
 No other material answer-key ambiguity was identified in this first pass. This is an editorial review, not a substitute for an independent instructor/subject-matter reviewer. The banks remain review-only until that review and release approval are complete.
+
+
+## 11. Versioned import mapping prepared
+
+A review-only 54-quiz mapping is stored in `docs/qa/assessment-import-manifest-review-draft.json`.
+
+It proposes:
+- 48 new versions for the six replacement-bank courses and four targeted AI Skills modules;
+- six unchanged AI Skills quizzes retained;
+- 270 questions across the proposed final banks;
+- preservation of the two historical AI Skills Module 1 attempts on the old quiz version.
+
+The manifest contains exact live module/quiz IDs from the read-only snapshot and the relevant bank source for each module. It is not executable and has not been approved for production.

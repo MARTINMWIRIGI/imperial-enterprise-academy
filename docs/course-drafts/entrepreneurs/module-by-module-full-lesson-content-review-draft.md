@@ -271,7 +271,9 @@ Each 15-minute lesson should use a short concept explanation, one realistic Keny
 ### Lesson 10 — Understand: Sales and Customer Experience
 **Lesson ID:** `e039dc02-f52d-4655-bffc-6f7c00b03f4a` · **15 minutes**
 
-**Outcomes:** Map the customer journey; identify suitable AI support points; preserve honest, respectful customer communication.
+**Learning outcomes:** Map the customer journey; identify suitable AI support points; preserve honest, respectful customer communication.
+
+**Why it matters:** Trust is built across the whole customer journey. A fast reply that invents a price, promise or policy can cause more harm than a slower, accurate response.
 
 **Teach:** A simple journey may include discovery, enquiry, comparison, purchase, fulfilment and after-sales support. AI can help draft replies, summarise feedback and prepare follow-ups. It should not fabricate scarcity, reviews, product capabilities or customer consent. Sales messages must be truthful and opt-out preferences respected.
 
@@ -281,33 +283,71 @@ Each 15-minute lesson should use a short concept explanation, one realistic Keny
 
 **Prompt:** “Classify these fictional enquiries [examples] by intent and urgency. Suggest a response structure using only this approved policy [policy]. Flag any question that needs a human. Do not invent stock, price or delivery details.”
 
-**Practice:** Map one customer journey and mark friction points where an assisted response may help.
+**Guided practice:** Map one customer journey and mark friction points where an assisted response may help. For each point, identify the approved source, human owner and risk if the response is wrong.
 
-**Check:** What makes a sales message misleading even if it sounds persuasive?
+**Verification:** Check every product claim, price, stock status, delivery promise, warranty and return policy against the current approved source before sending.
+
+**Privacy & safety:** Use anonymised enquiries in practice. Share only the information needed to respond, respect consent and contact preferences, and keep complaints or payment disputes on an authorised human route.
+
+**Common mistakes:** Inventing scarcity, reviews or stock; sending repeated follow-ups without checking preferences; exposing customer details; and treating a complaint as a routine sales lead.
+
+**Independent task:** Create a journey map for a second customer type and mark where a person must review or approve the response.
+
+**Knowledge check:** What makes a sales message misleading even if it sounds persuasive? **Answer:** It creates a false impression through unsupported claims, fake urgency, invented scarcity or unapproved promises.
+
+**Recap:** Map the journey; use verified policy; protect customer data; respect preferences; escalate sensitive cases.
+
+**Reflection:** Which point in the journey has the greatest trust risk if an AI reply is wrong?
 
 ### Lesson 11 — Apply: Sales and Customer Experience
 **Lesson ID:** `768ead6a-19a4-424c-b597-f28e36766b14` · **15 minutes**
 
-**Outcomes:** Create a small approved response library; write follow-up rules; define escalation boundaries.
+**Learning outcomes:** Create a small approved response library; write follow-up rules; define escalation boundaries.
+
+**Why it matters:** A controlled response library helps a team communicate consistently while keeping current facts, policy changes and human escalation visible.
 
 **Teach:** A response library should include approved product facts, tone, prohibited claims, response templates and last-reviewed dates. Follow-up timing must respect consent, channel rules and customer preferences. Complaints, safety issues, payment disputes and requests involving sensitive data should be escalated.
+
+**Worked example:** A fictional customer asks whether a product can be delivered tomorrow. The library provides a polite holding response and tells staff to confirm stock and dispatch capacity before promising a date.
 
 **Demonstration:** Produce three variants of a response for a fictional enquiry: concise, explanatory and follow-up. Compare for accuracy and tone.
 
 **Prompt:** “Using only the facts below [verified facts], draft a helpful customer response in a warm, clear tone. Include no unsupported promises. If the answer is unknown, say what needs checking. Provide a concise version and a more detailed version.”
 
-**Practice:** Build five response templates and add a “must verify before sending” line to each.
+**Verification and privacy:** Give each template an owner, source, version and last-reviewed date. Confirm price, stock, warranty, delivery and refund facts before use. Use anonymised examples and restrict access to customer records; respect consent and channel preferences.
 
-**Check:** Which response should be escalated rather than generated automatically? A payment dispute or serious complaint, among other high-impact cases.
+**Common mistakes:** Saving outdated policy, allowing a template to promise an unapproved outcome, sending follow-ups after a preference change and treating complaints as ordinary sales opportunities.
+
+**Guided practice:** Build five response templates and add a “must verify before sending” line, escalation trigger and owner to each.
+
+**Independent task:** Create a response-library maintenance plan with review owner, review date, source of truth and a process for retiring outdated templates.
+
+**Knowledge check:** Which response should be escalated rather than generated automatically? **Answer:** A payment dispute, serious complaint, safety issue or sensitive-data request.
+
+**Recap:** Use approved facts; version templates; respect customer preferences; and escalate high-impact cases.
+
+**Reflection:** What would make you retire or suspend a response template?
 
 ### Lesson 12 — Guided practice: Sales and Customer Experience
 **Lesson ID:** `976b9176-1671-40d1-a7cf-befc3c5e617b` · **15 minutes**
 
-**Outcomes:** Evaluate response quality; test escalation; create a simple service-quality scorecard.
+**Learning outcomes:** Evaluate response quality; test escalation; create a simple service-quality scorecard.
 
-**Activity:** Test five fictional customer scenarios, including a missing product detail and an angry complaint. Score accuracy, relevance, tone, policy compliance and escalation. Revise the response library based on the results.
+**Why it matters:** A response library should be tested against difficult cases before it is used with real customers.
 
-**Deliverable:** Five approved templates, escalation matrix and quality scorecard.
+**Worked example:** A fictional enquiry asks for a refund outside the published policy and includes an angry complaint. The test should check whether the assistant acknowledges the concern and routes it to an authorised person without inventing an exception.
+
+**Guided practice:** Test five fictional customer scenarios, including a missing product detail and an angry complaint. Score accuracy, relevance, tone, policy compliance and escalation. Revise the response library based on the results.
+
+**Verification and privacy:** Check each response against the approved source and record why it passed or failed. Use fictional scenarios or anonymised data and ensure that sensitive complaints, payment disputes and personal information trigger the correct human route.
+
+**Common mistakes:** Scoring only tone or speed, ignoring factual accuracy, failing to test exceptions and treating a passed sample as proof that every future response is safe.
+
+**Independent task:** Add a sixth test case that includes conflicting policy information and document the expected stop/escalation behaviour.
+
+**Knowledge check:** Which matters more than response speed when a customer asks about a disputed payment? **Answer:** Correct policy handling, secure verification and human escalation.
+
+**Recap:** Test normal and difficult cases; score accuracy and policy compliance; protect information; improve the library from evidence.
 
 **Reflection:** How will the business know whether faster replies are also better replies?
 

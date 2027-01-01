@@ -173,4 +173,13 @@ All 45 durations remain seven minutes. Lesson IDs, titles, module/lesson positio
 
 Website Module 1 (Lessons 1–3) has been expanded with explicit outcomes/purpose, worked examples, verification, privacy/security, common mistakes, guided practice and independent transfer tasks. Its capstone practice includes required inputs, steps, success criteria, submission evidence and reflection. Existing IDs, titles, positions and durations are unchanged.
 
-The remaining Website Modules 2–7 (18 lessons) still require the same lesson-by-lesson editorial correction. The remaining five course packages are next after Website and AI Skills pass their final content review.
+Website Modules 2–7 have now also received the lesson-by-lesson corrections. A structural validation across all seven Website module drafts confirms **21/21** lessons contain explicit outcomes, why/when context, a worked example, verification, privacy/safety, common mistakes, guided practice, independent task/submission evidence, knowledge check, recap and reflection. References were added for accessibility, security and data protection where relevant. All production lesson IDs, titles, positions and durations remain unchanged.
+
+The first-priority Website and AI Skills architecture pass is now complete: **66/66 lessons structurally pass** the checklist. The remaining five course packages are next.
+
+
+### Website course full-course validation
+
+- Modules 1–7, 21 lessons: 21/21 passed the structural checklist.
+- No production lesson ID, title, duration or position changed.
+- The review drafts now include owner-confirmation, privacy, security, accessibility, testing, rights/consent, launch evidence and maintenance guidance appropriate to the lesson topic.

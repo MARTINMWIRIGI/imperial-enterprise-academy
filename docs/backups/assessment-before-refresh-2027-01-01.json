@@ -1,0 +1,1997 @@
+[
+  {
+    "slug": "ai-for-entrepreneurs-smes",
+    "course": "AI for Entrepreneurs and SMEs",
+    "module_id": "f6bf7b1b-4301-4b12-b977-7d332765e956",
+    "module_no": 1,
+    "module_title": "AI Opportunity Discovery",
+    "quiz_id": "6687365b-ea54-4837-a201-0c0b3f662bb6",
+    "question_id": "981c331d-7202-42ff-be42-609fdb7718bd",
+    "question_no": 1,
+    "prompt": "What should come first when working on ai opportunity discovery?",
+    "options": [
+      "Choose the most complicated AI tool",
+      "Define the task, audience and desired outcome",
+      "Share every available business record",
+      "Publish the first AI response"
+    ],
+    "correct_option": 1,
+    "explanation": "A clear objective and audience provide direction and make the result easier to evaluate."
+  },
+  {
+    "slug": "ai-for-entrepreneurs-smes",
+    "course": "AI for Entrepreneurs and SMEs",
+    "module_id": "f6bf7b1b-4301-4b12-b977-7d332765e956",
+    "module_no": 1,
+    "module_title": "AI Opportunity Discovery",
+    "quiz_id": "6687365b-ea54-4837-a201-0c0b3f662bb6",
+    "question_id": "bebb3650-4630-47d3-8534-152249a58844",
+    "question_no": 2,
+    "prompt": "Which practice makes ai opportunity discovery more reliable?",
+    "options": [
+      "Assume the response is always correct",
+      "Remove all human review",
+      "Use authorised context, clear constraints and independent checks",
+      "Allow the assistant to invent missing facts"
+    ],
+    "correct_option": 2,
+    "explanation": "Relevant context, explicit boundaries and verification reduce errors and protect people affected."
+  },
+  {
+    "slug": "ai-for-entrepreneurs-smes",
+    "course": "AI for Entrepreneurs and SMEs",
+    "module_id": "f6bf7b1b-4301-4b12-b977-7d332765e956",
+    "module_no": 1,
+    "module_title": "AI Opportunity Discovery",
+    "quiz_id": "6687365b-ea54-4837-a201-0c0b3f662bb6",
+    "question_id": "04b2a5a9-378e-4bd1-bc7c-c6ea64783b96",
+    "question_no": 3,
+    "prompt": "What should you do when an AI response contains an unsupported claim or missing detail?",
+    "options": [
+      "Treat it as a confirmed fact",
+      "Verify it or ask for clarification before use",
+      "Add a stronger sales claim",
+      "Hide the uncertainty"
+    ],
+    "correct_option": 1,
+    "explanation": "AI output is a draft. Confirm facts and resolve uncertainty before relying on it."
+  },
+  {
+    "slug": "ai-for-entrepreneurs-smes",
+    "course": "AI for Entrepreneurs and SMEs",
+    "module_id": "c9f51533-c5c2-4f5a-8844-954880ecb89c",
+    "module_no": 2,
+    "module_title": "Customer Discovery and Business Planning",
+    "quiz_id": "2fbe8baf-e22e-4a2d-9a3f-3afc41e17abe",
+    "question_id": "27d2da23-bd4d-4e90-a707-7c6877e5f91b",
+    "question_no": 1,
+    "prompt": "What should come first when working on customer discovery and business planning?",
+    "options": [
+      "Choose the most complicated AI tool",
+      "Define the task, audience and desired outcome",
+      "Share every available business record",
+      "Publish the first AI response"
+    ],
+    "correct_option": 1,
+    "explanation": "A clear objective and audience provide direction and make the result easier to evaluate."
+  },
+  {
+    "slug": "ai-for-entrepreneurs-smes",
+    "course": "AI for Entrepreneurs and SMEs",
+    "module_id": "c9f51533-c5c2-4f5a-8844-954880ecb89c",
+    "module_no": 2,
+    "module_title": "Customer Discovery and Business Planning",
+    "quiz_id": "2fbe8baf-e22e-4a2d-9a3f-3afc41e17abe",
+    "question_id": "a71f4684-6ba8-4b09-b486-5e59cca27d95",
+    "question_no": 2,
+    "prompt": "Which practice makes customer discovery and business planning more reliable?",
+    "options": [
+      "Assume the response is always correct",
+      "Remove all human review",
+      "Use authorised context, clear constraints and independent checks",
+      "Allow the assistant to invent missing facts"
+    ],
+    "correct_option": 2,
+    "explanation": "Relevant context, explicit boundaries and verification reduce errors and protect people affected."
+  },
+  {
+    "slug": "ai-for-entrepreneurs-smes",
+    "course": "AI for Entrepreneurs and SMEs",
+    "module_id": "c9f51533-c5c2-4f5a-8844-954880ecb89c",
+    "module_no": 2,
+    "module_title": "Customer Discovery and Business Planning",
+    "quiz_id": "2fbe8baf-e22e-4a2d-9a3f-3afc41e17abe",
+    "question_id": "1ec9e40a-e732-49ba-a12b-ced56f4b241d",
+    "question_no": 3,
+    "prompt": "What should you do when an AI response contains an unsupported claim or missing detail?",
+    "options": [
+      "Treat it as a confirmed fact",
+      "Verify it or ask for clarification before use",
+      "Add a stronger sales claim",
+      "Hide the uncertainty"
+    ],
+    "correct_option": 1,
+    "explanation": "AI output is a draft. Confirm facts and resolve uncertainty before relying on it."
+  },
+  {
+    "slug": "ai-for-entrepreneurs-smes",
+    "course": "AI for Entrepreneurs and SMEs",
+    "module_id": "514b38e9-bf35-48eb-ad3f-3cc68fc9ba85",
+    "module_no": 3,
+    "module_title": "Operations, Marketing and Support",
+    "quiz_id": "96a5b374-66ea-4399-b580-c7ffce0231c5",
+    "question_id": "6ca8208e-e88a-41aa-b553-1280032fd2a7",
+    "question_no": 1,
+    "prompt": "What should come first when working on operations, marketing and support?",
+    "options": [
+      "Choose the most complicated AI tool",
+      "Define the task, audience and desired outcome",
+      "Share every available business record",
+      "Publish the first AI response"
+    ],
+    "correct_option": 1,
+    "explanation": "A clear objective and audience provide direction and make the result easier to evaluate."
+  },
+  {
+    "slug": "ai-for-entrepreneurs-smes",
+    "course": "AI for Entrepreneurs and SMEs",
+    "module_id": "514b38e9-bf35-48eb-ad3f-3cc68fc9ba85",
+    "module_no": 3,
+    "module_title": "Operations, Marketing and Support",
+    "quiz_id": "96a5b374-66ea-4399-b580-c7ffce0231c5",
+    "question_id": "17c27e9f-5633-4b53-b96c-c52a388ea962",
+    "question_no": 2,
+    "prompt": "Which practice makes operations, marketing and support more reliable?",
+    "options": [
+      "Assume the response is always correct",
+      "Remove all human review",
+      "Use authorised context, clear constraints and independent checks",
+      "Allow the assistant to invent missing facts"
+    ],
+    "correct_option": 2,
+    "explanation": "Relevant context, explicit boundaries and verification reduce errors and protect people affected."
+  },
+  {
+    "slug": "ai-for-entrepreneurs-smes",
+    "course": "AI for Entrepreneurs and SMEs",
+    "module_id": "514b38e9-bf35-48eb-ad3f-3cc68fc9ba85",
+    "module_no": 3,
+    "module_title": "Operations, Marketing and Support",
+    "quiz_id": "96a5b374-66ea-4399-b580-c7ffce0231c5",
+    "question_id": "b2b5ea1e-9dc6-45e9-b34b-b691e6d9bf29",
+    "question_no": 3,
+    "prompt": "What should you do when an AI response contains an unsupported claim or missing detail?",
+    "options": [
+      "Treat it as a confirmed fact",
+      "Verify it or ask for clarification before use",
+      "Add a stronger sales claim",
+      "Hide the uncertainty"
+    ],
+    "correct_option": 1,
+    "explanation": "AI output is a draft. Confirm facts and resolve uncertainty before relying on it."
+  },
+  {
+    "slug": "ai-for-entrepreneurs-smes",
+    "course": "AI for Entrepreneurs and SMEs",
+    "module_id": "310fb357-bbb1-4394-82fa-5066d2dfae4f",
+    "module_no": 4,
+    "module_title": "Sales and Customer Experience",
+    "quiz_id": "a3f7f151-d408-462d-8dbf-fccd9b2ae502",
+    "question_id": "90eb6377-bbf7-43bc-91a1-836392f538c9",
+    "question_no": 1,
+    "prompt": "What should come first when working on sales and customer experience?",
+    "options": [
+      "Choose the most complicated AI tool",
+      "Define the task, audience and desired outcome",
+      "Share every available business record",
+      "Publish the first AI response"
+    ],
+    "correct_option": 1,
+    "explanation": "A clear objective and audience provide direction and make the result easier to evaluate."
+  },
+  {
+    "slug": "ai-for-entrepreneurs-smes",
+    "course": "AI for Entrepreneurs and SMEs",
+    "module_id": "310fb357-bbb1-4394-82fa-5066d2dfae4f",
+    "module_no": 4,
+    "module_title": "Sales and Customer Experience",
+    "quiz_id": "a3f7f151-d408-462d-8dbf-fccd9b2ae502",
+    "question_id": "a5da20e3-24b8-4a4e-a19b-2c49400265f1",
+    "question_no": 2,
+    "prompt": "Which practice makes sales and customer experience more reliable?",
+    "options": [
+      "Assume the response is always correct",
+      "Remove all human review",
+      "Use authorised context, clear constraints and independent checks",
+      "Allow the assistant to invent missing facts"
+    ],
+    "correct_option": 2,
+    "explanation": "Relevant context, explicit boundaries and verification reduce errors and protect people affected."
+  },
+  {
+    "slug": "ai-for-entrepreneurs-smes",
+    "course": "AI for Entrepreneurs and SMEs",
+    "module_id": "310fb357-bbb1-4394-82fa-5066d2dfae4f",
+    "module_no": 4,
+    "module_title": "Sales and Customer Experience",
+    "quiz_id": "a3f7f151-d408-462d-8dbf-fccd9b2ae502",
+    "question_id": "3907cb76-0cf2-473a-a1a6-a967c2ddcc98",
+    "question_no": 3,
+    "prompt": "What should you do when an AI response contains an unsupported claim or missing detail?",
+    "options": [
+      "Treat it as a confirmed fact",
+      "Verify it or ask for clarification before use",
+      "Add a stronger sales claim",
+      "Hide the uncertainty"
+    ],
+    "correct_option": 1,
+    "explanation": "AI output is a draft. Confirm facts and resolve uncertainty before relying on it."
+  },
+  {
+    "slug": "ai-for-entrepreneurs-smes",
+    "course": "AI for Entrepreneurs and SMEs",
+    "module_id": "1a5d27c9-648a-437b-b550-9e4f6fb55170",
+    "module_no": 5,
+    "module_title": "Costs, Risks and Business Impact",
+    "quiz_id": "46331038-c6fb-41e2-b9f0-b6cd9821fdcb",
+    "question_id": "baf28145-2632-4f05-8965-d16915acc6a8",
+    "question_no": 1,
+    "prompt": "What should come first when working on costs, risks and business impact?",
+    "options": [
+      "Choose the most complicated AI tool",
+      "Define the task, audience and desired outcome",
+      "Share every available business record",
+      "Publish the first AI response"
+    ],
+    "correct_option": 1,
+    "explanation": "A clear objective and audience provide direction and make the result easier to evaluate."
+  },
+  {
+    "slug": "ai-for-entrepreneurs-smes",
+    "course": "AI for Entrepreneurs and SMEs",
+    "module_id": "1a5d27c9-648a-437b-b550-9e4f6fb55170",
+    "module_no": 5,
+    "module_title": "Costs, Risks and Business Impact",
+    "quiz_id": "46331038-c6fb-41e2-b9f0-b6cd9821fdcb",
+    "question_id": "c6a08798-09a1-482c-9c7b-e0a3b192684d",
+    "question_no": 2,
+    "prompt": "Which practice makes costs, risks and business impact more reliable?",
+    "options": [
+      "Assume the response is always correct",
+      "Remove all human review",
+      "Use authorised context, clear constraints and independent checks",
+      "Allow the assistant to invent missing facts"
+    ],
+    "correct_option": 2,
+    "explanation": "Relevant context, explicit boundaries and verification reduce errors and protect people affected."
+  },
+  {
+    "slug": "ai-for-entrepreneurs-smes",
+    "course": "AI for Entrepreneurs and SMEs",
+    "module_id": "1a5d27c9-648a-437b-b550-9e4f6fb55170",
+    "module_no": 5,
+    "module_title": "Costs, Risks and Business Impact",
+    "quiz_id": "46331038-c6fb-41e2-b9f0-b6cd9821fdcb",
+    "question_id": "65fa6b9d-90d8-4afb-8751-5bd460e38bf4",
+    "question_no": 3,
+    "prompt": "What should you do when an AI response contains an unsupported claim or missing detail?",
+    "options": [
+      "Treat it as a confirmed fact",
+      "Verify it or ask for clarification before use",
+      "Add a stronger sales claim",
+      "Hide the uncertainty"
+    ],
+    "correct_option": 1,
+    "explanation": "AI output is a draft. Confirm facts and resolve uncertainty before relying on it."
+  },
+  {
+    "slug": "ai-for-entrepreneurs-smes",
+    "course": "AI for Entrepreneurs and SMEs",
+    "module_id": "eb19acff-a150-481f-9290-d7d8afe771f8",
+    "module_no": 6,
+    "module_title": "AI Adoption Roadmap",
+    "quiz_id": "1fd0c0ec-ae58-4bcd-a24e-1b4498bf7903",
+    "question_id": "0c2d2055-b0ff-4770-a7a1-4151071ff814",
+    "question_no": 1,
+    "prompt": "What should come first when working on ai adoption roadmap?",
+    "options": [
+      "Choose the most complicated AI tool",
+      "Define the task, audience and desired outcome",
+      "Share every available business record",
+      "Publish the first AI response"
+    ],
+    "correct_option": 1,
+    "explanation": "A clear objective and audience provide direction and make the result easier to evaluate."
+  },
+  {
+    "slug": "ai-for-entrepreneurs-smes",
+    "course": "AI for Entrepreneurs and SMEs",
+    "module_id": "eb19acff-a150-481f-9290-d7d8afe771f8",
+    "module_no": 6,
+    "module_title": "AI Adoption Roadmap",
+    "quiz_id": "1fd0c0ec-ae58-4bcd-a24e-1b4498bf7903",
+    "question_id": "61ab6b35-8003-400e-8819-2f4b4203c54b",
+    "question_no": 2,
+    "prompt": "Which practice makes ai adoption roadmap more reliable?",
+    "options": [
+      "Assume the response is always correct",
+      "Remove all human review",
+      "Use authorised context, clear constraints and independent checks",
+      "Allow the assistant to invent missing facts"
+    ],
+    "correct_option": 2,
+    "explanation": "Relevant context, explicit boundaries and verification reduce errors and protect people affected."
+  },
+  {
+    "slug": "ai-for-entrepreneurs-smes",
+    "course": "AI for Entrepreneurs and SMEs",
+    "module_id": "eb19acff-a150-481f-9290-d7d8afe771f8",
+    "module_no": 6,
+    "module_title": "AI Adoption Roadmap",
+    "quiz_id": "1fd0c0ec-ae58-4bcd-a24e-1b4498bf7903",
+    "question_id": "62194bbd-fd55-488a-9c92-ce0d56a07957",
+    "question_no": 3,
+    "prompt": "What should you do when an AI response contains an unsupported claim or missing detail?",
+    "options": [
+      "Treat it as a confirmed fact",
+      "Verify it or ask for clarification before use",
+      "Add a stronger sales claim",
+      "Hide the uncertainty"
+    ],
+    "correct_option": 1,
+    "explanation": "AI output is a draft. Confirm facts and resolve uncertainty before relying on it."
+  },
+  {
+    "slug": "ai-for-entrepreneurs-smes",
+    "course": "AI for Entrepreneurs and SMEs",
+    "module_id": "e27b8a3b-7811-47d0-b5b2-4d7006ae385c",
+    "module_no": 7,
+    "module_title": "SME AI Strategy Capstone",
+    "quiz_id": "2e047a37-d5b7-4748-8d4d-6802022b107b",
+    "question_id": "bae6d77f-9f59-4cc7-96fd-acd25df3deca",
+    "question_no": 1,
+    "prompt": "What should come first when working on sme ai strategy capstone?",
+    "options": [
+      "Choose the most complicated AI tool",
+      "Define the task, audience and desired outcome",
+      "Share every available business record",
+      "Publish the first AI response"
+    ],
+    "correct_option": 1,
+    "explanation": "A clear objective and audience provide direction and make the result easier to evaluate."
+  },
+  {
+    "slug": "ai-for-entrepreneurs-smes",
+    "course": "AI for Entrepreneurs and SMEs",
+    "module_id": "e27b8a3b-7811-47d0-b5b2-4d7006ae385c",
+    "module_no": 7,
+    "module_title": "SME AI Strategy Capstone",
+    "quiz_id": "2e047a37-d5b7-4748-8d4d-6802022b107b",
+    "question_id": "9f807a33-d87e-42f2-b511-400ac224bf2f",
+    "question_no": 2,
+    "prompt": "Which practice makes sme ai strategy capstone more reliable?",
+    "options": [
+      "Assume the response is always correct",
+      "Remove all human review",
+      "Use authorised context, clear constraints and independent checks",
+      "Allow the assistant to invent missing facts"
+    ],
+    "correct_option": 2,
+    "explanation": "Relevant context, explicit boundaries and verification reduce errors and protect people affected."
+  },
+  {
+    "slug": "ai-for-entrepreneurs-smes",
+    "course": "AI for Entrepreneurs and SMEs",
+    "module_id": "e27b8a3b-7811-47d0-b5b2-4d7006ae385c",
+    "module_no": 7,
+    "module_title": "SME AI Strategy Capstone",
+    "quiz_id": "2e047a37-d5b7-4748-8d4d-6802022b107b",
+    "question_id": "1f9507a3-e197-41ad-bd0d-b54c7b649d98",
+    "question_no": 3,
+    "prompt": "What should you do when an AI response contains an unsupported claim or missing detail?",
+    "options": [
+      "Treat it as a confirmed fact",
+      "Verify it or ask for clarification before use",
+      "Add a stronger sales claim",
+      "Hide the uncertainty"
+    ],
+    "correct_option": 1,
+    "explanation": "AI output is a draft. Confirm facts and resolve uncertainty before relying on it."
+  },
+  {
+    "slug": "ai-powered-digital-marketing-small-business",
+    "course": "AI-Powered Digital Marketing for Small Businesses",
+    "module_id": "d743c11b-ff26-43e4-b677-d49a3d76a846",
+    "module_no": 1,
+    "module_title": "Marketing Foundations and Customer Understanding",
+    "quiz_id": "a5ca4e74-a679-423a-aba8-2285202004ab",
+    "question_id": "5e6095e3-d782-4c90-8dc6-8ff7a4c093e6",
+    "question_no": 1,
+    "prompt": "What should come first when working on marketing foundations and customer understanding?",
+    "options": [
+      "Choose the most complicated AI tool",
+      "Define the task, audience and desired outcome",
+      "Share every available business record",
+      "Publish the first AI response"
+    ],
+    "correct_option": 1,
+    "explanation": "A clear objective and audience provide direction and make the result easier to evaluate."
+  },
+  {
+    "slug": "ai-powered-digital-marketing-small-business",
+    "course": "AI-Powered Digital Marketing for Small Businesses",
+    "module_id": "d743c11b-ff26-43e4-b677-d49a3d76a846",
+    "module_no": 1,
+    "module_title": "Marketing Foundations and Customer Understanding",
+    "quiz_id": "a5ca4e74-a679-423a-aba8-2285202004ab",
+    "question_id": "34eddd88-f9c7-406f-bdac-21b959be344a",
+    "question_no": 2,
+    "prompt": "Which practice makes marketing foundations and customer understanding more reliable?",
+    "options": [
+      "Assume the response is always correct",
+      "Remove all human review",
+      "Use authorised context, clear constraints and independent checks",
+      "Allow the assistant to invent missing facts"
+    ],
+    "correct_option": 2,
+    "explanation": "Relevant context, explicit boundaries and verification reduce errors and protect people affected."
+  },
+  {
+    "slug": "ai-powered-digital-marketing-small-business",
+    "course": "AI-Powered Digital Marketing for Small Businesses",
+    "module_id": "d743c11b-ff26-43e4-b677-d49a3d76a846",
+    "module_no": 1,
+    "module_title": "Marketing Foundations and Customer Understanding",
+    "quiz_id": "a5ca4e74-a679-423a-aba8-2285202004ab",
+    "question_id": "1ee9247f-7a6e-42b6-b6b6-cc9ad724701e",
+    "question_no": 3,
+    "prompt": "What should you do when an AI response contains an unsupported claim or missing detail?",
+    "options": [
+      "Treat it as a confirmed fact",
+      "Verify it or ask for clarification before use",
+      "Add a stronger sales claim",
+      "Hide the uncertainty"
+    ],
+    "correct_option": 1,
+    "explanation": "AI output is a draft. Confirm facts and resolve uncertainty before relying on it."
+  },
+  {
+    "slug": "ai-powered-digital-marketing-small-business",
+    "course": "AI-Powered Digital Marketing for Small Businesses",
+    "module_id": "325e0a1f-0b26-4211-a2c9-8d4ef559146b",
+    "module_no": 2,
+    "module_title": "Plan Content Around Real Customer Needs",
+    "quiz_id": "f819dc24-309e-4517-823d-e0a1831bdd1a",
+    "question_id": "3dc5412c-3f5d-47dc-9ce2-5af1c1d3add7",
+    "question_no": 1,
+    "prompt": "What should come first when working on plan content around real customer needs?",
+    "options": [
+      "Choose the most complicated AI tool",
+      "Define the task, audience and desired outcome",
+      "Share every available business record",
+      "Publish the first AI response"
+    ],
+    "correct_option": 1,
+    "explanation": "A clear objective and audience provide direction and make the result easier to evaluate."
+  },
+  {
+    "slug": "ai-powered-digital-marketing-small-business",
+    "course": "AI-Powered Digital Marketing for Small Businesses",
+    "module_id": "325e0a1f-0b26-4211-a2c9-8d4ef559146b",
+    "module_no": 2,
+    "module_title": "Plan Content Around Real Customer Needs",
+    "quiz_id": "f819dc24-309e-4517-823d-e0a1831bdd1a",
+    "question_id": "65f8de20-22a8-429e-8b54-ede1e017d99b",
+    "question_no": 2,
+    "prompt": "Which practice makes plan content around real customer needs more reliable?",
+    "options": [
+      "Assume the response is always correct",
+      "Remove all human review",
+      "Use authorised context, clear constraints and independent checks",
+      "Allow the assistant to invent missing facts"
+    ],
+    "correct_option": 2,
+    "explanation": "Relevant context, explicit boundaries and verification reduce errors and protect people affected."
+  },
+  {
+    "slug": "ai-powered-digital-marketing-small-business",
+    "course": "AI-Powered Digital Marketing for Small Businesses",
+    "module_id": "325e0a1f-0b26-4211-a2c9-8d4ef559146b",
+    "module_no": 2,
+    "module_title": "Plan Content Around Real Customer Needs",
+    "quiz_id": "f819dc24-309e-4517-823d-e0a1831bdd1a",
+    "question_id": "91ed74fc-83fd-4742-b00c-602bdfc5f574",
+    "question_no": 3,
+    "prompt": "What should you do when an AI response contains an unsupported claim or missing detail?",
+    "options": [
+      "Treat it as a confirmed fact",
+      "Verify it or ask for clarification before use",
+      "Add a stronger sales claim",
+      "Hide the uncertainty"
+    ],
+    "correct_option": 1,
+    "explanation": "AI output is a draft. Confirm facts and resolve uncertainty before relying on it."
+  },
+  {
+    "slug": "ai-powered-digital-marketing-small-business",
+    "course": "AI-Powered Digital Marketing for Small Businesses",
+    "module_id": "b38b92d8-4029-43b4-8e6e-b1ac4d777e15",
+    "module_no": 3,
+    "module_title": "Create Channel-Specific Content with AI",
+    "quiz_id": "a686d9d4-e8cb-48bb-9574-1f3bfc8e5c8f",
+    "question_id": "6deb7521-26fe-4bc5-bd46-ab636345e9f8",
+    "question_no": 1,
+    "prompt": "What should come first when working on create channel-specific content with ai?",
+    "options": [
+      "Choose the most complicated AI tool",
+      "Define the task, audience and desired outcome",
+      "Share every available business record",
+      "Publish the first AI response"
+    ],
+    "correct_option": 1,
+    "explanation": "A clear objective and audience provide direction and make the result easier to evaluate."
+  },
+  {
+    "slug": "ai-powered-digital-marketing-small-business",
+    "course": "AI-Powered Digital Marketing for Small Businesses",
+    "module_id": "b38b92d8-4029-43b4-8e6e-b1ac4d777e15",
+    "module_no": 3,
+    "module_title": "Create Channel-Specific Content with AI",
+    "quiz_id": "a686d9d4-e8cb-48bb-9574-1f3bfc8e5c8f",
+    "question_id": "b5bbd269-2a1d-40e7-a872-6e47f29e9b00",
+    "question_no": 2,
+    "prompt": "Which practice makes create channel-specific content with ai more reliable?",
+    "options": [
+      "Assume the response is always correct",
+      "Remove all human review",
+      "Use authorised context, clear constraints and independent checks",
+      "Allow the assistant to invent missing facts"
+    ],
+    "correct_option": 2,
+    "explanation": "Relevant context, explicit boundaries and verification reduce errors and protect people affected."
+  },
+  {
+    "slug": "ai-powered-digital-marketing-small-business",
+    "course": "AI-Powered Digital Marketing for Small Businesses",
+    "module_id": "b38b92d8-4029-43b4-8e6e-b1ac4d777e15",
+    "module_no": 3,
+    "module_title": "Create Channel-Specific Content with AI",
+    "quiz_id": "a686d9d4-e8cb-48bb-9574-1f3bfc8e5c8f",
+    "question_id": "f9d7f6f5-670f-4242-a393-d23b1e3031ae",
+    "question_no": 3,
+    "prompt": "What should you do when an AI response contains an unsupported claim or missing detail?",
+    "options": [
+      "Treat it as a confirmed fact",
+      "Verify it or ask for clarification before use",
+      "Add a stronger sales claim",
+      "Hide the uncertainty"
+    ],
+    "correct_option": 1,
+    "explanation": "AI output is a draft. Confirm facts and resolve uncertainty before relying on it."
+  },
+  {
+    "slug": "ai-powered-digital-marketing-small-business",
+    "course": "AI-Powered Digital Marketing for Small Businesses",
+    "module_id": "7fcf0db0-b782-4c3a-9a3d-cf0dedb4ba32",
+    "module_no": 4,
+    "module_title": "Build a Practical Content Calendar",
+    "quiz_id": "ef44170d-e199-4335-abdf-f60af05118fb",
+    "question_id": "321db4ad-4603-4f25-9ef6-473b9a6019fd",
+    "question_no": 1,
+    "prompt": "What should come first when working on build a practical content calendar?",
+    "options": [
+      "Choose the most complicated AI tool",
+      "Define the task, audience and desired outcome",
+      "Share every available business record",
+      "Publish the first AI response"
+    ],
+    "correct_option": 1,
+    "explanation": "A clear objective and audience provide direction and make the result easier to evaluate."
+  },
+  {
+    "slug": "ai-powered-digital-marketing-small-business",
+    "course": "AI-Powered Digital Marketing for Small Businesses",
+    "module_id": "7fcf0db0-b782-4c3a-9a3d-cf0dedb4ba32",
+    "module_no": 4,
+    "module_title": "Build a Practical Content Calendar",
+    "quiz_id": "ef44170d-e199-4335-abdf-f60af05118fb",
+    "question_id": "e6c95b4b-88a5-4ec2-b82d-13671911a776",
+    "question_no": 2,
+    "prompt": "Which practice makes build a practical content calendar more reliable?",
+    "options": [
+      "Assume the response is always correct",
+      "Remove all human review",
+      "Use authorised context, clear constraints and independent checks",
+      "Allow the assistant to invent missing facts"
+    ],
+    "correct_option": 2,
+    "explanation": "Relevant context, explicit boundaries and verification reduce errors and protect people affected."
+  },
+  {
+    "slug": "ai-powered-digital-marketing-small-business",
+    "course": "AI-Powered Digital Marketing for Small Businesses",
+    "module_id": "7fcf0db0-b782-4c3a-9a3d-cf0dedb4ba32",
+    "module_no": 4,
+    "module_title": "Build a Practical Content Calendar",
+    "quiz_id": "ef44170d-e199-4335-abdf-f60af05118fb",
+    "question_id": "ccc98c42-ff72-45fa-afa9-30f65e2a4774",
+    "question_no": 3,
+    "prompt": "What should you do when an AI response contains an unsupported claim or missing detail?",
+    "options": [
+      "Treat it as a confirmed fact",
+      "Verify it or ask for clarification before use",
+      "Add a stronger sales claim",
+      "Hide the uncertainty"
+    ],
+    "correct_option": 1,
+    "explanation": "AI output is a draft. Confirm facts and resolve uncertainty before relying on it."
+  },
+  {
+    "slug": "ai-powered-digital-marketing-small-business",
+    "course": "AI-Powered Digital Marketing for Small Businesses",
+    "module_id": "68003491-deff-48a4-a0b2-dff38d0ce5d1",
+    "module_no": 5,
+    "module_title": "Improve Search and Social Visibility",
+    "quiz_id": "75903cce-9692-4480-990f-76f93a94ac63",
+    "question_id": "aee3b2eb-8dbc-4780-a1e1-2b431db1e83c",
+    "question_no": 1,
+    "prompt": "What should come first when working on improve search and social visibility?",
+    "options": [
+      "Choose the most complicated AI tool",
+      "Define the task, audience and desired outcome",
+      "Share every available business record",
+      "Publish the first AI response"
+    ],
+    "correct_option": 1,
+    "explanation": "A clear objective and audience provide direction and make the result easier to evaluate."
+  },
+  {
+    "slug": "ai-powered-digital-marketing-small-business",
+    "course": "AI-Powered Digital Marketing for Small Businesses",
+    "module_id": "68003491-deff-48a4-a0b2-dff38d0ce5d1",
+    "module_no": 5,
+    "module_title": "Improve Search and Social Visibility",
+    "quiz_id": "75903cce-9692-4480-990f-76f93a94ac63",
+    "question_id": "6e17a2f3-87cd-4564-bc4f-e6c2828f6035",
+    "question_no": 2,
+    "prompt": "Which practice makes improve search and social visibility more reliable?",
+    "options": [
+      "Assume the response is always correct",
+      "Remove all human review",
+      "Use authorised context, clear constraints and independent checks",
+      "Allow the assistant to invent missing facts"
+    ],
+    "correct_option": 2,
+    "explanation": "Relevant context, explicit boundaries and verification reduce errors and protect people affected."
+  },
+  {
+    "slug": "ai-powered-digital-marketing-small-business",
+    "course": "AI-Powered Digital Marketing for Small Businesses",
+    "module_id": "68003491-deff-48a4-a0b2-dff38d0ce5d1",
+    "module_no": 5,
+    "module_title": "Improve Search and Social Visibility",
+    "quiz_id": "75903cce-9692-4480-990f-76f93a94ac63",
+    "question_id": "09fb8b36-6877-4b46-b21d-be0da1a1c4d0",
+    "question_no": 3,
+    "prompt": "What should you do when an AI response contains an unsupported claim or missing detail?",
+    "options": [
+      "Treat it as a confirmed fact",
+      "Verify it or ask for clarification before use",
+      "Add a stronger sales claim",
+      "Hide the uncertainty"
+    ],
+    "correct_option": 1,
+    "explanation": "AI output is a draft. Confirm facts and resolve uncertainty before relying on it."
+  },
+  {
+    "slug": "ai-powered-digital-marketing-small-business",
+    "course": "AI-Powered Digital Marketing for Small Businesses",
+    "module_id": "79b32543-f047-4ada-b0b1-69f0e69eacba",
+    "module_no": 6,
+    "module_title": "Measure Results and Improve Campaigns",
+    "quiz_id": "18504e91-bd89-46a2-9f30-87a5d93460c9",
+    "question_id": "62d9a174-7691-41e6-9c08-d49cfefce589",
+    "question_no": 1,
+    "prompt": "What should come first when working on measure results and improve campaigns?",
+    "options": [
+      "Choose the most complicated AI tool",
+      "Define the task, audience and desired outcome",
+      "Share every available business record",
+      "Publish the first AI response"
+    ],
+    "correct_option": 1,
+    "explanation": "A clear objective and audience provide direction and make the result easier to evaluate."
+  },
+  {
+    "slug": "ai-powered-digital-marketing-small-business",
+    "course": "AI-Powered Digital Marketing for Small Businesses",
+    "module_id": "79b32543-f047-4ada-b0b1-69f0e69eacba",
+    "module_no": 6,
+    "module_title": "Measure Results and Improve Campaigns",
+    "quiz_id": "18504e91-bd89-46a2-9f30-87a5d93460c9",
+    "question_id": "87641a68-2d9c-4191-8649-8182d6ecb284",
+    "question_no": 2,
+    "prompt": "Which practice makes measure results and improve campaigns more reliable?",
+    "options": [
+      "Assume the response is always correct",
+      "Remove all human review",
+      "Use authorised context, clear constraints and independent checks",
+      "Allow the assistant to invent missing facts"
+    ],
+    "correct_option": 2,
+    "explanation": "Relevant context, explicit boundaries and verification reduce errors and protect people affected."
+  },
+  {
+    "slug": "ai-powered-digital-marketing-small-business",
+    "course": "AI-Powered Digital Marketing for Small Businesses",
+    "module_id": "79b32543-f047-4ada-b0b1-69f0e69eacba",
+    "module_no": 6,
+    "module_title": "Measure Results and Improve Campaigns",
+    "quiz_id": "18504e91-bd89-46a2-9f30-87a5d93460c9",
+    "question_id": "f12ce550-1034-49e0-acfd-01b7938e2a82",
+    "question_no": 3,
+    "prompt": "What should you do when an AI response contains an unsupported claim or missing detail?",
+    "options": [
+      "Treat it as a confirmed fact",
+      "Verify it or ask for clarification before use",
+      "Add a stronger sales claim",
+      "Hide the uncertainty"
+    ],
+    "correct_option": 1,
+    "explanation": "AI output is a draft. Confirm facts and resolve uncertainty before relying on it."
+  },
+  {
+    "slug": "ai-powered-digital-marketing-small-business",
+    "course": "AI-Powered Digital Marketing for Small Businesses",
+    "module_id": "94e45bc2-a193-4e4d-bdba-fad434e91375",
+    "module_no": 7,
+    "module_title": "Marketing Campaign Capstone and Next Steps",
+    "quiz_id": "f1204107-5050-48d3-9d91-51247e0305d7",
+    "question_id": "fd2bb60b-e0c7-49fc-b6f3-2ee485f73e28",
+    "question_no": 1,
+    "prompt": "What should come first when working on marketing campaign capstone and next steps?",
+    "options": [
+      "Choose the most complicated AI tool",
+      "Define the task, audience and desired outcome",
+      "Share every available business record",
+      "Publish the first AI response"
+    ],
+    "correct_option": 1,
+    "explanation": "A clear objective and audience provide direction and make the result easier to evaluate."
+  },
+  {
+    "slug": "ai-powered-digital-marketing-small-business",
+    "course": "AI-Powered Digital Marketing for Small Businesses",
+    "module_id": "94e45bc2-a193-4e4d-bdba-fad434e91375",
+    "module_no": 7,
+    "module_title": "Marketing Campaign Capstone and Next Steps",
+    "quiz_id": "f1204107-5050-48d3-9d91-51247e0305d7",
+    "question_id": "e8655618-496d-48cc-838d-174bc20e8493",
+    "question_no": 2,
+    "prompt": "Which practice makes marketing campaign capstone and next steps more reliable?",
+    "options": [
+      "Assume the response is always correct",
+      "Remove all human review",
+      "Use authorised context, clear constraints and independent checks",
+      "Allow the assistant to invent missing facts"
+    ],
+    "correct_option": 2,
+    "explanation": "Relevant context, explicit boundaries and verification reduce errors and protect people affected."
+  },
+  {
+    "slug": "ai-powered-digital-marketing-small-business",
+    "course": "AI-Powered Digital Marketing for Small Businesses",
+    "module_id": "94e45bc2-a193-4e4d-bdba-fad434e91375",
+    "module_no": 7,
+    "module_title": "Marketing Campaign Capstone and Next Steps",
+    "quiz_id": "f1204107-5050-48d3-9d91-51247e0305d7",
+    "question_id": "0a028e3c-3b0e-4c6f-98ad-3dd460a25fd0",
+    "question_no": 3,
+    "prompt": "What should you do when an AI response contains an unsupported claim or missing detail?",
+    "options": [
+      "Treat it as a confirmed fact",
+      "Verify it or ask for clarification before use",
+      "Add a stronger sales claim",
+      "Hide the uncertainty"
+    ],
+    "correct_option": 1,
+    "explanation": "AI output is a draft. Confirm facts and resolve uncertainty before relying on it."
+  },
+  {
+    "slug": "ai-productivity-professional-work",
+    "course": "AI for Productivity and Professional Work",
+    "module_id": "901bb5a4-a850-468f-a28a-6caeeb359cc0",
+    "module_no": 1,
+    "module_title": "AI at Work: Foundations",
+    "quiz_id": "a7db1273-6324-4eec-98ee-cc55a7f39987",
+    "question_id": "8e84ffb4-3a1a-4c7b-986b-265153a39bda",
+    "question_no": 1,
+    "prompt": "What should come first when working on ai at work: foundations?",
+    "options": [
+      "Choose the most complicated AI tool",
+      "Define the task, audience and desired outcome",
+      "Share every available business record",
+      "Publish the first AI response"
+    ],
+    "correct_option": 1,
+    "explanation": "A clear objective and audience provide direction and make the result easier to evaluate."
+  },
+  {
+    "slug": "ai-productivity-professional-work",
+    "course": "AI for Productivity and Professional Work",
+    "module_id": "901bb5a4-a850-468f-a28a-6caeeb359cc0",
+    "module_no": 1,
+    "module_title": "AI at Work: Foundations",
+    "quiz_id": "a7db1273-6324-4eec-98ee-cc55a7f39987",
+    "question_id": "a0e5301b-228d-4cf0-8852-3ba682c4c00b",
+    "question_no": 2,
+    "prompt": "Which practice makes ai at work: foundations more reliable?",
+    "options": [
+      "Assume the response is always correct",
+      "Remove all human review",
+      "Use authorised context, clear constraints and independent checks",
+      "Allow the assistant to invent missing facts"
+    ],
+    "correct_option": 2,
+    "explanation": "Relevant context, explicit boundaries and verification reduce errors and protect people affected."
+  },
+  {
+    "slug": "ai-productivity-professional-work",
+    "course": "AI for Productivity and Professional Work",
+    "module_id": "901bb5a4-a850-468f-a28a-6caeeb359cc0",
+    "module_no": 1,
+    "module_title": "AI at Work: Foundations",
+    "quiz_id": "a7db1273-6324-4eec-98ee-cc55a7f39987",
+    "question_id": "3fa54a67-2404-4ecb-94a5-b6f4f9771395",
+    "question_no": 3,
+    "prompt": "What should you do when an AI response contains an unsupported claim or missing detail?",
+    "options": [
+      "Treat it as a confirmed fact",
+      "Verify it or ask for clarification before use",
+      "Add a stronger sales claim",
+      "Hide the uncertainty"
+    ],
+    "correct_option": 1,
+    "explanation": "AI output is a draft. Confirm facts and resolve uncertainty before relying on it."
+  },
+  {
+    "slug": "ai-productivity-professional-work",
+    "course": "AI for Productivity and Professional Work",
+    "module_id": "440b82c9-97e2-4e39-85e3-be207b486c97",
+    "module_no": 2,
+    "module_title": "Organise Tasks, Meetings and Projects",
+    "quiz_id": "692d263b-f5d1-4b21-8596-3ccea662c595",
+    "question_id": "97e1d908-fcf6-48ed-972a-039850ba6817",
+    "question_no": 1,
+    "prompt": "What should come first when working on organise tasks, meetings and projects?",
+    "options": [
+      "Choose the most complicated AI tool",
+      "Define the task, audience and desired outcome",
+      "Share every available business record",
+      "Publish the first AI response"
+    ],
+    "correct_option": 1,
+    "explanation": "A clear objective and audience provide direction and make the result easier to evaluate."
+  },
+  {
+    "slug": "ai-productivity-professional-work",
+    "course": "AI for Productivity and Professional Work",
+    "module_id": "440b82c9-97e2-4e39-85e3-be207b486c97",
+    "module_no": 2,
+    "module_title": "Organise Tasks, Meetings and Projects",
+    "quiz_id": "692d263b-f5d1-4b21-8596-3ccea662c595",
+    "question_id": "38f3d252-b4f9-48f6-b937-45508caf2cab",
+    "question_no": 2,
+    "prompt": "Which practice makes organise tasks, meetings and projects more reliable?",
+    "options": [
+      "Assume the response is always correct",
+      "Remove all human review",
+      "Use authorised context, clear constraints and independent checks",
+      "Allow the assistant to invent missing facts"
+    ],
+    "correct_option": 2,
+    "explanation": "Relevant context, explicit boundaries and verification reduce errors and protect people affected."
+  },
+  {
+    "slug": "ai-productivity-professional-work",
+    "course": "AI for Productivity and Professional Work",
+    "module_id": "440b82c9-97e2-4e39-85e3-be207b486c97",
+    "module_no": 2,
+    "module_title": "Organise Tasks, Meetings and Projects",
+    "quiz_id": "692d263b-f5d1-4b21-8596-3ccea662c595",
+    "question_id": "0479b14c-2410-4c92-8e64-f2d96a04f9af",
+    "question_no": 3,
+    "prompt": "What should you do when an AI response contains an unsupported claim or missing detail?",
+    "options": [
+      "Treat it as a confirmed fact",
+      "Verify it or ask for clarification before use",
+      "Add a stronger sales claim",
+      "Hide the uncertainty"
+    ],
+    "correct_option": 1,
+    "explanation": "AI output is a draft. Confirm facts and resolve uncertainty before relying on it."
+  },
+  {
+    "slug": "ai-productivity-professional-work",
+    "course": "AI for Productivity and Professional Work",
+    "module_id": "9cddc098-3212-4006-8c4f-d53bbede465b",
+    "module_no": 3,
+    "module_title": "Draft Professional Documents",
+    "quiz_id": "3e2c2895-1949-459f-bfe7-936338620e0b",
+    "question_id": "f263bd84-2778-45ff-840b-21a831d9aa5c",
+    "question_no": 1,
+    "prompt": "What should come first when working on draft professional documents?",
+    "options": [
+      "Choose the most complicated AI tool",
+      "Define the task, audience and desired outcome",
+      "Share every available business record",
+      "Publish the first AI response"
+    ],
+    "correct_option": 1,
+    "explanation": "A clear objective and audience provide direction and make the result easier to evaluate."
+  },
+  {
+    "slug": "ai-productivity-professional-work",
+    "course": "AI for Productivity and Professional Work",
+    "module_id": "9cddc098-3212-4006-8c4f-d53bbede465b",
+    "module_no": 3,
+    "module_title": "Draft Professional Documents",
+    "quiz_id": "3e2c2895-1949-459f-bfe7-936338620e0b",
+    "question_id": "ae001508-7a64-4d1c-a3fe-7f3d42ef8335",
+    "question_no": 2,
+    "prompt": "Which practice makes draft professional documents more reliable?",
+    "options": [
+      "Assume the response is always correct",
+      "Remove all human review",
+      "Use authorised context, clear constraints and independent checks",
+      "Allow the assistant to invent missing facts"
+    ],
+    "correct_option": 2,
+    "explanation": "Relevant context, explicit boundaries and verification reduce errors and protect people affected."
+  },
+  {
+    "slug": "ai-productivity-professional-work",
+    "course": "AI for Productivity and Professional Work",
+    "module_id": "9cddc098-3212-4006-8c4f-d53bbede465b",
+    "module_no": 3,
+    "module_title": "Draft Professional Documents",
+    "quiz_id": "3e2c2895-1949-459f-bfe7-936338620e0b",
+    "question_id": "36fb6450-f548-4ea8-b99f-28437cbcc09d",
+    "question_no": 3,
+    "prompt": "What should you do when an AI response contains an unsupported claim or missing detail?",
+    "options": [
+      "Treat it as a confirmed fact",
+      "Verify it or ask for clarification before use",
+      "Add a stronger sales claim",
+      "Hide the uncertainty"
+    ],
+    "correct_option": 1,
+    "explanation": "AI output is a draft. Confirm facts and resolve uncertainty before relying on it."
+  },
+  {
+    "slug": "ai-productivity-professional-work",
+    "course": "AI for Productivity and Professional Work",
+    "module_id": "871683c4-762f-43e6-9b4e-231befc1332b",
+    "module_no": 4,
+    "module_title": "Summarise Documents and Research",
+    "quiz_id": "09bb2157-8a46-49b6-97d2-c1d6e03ee91f",
+    "question_id": "686f0b62-2b9a-4d31-83e8-83d8b1e2598e",
+    "question_no": 1,
+    "prompt": "What should come first when working on summarise documents and research?",
+    "options": [
+      "Choose the most complicated AI tool",
+      "Define the task, audience and desired outcome",
+      "Share every available business record",
+      "Publish the first AI response"
+    ],
+    "correct_option": 1,
+    "explanation": "A clear objective and audience provide direction and make the result easier to evaluate."
+  },
+  {
+    "slug": "ai-productivity-professional-work",
+    "course": "AI for Productivity and Professional Work",
+    "module_id": "871683c4-762f-43e6-9b4e-231befc1332b",
+    "module_no": 4,
+    "module_title": "Summarise Documents and Research",
+    "quiz_id": "09bb2157-8a46-49b6-97d2-c1d6e03ee91f",
+    "question_id": "6fa96076-d08d-4f7c-bb1c-f474234e57bd",
+    "question_no": 2,
+    "prompt": "Which practice makes summarise documents and research more reliable?",
+    "options": [
+      "Assume the response is always correct",
+      "Remove all human review",
+      "Use authorised context, clear constraints and independent checks",
+      "Allow the assistant to invent missing facts"
+    ],
+    "correct_option": 2,
+    "explanation": "Relevant context, explicit boundaries and verification reduce errors and protect people affected."
+  },
+  {
+    "slug": "ai-productivity-professional-work",
+    "course": "AI for Productivity and Professional Work",
+    "module_id": "871683c4-762f-43e6-9b4e-231befc1332b",
+    "module_no": 4,
+    "module_title": "Summarise Documents and Research",
+    "quiz_id": "09bb2157-8a46-49b6-97d2-c1d6e03ee91f",
+    "question_id": "4d482d38-9995-42c0-b8ff-c725f106a217",
+    "question_no": 3,
+    "prompt": "What should you do when an AI response contains an unsupported claim or missing detail?",
+    "options": [
+      "Treat it as a confirmed fact",
+      "Verify it or ask for clarification before use",
+      "Add a stronger sales claim",
+      "Hide the uncertainty"
+    ],
+    "correct_option": 1,
+    "explanation": "AI output is a draft. Confirm facts and resolve uncertainty before relying on it."
+  },
+  {
+    "slug": "ai-productivity-professional-work",
+    "course": "AI for Productivity and Professional Work",
+    "module_id": "f336fc83-646f-440f-a30d-e2af5250f86f",
+    "module_no": 5,
+    "module_title": "AI with Spreadsheets and Data",
+    "quiz_id": "0a578a10-99ca-41d6-9807-30d2e17718e2",
+    "question_id": "89c42295-e4d9-4517-ade2-41674c80ace8",
+    "question_no": 1,
+    "prompt": "What should come first when working on ai with spreadsheets and data?",
+    "options": [
+      "Choose the most complicated AI tool",
+      "Define the task, audience and desired outcome",
+      "Share every available business record",
+      "Publish the first AI response"
+    ],
+    "correct_option": 1,
+    "explanation": "A clear objective and audience provide direction and make the result easier to evaluate."
+  },
+  {
+    "slug": "ai-productivity-professional-work",
+    "course": "AI for Productivity and Professional Work",
+    "module_id": "f336fc83-646f-440f-a30d-e2af5250f86f",
+    "module_no": 5,
+    "module_title": "AI with Spreadsheets and Data",
+    "quiz_id": "0a578a10-99ca-41d6-9807-30d2e17718e2",
+    "question_id": "17087cc0-fe6b-4ed4-ad7a-9890776e391c",
+    "question_no": 2,
+    "prompt": "Which practice makes ai with spreadsheets and data more reliable?",
+    "options": [
+      "Assume the response is always correct",
+      "Remove all human review",
+      "Use authorised context, clear constraints and independent checks",
+      "Allow the assistant to invent missing facts"
+    ],
+    "correct_option": 2,
+    "explanation": "Relevant context, explicit boundaries and verification reduce errors and protect people affected."
+  },
+  {
+    "slug": "ai-productivity-professional-work",
+    "course": "AI for Productivity and Professional Work",
+    "module_id": "f336fc83-646f-440f-a30d-e2af5250f86f",
+    "module_no": 5,
+    "module_title": "AI with Spreadsheets and Data",
+    "quiz_id": "0a578a10-99ca-41d6-9807-30d2e17718e2",
+    "question_id": "0d0cc571-8f5d-4f43-b3b7-80c149a21cc2",
+    "question_no": 3,
+    "prompt": "What should you do when an AI response contains an unsupported claim or missing detail?",
+    "options": [
+      "Treat it as a confirmed fact",
+      "Verify it or ask for clarification before use",
+      "Add a stronger sales claim",
+      "Hide the uncertainty"
+    ],
+    "correct_option": 1,
+    "explanation": "AI output is a draft. Confirm facts and resolve uncertainty before relying on it."
+  },
+  {
+    "slug": "ai-productivity-professional-work",
+    "course": "AI for Productivity and Professional Work",
+    "module_id": "3dbc7462-525a-48e6-9342-69b4bace5ea9",
+    "module_no": 6,
+    "module_title": "Safe Repeatable Work Routines",
+    "quiz_id": "851b5a2a-6580-411d-abbe-44b64ace774c",
+    "question_id": "e56e265b-45a9-4cb1-85ae-c7d3a0d5fe27",
+    "question_no": 1,
+    "prompt": "What should come first when working on safe repeatable work routines?",
+    "options": [
+      "Choose the most complicated AI tool",
+      "Define the task, audience and desired outcome",
+      "Share every available business record",
+      "Publish the first AI response"
+    ],
+    "correct_option": 1,
+    "explanation": "A clear objective and audience provide direction and make the result easier to evaluate."
+  },
+  {
+    "slug": "ai-productivity-professional-work",
+    "course": "AI for Productivity and Professional Work",
+    "module_id": "3dbc7462-525a-48e6-9342-69b4bace5ea9",
+    "module_no": 6,
+    "module_title": "Safe Repeatable Work Routines",
+    "quiz_id": "851b5a2a-6580-411d-abbe-44b64ace774c",
+    "question_id": "6e1c5a52-b41a-46ec-bcf3-c7675094da1a",
+    "question_no": 2,
+    "prompt": "Which practice makes safe repeatable work routines more reliable?",
+    "options": [
+      "Assume the response is always correct",
+      "Remove all human review",
+      "Use authorised context, clear constraints and independent checks",
+      "Allow the assistant to invent missing facts"
+    ],
+    "correct_option": 2,
+    "explanation": "Relevant context, explicit boundaries and verification reduce errors and protect people affected."
+  },
+  {
+    "slug": "ai-productivity-professional-work",
+    "course": "AI for Productivity and Professional Work",
+    "module_id": "3dbc7462-525a-48e6-9342-69b4bace5ea9",
+    "module_no": 6,
+    "module_title": "Safe Repeatable Work Routines",
+    "quiz_id": "851b5a2a-6580-411d-abbe-44b64ace774c",
+    "question_id": "66829e2c-c0b2-494d-8b78-ca8d2be16848",
+    "question_no": 3,
+    "prompt": "What should you do when an AI response contains an unsupported claim or missing detail?",
+    "options": [
+      "Treat it as a confirmed fact",
+      "Verify it or ask for clarification before use",
+      "Add a stronger sales claim",
+      "Hide the uncertainty"
+    ],
+    "correct_option": 1,
+    "explanation": "AI output is a draft. Confirm facts and resolve uncertainty before relying on it."
+  },
+  {
+    "slug": "ai-productivity-professional-work",
+    "course": "AI for Productivity and Professional Work",
+    "module_id": "f3d7ea0b-5146-4a54-8a6d-a64aa8ae3762",
+    "module_no": 7,
+    "module_title": "Personal Productivity Capstone",
+    "quiz_id": "d079f8bf-3c17-41ef-ba6b-75ed752c1cc8",
+    "question_id": "56bf5048-50f6-4469-bede-6a9510ffb64a",
+    "question_no": 1,
+    "prompt": "What should come first when working on personal productivity capstone?",
+    "options": [
+      "Choose the most complicated AI tool",
+      "Define the task, audience and desired outcome",
+      "Share every available business record",
+      "Publish the first AI response"
+    ],
+    "correct_option": 1,
+    "explanation": "A clear objective and audience provide direction and make the result easier to evaluate."
+  },
+  {
+    "slug": "ai-productivity-professional-work",
+    "course": "AI for Productivity and Professional Work",
+    "module_id": "f3d7ea0b-5146-4a54-8a6d-a64aa8ae3762",
+    "module_no": 7,
+    "module_title": "Personal Productivity Capstone",
+    "quiz_id": "d079f8bf-3c17-41ef-ba6b-75ed752c1cc8",
+    "question_id": "eaaf1d77-de65-4e53-ac56-f37f1fc72160",
+    "question_no": 2,
+    "prompt": "Which practice makes personal productivity capstone more reliable?",
+    "options": [
+      "Assume the response is always correct",
+      "Remove all human review",
+      "Use authorised context, clear constraints and independent checks",
+      "Allow the assistant to invent missing facts"
+    ],
+    "correct_option": 2,
+    "explanation": "Relevant context, explicit boundaries and verification reduce errors and protect people affected."
+  },
+  {
+    "slug": "ai-productivity-professional-work",
+    "course": "AI for Productivity and Professional Work",
+    "module_id": "f3d7ea0b-5146-4a54-8a6d-a64aa8ae3762",
+    "module_no": 7,
+    "module_title": "Personal Productivity Capstone",
+    "quiz_id": "d079f8bf-3c17-41ef-ba6b-75ed752c1cc8",
+    "question_id": "e20158b1-68d7-4c1a-9d74-82d95756e186",
+    "question_no": 3,
+    "prompt": "What should you do when an AI response contains an unsupported claim or missing detail?",
+    "options": [
+      "Treat it as a confirmed fact",
+      "Verify it or ask for clarification before use",
+      "Add a stronger sales claim",
+      "Hide the uncertainty"
+    ],
+    "correct_option": 1,
+    "explanation": "AI output is a draft. Confirm facts and resolve uncertainty before relying on it."
+  },
+  {
+    "slug": "build-websites-with-ai",
+    "course": "Build Websites with AI: From Idea to Launch",
+    "module_id": "4a3ba5c1-b023-473e-94b4-402b91f5cdc0",
+    "module_no": 1,
+    "module_title": "Website Planning and AI Foundations",
+    "quiz_id": "023b558d-437f-4764-88dc-39eba36fdd20",
+    "question_id": "b58c8008-d6a2-4f8e-a8eb-72b516495a31",
+    "question_no": 1,
+    "prompt": "What should come first when working on website planning and ai foundations?",
+    "options": [
+      "Choose the most complicated AI tool",
+      "Define the task, audience and desired outcome",
+      "Share every available business record",
+      "Publish the first AI response"
+    ],
+    "correct_option": 1,
+    "explanation": "A clear objective and audience provide direction and make the result easier to evaluate."
+  },
+  {
+    "slug": "build-websites-with-ai",
+    "course": "Build Websites with AI: From Idea to Launch",
+    "module_id": "4a3ba5c1-b023-473e-94b4-402b91f5cdc0",
+    "module_no": 1,
+    "module_title": "Website Planning and AI Foundations",
+    "quiz_id": "023b558d-437f-4764-88dc-39eba36fdd20",
+    "question_id": "bf457afe-f099-4765-bbac-1f177bc52384",
+    "question_no": 2,
+    "prompt": "Which practice makes website planning and ai foundations more reliable?",
+    "options": [
+      "Assume the response is always correct",
+      "Remove all human review",
+      "Use authorised context, clear constraints and independent checks",
+      "Allow the assistant to invent missing facts"
+    ],
+    "correct_option": 2,
+    "explanation": "Relevant context, explicit boundaries and verification reduce errors and protect people affected."
+  },
+  {
+    "slug": "build-websites-with-ai",
+    "course": "Build Websites with AI: From Idea to Launch",
+    "module_id": "4a3ba5c1-b023-473e-94b4-402b91f5cdc0",
+    "module_no": 1,
+    "module_title": "Website Planning and AI Foundations",
+    "quiz_id": "023b558d-437f-4764-88dc-39eba36fdd20",
+    "question_id": "4fb8a90a-3a97-449b-97eb-d14cdf0bb6d4",
+    "question_no": 3,
+    "prompt": "What should you do when an AI response contains an unsupported claim or missing detail?",
+    "options": [
+      "Treat it as a confirmed fact",
+      "Verify it or ask for clarification before use",
+      "Add a stronger sales claim",
+      "Hide the uncertainty"
+    ],
+    "correct_option": 1,
+    "explanation": "AI output is a draft. Confirm facts and resolve uncertainty before relying on it."
+  },
+  {
+    "slug": "build-websites-with-ai",
+    "course": "Build Websites with AI: From Idea to Launch",
+    "module_id": "b33f4b62-5164-4391-997a-c6b256914026",
+    "module_no": 2,
+    "module_title": "Write a Website Brief",
+    "quiz_id": "7a4d2341-f829-4d22-81b8-387bf4eebeaf",
+    "question_id": "3f2d9ad1-2d1d-457e-bd94-70569527b918",
+    "question_no": 1,
+    "prompt": "What should come first when working on write a website brief?",
+    "options": [
+      "Choose the most complicated AI tool",
+      "Define the task, audience and desired outcome",
+      "Share every available business record",
+      "Publish the first AI response"
+    ],
+    "correct_option": 1,
+    "explanation": "A clear objective and audience provide direction and make the result easier to evaluate."
+  },
+  {
+    "slug": "build-websites-with-ai",
+    "course": "Build Websites with AI: From Idea to Launch",
+    "module_id": "b33f4b62-5164-4391-997a-c6b256914026",
+    "module_no": 2,
+    "module_title": "Write a Website Brief",
+    "quiz_id": "7a4d2341-f829-4d22-81b8-387bf4eebeaf",
+    "question_id": "d54f353c-3aa8-4b3d-91e9-4647e7744617",
+    "question_no": 2,
+    "prompt": "Which practice makes write a website brief more reliable?",
+    "options": [
+      "Assume the response is always correct",
+      "Remove all human review",
+      "Use authorised context, clear constraints and independent checks",
+      "Allow the assistant to invent missing facts"
+    ],
+    "correct_option": 2,
+    "explanation": "Relevant context, explicit boundaries and verification reduce errors and protect people affected."
+  },
+  {
+    "slug": "build-websites-with-ai",
+    "course": "Build Websites with AI: From Idea to Launch",
+    "module_id": "b33f4b62-5164-4391-997a-c6b256914026",
+    "module_no": 2,
+    "module_title": "Write a Website Brief",
+    "quiz_id": "7a4d2341-f829-4d22-81b8-387bf4eebeaf",
+    "question_id": "b4c536fd-045a-4dff-835c-43115a296906",
+    "question_no": 3,
+    "prompt": "What should you do when an AI response contains an unsupported claim or missing detail?",
+    "options": [
+      "Treat it as a confirmed fact",
+      "Verify it or ask for clarification before use",
+      "Add a stronger sales claim",
+      "Hide the uncertainty"
+    ],
+    "correct_option": 1,
+    "explanation": "AI output is a draft. Confirm facts and resolve uncertainty before relying on it."
+  },
+  {
+    "slug": "build-websites-with-ai",
+    "course": "Build Websites with AI: From Idea to Launch",
+    "module_id": "f044e291-6ca6-448c-9a72-ca0852003e3f",
+    "module_no": 3,
+    "module_title": "Plan Pages and User Journeys",
+    "quiz_id": "10be1558-756b-480c-878b-40d696b78402",
+    "question_id": "45d75724-bbc7-47bc-b26a-6f4b66e3dc59",
+    "question_no": 1,
+    "prompt": "What should come first when working on plan pages and user journeys?",
+    "options": [
+      "Choose the most complicated AI tool",
+      "Define the task, audience and desired outcome",
+      "Share every available business record",
+      "Publish the first AI response"
+    ],
+    "correct_option": 1,
+    "explanation": "A clear objective and audience provide direction and make the result easier to evaluate."
+  },
+  {
+    "slug": "build-websites-with-ai",
+    "course": "Build Websites with AI: From Idea to Launch",
+    "module_id": "f044e291-6ca6-448c-9a72-ca0852003e3f",
+    "module_no": 3,
+    "module_title": "Plan Pages and User Journeys",
+    "quiz_id": "10be1558-756b-480c-878b-40d696b78402",
+    "question_id": "32e79bb4-68e9-4890-a53d-d629d71a224b",
+    "question_no": 2,
+    "prompt": "Which practice makes plan pages and user journeys more reliable?",
+    "options": [
+      "Assume the response is always correct",
+      "Remove all human review",
+      "Use authorised context, clear constraints and independent checks",
+      "Allow the assistant to invent missing facts"
+    ],
+    "correct_option": 2,
+    "explanation": "Relevant context, explicit boundaries and verification reduce errors and protect people affected."
+  },
+  {
+    "slug": "build-websites-with-ai",
+    "course": "Build Websites with AI: From Idea to Launch",
+    "module_id": "f044e291-6ca6-448c-9a72-ca0852003e3f",
+    "module_no": 3,
+    "module_title": "Plan Pages and User Journeys",
+    "quiz_id": "10be1558-756b-480c-878b-40d696b78402",
+    "question_id": "05519e86-7ae1-4536-9e3d-887b9ee03ac8",
+    "question_no": 3,
+    "prompt": "What should you do when an AI response contains an unsupported claim or missing detail?",
+    "options": [
+      "Treat it as a confirmed fact",
+      "Verify it or ask for clarification before use",
+      "Add a stronger sales claim",
+      "Hide the uncertainty"
+    ],
+    "correct_option": 1,
+    "explanation": "AI output is a draft. Confirm facts and resolve uncertainty before relying on it."
+  },
+  {
+    "slug": "build-websites-with-ai",
+    "course": "Build Websites with AI: From Idea to Launch",
+    "module_id": "6c22eba4-8b53-49d8-bb0d-bf2a7dcc5004",
+    "module_no": 4,
+    "module_title": "Website Copy and Visual Direction",
+    "quiz_id": "d03c6b51-6c51-429f-b853-20cee15e3de6",
+    "question_id": "6ce88734-8350-4f7e-81ff-3b562438b7e2",
+    "question_no": 1,
+    "prompt": "What should come first when working on website copy and visual direction?",
+    "options": [
+      "Choose the most complicated AI tool",
+      "Define the task, audience and desired outcome",
+      "Share every available business record",
+      "Publish the first AI response"
+    ],
+    "correct_option": 1,
+    "explanation": "A clear objective and audience provide direction and make the result easier to evaluate."
+  },
+  {
+    "slug": "build-websites-with-ai",
+    "course": "Build Websites with AI: From Idea to Launch",
+    "module_id": "6c22eba4-8b53-49d8-bb0d-bf2a7dcc5004",
+    "module_no": 4,
+    "module_title": "Website Copy and Visual Direction",
+    "quiz_id": "d03c6b51-6c51-429f-b853-20cee15e3de6",
+    "question_id": "a7c819c1-10f6-42ab-a186-fb5fada1246d",
+    "question_no": 2,
+    "prompt": "Which practice makes website copy and visual direction more reliable?",
+    "options": [
+      "Assume the response is always correct",
+      "Remove all human review",
+      "Use authorised context, clear constraints and independent checks",
+      "Allow the assistant to invent missing facts"
+    ],
+    "correct_option": 2,
+    "explanation": "Relevant context, explicit boundaries and verification reduce errors and protect people affected."
+  },
+  {
+    "slug": "build-websites-with-ai",
+    "course": "Build Websites with AI: From Idea to Launch",
+    "module_id": "6c22eba4-8b53-49d8-bb0d-bf2a7dcc5004",
+    "module_no": 4,
+    "module_title": "Website Copy and Visual Direction",
+    "quiz_id": "d03c6b51-6c51-429f-b853-20cee15e3de6",
+    "question_id": "bdff3c1f-3bcc-4e42-a59f-7b6fc7011793",
+    "question_no": 3,
+    "prompt": "What should you do when an AI response contains an unsupported claim or missing detail?",
+    "options": [
+      "Treat it as a confirmed fact",
+      "Verify it or ask for clarification before use",
+      "Add a stronger sales claim",
+      "Hide the uncertainty"
+    ],
+    "correct_option": 1,
+    "explanation": "AI output is a draft. Confirm facts and resolve uncertainty before relying on it."
+  },
+  {
+    "slug": "build-websites-with-ai",
+    "course": "Build Websites with AI: From Idea to Launch",
+    "module_id": "2b0128e5-73e6-442c-aa88-8a7d186efe02",
+    "module_no": 5,
+    "module_title": "Build and Test Responsive Websites",
+    "quiz_id": "c7827cc2-29a8-4c46-b251-e32ab1152448",
+    "question_id": "f688edc6-fc14-472d-b08c-a4533f1d0f66",
+    "question_no": 1,
+    "prompt": "What should come first when working on build and test responsive websites?",
+    "options": [
+      "Choose the most complicated AI tool",
+      "Define the task, audience and desired outcome",
+      "Share every available business record",
+      "Publish the first AI response"
+    ],
+    "correct_option": 1,
+    "explanation": "A clear objective and audience provide direction and make the result easier to evaluate."
+  },
+  {
+    "slug": "build-websites-with-ai",
+    "course": "Build Websites with AI: From Idea to Launch",
+    "module_id": "2b0128e5-73e6-442c-aa88-8a7d186efe02",
+    "module_no": 5,
+    "module_title": "Build and Test Responsive Websites",
+    "quiz_id": "c7827cc2-29a8-4c46-b251-e32ab1152448",
+    "question_id": "e167f345-3b05-45e2-9863-a1e06a988f4f",
+    "question_no": 2,
+    "prompt": "Which practice makes build and test responsive websites more reliable?",
+    "options": [
+      "Assume the response is always correct",
+      "Remove all human review",
+      "Use authorised context, clear constraints and independent checks",
+      "Allow the assistant to invent missing facts"
+    ],
+    "correct_option": 2,
+    "explanation": "Relevant context, explicit boundaries and verification reduce errors and protect people affected."
+  },
+  {
+    "slug": "build-websites-with-ai",
+    "course": "Build Websites with AI: From Idea to Launch",
+    "module_id": "2b0128e5-73e6-442c-aa88-8a7d186efe02",
+    "module_no": 5,
+    "module_title": "Build and Test Responsive Websites",
+    "quiz_id": "c7827cc2-29a8-4c46-b251-e32ab1152448",
+    "question_id": "4c5ea85c-8bdb-47f8-9424-d0f7147f8c2c",
+    "question_no": 3,
+    "prompt": "What should you do when an AI response contains an unsupported claim or missing detail?",
+    "options": [
+      "Treat it as a confirmed fact",
+      "Verify it or ask for clarification before use",
+      "Add a stronger sales claim",
+      "Hide the uncertainty"
+    ],
+    "correct_option": 1,
+    "explanation": "AI output is a draft. Confirm facts and resolve uncertainty before relying on it."
+  },
+  {
+    "slug": "build-websites-with-ai",
+    "course": "Build Websites with AI: From Idea to Launch",
+    "module_id": "160d2c4e-cc8d-4135-804f-eb54b0c356db",
+    "module_no": 6,
+    "module_title": "Publish, Secure and Maintain",
+    "quiz_id": "99850510-d191-41d6-acd6-2b21c0c79472",
+    "question_id": "95aad22e-5f6c-4b5c-8d4f-293e36acd6bd",
+    "question_no": 1,
+    "prompt": "What should come first when working on publish, secure and maintain?",
+    "options": [
+      "Choose the most complicated AI tool",
+      "Define the task, audience and desired outcome",
+      "Share every available business record",
+      "Publish the first AI response"
+    ],
+    "correct_option": 1,
+    "explanation": "A clear objective and audience provide direction and make the result easier to evaluate."
+  },
+  {
+    "slug": "build-websites-with-ai",
+    "course": "Build Websites with AI: From Idea to Launch",
+    "module_id": "160d2c4e-cc8d-4135-804f-eb54b0c356db",
+    "module_no": 6,
+    "module_title": "Publish, Secure and Maintain",
+    "quiz_id": "99850510-d191-41d6-acd6-2b21c0c79472",
+    "question_id": "3aec22f2-1aa9-46f6-a527-a9154a82c435",
+    "question_no": 2,
+    "prompt": "Which practice makes publish, secure and maintain more reliable?",
+    "options": [
+      "Assume the response is always correct",
+      "Remove all human review",
+      "Use authorised context, clear constraints and independent checks",
+      "Allow the assistant to invent missing facts"
+    ],
+    "correct_option": 2,
+    "explanation": "Relevant context, explicit boundaries and verification reduce errors and protect people affected."
+  },
+  {
+    "slug": "build-websites-with-ai",
+    "course": "Build Websites with AI: From Idea to Launch",
+    "module_id": "160d2c4e-cc8d-4135-804f-eb54b0c356db",
+    "module_no": 6,
+    "module_title": "Publish, Secure and Maintain",
+    "quiz_id": "99850510-d191-41d6-acd6-2b21c0c79472",
+    "question_id": "049c031e-b356-493a-b171-d9e1349b7b52",
+    "question_no": 3,
+    "prompt": "What should you do when an AI response contains an unsupported claim or missing detail?",
+    "options": [
+      "Treat it as a confirmed fact",
+      "Verify it or ask for clarification before use",
+      "Add a stronger sales claim",
+      "Hide the uncertainty"
+    ],
+    "correct_option": 1,
+    "explanation": "AI output is a draft. Confirm facts and resolve uncertainty before relying on it."
+  },
+  {
+    "slug": "build-websites-with-ai",
+    "course": "Build Websites with AI: From Idea to Launch",
+    "module_id": "a2e495ff-4730-4e92-8b72-6aacaab99aa5",
+    "module_no": 7,
+    "module_title": "Website Launch Capstone",
+    "quiz_id": "66ec1403-6b66-4513-8fdb-678c715961da",
+    "question_id": "845c4e95-44a6-4617-a3d6-e9923c847019",
+    "question_no": 1,
+    "prompt": "What should come first when working on website launch capstone?",
+    "options": [
+      "Choose the most complicated AI tool",
+      "Define the task, audience and desired outcome",
+      "Share every available business record",
+      "Publish the first AI response"
+    ],
+    "correct_option": 1,
+    "explanation": "A clear objective and audience provide direction and make the result easier to evaluate."
+  },
+  {
+    "slug": "build-websites-with-ai",
+    "course": "Build Websites with AI: From Idea to Launch",
+    "module_id": "a2e495ff-4730-4e92-8b72-6aacaab99aa5",
+    "module_no": 7,
+    "module_title": "Website Launch Capstone",
+    "quiz_id": "66ec1403-6b66-4513-8fdb-678c715961da",
+    "question_id": "6b607735-3fe2-4c15-9470-ea2e0dd93cdc",
+    "question_no": 2,
+    "prompt": "Which practice makes website launch capstone more reliable?",
+    "options": [
+      "Assume the response is always correct",
+      "Remove all human review",
+      "Use authorised context, clear constraints and independent checks",
+      "Allow the assistant to invent missing facts"
+    ],
+    "correct_option": 2,
+    "explanation": "Relevant context, explicit boundaries and verification reduce errors and protect people affected."
+  },
+  {
+    "slug": "build-websites-with-ai",
+    "course": "Build Websites with AI: From Idea to Launch",
+    "module_id": "a2e495ff-4730-4e92-8b72-6aacaab99aa5",
+    "module_no": 7,
+    "module_title": "Website Launch Capstone",
+    "quiz_id": "66ec1403-6b66-4513-8fdb-678c715961da",
+    "question_id": "7f106359-aa74-4421-8042-b1c8d64bce98",
+    "question_no": 3,
+    "prompt": "What should you do when an AI response contains an unsupported claim or missing detail?",
+    "options": [
+      "Treat it as a confirmed fact",
+      "Verify it or ask for clarification before use",
+      "Add a stronger sales claim",
+      "Hide the uncertainty"
+    ],
+    "correct_option": 1,
+    "explanation": "AI output is a draft. Confirm facts and resolve uncertainty before relying on it."
+  },
+  {
+    "slug": "prompt-engineering-masterclass",
+    "course": "Prompt Engineering Masterclass",
+    "module_id": "287ddccb-2457-4274-91dc-5938ea629d3f",
+    "module_no": 1,
+    "module_title": "Prompt Engineering Foundations",
+    "quiz_id": "ccab0355-9cd5-4478-92c2-9fc38905e2f4",
+    "question_id": "6f1bb578-5f5e-4d73-b92e-7592dcd7fc52",
+    "question_no": 1,
+    "prompt": "What should come first when working on prompt engineering foundations?",
+    "options": [
+      "Choose the most complicated AI tool",
+      "Define the task, audience and desired outcome",
+      "Share every available business record",
+      "Publish the first AI response"
+    ],
+    "correct_option": 1,
+    "explanation": "A clear objective and audience provide direction and make the result easier to evaluate."
+  },
+  {
+    "slug": "prompt-engineering-masterclass",
+    "course": "Prompt Engineering Masterclass",
+    "module_id": "287ddccb-2457-4274-91dc-5938ea629d3f",
+    "module_no": 1,
+    "module_title": "Prompt Engineering Foundations",
+    "quiz_id": "ccab0355-9cd5-4478-92c2-9fc38905e2f4",
+    "question_id": "80950dd8-fd3d-4dc4-bbf6-6b48b96775c3",
+    "question_no": 2,
+    "prompt": "Which practice makes prompt engineering foundations more reliable?",
+    "options": [
+      "Assume the response is always correct",
+      "Remove all human review",
+      "Use authorised context, clear constraints and independent checks",
+      "Allow the assistant to invent missing facts"
+    ],
+    "correct_option": 2,
+    "explanation": "Relevant context, explicit boundaries and verification reduce errors and protect people affected."
+  },
+  {
+    "slug": "prompt-engineering-masterclass",
+    "course": "Prompt Engineering Masterclass",
+    "module_id": "287ddccb-2457-4274-91dc-5938ea629d3f",
+    "module_no": 1,
+    "module_title": "Prompt Engineering Foundations",
+    "quiz_id": "ccab0355-9cd5-4478-92c2-9fc38905e2f4",
+    "question_id": "7f461a37-49fb-4e3a-b6db-9a418e6c40f0",
+    "question_no": 3,
+    "prompt": "What should you do when an AI response contains an unsupported claim or missing detail?",
+    "options": [
+      "Treat it as a confirmed fact",
+      "Verify it or ask for clarification before use",
+      "Add a stronger sales claim",
+      "Hide the uncertainty"
+    ],
+    "correct_option": 1,
+    "explanation": "AI output is a draft. Confirm facts and resolve uncertainty before relying on it."
+  },
+  {
+    "slug": "prompt-engineering-masterclass",
+    "course": "Prompt Engineering Masterclass",
+    "module_id": "fd796d63-9b05-43fe-bdb4-5bf26d97a091",
+    "module_no": 2,
+    "module_title": "Structured Prompts for Complex Tasks",
+    "quiz_id": "afd0092a-f7ca-4a5d-821c-a085e69cba8a",
+    "question_id": "c97cd583-2d4d-4f9a-870b-f8a364cfaddd",
+    "question_no": 1,
+    "prompt": "What should come first when working on structured prompts for complex tasks?",
+    "options": [
+      "Choose the most complicated AI tool",
+      "Define the task, audience and desired outcome",
+      "Share every available business record",
+      "Publish the first AI response"
+    ],
+    "correct_option": 1,
+    "explanation": "A clear objective and audience provide direction and make the result easier to evaluate."
+  },
+  {
+    "slug": "prompt-engineering-masterclass",
+    "course": "Prompt Engineering Masterclass",
+    "module_id": "fd796d63-9b05-43fe-bdb4-5bf26d97a091",
+    "module_no": 2,
+    "module_title": "Structured Prompts for Complex Tasks",
+    "quiz_id": "afd0092a-f7ca-4a5d-821c-a085e69cba8a",
+    "question_id": "990c1605-d54d-47d7-8a2a-f4f82ed09217",
+    "question_no": 2,
+    "prompt": "Which practice makes structured prompts for complex tasks more reliable?",
+    "options": [
+      "Assume the response is always correct",
+      "Remove all human review",
+      "Use authorised context, clear constraints and independent checks",
+      "Allow the assistant to invent missing facts"
+    ],
+    "correct_option": 2,
+    "explanation": "Relevant context, explicit boundaries and verification reduce errors and protect people affected."
+  },
+  {
+    "slug": "prompt-engineering-masterclass",
+    "course": "Prompt Engineering Masterclass",
+    "module_id": "fd796d63-9b05-43fe-bdb4-5bf26d97a091",
+    "module_no": 2,
+    "module_title": "Structured Prompts for Complex Tasks",
+    "quiz_id": "afd0092a-f7ca-4a5d-821c-a085e69cba8a",
+    "question_id": "c706c852-9335-4612-afad-11d9ac8a6243",
+    "question_no": 3,
+    "prompt": "What should you do when an AI response contains an unsupported claim or missing detail?",
+    "options": [
+      "Treat it as a confirmed fact",
+      "Verify it or ask for clarification before use",
+      "Add a stronger sales claim",
+      "Hide the uncertainty"
+    ],
+    "correct_option": 1,
+    "explanation": "AI output is a draft. Confirm facts and resolve uncertainty before relying on it."
+  },
+  {
+    "slug": "prompt-engineering-masterclass",
+    "course": "Prompt Engineering Masterclass",
+    "module_id": "bc9b770e-bf30-4300-8cf5-315f18d9d2af",
+    "module_no": 3,
+    "module_title": "Context, Examples and Constraints",
+    "quiz_id": "1259252c-517e-46b3-822b-a340671d27b1",
+    "question_id": "83ffc808-b663-43dd-9770-ffbfedcab879",
+    "question_no": 1,
+    "prompt": "What should come first when working on context, examples and constraints?",
+    "options": [
+      "Choose the most complicated AI tool",
+      "Define the task, audience and desired outcome",
+      "Share every available business record",
+      "Publish the first AI response"
+    ],
+    "correct_option": 1,
+    "explanation": "A clear objective and audience provide direction and make the result easier to evaluate."
+  },
+  {
+    "slug": "prompt-engineering-masterclass",
+    "course": "Prompt Engineering Masterclass",
+    "module_id": "bc9b770e-bf30-4300-8cf5-315f18d9d2af",
+    "module_no": 3,
+    "module_title": "Context, Examples and Constraints",
+    "quiz_id": "1259252c-517e-46b3-822b-a340671d27b1",
+    "question_id": "192920c9-c53d-4187-ab8f-787aa67beb13",
+    "question_no": 2,
+    "prompt": "Which practice makes context, examples and constraints more reliable?",
+    "options": [
+      "Assume the response is always correct",
+      "Remove all human review",
+      "Use authorised context, clear constraints and independent checks",
+      "Allow the assistant to invent missing facts"
+    ],
+    "correct_option": 2,
+    "explanation": "Relevant context, explicit boundaries and verification reduce errors and protect people affected."
+  },
+  {
+    "slug": "prompt-engineering-masterclass",
+    "course": "Prompt Engineering Masterclass",
+    "module_id": "bc9b770e-bf30-4300-8cf5-315f18d9d2af",
+    "module_no": 3,
+    "module_title": "Context, Examples and Constraints",
+    "quiz_id": "1259252c-517e-46b3-822b-a340671d27b1",
+    "question_id": "47e45bcf-609d-4c9c-9ebd-c7e01b07f82f",
+    "question_no": 3,
+    "prompt": "What should you do when an AI response contains an unsupported claim or missing detail?",
+    "options": [
+      "Treat it as a confirmed fact",
+      "Verify it or ask for clarification before use",
+      "Add a stronger sales claim",
+      "Hide the uncertainty"
+    ],
+    "correct_option": 1,
+    "explanation": "AI output is a draft. Confirm facts and resolve uncertainty before relying on it."
+  },
+  {
+    "slug": "prompt-engineering-masterclass",
+    "course": "Prompt Engineering Masterclass",
+    "module_id": "476cc9e4-27d5-49c4-a69a-642afb89767f",
+    "module_no": 4,
+    "module_title": "Reusable Prompt Systems",
+    "quiz_id": "a8bdc037-af89-46a6-87e7-beb3439130a1",
+    "question_id": "21f42574-5f97-4559-ad04-bc744e25b83b",
+    "question_no": 1,
+    "prompt": "What should come first when working on reusable prompt systems?",
+    "options": [
+      "Choose the most complicated AI tool",
+      "Define the task, audience and desired outcome",
+      "Share every available business record",
+      "Publish the first AI response"
+    ],
+    "correct_option": 1,
+    "explanation": "A clear objective and audience provide direction and make the result easier to evaluate."
+  },
+  {
+    "slug": "prompt-engineering-masterclass",
+    "course": "Prompt Engineering Masterclass",
+    "module_id": "476cc9e4-27d5-49c4-a69a-642afb89767f",
+    "module_no": 4,
+    "module_title": "Reusable Prompt Systems",
+    "quiz_id": "a8bdc037-af89-46a6-87e7-beb3439130a1",
+    "question_id": "431075f4-d010-4529-a4bd-a4481ef7feb4",
+    "question_no": 2,
+    "prompt": "Which practice makes reusable prompt systems more reliable?",
+    "options": [
+      "Assume the response is always correct",
+      "Remove all human review",
+      "Use authorised context, clear constraints and independent checks",
+      "Allow the assistant to invent missing facts"
+    ],
+    "correct_option": 2,
+    "explanation": "Relevant context, explicit boundaries and verification reduce errors and protect people affected."
+  },
+  {
+    "slug": "prompt-engineering-masterclass",
+    "course": "Prompt Engineering Masterclass",
+    "module_id": "476cc9e4-27d5-49c4-a69a-642afb89767f",
+    "module_no": 4,
+    "module_title": "Reusable Prompt Systems",
+    "quiz_id": "a8bdc037-af89-46a6-87e7-beb3439130a1",
+    "question_id": "35c7ffb6-2948-4917-898d-0d3d0d99bf6c",
+    "question_no": 3,
+    "prompt": "What should you do when an AI response contains an unsupported claim or missing detail?",
+    "options": [
+      "Treat it as a confirmed fact",
+      "Verify it or ask for clarification before use",
+      "Add a stronger sales claim",
+      "Hide the uncertainty"
+    ],
+    "correct_option": 1,
+    "explanation": "AI output is a draft. Confirm facts and resolve uncertainty before relying on it."
+  },
+  {
+    "slug": "prompt-engineering-masterclass",
+    "course": "Prompt Engineering Masterclass",
+    "module_id": "eb18ac95-8106-4354-9868-5492df49bfeb",
+    "module_no": 5,
+    "module_title": "Evaluate and Refine AI Outputs",
+    "quiz_id": "f8a3f642-449e-41a9-87c9-5e76019aac4c",
+    "question_id": "da0a3dba-18f7-4630-92b5-b108c392f345",
+    "question_no": 1,
+    "prompt": "What should come first when working on evaluate and refine ai outputs?",
+    "options": [
+      "Choose the most complicated AI tool",
+      "Define the task, audience and desired outcome",
+      "Share every available business record",
+      "Publish the first AI response"
+    ],
+    "correct_option": 1,
+    "explanation": "A clear objective and audience provide direction and make the result easier to evaluate."
+  },
+  {
+    "slug": "prompt-engineering-masterclass",
+    "course": "Prompt Engineering Masterclass",
+    "module_id": "eb18ac95-8106-4354-9868-5492df49bfeb",
+    "module_no": 5,
+    "module_title": "Evaluate and Refine AI Outputs",
+    "quiz_id": "f8a3f642-449e-41a9-87c9-5e76019aac4c",
+    "question_id": "184ac137-561c-4f3d-9dca-98d0b918665a",
+    "question_no": 2,
+    "prompt": "Which practice makes evaluate and refine ai outputs more reliable?",
+    "options": [
+      "Assume the response is always correct",
+      "Remove all human review",
+      "Use authorised context, clear constraints and independent checks",
+      "Allow the assistant to invent missing facts"
+    ],
+    "correct_option": 2,
+    "explanation": "Relevant context, explicit boundaries and verification reduce errors and protect people affected."
+  },
+  {
+    "slug": "prompt-engineering-masterclass",
+    "course": "Prompt Engineering Masterclass",
+    "module_id": "eb18ac95-8106-4354-9868-5492df49bfeb",
+    "module_no": 5,
+    "module_title": "Evaluate and Refine AI Outputs",
+    "quiz_id": "f8a3f642-449e-41a9-87c9-5e76019aac4c",
+    "question_id": "f3c05c0e-a0a6-45f5-b47b-788f6a973607",
+    "question_no": 3,
+    "prompt": "What should you do when an AI response contains an unsupported claim or missing detail?",
+    "options": [
+      "Treat it as a confirmed fact",
+      "Verify it or ask for clarification before use",
+      "Add a stronger sales claim",
+      "Hide the uncertainty"
+    ],
+    "correct_option": 1,
+    "explanation": "AI output is a draft. Confirm facts and resolve uncertainty before relying on it."
+  },
+  {
+    "slug": "prompt-engineering-masterclass",
+    "course": "Prompt Engineering Masterclass",
+    "module_id": "fd79a54b-20dd-46a7-a87c-8d5000737cf1",
+    "module_no": 6,
+    "module_title": "Prompting Across Text, Research and Workflows",
+    "quiz_id": "1d6f4d73-65bb-4e1b-b4a4-6f165c265d1e",
+    "question_id": "58b0dc09-7db1-444e-820e-92704b1e4ea4",
+    "question_no": 1,
+    "prompt": "What should come first when working on prompting across text, research and workflows?",
+    "options": [
+      "Choose the most complicated AI tool",
+      "Define the task, audience and desired outcome",
+      "Share every available business record",
+      "Publish the first AI response"
+    ],
+    "correct_option": 1,
+    "explanation": "A clear objective and audience provide direction and make the result easier to evaluate."
+  },
+  {
+    "slug": "prompt-engineering-masterclass",
+    "course": "Prompt Engineering Masterclass",
+    "module_id": "fd79a54b-20dd-46a7-a87c-8d5000737cf1",
+    "module_no": 6,
+    "module_title": "Prompting Across Text, Research and Workflows",
+    "quiz_id": "1d6f4d73-65bb-4e1b-b4a4-6f165c265d1e",
+    "question_id": "dd663894-48cb-4ece-a09d-b03d042645a5",
+    "question_no": 2,
+    "prompt": "Which practice makes prompting across text, research and workflows more reliable?",
+    "options": [
+      "Assume the response is always correct",
+      "Remove all human review",
+      "Use authorised context, clear constraints and independent checks",
+      "Allow the assistant to invent missing facts"
+    ],
+    "correct_option": 2,
+    "explanation": "Relevant context, explicit boundaries and verification reduce errors and protect people affected."
+  },
+  {
+    "slug": "prompt-engineering-masterclass",
+    "course": "Prompt Engineering Masterclass",
+    "module_id": "fd79a54b-20dd-46a7-a87c-8d5000737cf1",
+    "module_no": 6,
+    "module_title": "Prompting Across Text, Research and Workflows",
+    "quiz_id": "1d6f4d73-65bb-4e1b-b4a4-6f165c265d1e",
+    "question_id": "3f7daefd-f2ba-415b-8b5a-3428bff9e08d",
+    "question_no": 3,
+    "prompt": "What should you do when an AI response contains an unsupported claim or missing detail?",
+    "options": [
+      "Treat it as a confirmed fact",
+      "Verify it or ask for clarification before use",
+      "Add a stronger sales claim",
+      "Hide the uncertainty"
+    ],
+    "correct_option": 1,
+    "explanation": "AI output is a draft. Confirm facts and resolve uncertainty before relying on it."
+  },
+  {
+    "slug": "prompt-engineering-masterclass",
+    "course": "Prompt Engineering Masterclass",
+    "module_id": "cb6cdfc3-267c-4d3e-a95b-4de6a84044f7",
+    "module_no": 7,
+    "module_title": "Prompt Engineering Portfolio Capstone",
+    "quiz_id": "fe076ec0-76f9-474c-a71b-b0c26a691872",
+    "question_id": "a5c92086-e760-4dc5-ac1a-968093df41f2",
+    "question_no": 1,
+    "prompt": "What should come first when working on prompt engineering portfolio capstone?",
+    "options": [
+      "Choose the most complicated AI tool",
+      "Define the task, audience and desired outcome",
+      "Share every available business record",
+      "Publish the first AI response"
+    ],
+    "correct_option": 1,
+    "explanation": "A clear objective and audience provide direction and make the result easier to evaluate."
+  },
+  {
+    "slug": "prompt-engineering-masterclass",
+    "course": "Prompt Engineering Masterclass",
+    "module_id": "cb6cdfc3-267c-4d3e-a95b-4de6a84044f7",
+    "module_no": 7,
+    "module_title": "Prompt Engineering Portfolio Capstone",
+    "quiz_id": "fe076ec0-76f9-474c-a71b-b0c26a691872",
+    "question_id": "e21dc1fa-f5fb-4d82-8d6a-1307861464f2",
+    "question_no": 2,
+    "prompt": "Which practice makes prompt engineering portfolio capstone more reliable?",
+    "options": [
+      "Assume the response is always correct",
+      "Remove all human review",
+      "Use authorised context, clear constraints and independent checks",
+      "Allow the assistant to invent missing facts"
+    ],
+    "correct_option": 2,
+    "explanation": "Relevant context, explicit boundaries and verification reduce errors and protect people affected."
+  },
+  {
+    "slug": "prompt-engineering-masterclass",
+    "course": "Prompt Engineering Masterclass",
+    "module_id": "cb6cdfc3-267c-4d3e-a95b-4de6a84044f7",
+    "module_no": 7,
+    "module_title": "Prompt Engineering Portfolio Capstone",
+    "quiz_id": "fe076ec0-76f9-474c-a71b-b0c26a691872",
+    "question_id": "b6a75b32-9eb7-42cc-a5e9-523a8b43dcac",
+    "question_no": 3,
+    "prompt": "What should you do when an AI response contains an unsupported claim or missing detail?",
+    "options": [
+      "Treat it as a confirmed fact",
+      "Verify it or ask for clarification before use",
+      "Add a stronger sales claim",
+      "Hide the uncertainty"
+    ],
+    "correct_option": 1,
+    "explanation": "AI output is a draft. Confirm facts and resolve uncertainty before relying on it."
+  }
+]

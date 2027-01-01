@@ -111,6 +111,9 @@ What would count as a successful result for one task you perform regularly? How 
 ### Demonstration goal
 Show a controlled before-and-after prompt test using the same task and input.
 
+### Why this matters
+A controlled comparison helps isolate whether a prompt change improved the result, rather than confusing prompt effects with different source material or test conditions.
+
 ### Learning outcomes
 Learners can create a baseline prompt, add one useful prompt element, compare outputs fairly and record limitations.
 

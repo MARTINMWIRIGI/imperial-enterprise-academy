@@ -8,89 +8,156 @@
 
 ## Executive summary
 
-The work has now completed two major review gates:
+The seven-course editorial pass, production metadata comparison and assessment planning are complete at review-draft level.
 
-1. **Database security proposal validation:** the review-only least-privilege grants proposal and the broader Academy SQL regression suite pass on PostgreSQL 16 and 17 in disposable CI databases.
-2. **Production-to-draft course metadata alignment:** all seven course draft packages have been compared against production lesson UUIDs, titles, durations, module positions and lesson positions. All 168 lesson mappings now match exactly. Module metadata is mapped across all 54 modules.
+- All **168/168 lessons** pass the first-pass architecture checklist.
+- All **168/168 lesson IDs, titles, module assignments, positions and durations** match production in a read-only comparison.
+- All **54 modules** were matched by explicit module ID/position or documented module title/position.
+- The proposed assessment banks cover **270 questions** across 54 modules; static CI checks validate question counts, A–D options, keyed answers, explanations and import-manifest consistency.
+- A review-only assessment import manifest proposes 48 new versions and retains six unchanged AI Skills quizzes, protecting the two existing AI Skills Module 1 attempts.
+- Certificate eligibility, assessment versioning and least-privilege grants remain review-only SQL proposals.
 
-The work remains in the review branch. The security proposal and certificate/assessment SQL remain non-production artifacts. No production grants, schema, policies, functions, triggers or lesson records were changed during these two phases.
+No production migration, grant revocation, RLS change, schema/function/trigger change, learner-data write, merge or production deployment has occurred.
 
-## 1. Database security and SQL validation
+## 1. Course content and metadata
 
-### Completed
-- Read-only production privilege, RLS, function ACL, default privilege and storage-policy inventory.
-- Reviewed the browser application call sites for learner, admin, assessment, capstone, community, challenge, profile and payment operations.
-- Confirmed payment creation and callback verification use the M-Pesa Edge Functions with service-role database access; the browser reads payment status. The proposal removes unused direct authenticated payment INSERT while retaining SELECT/UPDATE.
-- Preserved administrator-only answer-key SELECT under the existing RLS policy because the course-publishing screen reads answer-key presence. Direct writes remain revoked.
-- Preserved anonymous SELECT grants on the curriculum/assessment tables whose RLS policies are authenticated-only, so anonymous API requests continue returning zero rows rather than permission errors. Anonymous answer-key access remains denied.
-- Added disposable grant fixtures, direct privilege assertions, future default-privilege checks, trigger-execution regression and an assessment-role RLS matrix.
-- Kept the grant SQL in `supabase/review/`; it is not an executable production migration.
-- Documented the unresolved all-schema/global default PUBLIC EXECUTE issue separately; the current proposal does not claim to solve it.
+| Course | Modules | Lessons | Architecture check | Production metadata |
+|---|---:|---:|---:|---|
+| Build Websites with AI | 7 | 21 | 21/21 | Exact |
+| AI Skills | 10 | 45 | 45/45 | Exact |
+| AI for Productivity and Professional Work | 7 | 21 | 21/21 | Exact |
+| AI for Entrepreneurs and SMEs | 7 | 21 | 21/21 | Exact |
+| AI-Powered Digital Marketing | 7 | 21 | 21/21 | Exact |
+| ChatGPT Mastery | 9 | 18 | 18/18 | Exact |
+| Prompt Engineering | 7 | 21 | 21/21 | Exact |
+| **Total** | **54** | **168** | **168/168** | **168/168 exact** |
 
-### Test result
-- Static checks passed.
-- Full PostgreSQL integration run [#53208073362](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53208073362) passed on PostgreSQL 16 and 17.
-- Both versions passed least-privilege grant checks, default ACL checks, trigger execution, anonymous/learner/admin RLS matrix, quiz RPC regression and concurrency, certificate eligibility and concurrency, production-shaped certificate RPC/trigger/guard tests, and assessment-versioning/history safeguards.
+The lesson architecture checklist covers learning outcomes, purpose, worked examples, verification, privacy/safety, common mistakes, guided practice, independent tasks, knowledge checks, recaps and reflection.
 
-### Not yet approved for production
-- Independent review of the final grant SQL and function ACL changes.
-- Full authenticated browser/API regression using dedicated test accounts.
-- All-schema function default EXECUTE review.
-- Explicit policy decisions for certificate revocation after course changes, zero-published-quiz eligibility, latest capstone submission semantics and account-erasure versus immutable assessment history.
-- Explicit production release approval.
+Official references for consequential and changing topics were checked and documented, including ODPC AI/data-protection guidance, Ministry of Health, KICD, KRA, Safaricom, Communications Authority, Google Search/Business Profile policies, W3C WCAG, OWASP and NIST.
 
-## 2. Course metadata alignment
+Evidence:
+- `docs/qa/academy-lesson-architecture-remediation-backlog-2027-01-02.md`
+- `docs/qa/academy-course-draft-metadata-compare-report-2027-01-02.md`
+- `docs/qa/course-draft-metadata-snapshot-2027-01-02.json`
 
-Production currently contains 7 published courses, 54 modules and 168 lessons. All 168 draft lessons were matched one-to-one by UUID and checked for exact title, duration, module position and lesson position.
+## 2. Assessment planning and compatibility
 
-| Course | Modules | Lessons | Result |
-|---|---:|---:|---|
-| Build Websites with AI | 7 | 21 | Exact |
-| AI Skills | 10 | 45 | Exact |
-| AI for Productivity and Professional Work | 7 | 21 | Exact after draft-only corrections |
-| AI for Entrepreneurs and SMEs | 7 | 21 | Exact |
-| AI-Powered Digital Marketing | 7 | 21 | Exact |
-| ChatGPT Mastery | 9 | 18 | Exact |
-| Prompt Engineering | 7 | 21 | Exact |
-| **Total** | **54** | **168** | **168/168 exact** |
+The read-only production inventory contains:
+- 54 published module quizzes;
+- 182 questions and 182 answer keys;
+- 2 historical attempts, both on AI Skills Module 1;
+- a 70% pass mark and unlimited attempts on all 54 quizzes;
+- three questions per module in the six non-AI-Skills courses and five per module in AI Skills.
 
-Draft-only metadata corrections:
-- Productivity: aligned nine lesson headings with their exact production titles and restored nine missing 15-minute duration annotations in Modules 4–6.
-- AI Skills: added the ten production module UUIDs to the consolidated draft mapping.
-- No production lesson title, duration, position, UUID or content was changed.
+Proposed review banks:
+- Website 35;
+- AI Skills retain 50, with five targeted one-for-one replacements;
+- Productivity 35;
+- Entrepreneurs 35;
+- Digital Marketing 35;
+- ChatGPT Mastery 45;
+- Prompt Engineering 35.
 
-See `docs/qa/academy-production-metadata-alignment-audit-2027-01-02.md`.
+The proposed total is 270 questions. The import manifest proposes 48 new assessment versions and retains six unchanged AI Skills quizzes. The two Module 1 attempts remain attached to the old assessment version.
 
-## 3. Cross-course specification alignment
+Automated bank CI checks five questions per module, four A–D options, one valid keyed answer, explanatory feedback, no duplicate stems and consistency with the 54-quiz production snapshot. A first-pass editorial review was completed; independent instructor/subject-matter approval remains required.
 
-The shared course blueprint was corrected to match the controlling quality standard:
-- Entrepreneurs: 90-day SME AI adoption roadmap with a controlled 30-day pilot.
-- Digital Marketing: 14-day campaign pack.
-- Website: working responsive business website with tested journey and launch evidence, not merely a prototype.
+Evidence:
+- `docs/qa/academy-assessment-alignment-matrix-2027-01-02.md`
+- `docs/qa/academy-production-quiz-inventory-and-versioned-plan-2027-01-02.md`
+- `docs/qa/course-quiz-production-snapshot-2027-01-02.json`
+- `docs/qa/assessment-import-manifest-review-draft.json`
+- `docs/course-drafts/assessment/ai-skills-targeted-assessment-replacements-review-draft.md`
 
-The seven course workbooks, portal capstones and five-field reviewer rubric remain aligned in the branch. Full editorial approval and assessment-bank QA remain open tasks.
+### Learner quiz UI finding
 
-## 4. Production state reconfirmed
+`src/components/QuizPlayer.tsx` renders questions dynamically and is not hard-coded to three questions. It submits zero-based option indexes and does not directly read answer keys. It currently displays overall score/pass status, not per-question explanations. A protected server-side feedback response could improve learning, but it is not part of the current import and has not been implemented.
 
-Read-only production counts remain:
-- 7 published courses, 54 modules, 168 lessons.
-- 54 published quizzes, 182 questions and 182 answer keys.
-- 4 enrolments, 5 lesson-progress records and 11 payment records.
-- 2 quiz attempts.
-- 0 submissions, 0 reviews and 0 certificates.
-- Latest production migration: `20261231204140`.
+## 3. Database security and assessment safeguards
 
-No production grant, schema, RLS policy, function, trigger, course, quiz, learner, payment, progress, attempt, submission, review or certificate record was changed in this work.
+Review-only SQL proposals:
+- `supabase/review/certificate-eligibility-unification-draft.sql`
+- `supabase/review/assessment-versioning-migration-draft.sql`
+- `supabase/review/least-privilege-grants-draft.sql`
 
-## 5. Release position and remaining gates
+Certificate review identified inconsistent eligibility paths, including a hard-coded nine-module requirement and inconsistent lesson completion/safety-score checks. A shared predicate and idempotent issuer are drafted and have passed earlier disposable PostgreSQL 16/17 tests.
 
-PR #31 remains open, draft and unmerged. No production merge, deployment or alias promotion was performed.
+The assessment-versioning design uses new quiz/question UUIDs for new versions, preserves historical question/answer interpretation and atomically publishes a replacement assessment family.
 
-The next work is:
-1. Finish lesson-by-lesson content-quality review against the required lesson architecture.
-2. Complete assessment-bank and answer-key editorial review without rewriting historical attempts.
-3. Complete dedicated authenticated learner/admin browser/API testing.
-4. Independently review the proposed grants and certificate policy decisions.
-5. Build and verify a current preview, then obtain explicit production release approval.
+### Current least-privilege proposal contract
 
-No verified restorable production backup exists; the user previously waived the backup step. This remains a release risk and must be disclosed before production changes.
+The revised draft is being retested after application-call-site review. Its intended contract is:
+- anon retains SELECT grants on courses, modules, lessons, quizzes and questions; RLS exposes published courses and returns zero rows for authenticated-only curriculum/assessment rows;
+- anon cannot read answer keys or learner/payment records and has no table write privileges;
+- authenticated retains SELECT on answer keys because the administrator publishing screen checks key presence; existing RLS permits answer-key rows to admins only, not learners;
+- direct answer-key writes remain revoked and question/key creation stays behind the protected RPC;
+- authenticated payment INSERT is revoked because the M-Pesa Edge Function creates payment rows using service role; authenticated users read their own payment status and admins can update payment status;
+- the preview predicate remains executable by authenticated users for its RLS policy, but not anon;
+- the trigger-only M-Pesa enforcement function is not directly executable by API roles;
+- future table defaults for anon/authenticated are revoked; the global PostgreSQL PUBLIC function EXECUTE default remains a separate all-schema review.
+
+The application compatibility checks confirmed the browser uses the M-Pesa Edge Function for payment creation, the administrator UI updates payment status, and the course-publishing screen requires admin-only answer-key SELECT.
+
+## 4. Automated test status
+
+Earlier full PostgreSQL integration run `53213993926` passed on PostgreSQL 16 and 17, including the prior grants proposal, RLS role matrix, quiz RPC/concurrency, certificate eligibility/concurrency, production-shaped certificate migration and assessment-versioning safeguards.
+
+The latest grants revision now preserves the preview SELECT/RLS contract, admin-only answer-key SELECT and service-role payment insertion. Its updated disposable-database assertions are **awaiting the next PostgreSQL 16/17 CI result**; do not treat the earlier green run as validation of this latest revision.
+
+Assessment-bank static CI and manifest validation passed in run `53214011121`.
+
+## 5. Production state — read-only recheck
+
+Supabase project: `rnhhvgckyqqpukbljarj`
+
+| Production item | Current count |
+|---|---:|
+| Courses | 7 |
+| Modules | 54 |
+| Lessons | 168 |
+| Quizzes | 54 |
+| Quiz questions | 182 |
+| Answer keys | 182 |
+| Quiz attempts | 2 |
+| Enrolments | 4 |
+| Lesson progress | 5 |
+| Payments | 11 |
+| Certificates | 0 |
+
+Project status: `ACTIVE_HEALTHY`, PostgreSQL 17.12. Latest production migration remains `20261231204140`.
+
+No production course content, quiz, question, answer key, attempt, enrolment, progress, payment, submission, review or certificate record was modified. No production grants, policies, functions, triggers or schema were changed.
+
+## 6. Website and learner experience QA
+
+Previously completed public-route QA covered five public routes across desktop, tablet and mobile: 15/15 loaded, with no JavaScript/console/HTTP errors, no horizontal overflow and no axe WCAG 2/2.1 A/AA violations in the tested routes. Sign-in/registration dialogs and navigation were also checked.
+
+Authenticated learner/admin browser QA remains unverified because no test credentials were available. No account was created and no credentials were submitted.
+
+A Vercel preview was previously READY for an earlier branch commit, but it is not evidence that the latest branch head has a current preview. No production alias was promoted.
+
+## 7. Release position and remaining gates
+
+**Completed:** lesson architecture, official-source validation, exact lesson metadata comparison, assessment bank drafting and first-pass editorial review, production quiz inventory, versioned import manifest, and earlier PostgreSQL 16/17 SQL regression runs.
+
+**Still required before production:**
+1. Complete independent instructor/subject-matter approval of all proposed questions and keyed answers.
+2. Confirm the proposed five-question format and 70% threshold as a learner-facing assessment policy.
+3. Finish PostgreSQL 16/17 tests for the latest least-privilege grant revision.
+4. Complete authenticated learner/admin browser/API QA with approved test accounts.
+5. Build and verify a preview from the latest branch head.
+6. Re-read live metadata, quiz/question/answer-key counts and attempts immediately before migration.
+7. Test the actual versioned import in a disposable/staging environment.
+8. Obtain explicit production release approval.
+
+The user previously waived the backup step. No verified restorable production backup is recorded; the inventory snapshots and review files are not backups.
+
+## 8. Current release controls
+
+- PR #31 remains open, draft and unmerged.
+- No production deployment or alias promotion.
+- No production migration or SQL write.
+- No live grant revocations or RLS changes.
+- Supabase Free remains the target.
+- Two review-only documents briefly created on the default branch by mistake were copied to the feature branch and reverted from `main`; both branch locations were checked afterward.

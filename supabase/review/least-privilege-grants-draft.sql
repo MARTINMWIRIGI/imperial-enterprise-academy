@@ -38,7 +38,10 @@ REVOKE UPDATE, DELETE ON TABLE public.project_submissions FROM authenticated;
 
 -- Answer keys must never be queried or modified directly by browser roles.
 -- Assessment authoring writes the key through create_assessment_question().
-REVOKE ALL PRIVILEGES
+-- The admin publishing screen reads answer-key presence directly. The existing
+-- RLS policy on quiz_answer_keys permits that read only to admins. Keep SELECT,
+-- but remove direct writes; question/key creation remains behind the RPC.
+REVOKE INSERT, UPDATE, DELETE
 ON TABLE public.quiz_answer_keys
 FROM authenticated;
 

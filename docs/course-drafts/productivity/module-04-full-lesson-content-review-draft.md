@@ -26,6 +26,9 @@ Learners can:
 
 A summary should help someone understand a source without changing what the source says. A short summary that removes a crucial condition or turns an uncertain statement into a fact can mislead the reader.
 
+### Why this matters
+A reader may make a decision from the summary without opening the original. The summary must therefore preserve evidence, scope and uncertainty.
+
 AI can help organise a long document, but it can omit caveats, combine unrelated points or create details that are not present. The original source remains the authority.
 
 ### 1. Understand the source before summarising
@@ -61,6 +64,9 @@ Record the source title, publisher, date, URL or document location, and the sect
 
 When sources disagree, record the disagreement and compare dates, definitions, methods and authority. Do not force a false consensus.
 
+### Privacy and safety
+Use public or authorised documents. Do not upload confidential contracts, personnel records, medical or financial information, private correspondence or restricted business documents to an unapproved tool. Redact identifying details where possible and keep the original source secure.
+
 ### 5. Use AI as a reading assistant
 
 A useful workflow:
@@ -87,6 +93,12 @@ A learner compares a fictional training provider's brochure with an official pub
 ### Demonstration prompt
 
 > Summarise the supplied source for [audience and purpose]. Use only the supplied text. Separate direct source claims from interpretation. Preserve dates, definitions, scope and caveats. For each key point, identify the heading, page or section that supports it. List limitations and questions the source does not answer. Do not invent citations or facts.
+
+### Guided practice
+Choose one claim from a public source, locate the exact supporting passage and write a one-sentence summary that preserves its conditions and limitations.
+
+### Independent task
+Compare two public sources on the same low-risk topic. Record differences in publisher, date, scope and evidence, then explain which source is more suitable for the intended question.
 
 ### Knowledge check
 
@@ -127,6 +139,15 @@ What is one limitation or caveat that could be lost when a long document is shor
 
 Summarise a short public source while keeping every important statement traceable to the original.
 
+### Learning outcomes
+Learners can define a research question, record source details, generate a structured summary, verify key claims and separate source facts from interpretation.
+
+### Why this matters
+A structured summary is useful only when the reader can trace its important statements back to the source and understand what the source does not establish.
+
+### Worked example
+A public programme brochure describes its own course. A separate official guidance page explains general recognition requirements. The learner must not infer that the official page endorses the provider or that the brochure proves accreditation.
+
 ### Before the demonstration
 
 Choose a short public document, such as an official guidance page or published public report. For the demonstration, use a document whose content can be opened and checked. Do not rely on an AI-provided link without verifying it.
@@ -146,6 +167,9 @@ Capture:
 - Intended audience and scope.
 
 If a detail is not available, mark it “not stated”.
+
+### Privacy and safety
+Use public sources or documents that you are authorised to process. Do not upload confidential reports, personal records, contracts or private correspondence to an unapproved tool. Record the source URL and access date without exposing restricted information.
 
 ### Step 3 — Request a structured summary
 
@@ -187,6 +211,18 @@ Use:
 
 > Create a concise research brief from this supplied public source. Separate source facts, interpretation and unanswered questions. For every key fact, identify the supporting heading or section. Preserve all qualifications. If the source does not answer a question, say so instead of guessing.
 
+### Common mistakes
+Relying on snippets instead of the original, using an AI-generated citation without opening it, removing a caveat, confusing a publisher's claim with independent endorsement and presenting interpretation as source fact.
+
+### Guided practice
+Complete the five steps: define the question, record source details, request the structured summary, verify at least three claims and write a research brief with limitations.
+
+### Independent task
+Choose a second public source and create a one-page evidence map linking three claims to exact sections, with one limitation and one unanswered question.
+
+### Reflection
+What is one statement you deliberately left out because the source did not support it?
+
 ### Instructor checkpoint
 
 Ask learners to select one claim from the summary and locate the exact supporting passage in the original. Then ask whether the summary has preserved the source's scope.
@@ -217,6 +253,15 @@ A research brief is only as reliable as its sources and verification. Trace clai
 
 Choose one short public document relevant to your work, studies or community. It should be accessible and suitable for a short exercise. Do not upload private or confidential documents.
 
+### Learning outcomes
+Learners can define a question, identify a source, prepare a traceable summary, verify three claims and explain what the source does not establish.
+
+### Why this matters
+The practice builds a repeatable habit of checking evidence before sharing or acting on an AI-assisted summary.
+
+### Worked example
+A public notice gives a deadline and one exception. The summary records both and links each statement to the relevant section; it does not broaden the deadline to people or situations the notice does not cover.
+
 ### Part A — Define your question
 
 Write one question your summary should answer. Explain who will use the summary and why.
@@ -243,9 +288,21 @@ Create a simple evidence table:
 
 If a claim cannot be verified, remove it or label it as an unverified interpretation.
 
+### Privacy and safety
+Use public or authorised information only. Do not upload confidential workplace records, private contracts, personal details or restricted documents to an unapproved AI service. Keep source files and notes in approved storage.
+
 ### Part E — Complete your brief
 
 Include the question, source details, key points, limitations, open questions and a short explanation of what the source does not establish.
+
+### Common mistakes
+Summarising only the first page, dropping exceptions, treating interpretation as fact, accepting a citation without opening it and failing to state what the source cannot prove.
+
+### Knowledge check
+**Question:** If a source does not state that a provider is accredited, may the summary say it is accredited? **Correct answer:** No; the summary must say the source does not establish that fact.
+
+### Recap
+Define the question; record the source; trace key claims; preserve caveats; label interpretation; and explain limitations.
 
 ### Submission evidence
 

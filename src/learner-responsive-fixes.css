@@ -953,3 +953,35 @@
   background:#080B16!important;
   padding:.12rem .35rem;
 }
+
+
+/* Keep the Academy wordmark consistent in the learner/admin header as well. */
+.academy-dashboard .academy-brand-secondary .academy-brand-academy {
+  color:#FFD400!important;
+  font-weight:1000!important;
+  letter-spacing:.16em!important;
+}
+/* Public-facing pages use yellow in place of green action and accent treatments. */
+.academy-public :is(a,button)[class*="bg-green"],
+.academy-public :is(a,button)[class*="bg-emerald"],
+.academy-public :is(a,button)[class*="bg-lime"] {
+  background:#FFD400!important;
+  border-color:#E7BE00!important;
+  color:#080B16!important;
+}
+.academy-public :is(a,button)[class*="bg-green"] *,
+.academy-public :is(a,button)[class*="bg-emerald"] *,
+.academy-public :is(a,button)[class*="bg-lime"] * { color:#080B16!important; }
+.academy-public :is(p,span,small,strong,label,a)[class*="text-green-"],
+.academy-public :is(p,span,small,strong,label,a)[class*="text-emerald-"],
+.academy-public :is(p,span,small,strong,label,a)[class*="text-lime-"] {
+  color:#D5A51A!important;
+}
+.academy-public main :is(span,small,strong,label)[class*="text-green-"],
+.academy-public main :is(span,small,strong,label)[class*="text-emerald-"],
+.academy-public main :is(span,small,strong,label)[class*="text-lime-"] {
+  display:inline-block;
+  border-radius:5px;
+  background:#080B16!important;
+  padding:.12rem .35rem;
+}

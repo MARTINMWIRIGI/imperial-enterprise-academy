@@ -249,6 +249,7 @@ for select to authenticated using (user_id=auth.uid());
 
 grant select on public.user_roles to authenticated;
 grant select,insert,update,delete on public.courses,public.course_modules,public.course_lessons,public.course_enrollments,public.course_quizzes,public.quiz_questions,public.quiz_answer_keys to authenticated;
+grant select,insert,update,delete on public.courses,public.course_modules,public.course_lessons,public.course_enrollments,public.course_quizzes,public.quiz_questions,public.quiz_attempts to anon;
 grant select on public.quiz_attempts to authenticated;
 grant select on public.course_quizzes,public.quiz_questions,public.quiz_attempts to anon;
 

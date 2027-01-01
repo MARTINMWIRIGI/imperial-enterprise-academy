@@ -88,6 +88,9 @@ def validate_bank(
                 fail(f"{relative_path} / {heading} / question {q_index + 1}: expected exactly one keyed answer, found {len(answers)}")
             if answers[0] not in options:
                 fail(f"{relative_path} / {heading} / question {q_index + 1}: keyed answer {answers[0]} is not an available option")
+            has_explanation = re.search(r"\\*\\*(?:Why|Explanation):\\*\\*|\\*\\*(?:Answer|Correct answer):\\s*[A-D]\\.\\*\\*\\s*\\S|\\*\\*Correct:\\*\\*\\s*[A-D]\\.\\s*\\S|(?:Why|Explanation|Rationale):\\s*\\S", q_text, re.IGNORECASE)
+            if not has_explanation:
+                fail(f"{relative_path} / {heading} / question {q_index + 1}: missing answer explanation")
 
             stem = normalise_stem(q_lines[0], question_re)
             if not stem:
@@ -134,6 +137,8 @@ def validate_ai_skills_patch() -> list[str]:
             fail(f"{relative_path} / {heading}: expected options A-D, found {options}")
         if len(answers) != 1 or answers[0] not in options:
             fail(f"{relative_path} / {heading}: expected one valid keyed answer")
+        if not re.search(r"\\*\\*Explanation:\\*\\*|\\*\\*Correct answer:\\s*[A-D]\\.\\*\\*\\s*\\S|(?:Explanation|Rationale):\\s*\\S", q, re.IGNORECASE):
+            fail(f"{relative_path} / {heading}: missing answer explanation")
         stem = q_re.sub("", lines[starts[0]], count=1).strip().lower()
         if stem in seen:
             fail(f"{relative_path}: duplicate replacement stem: {stem}")

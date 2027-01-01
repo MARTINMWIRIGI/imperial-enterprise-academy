@@ -87,29 +87,65 @@ Each seven-minute lesson should include: one measurable outcome; a plain-languag
 **ID:** `3ad144c4-e9dc-4588-b845-9bff495ced35` · 7 min  
 **Outcome:** Match a tool to a task using capability, cost, privacy and accessibility criteria.  
 **Teach:** Compare text quality, file handling, voice, image features, language support, citations, limits, data controls and cost. Do not assume one tool is best for every task or that a free plan has unlimited features.  
-**Try:** Compare two available tools for drafting a letter, summarising a public document and analysing a spreadsheet. Record what each can and cannot do.  
+**Guided practice:** Compare two available tools for drafting a letter, summarising a public document and analysing a spreadsheet. Record what each can and cannot do.  
 **Check:** Which matters more than popularity when choosing a tool? Fit for the task, including safety and verification.
+**Why it matters:** The best tool is the one that safely completes the actual task within the learner's budget and access needs—not necessarily the most popular tool.
+**Worked example:** Compare two assistants on the same public document summary. Score whether each preserves the key facts, flags uncertainty, supports the required language and provides usable source links.
+**Demonstration:** Use the same non-sensitive prompt in two tools, then compare accuracy, omissions, ease of use and the data controls each service describes.
+**Verification:** Open any citations, compare the output with the original document and check current feature and plan information on the provider's official pages.
+**Privacy & safety:** Read the provider's current data controls and retention information. Do not assume a free plan is suitable for confidential business or customer information.
+**Common mistake:** Choosing by popularity or a feature list without testing task fit, limitations, accessibility and data handling.
+**Independent task:** Write a short tool-selection note for one low-risk task, including the reason for the choice, a limitation and the human check required.
+**Recap:** Match tool to task; test with the same example; verify current features, costs and data controls.
+**References:** Use the official feature, pricing, privacy and data-control pages for the tools being compared. Record the access date because plans and features change.
 
 ### 6. Create an account and understand free plans
 **ID:** `c4867763-d5b5-46bb-85c7-0f76f7e417a9` · 7 min  
 **Outcome:** Identify safe account setup practices and understand that plan limits and terms can change.  
 **Teach:** Use a strong unique password, enable multi-factor authentication where available, protect recovery methods and review data settings. Check current plan limits, age requirements, payment terms and renewal conditions before subscribing. Never share verification codes.  
-**Try:** Find the plan, privacy and security settings of a chosen tool without entering payment details.  
+**Guided practice:** Find the plan, privacy and security settings of a chosen tool without entering payment details.  
 **Check:** Why should learners verify current plan terms rather than rely on an old tutorial?
+**Why it matters:** Account security protects conversations, files and any connected services. Plan terms can change, so old tutorials are not reliable proof of current limits.
+**Demonstration:** Walk through a read-only account-safety checklist: confirm the official domain, review sign-in methods, locate multi-factor authentication and recovery settings, and find the current plan terms. Do not enter payment details during this exercise.
+**Verification:** Check plan limits, age requirements, renewal conditions and payment terms on the provider's current official pages. Record the date checked and distinguish a free allowance from a temporary promotion.
+**Privacy & safety:** Use a unique password and multi-factor authentication where available. Never share one-time codes, recovery codes or passwords. Avoid links in unexpected messages; navigate to the provider's official site yourself.
+**Common mistake:** Assuming “free” means unlimited or entering credentials on a look-alike login page.
+**Guided practice:** Find the security, privacy and plan pages for one chosen tool. Record where to review sign-in protection, data controls, usage limits and cancellation terms without starting a subscription.
+**Independent task:** Create a one-page account safety checklist for a family member or colleague.
+**Recap:** Protect sign-in and recovery; verify the official domain; check current limits and renewal terms before paying.
+**References:** Use the provider's official account-security, privacy and pricing documentation. Verify current age and payment terms before publication.
 
 ### 7. Use text, voice, photos and files on a phone
 **ID:** `53c4478c-813e-4971-be3a-d800fdb6de5d` · 7 min  
 **Outcome:** Use common input modes safely and choose the mode that suits the task.  
 **Teach:** Text is useful for precise instructions; voice can be convenient but may mishear names; images can provide context but may expose private information; files can be summarised but may contain sensitive data or hidden instructions. Review permissions and redact private content.  
-**Try:** Use a public flyer or fictional sample to ask for a summary, then check names, dates and contact details.  
+**Guided practice:** Use a public flyer or fictional sample to ask for a summary, then check names, dates and contact details.  
 **Check:** What should be removed before uploading a photo of a document? Personal and confidential details not needed for the task.
+**Why it matters:** Each input mode shares different information and can introduce different errors. Choosing carefully reduces accidental disclosure and incorrect results.
+**Demonstration:** Use a public flyer or fictional sample. Ask for its date, contact method and main message, then compare each extracted item with the original image.
+**Verification:** Check names, dates, phone numbers, prices and instructions against the original. Listen to voice transcription carefully, especially for names, locations and amounts.
+**Privacy & safety:** Remove identity numbers, account details, private messages and customer records before uploading. Get permission before recording or sharing another person's voice or image. Review app permissions and file contents; documents may contain hidden or irrelevant information.
+**Common mistake:** Uploading an entire private document when only one non-sensitive section is needed, or assuming the model read every detail correctly.
+**Guided practice:** Summarise a public flyer, mark every extracted fact that needs checking, then correct any error using the original.
+**Independent task:** Prepare a redaction checklist for a document or photo you might use with an AI tool. Do not upload the real private document.
+**Recap:** Choose the right input mode; minimise data shared; check extracted details against the original.
+**References:** Consult the chosen provider's current official documentation for supported input modes, file limits, permissions and data controls.
 
 ### 8. Build better conversations and compare tools
 **ID:** `a3bc0b99-fcd6-43bb-834d-10bc852a0f32` · 7 min  
 **Outcome:** Improve a conversation through context, clarification and comparison.  
 **Teach:** Start with the goal and relevant context, ask for a format, then refine based on what is missing. For important work, compare outputs against the source and, where appropriate, another tool. Do not treat agreement between models as proof.  
-**Try:** Ask two tools to summarise the same public text and compare omissions and factual accuracy.  
+**Guided practice:** Ask two tools to summarise the same public text and compare omissions and factual accuracy.  
 **Check:** Why is a second model's agreement not enough to verify a claim?
+**Why it matters:** A useful conversation is iterative. Context and clarification improve relevance, but neither a polished answer nor agreement between tools proves accuracy.
+**Demonstration:** Give two tools the same public text and ask for a short summary, three key facts and any uncertainty. Compare each answer with the source.
+**Verification:** Check the summary against the original, note omissions and altered meaning, and open cited sources. Treat disagreement as a signal to investigate; treat agreement as no more than a clue.
+**Privacy & safety:** Use public or fictional material for comparisons. Do not copy private work, customer data or confidential documents into multiple services merely to compare them.
+**Common mistake:** Treating a second model's agreement as independent proof, even when both tools may rely on similar information or make the same error.
+**Guided practice:** Run the same low-risk prompt in two tools, compare factual accuracy, omissions, clarity and format, then improve the prompt once.
+**Independent task:** Create a small comparison matrix and recommend one tool for a specific task, including one limitation and one human verification step.
+**Recap:** Give clear context; refine the request; compare against the source rather than counting agreeing models.
+**References:** Use the providers' current official documentation for conversation controls, search/citation features and data handling.
 
 ---
 

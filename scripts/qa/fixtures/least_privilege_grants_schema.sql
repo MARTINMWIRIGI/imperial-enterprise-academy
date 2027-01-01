@@ -67,6 +67,10 @@ BEGIN
 END;
 $$;
 GRANT EXECUTE ON FUNCTION public.enforce_mpesa_stk_verification() TO anon, authenticated;
+CREATE FUNCTION public.has_published_preview_lesson(p_module_id uuid)
+RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER AS $ SELECT false $;
+GRANT EXECUTE ON FUNCTION public.has_published_preview_lesson(uuid) TO anon, authenticated;
+
 CREATE TABLE public.mpesa_trigger_probe(id integer PRIMARY KEY);
 GRANT INSERT ON public.mpesa_trigger_probe TO authenticated;
 CREATE TRIGGER mpesa_trigger_probe_before_insert

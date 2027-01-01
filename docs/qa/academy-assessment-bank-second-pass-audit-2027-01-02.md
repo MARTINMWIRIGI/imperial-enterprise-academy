@@ -70,3 +70,23 @@ This is a meaningful learner-experience change, even if the stored threshold rem
 Correct answer-position patterns in the four affected banks (Website, Productivity, ChatGPT Mastery and Prompt Engineering), then run a per-module answer-position validator and a fresh content review. Re-audit the balanced Entrepreneurs/Digital Marketing bank for any individual-module concentration even though its aggregate distribution is acceptable. Only after these checks should the independent subject-matter review and authenticated preview testing proceed.
 
 **Release status: NOT READY.** The answer-position pattern is a concrete release blocker; the five-question scoring change and independent educator sign-off remain approval gates.
+
+
+## 6. Remediation applied on the implementation branch
+
+The answer-position correction has now been applied to the five full replacement-bank source files on `academy/course-excellence-phase-1` only:
+
+- Website: 35 questions.
+- Productivity: 35 questions.
+- Entrepreneurs: 35 questions.
+- Digital Marketing: 35 questions.
+- ChatGPT Mastery: 45 questions.
+- Prompt Engineering: 35 questions.
+
+**Total: 220 questions repositioned.** The option text and answer explanations were retained; option labels/order and the corresponding keyed answer letters were updated together. No question stems, option wording, pass marks, production quiz rows or learner records were changed.
+
+A fresh read-back of all five files confirms 5/5 answer keys per module and a per-module distribution of A=2, B=1, C=1, D=1 in every one of the 47 modules covered by those 220 questions. This removes the previous absence of D-correct answers from four full-bank files and prevents a learner from relying on one answer letter for a whole module.
+
+**Important:** This is a distribution correction, not final pedagogical approval. A second reviewer must still confirm each reordered option is unambiguous and that the explanation still matches the keyed answer. The static workflow must pass against the latest branch head. The AI Skills five-question targeted patch was not modified in this step.
+
+The earlier distribution table in Section 1 is the before-remediation baseline; the verified post-remediation result is recorded here.

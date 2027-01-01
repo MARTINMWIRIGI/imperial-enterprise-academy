@@ -24,7 +24,7 @@ By the end of this lesson, a learner can:
 3. Identify missing steps, responsibilities, approvals and exception handling.
 4. Review AI-generated procedures for accuracy, privacy and operational fit.
 
-### Why procedures matter
+### Why this matters
 
 A procedure explains how a recurring task should be completed. It helps staff understand what triggers the task, who is responsible, which steps to follow, what records to create and what to do when something goes wrong.
 
@@ -144,6 +144,9 @@ Which recurring task in your business depends too much on one person's memory? W
 
 Show how ChatGPT can explain spreadsheet concepts, suggest formulas and help interpret a small synthetic dataset while the learner independently verifies calculations and protects business data.
 
+### Why this matters
+A spreadsheet answer is useful only when the question, data definitions and formula are correct. A plausible total can still mislead if rows, units or missing values are misunderstood.
+
 ### Learning outcomes
 
 By the end of this lesson, a learner can:
@@ -151,6 +154,10 @@ By the end of this lesson, a learner can:
 2. Ask ChatGPT to explain or suggest a simple formula.
 3. Check units, missing values, duplicates and date ranges before analysis.
 4. Verify a calculation in spreadsheet software and avoid exposing sensitive data.
+
+### Worked example: fictional four-day order table
+
+The table below uses invented values for practice. The learner checks the sum manually and does not treat the four-day sample as a forecast or proof of business performance.
 
 ### Before you start: protect the data
 

@@ -13,14 +13,14 @@ question_id="40000000-0000-4000-8000-000000000001"
 
 # Start with a single-attempt quiz and no prior attempts for this learner.
 psql -v ON_ERROR_STOP=1 <<SQL
-update public.course_quizzes set attempts_allowed=1 where id=''${quiz_id}'';
-delete from public.quiz_attempts where quiz_id=''${quiz_id}'' and user_id=''${user_id}'';
+update public.course_quizzes set attempts_allowed=1 where id='${quiz_id}';
+delete from public.quiz_attempts where quiz_id='${quiz_id}' and user_id='${user_id}';
 SQL
 
 # Hold the quiz row lock until both independent RPC sessions are demonstrably waiting.
 PGAPPNAME=quiz-lock-holder psql -v ON_ERROR_STOP=1 -c "
   begin;
-  select id from public.course_quizzes where id=''${quiz_id}'' for update;
+  select id from public.course_quizzes where id='${quiz_id}' for update;
   select pg_sleep(15);
   commit;
 " >/tmp/quiz-lock-holder.log 2>&1 &
@@ -87,7 +87,7 @@ if [[ "$status_two" -ne 0 ]] && ! grep -q "attempt limit" /tmp/quiz-race-two.log
   exit 1
 fi
 
-attempts=$(psql -Atqc "select count(*) from public.quiz_attempts where quiz_id=''${quiz_id}'' and user_id=''${user_id}''")
+attempts=$(psql -Atqc "select count(*) from public.quiz_attempts where quiz_id='${quiz_id}' and user_id='${user_id}'")
 [[ "$attempts" == "1" ]] || { echo "Expected exactly one persisted attempt; found $attempts"; exit 1; }
 
 echo "PASS: two concurrent submissions serialized; exactly one succeeded and one attempt row was persisted."

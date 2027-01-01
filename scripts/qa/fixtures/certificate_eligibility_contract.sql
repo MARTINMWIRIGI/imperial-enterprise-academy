@@ -13,7 +13,7 @@ create table public.course_enrollments(user_id uuid not null references auth.use
 create table public.lesson_progress(user_id uuid not null references auth.users(id),lesson_id uuid not null references public.course_lessons(id),completed_at timestamptz);
 create table public.course_quizzes(id uuid primary key,module_id uuid not null references public.course_modules(id),is_published boolean not null);
 create table public.quiz_attempts(user_id uuid not null references auth.users(id),quiz_id uuid not null references public.course_quizzes(id),passed boolean not null);
-create table public.project_submissions(id uuid primary key,user_id uuid not null references auth.users(id),course_id uuid not null references public.courses(id),submitted_at timestamptz not null);
+create table public.project_submissions(id uuid primary key,user_id uuid not null references auth.users(id),course_id uuid not null references public.courses(id),submitted_at timestamptz not null, created_at timestamptz not null default now());
 create table public.project_reviews(submission_id uuid primary key references public.project_submissions(id),passed boolean not null,safety_score int not null);
 -- Contract helper: requires active/completed enrolment, all course lessons
 -- complete, every published quiz passed, and the latest capstone review passed
@@ -36,6 +36,6 @@ returns boolean language sql stable as $$
   and exists(
    select 1 from public.project_submissions s join public.project_reviews r on r.submission_id=s.id
    where s.user_id=p_user and s.course_id=p_course and r.passed and r.safety_score>=12
-   and s.submitted_at=(select max(s2.submitted_at) from public.project_submissions s2 where s2.user_id=p_user and s2.course_id=p_course)
+   and s.id=(select s2.id from public.project_submissions s2 where s2.user_id=p_user and s2.course_id=p_course order by s2.submitted_at desc,s2.created_at desc,s2.id desc limit 1)
   );
 $$;

@@ -132,10 +132,10 @@
     - **Answer: B.** Missing operational facts must not be fabricated.
 
 18. Which workflow is appropriate for a complaint?
-    - A. Reply → Check → reply with approved information, or escalate when needed
+    - A. Receive → acknowledge → check against approved policy → resolve or escalate → record the outcome
     - B. Ignore → delete → block
     - C. Promise anything → close ticket
-    - D. Publish the complainter's private details
+    - D. Publish the complainant's private details
     - **Answer: A.** Draft, verify and escalate outside the model's authority.
 
 19. Which is the best prompt for a WhatsApp follow-up?

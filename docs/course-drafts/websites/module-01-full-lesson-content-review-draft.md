@@ -274,6 +274,9 @@ Submit a one-page website planning brief, page and feature list, visitor tasks, 
 ### Success criteria
 Clear audience and goal; realistic scope; visitor-centred requirements; labelled assumptions; and a practical maintenance plan.
 
+### Independent task
+Adapt the brief for a second business type. Keep the audience, goal and first-release scope distinct, and list one assumption that must be confirmed before build work starts.
+
 ### Knowledge check
 
 **1. What belongs in an assumptions register?**  

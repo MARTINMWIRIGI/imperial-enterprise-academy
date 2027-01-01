@@ -157,3 +157,34 @@ Supabase Free-plan limits also matter for ongoing production operations: the cur
 - Do not execute the assessment-versioning SQL against production.
 - Do not merge PR #31 or deploy the branch until the proposed RPCs are validated and the frontend/database are released compatibly.
 - Do not claim a build, test, migration or deployment succeeded unless the tool output confirms it.
+
+
+## Free-only validation continuation — 1 January 2027
+
+The user confirmed that the Academy must remain on Supabase Free. No paid Supabase development branch was created, no new hosted project was provisioned, and neither active Supabase project was repurposed for staging.
+
+### Assessment SQL source correction
+- Corrected the three malformed PL/pgSQL dollar-quote delimiters in `supabase/review/assessment-versioning-migration-draft.sql`.
+- Updated the migration header and question-RPC comments to match the current branch Assessment Studio integration.
+- Static scan: zero malformed single-dollar AS delimiters, zero malformed single-dollar function terminators, 26 `$$` delimiter tokens (13 matching pairs).
+- This is a source-level scan only. It is not PostgreSQL parser or runtime validation.
+
+### Free automated checks
+- Added `scripts/qa/check_assessment_sql_draft.py`.
+- Added `.github/workflows/assessment-sql-static-check.yml`.
+- GitHub Actions run **53192266114** completed successfully on head commit `266cfc7d662d5e97c17c9d4317b811d1bdb782e6`.
+- The workflow verifies review-only safety markers, balanced function delimiters, transaction boundaries and that the assessment draft has not been moved into executable migrations.
+- The workflow does not execute PostgreSQL, test RLS, verify RPC behaviour or validate the migration against the actual Academy schema.
+
+### Remaining release blockers
+- No free isolated PostgreSQL/Supabase runtime has yet been used to execute the migration.
+- Auth-user deletion policy remains unresolved because the existing attempt FK cascades on user deletion while the proposed attempt immutability trigger would reject that cascade.
+- Cross-family assessment replacement behaviour still needs a defined workflow.
+- Do not move the SQL into executable migrations, apply it to production, merge PR #31 or release the Assessment Studio frontend until integrated database tests and authenticated learner/admin QA pass.
+
+### Current release state
+- PR #31 remains open, draft and unmerged.
+- Latest branch head at this update: `266cfc7d662d5e97c17c9d4317b811d1bdb782e6`.
+- The new GitHub Actions static-check job passed.
+- The Vercel status on the same commit still reports the build-rate-limit failure; the successful static-check job does not constitute a successful application build or deployment.
+- Production Supabase schema and learner data were not changed by this continuation.

@@ -132,6 +132,9 @@ Which part of a task brief do you most often leave out: the intended outcome, co
 
 Show how to improve a business prompt by supplying concise context, giving a pattern example when appropriate and providing specific feedback after reviewing the first output.
 
+### Why this matters
+Context, examples and feedback can improve relevance, but only when the learner knows which facts are confirmed and evaluates the revision against the same criteria.
+
 ### Learning outcomes
 
 By the end of this lesson, a learner can:
@@ -140,7 +143,7 @@ By the end of this lesson, a learner can:
 3. Give targeted feedback that changes one or two identifiable aspects of the output.
 4. Compare versions and decide whether the revised output is actually better.
 
-### Before opening ChatGPT
+### Worked example: fictional neighbourhood grocery shop
 
 Prepare a small, fictional brief. For this demonstration, use a made-up neighbourhood grocery shop. Its only confirmed facts for the exercise are:
 - it sells groceries;
@@ -241,6 +244,13 @@ Create a two-version prompt test for one task:
 - Optional Version 3: add a suitable pattern example and targeted feedback.
 
 Keep the task and evaluation criteria constant so the comparison is meaningful. Save the prompts, outputs, changes and review notes. Clearly label fictional information and do not use private customer or employee data.
+
+### Common mistakes
+
+- Adding irrelevant or sensitive context instead of the minimum needed.
+- Treating a style example as evidence that its facts apply to a new situation.
+- Changing several prompt variables at once and being unable to explain what improved.
+- Accepting a more polished revision without checking factual accuracy.
 
 ### Troubleshooting
 

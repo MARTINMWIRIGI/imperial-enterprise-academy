@@ -53,11 +53,10 @@ AI may help classify non-sensitive requests, draft a response, summarise approve
 
 Keep the model's output in a review stage until an authorised person checks it.
 
-### 3. Minimise data and access
-
+### 3. Verification, privacy and access
 Use only the information needed for the task. Exclude sensitive or confidential information unless the organisation has an approved tool, permissions and handling procedure. Limit access to the people and systems that need it.
 
-A workflow should not expose customer or staff details simply because those details might make the AI output more specific.
+Verify each input against its source, check the AI output before it moves to the next step and record the human approval. A workflow should not expose customer or staff details simply because those details might make the AI output more specific. Never place passwords, PINs or credentials in a general AI prompt.
 
 ### 4. Design exceptions
 

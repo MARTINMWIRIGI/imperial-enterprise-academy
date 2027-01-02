@@ -244,3 +244,8 @@ Read-only Edge Function retrieval confirmed:
 4. Assert that callback retry after closure has begun cannot recreate enrolments or reattach identity; closure must not begin until callback lifecycle is quiescent.
 5. Assert that the bundle classification marker survives until reconciliation; later redaction must preserve an approved structured transaction type.
 6. Test duplicate callback delivery, amount/phone/receipt mismatch, Safaricom query timeout/non-success and callback arriving after manual payment review.
+
+
+### Bundle catalogue reconciliation
+
+A separate read-only lookup confirmed that all seven hard-coded course IDs in the active `mpesa-stk-push` v19 / `mpesa-callback` v16 bundle list currently exist and are published. They map to the current seven published course catalogue entries. The callback's seven-course expectation is therefore grounded in the current catalogue snapshot, not a hypothetical list. Recheck IDs/status immediately before any future migration because course publication and bundle composition can change.

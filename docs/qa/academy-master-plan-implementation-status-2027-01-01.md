@@ -332,3 +332,13 @@ No production database or Edge Function changes, deployments, certificate mutati
 ## Deno CI follow-up — strict-nullability defect fixed
 
 The first dependency-corrected Deno run [53289517686](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53289517686) installed npm dependencies and type-checked both Edge Function entrypoints. It then found three strict-nullability errors in STK Push response handling. The source now uses the accepted response classification's narrowed checkout ID and safely handles the optional merchant request ID (commit `fb7bed9e1cb1e3bbaf170a4c9d34605569dfa68c`). Follow-up CI is not yet verified. The 29 Node unit tests passed in the preceding run; the Deno check remains a release gate.
+
+
+## M-Pesa Deno verification milestone — 2 January 2027
+
+- GitHub Actions run [53289617723](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53289617723) passed: 29 Node unit tests and Deno type-checking of both actual M-Pesa Edge Function entrypoints.
+- Added Deno-native validation suite `tests/mpesa-edge-runtime.test.ts` and wired it into `.github/workflows/mpesa-verification-tests.yml`.
+- GitHub Actions run [53289772377](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53289772377) reports successful Node tests, Deno-native tests and Deno type-check steps. The job was completing post-step cleanup at last check; all substantive test steps were successful.
+- Deno-native tests exercise imported shared modules used by the Edge Functions: callback result-code and amount/receipt/phone validation, STK response classification, Safaricom checkout/merchant ID correlation, payment transition rules and verified-only enrolment repair.
+- Scope boundary: this is real Deno execution of shared validation/state modules plus compile-time checking of the actual Edge Function entrypoints. It is not a full `Deno.serve` handler integration test and does not call live Supabase/PostgREST or Safaricom. Those runtime integration checks remain outstanding.
+- No production Edge Function deployment, migration, payment update, enrolment update, learner/certificate mutation, merge or production release was performed. Supabase Free/no-spend requirement remains intact.

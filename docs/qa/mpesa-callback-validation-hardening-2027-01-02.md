@@ -80,3 +80,14 @@ No production payment, enrolment, learner, or course record was changed. No Supa
 ### Scope of handler coverage
 
 This is now real handler-level execution for early request/configuration/unknown-payment branches, in addition to imported shared-module tests. It is **not yet full callback integration coverage**: success/failure database update branches, Safaricom STK Query, Supabase PostgREST errors, duplicate/replay handling at the handler boundary, receipt conflicts and enrolment-upsert failure/repair still need injected-client/fetch tests. It does not establish webhook authenticity or production RLS/ACL correctness. No production Edge Function or database changes were made.
+
+
+## Expanded callback handler regression — 2 January 2027
+
+The Deno suite now executes the real callback handler with injected fake Supabase and Safaricom dependencies. It covers successful transaction correlation and verification, course enrolment, failed Safaricom callback rejection, amount mismatch/manual-review hold, verified-callback retry/enrolment repair, mismatched Safaricom IDs, payment-update failure and enrolment-write failure.
+
+- **23 Deno-native tests passed, 0 failed** in workflow [53290471268](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53290471268).
+- Node helper tests passed and both actual Edge Function entrypoints passed Deno type-checking in the same workflow.
+- Callback timestamps now consistently use the injected clock in the handler, allowing deterministic tests.
+
+The integration boundary remains explicit: the Supabase client is a deterministic fake, and Safaricom is a mocked HTTP endpoint. These tests exercise handler logic but do not prove live PostgREST behaviour, Safaricom production responses, webhook authenticity, receipt uniqueness under real database races, or production RLS/ACL parity. Existing PostgreSQL callback persistence/concurrency suite passed separately at [53290354627](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53290354627).

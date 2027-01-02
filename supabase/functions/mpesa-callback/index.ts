@@ -1,4 +1,5 @@
 import { createClient } from "npm:@supabase/supabase-js@2.121.0";
+import { correlateStkQuery, isTerminalVerifiedPayment } from "../_shared/mpesa-verification.mjs";
 
 function json(data: unknown, status = 200) {
   return new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json" } });
@@ -40,7 +41,7 @@ Deno.serve(async (req: Request) => {
 
   const admin = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false } });
   const { data: payment, error: lookupError } = await admin.from("payments")
-    .select("id,user_id,course_id,amount_kes,mpesa_phone_number,status,mpesa_receipt_number,learner_note")
+    .select("id,user_id,course_id,amount_kes,mpesa_phone_number,status,mpesa_receipt_number,mpesa_merchant_request_id,learner_note")
     .eq("mpesa_checkout_request_id", checkoutId).eq("payment_method", "mpesa_stk").maybeSingle();
   if (lookupError) return json({ ResultCode: 1, ResultDesc: "Payment lookup failed" }, 500);
   if (!payment) return json({ ResultCode: 0, ResultDesc: "No matching payment record" });
@@ -72,41 +73,54 @@ Deno.serve(async (req: Request) => {
     return json({ ResultCode: 0, ResultDesc: "Callback received for manual review" });
   }
 
-  // Confirm the callback's CheckoutRequestID with Safaricom before granting access.
-  try {
-    const accessToken = await getDarajaToken(consumerKey, consumerSecret);
-    const timestamp = timestampUTC();
-    const password = btoa(`${shortcode}${passkey}${timestamp}`);
-    const queryResponse = await fetch("https://api.safaricom.co.ke/mpesa/stkpushquery/v1/query", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${accessToken}`, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        BusinessShortCode: Number(shortcode), Password: password, Timestamp: timestamp,
-        CheckoutRequestID: checkoutId,
-      }),
-    });
-    const queryData = await queryResponse.json();
-    if (!queryResponse.ok || String(queryData.ResultCode) !== "0") {
-      await admin.from("payments").update({
-        mpesa_result_desc: "Safaricom confirmation is pending or did not match. No access granted yet.",
-        mpesa_callback_payload: payload, updated_at: new Date().toISOString(),
-      }).eq("id", payment.id).neq("status", "verified");
-      return json({ ResultCode: 0, ResultDesc: "Awaiting Safaricom transaction confirmation" });
+  // A verified payment is terminal. Callback retries still repair missing enrolments below,
+  // but must not re-query or overwrite its receipt/verification evidence.
+  if (!isTerminalVerifiedPayment(payment.status)) {
+    // Confirm both transaction identifiers against Safaricom before granting access.
+    try {
+      const accessToken = await getDarajaToken(consumerKey, consumerSecret);
+      const timestamp = timestampUTC();
+      const password = btoa(`${shortcode}${passkey}${timestamp}`);
+      const queryResponse = await fetch("https://api.safaricom.co.ke/mpesa/stkpushquery/v1/query", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${accessToken}`, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          BusinessShortCode: Number(shortcode), Password: password, Timestamp: timestamp,
+          CheckoutRequestID: checkoutId,
+        }),
+      });
+      const queryData = await queryResponse.json();
+      const correlation = queryResponse.ok
+        ? correlateStkQuery({ checkoutRequestId: checkoutId, merchantRequestId: payment.mpesa_merchant_request_id }, queryData)
+        : { ok: false, reason: "query_http_error" };
+      if (!correlation.ok) {
+        await admin.from("payments").update({
+          mpesa_result_desc: `Safaricom confirmation is pending or did not match (${correlation.reason}). No access granted yet.`,
+          mpesa_callback_payload: payload, updated_at: new Date().toISOString(),
+        }).eq("id", payment.id).neq("status", "verified");
+        return json({ ResultCode: 0, ResultDesc: "Awaiting Safaricom transaction confirmation" });
+      }
+    } catch (_error) {
+      return json({ ResultCode: 1, ResultDesc: "Could not verify transaction with Safaricom; callback may be retried" }, 500);
     }
-  } catch (_error) {
-    return json({ ResultCode: 1, ResultDesc: "Could not verify transaction with Safaricom; callback may be retried" }, 500);
+
+    // Only a pending payment may transition to verified.
+    const { data: updatedPayment, error: paymentUpdateError } = await admin.from("payments").update({
+      status: "verified", mpesa_receipt_number: String(receipt), mpesa_result_code: 0,
+      mpesa_result_desc: String(callback?.ResultDesc ?? "Payment completed"),
+      mpesa_transaction_date: transactionDate, mpesa_callback_payload: payload,
+      verified_at: new Date().toISOString(), updated_at: new Date().toISOString(),
+      admin_note: "Automatically verified from Safaricom production callback and STK query.",
+    }).eq("id", payment.id).eq("status", "pending").select("id").maybeSingle();
+    if (paymentUpdateError) return json({ ResultCode: 1, ResultDesc: "Payment verification update failed" }, 500);
+    if (!updatedPayment) {
+      const { data: latestPayment, error: latestError } = await admin.from("payments")
+        .select("status").eq("id", payment.id).maybeSingle();
+      if (latestError || latestPayment?.status !== "verified") {
+        return json({ ResultCode: 1, ResultDesc: "Payment state changed; callback may be retried" }, 500);
+      }
+    }
   }
-
-  // Idempotently save the verified payment and activate enrolment, including on callback retries.
-  const { error: paymentUpdateError } = await admin.from("payments").update({
-    status: "verified", mpesa_receipt_number: String(receipt), mpesa_result_code: 0,
-    mpesa_result_desc: String(callback?.ResultDesc ?? "Payment completed"),
-    mpesa_transaction_date: transactionDate, mpesa_callback_payload: payload,
-    verified_at: new Date().toISOString(), updated_at: new Date().toISOString(),
-    admin_note: "Automatically verified from Safaricom production callback and STK query.",
-  }).eq("id", payment.id);
-  if (paymentUpdateError) return json({ ResultCode: 1, ResultDesc: "Payment verification update failed" }, 500);
-
   const bundleCourseIds = ["55d9d3fe-4ddd-4efa-a729-5f035f79c1ae","498546fc-e547-4f7c-8539-1731cc520b93","cb46031f-65f1-49bb-9927-1d0b40503b80","2d3e4037-3021-4709-9e1e-f398ac632311","f5693bc8-5d80-4e6b-82c1-99d85d27be4b","2c9685c8-c49a-4241-9d94-67d7aabb7eff","40809cc7-84bd-42c5-85ef-574f672f9384"];
   const enrollmentRows = payment.learner_note === "ACADEMY_ALL_COURSES_BUNDLE_V1"
     ? bundleCourseIds.map((courseId) => ({ course_id: courseId, user_id: payment.user_id, status: "active" }))

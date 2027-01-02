@@ -5,6 +5,7 @@ on:
     paths:
       - "supabase/functions/_shared/mpesa-verification.mjs"
       - "supabase/functions/_shared/stk-payment-reservation.mjs"
+      - "supabase/functions/_shared/stk-response-classification.mjs"
       - "supabase/functions/mpesa-callback/index.ts"
       - "supabase/functions/mpesa-stk-push/index.ts"
       - "tests/mpesa-verification.test.mjs"

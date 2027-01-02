@@ -180,12 +180,12 @@ Deno.test("actual callback handler: acknowledges unknown checkout without changi
 });
 
 
-function fakePaymentClient(options: { enrollmentError?: boolean; paymentUpdateError?: boolean } = {}) {
+function fakePaymentClient(options: { enrollmentError?: boolean; paymentUpdateError?: boolean; initialStatus?: string } = {}) {
   const calls: string[] = [];
   let lookupCount = 0;
   const payment = {
     id: "payment-1", user_id: "learner-1", course_id: "course-1", amount_kes: 500,
-    mpesa_phone_number: "0712345678", status: "pending", mpesa_receipt_number: null,
+    mpesa_phone_number: "0712345678", status: options.initialStatus ?? "pending", mpesa_receipt_number: null,
     mpesa_merchant_request_id: "mr_123", learner_note: null,
   };
   const client = {
@@ -307,4 +307,54 @@ Deno.test("actual callback handler: reports verified payment when enrolment writ
   }));
   assertEquals(response.status, 500);
   assertEquals(await response.json(), { ResultCode: 1, ResultDesc: "Payment verified; course enrolment needs retry" });
+});
+
+
+Deno.test("actual callback handler: failed Safaricom callback rejects pending payment without enrolment", async () => {
+  const db = fakePaymentClient();
+  const handler = createMpesaCallbackHandler({
+    getEnv: callbackEnv(), createAdminClient: (() => db.client) as never,
+    fetchImpl: (() => { throw new Error("STK Query must not run for failed callback"); }) as never,
+    now: () => new Date("2027-01-02T12:34:56Z"),
+  });
+  const response = await handler(new Request("https://edge.test/mpesa-callback", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ Body: { stkCallback: { CheckoutRequestID: "ws_CO_123", ResultCode: 1032, ResultDesc: "Cancelled" } } }),
+  }));
+  assertEquals(response.status, 200);
+  assertEquals(await response.json(), { ResultCode: 0, ResultDesc: "Callback processed" });
+  assertEquals(db.calls.some((call) => call.startsWith("update:")), true);
+  assertEquals(db.calls.some((call) => call.startsWith("upsert:course_enrollments:")), false);
+});
+
+Deno.test("actual callback handler: amount mismatch is held for manual review without access grant", async () => {
+  const db = fakePaymentClient();
+  const payload = successCallback();
+  payload.Body.stkCallback.CallbackMetadata.Item[0].Value = 499;
+  const handler = createMpesaCallbackHandler({
+    getEnv: callbackEnv(), createAdminClient: (() => db.client) as never,
+    fetchImpl: (() => { throw new Error("Safaricom must not be queried for invalid callback details"); }) as never,
+    now: () => new Date("2027-01-02T12:34:56Z"),
+  });
+  const response = await handler(new Request("https://edge.test/mpesa-callback", {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload),
+  }));
+  assertEquals(response.status, 200);
+  assertEquals(await response.json(), { ResultCode: 0, ResultDesc: "Callback received for manual review" });
+  assertEquals(db.calls.some((call) => call.startsWith("upsert:course_enrollments:")), false);
+});
+
+Deno.test("actual callback handler: verified retry repairs enrolment without repeating STK Query", async () => {
+  const db = fakePaymentClient({ initialStatus: "verified" });
+  const handler = createMpesaCallbackHandler({
+    getEnv: callbackEnv(), createAdminClient: (() => db.client) as never,
+    fetchImpl: (() => { throw new Error("verified retry must not repeat Safaricom STK Query"); }) as never,
+    now: () => new Date("2027-01-02T12:34:56Z"),
+  });
+  const response = await handler(new Request("https://edge.test/mpesa-callback", {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(successCallback()),
+  }));
+  assertEquals(response.status, 200);
+  assertEquals(await response.json(), { ResultCode: 0, ResultDesc: "Payment verified and course enrolment activated" });
+  assertEquals(db.calls.some((call) => call.startsWith("upsert:course_enrollments:")), true);
 });

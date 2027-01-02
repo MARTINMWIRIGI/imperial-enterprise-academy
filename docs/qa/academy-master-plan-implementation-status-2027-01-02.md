@@ -599,3 +599,13 @@ PR #31 remains open, draft and unmerged. Latest checked branch head before this 
 - These are disposable PostgreSQL tests. They do **not** prove the review-only migration has been applied to production or resolve the remaining product-policy decisions (including zero-quiz courses, latest-capstone semantics and certificate revocation). The connected Supabase functions, triggers, grants and records remain unchanged.
 - GitHub compare currently shows the feature branch and `main` have diverged from their common base: `main` is 6 commits ahead and the feature branch is 552 commits ahead. This explains why PR #31 needs a dedicated mergeability/conflict review. Do not merge or deploy while that remains unresolved.
 - PR #31 remains open, draft and unmerged. Supabase Free remains the target. No production migration, learner-data write, Auth deletion, grant/RLS/function/trigger change, Edge Function change or deployment was performed.
+
+
+### Latest PR and CI recheck — 2 January 2027
+
+- Re-fetched PR #31 metadata. It remains **open, draft and unmerged**, but GitHub now reports `mergeable=true`. This supersedes the earlier temporary `mergeable=false/unknown` observations. The branch comparison still reports 6 commits behind `main` and 554 commits ahead; GitHub's current mergeability result indicates no present merge conflict is reported, but does not itself approve merging or releasing.
+- The current PR head is `dec01f8b205a4dfa2396fabea3afb297e1cb9151`.
+- Latest exact-head Academy frontend build workflow `53225737163` passed. Latest exact-head assessment-bank static workflow `53225737175` passed.
+- The combined commit status still contains a failing Vercel check whose target indicates a deployment build-rate limit/upgrade requirement. This is a deployment-provider status failure, not a TypeScript/Vite build failure; no fresh Vercel preview was produced by this check.
+- The production-shaped certificate/assessment integration workflow `53224521471` passed on PostgreSQL 16 and 17, including the review-only migration and concurrency tests. The role/Storage matrix `53224521452` and certificate privacy/continuity workflow `53224346835` also passed on both versions.
+- Release decision remains **hold**: PR is still draft, Vercel preview for the latest source is not confirmed, authenticated learner/admin end-to-end QA is incomplete, independent SQL review and explicit production approval are outstanding. No merge, deployment, promotion or production database change was made.

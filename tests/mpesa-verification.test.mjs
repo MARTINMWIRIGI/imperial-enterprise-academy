@@ -137,3 +137,57 @@ test("keeps contradictory response with checkout ID and non-zero code pending", 
 test("rejects numeric response code rather than assuming provider contract", () => {
   assert.equal(classifyStkResponse(true, { ResponseCode: 1 }).kind, "ambiguous");
 });
+
+
+import { parseCallbackResultCode, validateCallbackPaymentDetails } from "../supabase/functions/_shared/mpesa-callback-validation.mjs";
+
+test("accepts explicit integer and digit-string callback result codes", () => {
+  assert.equal(parseCallbackResultCode(0), 0);
+  assert.equal(parseCallbackResultCode("0"), 0);
+  assert.equal(parseCallbackResultCode("1032"), 1032);
+});
+
+test("rejects missing, null, fractional, negative and malformed callback result codes", () => {
+  for (const value of [undefined, null, "", "  ", "0x0", "0.0", 0.5, -1, {}, []]) {
+    assert.equal(parseCallbackResultCode(value), null);
+  }
+});
+
+const validCallbackItems = [
+  { Name: "Amount", Value: 299 },
+  { Name: "MpesaReceiptNumber", Value: "QWE123XYZ" },
+  { Name: "PhoneNumber", Value: 254712345678 },
+  { Name: "TransactionDate", Value: 20270102123456 },
+];
+
+test("accepts callback metadata matching amount, receipt and stored Kenyan phone", () => {
+  assert.deepEqual(validateCallbackPaymentDetails(validCallbackItems, 299, "0712345678"), {
+    ok: true, amount: 299, receipt: "QWE123XYZ", phone: "254712345678", transactionDate: "20270102123456",
+  });
+});
+
+test("rejects absent metadata and missing receipt", () => {
+  assert.equal(validateCallbackPaymentDetails(null, 299, "0712345678").ok, false);
+  assert.deepEqual(validateCallbackPaymentDetails(validCallbackItems.filter((x) => x.Name !== "MpesaReceiptNumber"), 299, "0712345678"), {
+    ok: false, reason: "missing_receipt",
+  });
+});
+
+test("rejects absent, zero, fractional, malformed and mismatched amounts", () => {
+  for (const value of [undefined, null, "", "NaN", 0, 299.5, 300]) {
+    const items = validCallbackItems.map((item) => item.Name === "Amount" ? { ...item, Value: value } : item);
+    assert.equal(validateCallbackPaymentDetails(items, 299, "0712345678").ok, false, String(value));
+  }
+});
+
+test("rejects missing, malformed or different phone numbers", () => {
+  for (const value of [undefined, null, "", "abc", "254700000000"]) {
+    const items = validCallbackItems.map((item) => item.Name === "PhoneNumber" ? { ...item, Value: value } : item);
+    assert.equal(validateCallbackPaymentDetails(items, 299, "0712345678").ok, false, String(value));
+  }
+});
+
+test("rejects an invalid stored phone instead of matching two null values", () => {
+  const items = validCallbackItems.map((item) => item.Name === "PhoneNumber" ? { ...item, Value: "invalid" } : item);
+  assert.equal(validateCallbackPaymentDetails(items, 299, "also-invalid").ok, false);
+});

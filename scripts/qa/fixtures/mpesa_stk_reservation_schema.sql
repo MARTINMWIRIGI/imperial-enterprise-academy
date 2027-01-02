@@ -1,4 +1,6 @@
 -- Disposable synthetic schema only. Never run against production.
+-- Mirrors the relevant live Academy payments columns, constraints, indexes,
+-- Auth/course foreign keys, RLS state, grants and STK verification trigger.
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
 
 DO $$
@@ -9,50 +11,103 @@ BEGIN
 END
 $$;
 
+CREATE SCHEMA IF NOT EXISTS auth;
+CREATE TABLE auth.users (id uuid PRIMARY KEY);
+CREATE TABLE public.courses (id uuid PRIMARY KEY);
+
+-- Seed only synthetic identities and course IDs used by the tests.
+INSERT INTO auth.users(id) VALUES
+ ('00000000-0000-0000-0000-000000000001'),
+ ('00000000-0000-0000-0000-000000000002'),
+ ('00000000-0000-0000-0000-000000000003'),
+ ('00000000-0000-0000-0000-000000000004'),
+ ('00000000-0000-0000-0000-000000000005'),
+ ('00000000-0000-0000-0000-000000000006'),
+ ('00000000-0000-0000-0000-000000000007'),
+ ('00000000-0000-0000-0000-000000000098'),
+ ('00000000-0000-0000-0000-000000000099');
+
+INSERT INTO public.courses(id) VALUES
+ ('10000000-0000-0000-0000-000000000001'),
+ ('10000000-0000-0000-0000-000000000002'),
+ ('10000000-0000-0000-0000-000000000003'),
+ ('10000000-0000-0000-0000-000000000004'),
+ ('10000000-0000-0000-0000-000000000005'),
+ ('10000000-0000-0000-0000-000000000099'),
+ ('20000000-0000-0000-0000-000000000001'),
+ ('20000000-0000-0000-0000-000000000002'),
+ ('20000000-0000-0000-0000-000000000003'),
+ ('20000000-0000-0000-0000-000000000004'),
+ ('20000000-0000-0000-0000-000000000005'),
+ ('20000000-0000-0000-0000-000000000006'),
+ ('20000000-0000-0000-0000-000000000007');
+
 CREATE TABLE public.payments (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  user_id uuid NOT NULL,
-  course_id uuid NOT NULL,
+  user_id uuid NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  course_id uuid NOT NULL REFERENCES public.courses(id) ON DELETE RESTRICT,
   amount_kes integer NOT NULL CHECK (amount_kes > 0),
-  payment_method text NOT NULL CHECK (payment_method IN ('mpesa_stk')),
-  status text NOT NULL CHECK (status IN ('pending', 'verified', 'rejected')),
+  payment_method text NOT NULL DEFAULT 'mpesa',
+  mpesa_reference text,
+  status text NOT NULL DEFAULT 'pending'
+    CHECK (status IN ('pending', 'verified', 'rejected')),
   learner_note text NOT NULL DEFAULT '',
-  admin_note text,
-  mpesa_phone_number text NOT NULL,
-  payment_environment text NOT NULL CHECK (payment_environment IN ('production')),
-  mpesa_checkout_request_id text,
-  mpesa_receipt_number text,
+  admin_note text NOT NULL DEFAULT '',
   submitted_at timestamptz NOT NULL DEFAULT now(),
+  verified_at timestamptz,
+  verified_by uuid REFERENCES auth.users(id) ON DELETE SET NULL,
+  mpesa_phone_number text,
+  mpesa_checkout_request_id text,
+  mpesa_merchant_request_id text,
+  mpesa_receipt_number text,
+  mpesa_result_code integer,
+  mpesa_result_desc text,
+  mpesa_transaction_date text,
+  mpesa_callback_payload jsonb,
+  payment_environment text NOT NULL DEFAULT 'manual',
   updated_at timestamptz NOT NULL DEFAULT now()
 );
 
-CREATE UNIQUE INDEX payments_checkout_request_id_unique
+CREATE UNIQUE INDEX payments_mpesa_checkout_request_id_uidx
   ON public.payments (mpesa_checkout_request_id)
   WHERE mpesa_checkout_request_id IS NOT NULL;
-CREATE UNIQUE INDEX payments_mpesa_receipt_unique
+CREATE UNIQUE INDEX payments_mpesa_receipt_number_uidx
   ON public.payments (mpesa_receipt_number)
   WHERE mpesa_receipt_number IS NOT NULL;
+CREATE INDEX payments_status_submitted_idx
+  ON public.payments (status, submitted_at DESC);
+CREATE INDEX payments_user_status_created_idx
+  ON public.payments (user_id, status, submitted_at DESC);
+CREATE INDEX idx_payments_course_id ON public.payments (course_id);
+CREATE INDEX idx_payments_verified_by ON public.payments (verified_by);
 
-CREATE FUNCTION public.guard_mpesa_verified_payment()
+CREATE OR REPLACE FUNCTION public.enforce_mpesa_stk_verification()
 RETURNS trigger
 LANGUAGE plpgsql
-AS $$
+SET search_path = ''
+AS $trigger$
 BEGIN
   IF NEW.payment_method = 'mpesa_stk'
      AND NEW.status = 'verified'
-     AND (NEW.mpesa_receipt_number IS NULL OR NEW.mpesa_receipt_number = '') THEN
-    RAISE EXCEPTION 'verified STK payment requires a receipt';
+     AND (
+       NEW.mpesa_result_code IS DISTINCT FROM 0
+       OR NULLIF(TRIM(NEW.mpesa_receipt_number), '') IS NULL
+     ) THEN
+    RAISE EXCEPTION 'M-PESA STK payments can only be verified after a successful Daraja callback with ResultCode 0 and a receipt number';
   END IF;
   RETURN NEW;
 END
-$$;
+$trigger$;
 
-CREATE TRIGGER payments_verified_guard
-BEFORE INSERT OR UPDATE ON public.payments
-FOR EACH ROW EXECUTE FUNCTION public.guard_mpesa_verified_payment();
+CREATE TRIGGER enforce_mpesa_stk_verification
+BEFORE INSERT OR UPDATE OF status, payment_method, mpesa_result_code, mpesa_receipt_number
+ON public.payments
+FOR EACH ROW EXECUTE FUNCTION public.enforce_mpesa_stk_verification();
 
-GRANT USAGE ON SCHEMA public TO anon, authenticated, service_role;
-GRANT SELECT, INSERT, UPDATE ON public.payments TO service_role;
+ALTER TABLE public.payments ENABLE ROW LEVEL SECURITY;
+GRANT USAGE ON SCHEMA public, auth TO anon, authenticated, service_role;
+GRANT SELECT, INSERT, UPDATE, DELETE, REFERENCES, TRIGGER, TRUNCATE
+  ON public.payments TO anon, authenticated, service_role;
 
 -- Proposed production function, exercised only in this disposable database.
 CREATE OR REPLACE FUNCTION public.create_mpesa_stk_payment(

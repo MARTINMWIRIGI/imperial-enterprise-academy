@@ -1,5 +1,5 @@
 import { createClient } from "npm:@supabase/supabase-js@2.121.0";
-import { correlateStkQuery, isTerminalVerifiedPayment, canTransitionToVerified } from "../_shared/mpesa-verification.mjs";
+import { correlateStkQuery, isTerminalVerifiedPayment, canTransitionToVerified, canRepairEnrollment } from "../_shared/mpesa-verification.mjs";
 
 function json(data: unknown, status = 200) {
   return new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json" } });
@@ -73,8 +73,9 @@ Deno.serve(async (req: Request) => {
     return json({ ResultCode: 0, ResultDesc: "Callback received for manual review" });
   }
 
-  // A verified payment is terminal. Callback retries still repair missing enrolments below,
-  // but must not re-query or overwrite its receipt/verification evidence.
+  // A verified payment is terminal. Callback retries may repair missing enrolments,
+  // but only after the database confirms the payment is durably verified.
+  let paymentVerified = isTerminalVerifiedPayment(payment.status);
   if (canTransitionToVerified(payment.status) && !isTerminalVerifiedPayment(payment.status)) {
     // Confirm both transaction identifiers against Safaricom before granting access.
     try {
@@ -120,6 +121,10 @@ Deno.serve(async (req: Request) => {
         return json({ ResultCode: 1, ResultDesc: "Payment state changed; callback may be retried" }, 500);
       }
     }
+    paymentVerified = true;
+  }
+  if (!paymentVerified || !canRepairEnrollment("verified")) {
+    return json({ ResultCode: 0, ResultDesc: "Payment is not verified; course access was not changed" });
   }
   const bundleCourseIds = ["55d9d3fe-4ddd-4efa-a729-5f035f79c1ae","498546fc-e547-4f7c-8539-1731cc520b93","cb46031f-65f1-49bb-9927-1d0b40503b80","2d3e4037-3021-4709-9e1e-f398ac632311","f5693bc8-5d80-4e6b-82c1-99d85d27be4b","2c9685c8-c49a-4241-9d94-67d7aabb7eff","40809cc7-84bd-42c5-85ef-574f672f9384"];
   const enrollmentRows = payment.learner_note === "ACADEMY_ALL_COURSES_BUNDLE_V1"

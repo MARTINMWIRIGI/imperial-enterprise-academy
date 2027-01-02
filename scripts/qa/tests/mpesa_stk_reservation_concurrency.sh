@@ -47,3 +47,49 @@ if [[ "$count" != "1" ]]; then
 fi
 
 echo "Concurrent same-learner/course reservation passed: one insert, one conflict."
+# Repeat with a seven-course bundle racing a single-course purchase.
+bundle_user="00000000-0000-0000-0000-000000000098"
+anchor="20000000-0000-0000-0000-000000000001"
+overlap="20000000-0000-0000-0000-000000000005"
+course_scope="ARRAY['20000000-0000-0000-0000-000000000001','20000000-0000-0000-0000-000000000002','20000000-0000-0000-0000-000000000003','20000000-0000-0000-0000-000000000004','20000000-0000-0000-0000-000000000005','20000000-0000-0000-0000-000000000006','20000000-0000-0000-0000-000000000007']::uuid[]"
+
+psql "${common[@]}" > /tmp/stk-bundle-a.out <<SQL &
+BEGIN;
+SELECT pg_advisory_xact_lock(pg_catalog.hashtextextended('${bundle_user}:' || course_id::text, 0))
+FROM unnest(${course_scope}) AS scope(course_id)
+ORDER BY course_id;
+SELECT pg_sleep(2);
+SELECT already_pending FROM public.create_mpesa_stk_payment(
+  '${bundle_user}', '${anchor}', ${course_scope}, 8499,
+  'ACADEMY_ALL_COURSES_BUNDLE_V1', '254712345678', 'production'
+);
+COMMIT;
+SQL
+bundle_pid_a=$!
+sleep 0.4
+psql "${common[@]}" > /tmp/stk-bundle-b.out <<SQL &
+SELECT already_pending FROM public.create_mpesa_stk_payment(
+  '${bundle_user}', '${overlap}', ARRAY['${overlap}']::uuid[], 299,
+  'single-overlaps-bundle', '254712345678', 'production'
+);
+SQL
+bundle_pid_b=$!
+wait "$bundle_pid_a"
+wait "$bundle_pid_b"
+
+bundle_a="$(grep -E '^(t|f) /tmp/stk-bundle-a.out | tail -n 1)"
+bundle_b="$(grep -E '^(t|f) /tmp/stk-bundle-b.out | tail -n 1)"
+if [[ "$bundle_a" != "f" || "$bundle_b" != "t" ]]; then
+  echo "Unexpected bundle/single concurrency results: bundle=$bundle_a single=$bundle_b"
+  cat /tmp/stk-bundle-a.out
+  cat /tmp/stk-bundle-b.out
+  exit 1
+fi
+
+bundle_count="$(psql "${common[@]}" -c "SELECT count(*) FROM public.payments WHERE user_id='${bundle_user}' AND payment_method='mpesa_stk' AND status='pending';" | tail -n 1)"
+if [[ "$bundle_count" != "1" ]]; then
+  echo "Expected exactly one pending bundle/single reservation; found $bundle_count"
+  exit 1
+fi
+
+echo "Concurrent bundle/single overlap passed: one bundle insert, one single-course conflict."

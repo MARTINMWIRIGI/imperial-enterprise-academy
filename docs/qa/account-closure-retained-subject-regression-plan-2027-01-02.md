@@ -158,3 +158,8 @@ A separate PostgreSQL 16/17 fixture now exercises:
 - explicit admin reporting access and service-role/table-owner bypass behaviour.
 
 The fixture intentionally grants table SELECT to anon while leaving RLS policies role-scoped, demonstrating that table grants and row policies are separate controls. It is synthetic policy-contract coverage and does not modify production grants, policies, Storage or objects.
+
+
+## 6F. Live M-Pesa bundle reconciliation contract
+
+The M-Pesa synthetic contract is being expanded to model the live `ACADEMY_ALL_COURSES_BUNDLE_V1` marker. A verified bundle is not closure-ready until all seven expected course enrolments exist and are linked to the payment. The marker must survive payer/callback PII redaction because the live callback currently uses it to determine the expected seven-course enrolment set. A future schema may replace it with a structured non-PII transaction-kind field, but only after callback and admin code are migrated together.

@@ -58,3 +58,35 @@ end;
 $verify$;
 revoke all on function public.verify_course_certificate(text) from public;
 grant execute on function public.verify_course_certificate(text) to anon,authenticated;
+
+-- Synthetic retained-subject access contract for role regression.
+create table public.retained_subjects(
+ id uuid primary key,
+ auth_user_id uuid unique references auth.users(id) on delete set null,
+ state text not null check(state in ('active','closing','closed'))
+);
+create table public.lesson_progress(
+ id uuid primary key default gen_random_uuid(),
+ user_id uuid references auth.users(id) on delete set null,
+ retained_subject_id uuid not null references public.retained_subjects(id),
+ lesson_ref text not null,
+ completed_at timestamptz not null default now()
+);
+insert into public.retained_subjects values
+ ('c1000000-0000-4000-8000-000000000001','a1000000-0000-4000-8000-000000000001','active'),
+ ('c1000000-0000-4000-8000-000000000002','a1000000-0000-4000-8000-000000000002','active');
+insert into public.lesson_progress(user_id,retained_subject_id,lesson_ref) values
+ ('a1000000-0000-4000-8000-000000000001','c1000000-0000-4000-8000-000000000001','synthetic-lesson-alpha'),
+ ('a1000000-0000-4000-8000-000000000002','c1000000-0000-4000-8000-000000000002','synthetic-lesson-beta');
+alter table public.retained_subjects enable row level security;
+alter table public.lesson_progress enable row level security;
+revoke all on public.retained_subjects,public.lesson_progress from anon,authenticated;
+grant select on public.lesson_progress to authenticated;
+create policy "Active learner reads own retained subject progress"
+on public.lesson_progress for select to authenticated
+using(exists(
+ select 1 from public.retained_subjects s
+ where s.id=lesson_progress.retained_subject_id
+ and s.auth_user_id=auth.uid()
+ and s.state='active'
+));

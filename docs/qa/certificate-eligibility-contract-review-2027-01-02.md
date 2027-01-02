@@ -117,3 +117,15 @@ No production migration, function replacement, trigger change, ACL change, or ce
 ### Security-definer search-path hardening in review draft
 
 The shared eligibility and issuance helpers and the preserved public RPC wrappers now pin `search_path = ''` in the review-only SQL draft. All application relations and Auth helper references are schema-qualified. This reduces object-shadowing risk in SECURITY DEFINER functions. The updated draft must pass the PostgreSQL 16/17 production-shaped integration workflow before it can be considered for independent SQL review.
+
+
+## Verification follow-up — live catalogue counts and CI confirmation (2027-01-02)
+
+A fresh read-only production aggregate confirms seven published courses: five have seven modules, ChatGPT Mastery has nine, and AI Skills has ten. The catalogue has 54 modules, 168 lessons and 54 published quizzes; each module currently has one published quiz. This confirms that the legacy exact-nine-module automatic issuer is incompatible with six of the seven current programmes.
+
+The proposed production-shaped draft and tests have since completed successfully:
+- Workflow [53224521471](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53224521471): PostgreSQL 16 and 17 both passed all integration steps, including application of this review-only SQL draft in disposable databases, 7/9/10-module automatic issuance, manual RPC idempotency, learner eligibility reads, INSERT guard, concurrency and assessment-history safeguards.
+- Workflow [53224346835](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53224346835): PostgreSQL 16 and 17 both passed privacy-minimal certificate verification and post-closure continuity tests.
+- Workflow [53224521452](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53224521452): PostgreSQL 16 and 17 both passed expanded role/Storage direct-write restriction checks.
+
+**Interpretation:** the proposal is now disposable-test verified against the production-shaped fixture, not production approved. The live functions and triggers remain unchanged. Before production consideration, the remaining explicit policy decisions must be approved, the SQL must receive independent review, the actual live schema/ACL/trigger snapshot must be refreshed, and a staging/recovery rehearsal must pass. No production application or certificate mutation is authorised by these CI results.

@@ -342,3 +342,25 @@ The first dependency-corrected Deno run [53289517686](https://github.com/MARTINM
 - Deno-native tests exercise imported shared modules used by the Edge Functions: callback result-code and amount/receipt/phone validation, STK response classification, Safaricom checkout/merchant ID correlation, payment transition rules and verified-only enrolment repair.
 - Scope boundary: this is real Deno execution of shared validation/state modules plus compile-time checking of the actual Edge Function entrypoints. It is not a full `Deno.serve` handler integration test and does not call live Supabase/PostgREST or Safaricom. Those runtime integration checks remain outstanding.
 - No production Edge Function deployment, migration, payment update, enrolment update, learner/certificate mutation, merge or production release was performed. Supabase Free/no-spend requirement remains intact.
+
+
+## Verification continuation — Deno M-Pesa and certificate eligibility (2 January 2027)
+
+### M-Pesa validation
+- GitHub Actions [53289772377](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53289772377) passed all steps: 29 Node tests, Deno-native validation tests and Deno type-checking of both actual Edge Function entrypoints.
+- Added `tests/mpesa-edge-runtime.test.ts` and the Deno test step to the M-Pesa workflow. This exercises shared production modules under Deno, but does not yet invoke the full `Deno.serve` callback handler or live Supabase/Safaricom.
+
+### Certificate eligibility
+- Added dedicated workflow `.github/workflows/certificate-eligibility-postgres-test.yml` to run the review-only production-shaped certificate migration draft in disposable PostgreSQL 16 and 17 containers.
+- Workflow [53289915764](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53289915764) passed on both versions. The SQL draft applied successfully in both disposable databases; 7/9/10-module automatic trigger issuance, manual idempotency, learner eligibility reads, latest failed capstone rejection, certificate insert guard and concurrent issuance all passed.
+- The SQL remains review-only. These results are not a production migration or staging rehearsal and do not certify full live schema/RLS/ACL parity. Independent SQL review and product-policy decisions remain release gates.
+
+### Latest branch checks
+- On commit `7c2fcdfaec0e25677bb98c21df56a79027e79264`, the Academy frontend build, M-Pesa verification tests, M-Pesa STK reservation PostgreSQL tests, M-Pesa callback persistence PostgreSQL tests and assessment-bank static checks all completed successfully.
+- The dedicated certificate workflow subsequently passed on commit `46a5e356fe588b78bdfa6e46223d306a73726513`.
+- These checks are branch CI only. They do not authorize merge, production deployment, production SQL execution or Edge Function deployment.
+
+### Guardrails unchanged
+- Supabase Free only; no paid branch/project or paid resource created.
+- PR #31 remains draft/unmerged. No production migrations, live Edge Function deployment, learner/payment/enrolment/certificate mutation, or Vercel production deployment was made.
+- No verified restorable production backup is recorded; the previously waived backup step remains an explicit recovery risk.

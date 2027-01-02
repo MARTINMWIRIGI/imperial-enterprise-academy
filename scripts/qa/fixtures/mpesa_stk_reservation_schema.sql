@@ -13,7 +13,11 @@ $$;
 
 CREATE SCHEMA IF NOT EXISTS auth;
 CREATE TABLE auth.users (id uuid PRIMARY KEY);
-CREATE TABLE public.courses (id uuid PRIMARY KEY);
+CREATE TABLE public.courses (
+  id uuid PRIMARY KEY,
+  price_kes integer NOT NULL CHECK (price_kes >= 0),
+  status text NOT NULL CHECK (status IN ('draft', 'published', 'archived'))
+);
 
 -- Seed only synthetic identities and course IDs used by the tests.
 INSERT INTO auth.users(id) VALUES
@@ -27,20 +31,20 @@ INSERT INTO auth.users(id) VALUES
  ('00000000-0000-0000-0000-000000000098'),
  ('00000000-0000-0000-0000-000000000099');
 
-INSERT INTO public.courses(id) VALUES
- ('10000000-0000-0000-0000-000000000001'),
- ('10000000-0000-0000-0000-000000000002'),
- ('10000000-0000-0000-0000-000000000003'),
- ('10000000-0000-0000-0000-000000000004'),
- ('10000000-0000-0000-0000-000000000005'),
- ('10000000-0000-0000-0000-000000000099'),
- ('20000000-0000-0000-0000-000000000001'),
- ('20000000-0000-0000-0000-000000000002'),
- ('20000000-0000-0000-0000-000000000003'),
- ('20000000-0000-0000-0000-000000000004'),
- ('20000000-0000-0000-0000-000000000005'),
- ('20000000-0000-0000-0000-000000000006'),
- ('20000000-0000-0000-0000-000000000007');
+INSERT INTO public.courses(id, price_kes, status) VALUES
+ ('10000000-0000-0000-0000-000000000001', 299, 'published'),
+ ('10000000-0000-0000-0000-000000000002', 299, 'published'),
+ ('10000000-0000-0000-0000-000000000003', 299, 'published'),
+ ('10000000-0000-0000-0000-000000000004', 299, 'published'),
+ ('10000000-0000-0000-0000-000000000005', 299, 'published'),
+ ('10000000-0000-0000-0000-000000000099', 299, 'published'),
+ ('55d9d3fe-4ddd-4efa-a729-5f035f79c1ae', 2499, 'published'),
+ ('498546fc-e547-4f7c-8539-1731cc520b93', 2499, 'published'),
+ ('cb46031f-65f1-49bb-9927-1d0b40503b80', 1999, 'published'),
+ ('2d3e4037-3021-4709-9e1e-f398ac632311', 2999, 'published'),
+ ('f5693bc8-5d80-4e6b-82c1-99d85d27be4b', 1999, 'published'),
+ ('2c9685c8-c49a-4241-9d94-67d7aabb7eff', 1499, 'published'),
+ ('40809cc7-84bd-42c5-85ef-574f672f9384', 1999, 'published');
 
 CREATE TABLE public.payments (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -128,6 +132,8 @@ DECLARE
   v_existing_id uuid;
   v_payment_id uuid;
   v_lock_course_id uuid;
+  v_expected_bundle_ids uuid[] := ARRAY['55d9d3fe-4ddd-4efa-a729-5f035f79c1ae','498546fc-e547-4f7c-8539-1731cc520b93','cb46031f-65f1-49bb-9927-1d0b40503b80','2d3e4037-3021-4709-9e1e-f398ac632311','f5693bc8-5d80-4e6b-82c1-99d85d27be4b','2c9685c8-c49a-4241-9d94-67d7aabb7eff','40809cc7-84bd-42c5-85ef-574f672f9384']::uuid[];
+  v_course_price integer;
 BEGIN
   IF p_user_id IS NULL OR p_course_id IS NULL
      OR p_reservation_course_ids IS NULL
@@ -143,6 +149,23 @@ BEGIN
      OR p_mpesa_phone_number IS NULL
      OR p_mpesa_phone_number !~ '^254[17][0-9]{8}$' THEN
     RAISE EXCEPTION 'Invalid STK payment reservation parameters';
+  END IF;
+
+  -- Enforce server-owned course scope and current published pricing at the DB boundary.
+  IF p_learner_note = 'ACADEMY_ALL_COURSES_BUNDLE_V1' THEN
+    IF p_reservation_course_ids IS DISTINCT FROM v_expected_bundle_ids
+       OR p_amount_kes IS DISTINCT FROM 8499
+       OR (SELECT count(*) FROM public.courses c
+           WHERE c.id = ANY(v_expected_bundle_ids) AND c.status = 'published') <> 7 THEN
+      RAISE EXCEPTION 'Invalid or unavailable all-courses bundle reservation';
+    END IF;
+  ELSE
+    SELECT c.price_kes INTO v_course_price
+    FROM public.courses AS c
+    WHERE c.id = p_course_id AND c.status = 'published';
+    IF v_course_price IS NULL OR p_amount_kes IS DISTINCT FROM v_course_price THEN
+      RAISE EXCEPTION 'Course is unpublished or reservation amount does not match current price';
+    END IF;
   END IF;
 
   -- Acquire all requested learner/course locks in stable order.

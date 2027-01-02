@@ -59,3 +59,12 @@ No production payment, enrolment, learner, or course record was changed. No Supa
 - It identified three strict-nullability errors in the STK Push function: the response object could be null when reading checkout and merchant request IDs.
 - Corrected the implementation to use the discriminated accepted-response value `classification.checkoutRequestId` and safely read the optional merchant request ID (commit `fb7bed9e1cb1e3bbaf170a4c9d34605569dfa68c`).
 - The correction has been committed; its follow-up CI result has not yet been confirmed. No pass is claimed.
+
+
+### Deno CI passed; direct Deno validation tests added
+
+- GitHub Actions run [53289617723](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53289617723) completed successfully: all 29 Node tests passed, npm dependencies installed, and `deno check` passed for both actual M-Pesa Edge Function entrypoints.
+- Added `tests/mpesa-edge-runtime.test.ts`, a Deno-native suite exercising the same imported validation/state modules used by the Edge Functions: callback result-code parsing, callback amount/receipt/phone validation, STK response classification, Safaricom checkout/merchant ID correlation, payment transition guards and verified-only enrolment repair.
+- Added a `deno test` step to the M-Pesa workflow. Test source commit: `6249f71aff63bf594d23a00d0026e645099529a7`; workflow commit: `4a26cf138961586cb91e97a5edf511015c4bc657`.
+- The Deno-native suite is not yet confirmed by a completed CI run. It tests the real shared modules under Deno, but does not invoke the full `Deno.serve` handler or external Supabase/Safaricom services. Full handler integration remains outstanding.
+- No production Edge Function deployment or database/payment/enrolment change was made.

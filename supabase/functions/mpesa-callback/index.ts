@@ -105,7 +105,7 @@ export function createMpesaCallbackHandler(deps: {
       if (!correlation.ok) {
         await admin.from("payments").update({
           mpesa_result_desc: `Safaricom confirmation is pending or did not match (${correlation.reason}). No access granted yet.`,
-          mpesa_callback_payload: payload, updated_at: new Date().toISOString(),
+          mpesa_callback_payload: payload, updated_at: now().toISOString(),
         }).eq("id", payment.id).neq("status", "verified");
         return json({ ResultCode: 0, ResultDesc: "Awaiting Safaricom transaction confirmation" });
       }
@@ -118,7 +118,7 @@ export function createMpesaCallbackHandler(deps: {
       status: "verified", mpesa_receipt_number: String(receipt), mpesa_result_code: 0,
       mpesa_result_desc: String(callback?.ResultDesc ?? "Payment completed"),
       mpesa_transaction_date: transactionDate, mpesa_callback_payload: payload,
-      verified_at: new Date().toISOString(), updated_at: new Date().toISOString(),
+      verified_at: now().toISOString(), updated_at: now().toISOString(),
       admin_note: "Automatically verified from Safaricom production callback and STK query.",
     }).eq("id", payment.id).in("status", ["pending", "rejected"]).select("id").maybeSingle();
     if (paymentUpdateError) return json({ ResultCode: 1, ResultDesc: "Payment verification update failed" }, 500);

@@ -77,17 +77,23 @@ Deno.serve(async (req: Request) => {
     course = singleCourse;
     amountKes = singleCourse.price_kes;
   }
-  const { data: existing } = await admin.from("payments").select("id")
-    .eq("user_id", authData.user.id).eq("course_id", course.id).eq("payment_method", "mpesa_stk")
-    .eq("status", "pending").gte("submitted_at", new Date(Date.now()-5*60*1000).toISOString()).limit(1);
-  if (existing?.length) return json({ error: "You already have a recent pending STK request for this course. Wait for its result before trying again." }, 409);
-
-  const { data: payment, error: insertError } = await admin.from("payments").insert({
-    user_id: authData.user.id, course_id: course.id, amount_kes: amountKes,
-    payment_method: "mpesa_stk", status: "pending", learner_note: bundleCode === "all_courses_2026" ? bundleMarker : "Daraja production STK Push",
-    mpesa_phone_number: phone, payment_environment: "production",
-  }).select("id").single();
-  if (insertError || !payment) return json({ error: "We could not create your payment request. Please try again." }, 500);
+  // Reserve the payment atomically in Postgres. A read-then-insert check here
+  // would allow two concurrent requests to both create a pending payment.
+  const { data: reservation, error: reservationError } = await admin.rpc("create_mpesa_stk_payment", {
+    p_user_id: authData.user.id,
+    p_course_id: course.id,
+    p_amount_kes: amountKes,
+    p_learner_note: bundleCode === "all_courses_2026" ? bundleMarker : "Daraja production STK Push",
+    p_mpesa_phone_number: phone,
+    p_payment_environment: "production",
+  }).maybeSingle();
+  if (reservationError || !reservation?.payment_id) {
+    return json({ error: "We could not safely reserve your payment request. Please try again shortly." }, 500);
+  }
+  if (reservation.already_pending) {
+    return json({ error: "You already have a recent pending STK request for this course. Wait for its result before trying again." }, 409);
+  }
+  const payment = { id: reservation.payment_id };
 
   try {
     const basic = btoa(`${consumerKey}:${consumerSecret}`);

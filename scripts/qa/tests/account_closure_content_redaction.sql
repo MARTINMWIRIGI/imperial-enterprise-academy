@@ -38,7 +38,6 @@ begin
  if not exists(select 1 from public.academy_community_posts where retained_subject_id='b3000000-0000-4000-8000-000000000001' and user_id is null and body is null and moderation_status='approved') then raise exception 'Community moderation state not retained or author content not redacted'; end if;
  if not exists(select 1 from public.academy_community_replies where retained_subject_id='b3000000-0000-4000-8000-000000000001' and user_id is null and body is null) then raise exception 'Community reply metadata not retained or content not redacted'; end if;
  if not exists(select 1 from public.academy_community_reports where retained_subject_id='b3000000-0000-4000-8000-000000000001' and reporter_id is null and details is null and moderation_status='resolved') then raise exception 'Moderation report state not retained or reporter details not redacted'; end if;
- if exists(select 1 from public.learner_reader_data::text where false) then raise exception 'unreachable'; end if;
  if position('SYNTHETIC_PII_ALPHA' in (
    coalesce((select reader_state::text from public.learner_reader_data where retained_subject_id='b3000000-0000-4000-8000-000000000001'),'')||
    coalesce((select title||skill||outcome from public.learner_portfolio_items where retained_subject_id='b3000000-0000-4000-8000-000000000001'),'')||

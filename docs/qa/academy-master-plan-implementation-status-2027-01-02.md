@@ -553,3 +553,17 @@ A grouped read-only catalog query resolved an earlier counting error. The 32 dir
 
 - Expanded the synthetic role/Storage matrix to assert no direct INSERT/UPDATE/DELETE privileges for anon, authenticated, admin, finance reviewer, moderator or service_role on retained-history and private Storage fixture tables. A narrowly scoped server-side closure path remains a separate design gate.
 - This is fixture-only privilege testing. It does not revoke or change live Supabase grants. CI run 53224521452 is pending.
+
+
+### Privileged-function, certificate and role-matrix verification — 2 January 2027
+
+- The live published-course count confirms six courses have seven modules, one has nine, and AI Skills has ten. This proves the deployed automatic certificate issuer's fixed nine-module condition is incompatible with six current programmes and misaligned with the ten-module AI Skills course.
+- Added a review-only unified certificate eligibility/issuance draft. It routes automatic issuance, manual issuance, learner/admin eligibility reads and the certificate insert guard through one predicate; checks completed_at, every published quiz and the latest capstone review with safety score >=12; uses an advisory transaction lock plus the existing unique learner/course constraint; and pins SECURITY DEFINER search_path to an empty path with schema-qualified references.
+- Production-shaped migration tests, structure-independent 7/9/10-module tests, role/ACL tests, certificate concurrency tests, and assessment history safeguards passed PostgreSQL 16 and 17 in [run 53224521471](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53224521471). The earlier run [53224442361](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53224442361) also passed both versions before the final direct-write matrix additions.
+- Certificate privacy and closure-trigger suppression tests passed PostgreSQL 16 and 17 in [run 53224346835](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53224346835). The synthetic test proves that a transaction-local closure guard prevents a progress-redaction UPDATE from invoking the fixture's automatic certificate issuer, while verification remains privacy-minimal after profile/Auth deletion.
+- The expanded role and private-Storage matrix, including explicit denial of direct INSERT/UPDATE/DELETE privileges on synthetic retained records for anon, authenticated, admin, finance, moderator and service_role, passed PostgreSQL 16 and 17 in [run 53224521452](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53224521452).
+- These results apply to disposable schemas only. They do not establish production RLS/grant correctness, nor do they authorize applying the certificate SQL draft. The live functions, triggers, grants, Auth identities and learner/certificate data remain unchanged.
+
+### Current release gate
+
+PR #31 remains open, draft and unmerged. Latest checked branch head before this status update: `dec06a343c5e75dd08285b93512461ed323798a6`. The next work is a complete frontend call-path audit, retained-subject migration design across all 22 application Auth references, closure-specific RLS/Storage and trigger integration, and independent review of the proposed certificate and retention policy. Production release remains blocked.

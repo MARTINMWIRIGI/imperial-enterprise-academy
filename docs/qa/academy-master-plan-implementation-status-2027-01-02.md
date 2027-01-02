@@ -501,3 +501,11 @@ A grouped read-only catalog query resolved an earlier counting error. The 32 dir
 - This reconciliation supersedes earlier partial table-count statements in prior notes; the fresh catalog query covers all 27 public tables. No learner personal values were queried.
 - Synthetic CI success does not establish production readiness. No production SQL, data changes, Auth deletion, grants/RLS/functions/triggers, Storage changes, Edge Function changes, deployment or merge occurred. Supabase Free remains the target; PR #31 remains draft/open/unmerged.
 - **Release decision: NOT READY FOR PRODUCTION.** Outstanding work includes exact frontend read/write mapping, policy-by-policy role tests, full function-body/search_path review, storage/artifact reconciliation, callback settlement tests against the actual Edge Function contract, independent educator review and qualified Kenyan privacy/financial retention review.
+
+
+### Privilege and SECURITY DEFINER review — 2 January 2027
+
+- A focused effective-privilege check found broad table-level CRUD grants for `anon` on sensitive tables (including payments, profiles, roles, certificates, enrolments, progress, reviews and community reports) and for `authenticated` on quiz answer keys. Current RLS policies are expected to deny unauthorised rows, so this is not a finding that anonymous access to those rows currently succeeds; it is a least-privilege hardening gap because access safety depends on every policy remaining correct.
+- Function-body inspection confirms certificate issuance trigger functions still use direct `user_id` ownership. The public certificate verification SECURITY DEFINER function returns `learner_name` by joining profiles and is incompatible with profile removal unless redesigned.
+- The legacy automatic certificate issuer still assumes nine modules/quiz-bearing modules. This is a separate pre-existing course-eligibility issue and must not be changed implicitly by account-closure work.
+- Full findings are in `docs/qa/account-closure-live-schema-reconciliation-2027-01-02.md`. Production grants, policies and functions remain unchanged.

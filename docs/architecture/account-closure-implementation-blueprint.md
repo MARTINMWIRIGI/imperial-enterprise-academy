@@ -13,7 +13,7 @@ The proposed architecture is a pseudonymous retained-subject model plus a privil
 
 ## 2. Live schema findings confirmed read-only
 
-The current live Academy Supabase project is PostgreSQL 17.12 and remains on Supabase Free. The audit found 32 direct references to `auth.users`: 10 Supabase-managed Auth references and 22 application references. Of the application references, 19 are `ON DELETE CASCADE`, two are `ON DELETE SET NULL`, and one is `NO ACTION`. The 19 cascade columns are NOT NULL.
+The current live Academy Supabase project is PostgreSQL 17.12 and remains on Supabase Free. The audit found 32 direct references to `auth.users`: 10 Supabase-managed Auth references and 22 application references. Of the application references, 18 are `ON DELETE CASCADE` and NOT NULL, three are `ON DELETE SET NULL` and nullable, and one is `NO ACTION` and NOT NULL.
 
 RLS is enabled (but not forced) on the 19 inspected application tables. Current learner policies generally compare a direct owner column to `auth.uid()`; admin policies generally consult `user_roles`. A retained-subject implementation must explicitly replace these access predicates and verify table-owner, service-role, anon and authenticated behaviour.
 
@@ -159,7 +159,7 @@ Until these gates are met, an executable migration would be premature and unsafe
 
 ## 12. Complete direct Auth foreign-key inventory from the latest read-only catalog query
 
-The latest catalog query returned 32 direct FK constraints. This list is authoritative for the inspected schema snapshot and supersedes any abbreviated table list above.
+The latest catalog query returned 32 direct FK constraints. Exact action/nullability totals are 10 Supabase-managed `auth` references (nine CASCADE: seven NOT NULL and two nullable; one SET NULL nullable) and 22 application `public` references (18 CASCADE/NOT NULL, three SET NULL/nullable, one NO ACTION/NOT NULL). This list is authoritative for the inspected schema snapshot and supersedes any abbreviated table list above.
 
 ### Supabase-managed `auth` schema (10)
 - `identities.user_id` — CASCADE, NOT NULL.

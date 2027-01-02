@@ -114,3 +114,25 @@ The synthetic atomicity/concurrency workflow passed both PostgreSQL 16 and Postg
 - Tests: blocker, rollback after injected failure, successful closure/redaction, replay rejection and two-session concurrent closure.
 
 This validates the isolated test contract only. It does not certify the live schema or authorize deployment.
+
+
+## 9. Effective table privileges and function-body review addendum
+
+A separate read-only `has_table_privilege` check confirmed that the current API roles have broad table-level privileges even where RLS is expected to deny row access:
+
+- `anon` currently has effective SELECT/INSERT/UPDATE/DELETE table privileges on sensitive tables including `payments`, `profiles`, `user_roles`, `certificates`, `course_enrollments`, `lesson_progress`, `project_reviews` and `academy_community_reports`.
+- `anon` does not have those privileges on `quiz_answer_keys`; it does have SELECT on `quiz_attempts` (the current RLS policies are for authenticated users).
+- `authenticated` has effective SELECT/INSERT/UPDATE/DELETE table privileges on sensitive tables including `quiz_answer_keys`; the current row policies restrict the key table to admins.
+- The current RLS policies on these tables are generally assigned to `authenticated`, not `anon`. Therefore the broad table grants are not, by themselves, proof that anonymous users can read or change protected rows. They do mean the security boundary depends heavily on every policy remaining correct. A future permissive anon policy could immediately expose the table.
+- Treat least-privilege table/column grants as a separate hardening requirement. Review effective privileges, inherited/PUBLIC grants and RLS together. Do not revoke or change production grants as part of this audit.
+
+Selected SECURITY DEFINER function-body findings:
+- `check_course_certificate_eligibility_trigger()` derives a learner and course from the affected row and calls `issue_course_certificate_if_eligible`; it currently uses direct `user_id` columns. Retained-subject migration must update this path and avoid issuing certificates during closure redaction.
+- `issue_course_certificate_if_eligible(uuid,uuid)` checks a fixed nine-module range and nine published quiz-bearing modules. That legacy assumption does not match the current seven-course/fifty-four-module catalogue universally. Keep this pre-existing certificate eligibility defect separate from account-closure work; do not silently change course eligibility during closure migration.
+- `get_certificate_eligibility(uuid,uuid)` accepts a target user UUID but checks that the caller is the same user or admin; tests must preserve that actor check and avoid returning identity details to a non-admin.
+- `issue_course_certificate(uuid,uuid)` requires an authenticated admin and calls the eligibility function. Test that a closed retained subject cannot be issued a new certificate by supplying an old Auth UUID.
+- `submit_course_quiz(uuid,jsonb)` derives the actor from `auth.uid()`, checks active/completed enrolment, scores against answer keys and stores selected answers. Any retained-subject version must continue deriving ownership server-side and preserve immutable historical attempts.
+- `verify_course_certificate(text)` is a SECURITY DEFINER SQL function that joins `certificates` to `profiles` and returns `learner_name`; it is directly executable by PUBLIC/anon/authenticated. This is a concrete privacy and continuity blocker for the approved profile-removal policy.
+- The inspected SECURITY DEFINER routines set `search_path` explicitly (mostly `public`; the Auth profile trigger uses an empty search path). Keep schema qualification and a controlled path, and review every EXECUTE grant after any migration.
+
+These findings increase the priority of a dedicated least-privilege regression suite and function-level role tests. They do not authorize a production grant change.

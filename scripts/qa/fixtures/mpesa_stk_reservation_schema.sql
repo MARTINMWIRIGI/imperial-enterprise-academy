@@ -58,6 +58,7 @@ GRANT SELECT, INSERT, UPDATE ON public.payments TO service_role;
 CREATE OR REPLACE FUNCTION public.create_mpesa_stk_payment(
   p_user_id uuid,
   p_course_id uuid,
+  p_reservation_course_ids uuid[],
   p_amount_kes integer,
   p_learner_note text,
   p_mpesa_phone_number text,
@@ -71,8 +72,17 @@ AS $function$
 DECLARE
   v_existing_id uuid;
   v_payment_id uuid;
+  v_lock_course_id uuid;
 BEGIN
   IF p_user_id IS NULL OR p_course_id IS NULL
+     OR p_reservation_course_ids IS NULL
+     OR pg_catalog.cardinality(p_reservation_course_ids) < 1
+     OR pg_catalog.cardinality(p_reservation_course_ids) > 7
+     OR pg_catalog.array_position(p_reservation_course_ids, NULL) IS NOT NULL
+     OR (SELECT count(DISTINCT x) FROM pg_catalog.unnest(p_reservation_course_ids) AS ids(x)) <> pg_catalog.cardinality(p_reservation_course_ids)
+     OR p_reservation_course_ids[1] IS DISTINCT FROM p_course_id
+     OR (p_learner_note = 'ACADEMY_ALL_COURSES_BUNDLE_V1' AND pg_catalog.cardinality(p_reservation_course_ids) <> 7)
+     OR (p_learner_note IS DISTINCT FROM 'ACADEMY_ALL_COURSES_BUNDLE_V1' AND pg_catalog.cardinality(p_reservation_course_ids) <> 1)
      OR p_amount_kes IS NULL OR p_amount_kes <= 0
      OR p_payment_environment IS DISTINCT FROM 'production'
      OR p_mpesa_phone_number IS NULL
@@ -80,16 +90,27 @@ BEGIN
     RAISE EXCEPTION 'Invalid STK payment reservation parameters';
   END IF;
 
-  PERFORM pg_catalog.pg_advisory_xact_lock(
-    pg_catalog.hashtextextended(p_user_id::text || ':' || p_course_id::text, 0)
-  );
+  -- Acquire all requested learner/course locks in stable order.
+  FOR v_lock_course_id IN
+    SELECT DISTINCT ids.course_id
+    FROM pg_catalog.unnest(p_reservation_course_ids) AS ids(course_id)
+    ORDER BY ids.course_id
+  LOOP
+    PERFORM pg_catalog.pg_advisory_xact_lock(
+      pg_catalog.hashtextextended(p_user_id::text || ':' || v_lock_course_id::text, 0)
+    );
+  END LOOP;
 
+  -- Bundle rows reserve every course in their bundle scope, not only the anchor.
   SELECT p.id INTO v_existing_id
   FROM public.payments AS p
   WHERE p.user_id = p_user_id
-    AND p.course_id = p_course_id
     AND p.payment_method = 'mpesa_stk'
     AND p.status = 'pending'
+    AND (
+      p.course_id = ANY(p_reservation_course_ids)
+      OR p.learner_note = 'ACADEMY_ALL_COURSES_BUNDLE_V1'
+    )
   ORDER BY p.submitted_at DESC
   LIMIT 1;
 
@@ -111,7 +132,7 @@ BEGIN
 END;
 $function$;
 
-REVOKE ALL ON FUNCTION public.create_mpesa_stk_payment(uuid, uuid, integer, text, text, text)
+REVOKE ALL ON FUNCTION public.create_mpesa_stk_payment(uuid, uuid, uuid[], integer, text, text, text)
   FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.create_mpesa_stk_payment(uuid, uuid, integer, text, text, text)
+GRANT EXECUTE ON FUNCTION public.create_mpesa_stk_payment(uuid, uuid, uuid[], integer, text, text, text)
   TO service_role;

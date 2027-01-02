@@ -46,11 +46,19 @@ Deno.serve(async (req: Request) => {
 
   if (resultCode !== 0) {
     if (payment.status === "pending") {
-      await admin.from("payments").update({
+      const { data: rejectedPayment, error: rejectionError } = await admin.from("payments").update({
         status: "rejected", mpesa_result_code: resultCode,
         mpesa_result_desc: String(callback?.ResultDesc ?? "Payment was not completed").slice(0,1000),
         mpesa_callback_payload: payload, updated_at: new Date().toISOString(),
-      }).eq("id", payment.id).eq("status", "pending");
+      }).eq("id", payment.id).eq("status", "pending").select("id").maybeSingle();
+      if (rejectionError) return json({ ResultCode: 1, ResultDesc: "Could not record failed payment callback" }, 500);
+      if (!rejectedPayment) {
+        const { data: latestPayment, error: latestError } = await admin.from("payments")
+          .select("status").eq("id", payment.id).maybeSingle();
+        if (latestError || !["rejected", "verified"].includes(latestPayment?.status ?? "")) {
+          return json({ ResultCode: 1, ResultDesc: "Payment state changed; callback may be retried" }, 500);
+        }
+      }
     }
     return json({ ResultCode: 0, ResultDesc: "Callback processed" });
   }

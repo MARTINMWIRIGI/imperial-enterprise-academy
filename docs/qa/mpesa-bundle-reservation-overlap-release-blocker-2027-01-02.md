@@ -55,3 +55,16 @@ The branch implementation now passes the bundle/single reservation overlap check
 The test run initially caught an outdated RPC call in the concurrency script and a shell parsing defect. Those test-harness defects were fixed before the successful run; they were not hidden or counted as passes.
 
 **Remaining release blockers:** compare the complete synthetic fixture against production payment schema/triggers/indexes/ACLs; validate the real bundle IDs and pricing against production course data; test the full Edge Function and callback integration against disposable fixtures; complete the manual reconciliation workflow; independently review SQL and Deno code. No production RPC, migration, Edge Function, payment, enrolment or learner record has been changed. PR #31 remains draft/unmerged. Supabase Free is retained and no paid resource was created.
+
+
+## Production comparison and strengthened database validation — 2 January 2027
+
+Read-only production inspection confirmed the seven bundle IDs all exist and are published. Current individual prices sum to KSh 15,493; the bundle remains KSh 8,499. At inspection there were 9 rejected and 2 verified STK payment rows and no pending STK rows.
+
+The live payments schema was compared against the disposable fixture, including its columns, CHECK constraints, Auth-user/course/verifier FK delete actions, partial unique M-Pesa indexes, additional payment indexes, RLS-enabled state, table grants and the exact enforce_mpesa_stk_verification trigger/function. The trigger requires ResultCode 0 and a non-empty receipt before an STK payment can become verified.
+
+The fixture now mirrors these relevant structures using synthetic auth.users and courses records. The proposed RPC validates the canonical seven bundle IDs, verifies all bundle courses are published, enforces the KSh 8,499 bundle amount, and checks each single-course amount against the current published course price.
+
+GitHub Actions run **53287019804** passed on PostgreSQL 16 and 17, including reservation validation, price checks, rollback, trigger/privilege tests, same-course concurrency and bundle/single overlap concurrency: https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53287019804
+
+The production reservation RPC is still absent. No live schema, row, payment, enrolment, Edge Function or Auth record was changed. No merge or deployment was performed. The PR remains draft/unmerged, and Supabase Free remains the plan.

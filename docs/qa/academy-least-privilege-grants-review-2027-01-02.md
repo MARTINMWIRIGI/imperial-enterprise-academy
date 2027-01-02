@@ -142,3 +142,10 @@ Both jobs passed:
 - assessment-versioning and history safeguards.
 
 The revised SQL remains in `supabase/review/` and has not been applied to production.
+
+
+## Regression follow-up — 2 January 2027
+
+The latest PR-head regression exposed a mismatch in the test's expectation, not evidence that the production role can safely change every function default. The test treated inherited global `PUBLIC EXECUTE` as though it were a direct `anon` default ACL. PostgreSQL's schema-scoped default revoke cannot subtract the global PUBLIC default. The test now checks direct anon ACL entries separately and records inherited PUBLIC execution as an open security limitation. The review-only SQL no longer implies that a schema-scoped PUBLIC revoke solves that limitation.
+
+This correction does not change production grants or defaults. It does not close the global PUBLIC EXECUTE issue, and it does not authorise production application. A complete owner-level/all-schema function-default review and a supported privileged execution path remain required.

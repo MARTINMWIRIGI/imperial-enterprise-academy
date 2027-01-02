@@ -360,3 +360,58 @@ Other inspected source files with no direct Supabase/Auth/Storage call sites in 
 - Admin and moderation screens load learner-linked datasets. The redesigned policies must preserve staff workflows without giving finance reviewers, moderators or ordinary admins unnecessary access to all retained free-text or payment fields.
 
 This is a static source call-path inventory of the repository's 26 current code files. It is not a browser end-to-end test, nor does it replace runtime RLS/role tests against a disposable production-shaped database.
+
+
+## 15. Exact Auth FK and retained-history cascade map
+
+A fresh read-only catalog query enumerated all 32 foreign keys referencing `auth.users` and all 18 public-to-public foreign keys. The 22 application Auth references are:
+
+| Table.column | ON DELETE | Closure implication |
+|---|---|---|
+| `academy_community_posts.user_id` | CASCADE | Approved content/report threads would be lost unless author ownership is detached first. |
+| `academy_community_replies.user_id` | CASCADE | Replies would be lost; redact/neutralise author before Auth deletion. |
+| `academy_community_reports.reporter_id` | CASCADE | Reports would be lost; preserve only approved moderation evidence and redact reporter identity. |
+| `ai_challenge_certificate_reviews.user_id` | CASCADE | Learner review history would be lost. |
+| `ai_challenge_certificate_reviews.reviewed_by` | SET NULL | Staff reviewer identity can detach, but staff audit policy must be considered. |
+| `ai_challenge_daily_work.user_id` | CASCADE | Daily completion/reflection history would be lost. |
+| `ai_challenge_enrollments.user_id` | CASCADE | Challenge enrolment/completion history would be lost. |
+| `ai_challenge_progress.user_id` | CASCADE | Challenge progress would be lost. |
+| `certificates.user_id` | CASCADE | Issued certificates would be deleted; this is a critical conflict with certificate retention. |
+| `course_enrollments.user_id` | CASCADE | Paid/current enrolments and learning history would be lost. |
+| `learner_portfolio_items.user_id` | CASCADE | Portfolio evidence would be lost. |
+| `learner_reader_data.user_id` | CASCADE | Reader preferences, bookmarks and progress would be lost. |
+| `learner_weekly_missions.user_id` | CASCADE | Weekly completion history would be lost. |
+| `lesson_progress.user_id` | CASCADE | Lesson completion evidence would be lost. |
+| `live_sessions.created_by` | SET NULL | Session creator attribution detaches; retain the session itself. |
+| `payments.user_id` | CASCADE | Financial evidence would be deleted; must be retained and detached only after reconciliation and approved retention review. |
+| `payments.verified_by` | SET NULL | Staff verifier attribution detaches; retain verified payment evidence. |
+| `profiles.id` | CASCADE | Profile removal is expected, but no retained workflow may depend on this join. |
+| `project_reviews.reviewer_id` | NO ACTION | Staff reviewer deletion is blocked while reviews reference them; requires separate staff offboarding. |
+| `project_submissions.user_id` | CASCADE | Capstone submissions would be lost. |
+| `quiz_attempts.user_id` | CASCADE | Assessment attempts and scores would be lost. |
+| `user_roles.user_id` | CASCADE | Role rows are removed; privileged staff roles must block learner account closure until separately offboarded. |
+
+The remaining ten Auth references are in Supabase-managed `auth` tables and follow Supabase's own Auth lifecycle; do not rewrite them as application migration targets.
+
+### Public-to-public cascades that can independently destroy academic history
+
+The live public FK map also confirms these delete chains:
+
+- `courses` → `course_modules` → `course_lessons` → `lesson_progress` (CASCADE).
+- `courses` → `course_modules` → `course_quizzes` → `quiz_questions` → `quiz_answer_keys` (CASCADE), and `course_quizzes` → `quiz_attempts` (CASCADE).
+- `courses` → `course_enrollments`, `certificates`, `project_submissions` → `project_reviews`, and `live_sessions` (CASCADE).
+- `ai_challenge_days` → daily work and challenge progress (CASCADE).
+- Community posts → replies and reports; replies → reports (CASCADE).
+- `payments.course_id` is RESTRICT, so payment rows can block course deletion.
+
+This creates a second retention hazard independent of account closure: deleting or replacing a course, module, lesson, quiz, challenge day, post or submission can erase dependent learner evidence. Course/module/lesson/quiz/challenge content must be archived/versioned rather than hard-deleted once learner activity exists. Any exception needs an explicit reviewed retention and data-correction procedure.
+
+### Mandatory migration ordering
+
+1. Create retained-subject ownership and backfill all 18 CASCADE learner-owned application relationships while identities still exist.
+2. Reconcile payments and all expected enrolments; preserve payment evidence and bundle classification.
+3. Move certificates, quiz attempts, lesson progress, capstone submissions/reviews, AI challenge history and community/portfolio records to retained-subject keys.
+4. Separate staff reviewer/verifier/creator attribution from learner ownership and block closure for privileged identities.
+5. Replace profile joins and Auth-dependent RLS/Storage predicates.
+6. Prove every retained row survives synthetic Auth deletion and remains inaccessible to other learners.
+7. Only then may the closure service detach identity and request Auth deletion. No production DDL is authorised by this design document.

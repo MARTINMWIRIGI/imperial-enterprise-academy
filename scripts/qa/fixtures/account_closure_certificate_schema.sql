@@ -6,10 +6,12 @@ do $roles$ begin
  if not exists(select 1 from pg_roles where rolname='service_role') then create role service_role nologin bypassrls; end if;
 end $roles$;
 create schema if not exists auth;
+grant usage on schema auth to authenticated;
 create table auth.users(id uuid primary key);
 create or replace function auth.uid() returns uuid language sql stable as $$
  select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid
-$$;
+$;
+grant execute on function auth.uid() to authenticated;
 create table public.profiles(id uuid primary key references auth.users(id) on delete cascade, full_name text not null, email text);
 create table public.courses(id uuid primary key, title text not null);
 create table public.certificates(
@@ -81,7 +83,9 @@ insert into public.lesson_progress(user_id,retained_subject_id,lesson_ref) value
 alter table public.retained_subjects enable row level security;
 alter table public.lesson_progress enable row level security;
 revoke all on public.retained_subjects,public.lesson_progress from anon,authenticated;
-grant select on public.lesson_progress to authenticated;
+grant select on public.retained_subjects,public.lesson_progress to authenticated;
+create policy "Active learner reads own retained subject" on public.retained_subjects
+ for select to authenticated using(auth_user_id=auth.uid() and state='active');
 create policy "Active learner reads own retained subject progress"
 on public.lesson_progress for select to authenticated
 using(exists(

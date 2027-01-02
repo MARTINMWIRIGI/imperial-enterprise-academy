@@ -16,7 +16,7 @@ returns jsonb
 language plpgsql
 stable
 security definer
-set search_path = public, pg_temp
+set search_path = ''
 as $function$
 declare
   v_enrolled boolean := false;
@@ -120,7 +120,7 @@ create or replace function public._issue_course_certificate_shared(
 returns jsonb
 language plpgsql
 security definer
-set search_path = public, pg_temp
+set search_path = ''
 as $function$
 declare
   v_existing public.certificates%rowtype;
@@ -192,7 +192,7 @@ returns jsonb
 language plpgsql
 stable
 security definer
-set search_path = public, pg_temp
+set search_path = ''
 as $function$
 declare
   v_uid uuid := auth.uid();
@@ -228,7 +228,7 @@ create or replace function public.issue_course_certificate(
 returns jsonb
 language plpgsql
 security definer
-set search_path = public, pg_temp
+set search_path = ''
 as $function$
 declare
   v_uid uuid := auth.uid();
@@ -258,7 +258,7 @@ create or replace function public.issue_course_certificate_if_eligible(
 returns void
 language plpgsql
 security definer
-set search_path = public, pg_temp
+set search_path = ''
 as $function$
 begin
   perform public._issue_course_certificate_shared(p_user_id, p_course_id);
@@ -271,7 +271,7 @@ create or replace function public.enforce_course_certificate_eligibility()
 returns trigger
 language plpgsql
 security definer
-set search_path = public, pg_temp
+set search_path = ''
 as $function$
 declare
   v_eligibility jsonb;

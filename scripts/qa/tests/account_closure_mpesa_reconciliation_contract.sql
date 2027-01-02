@@ -67,4 +67,37 @@ begin
  where payment_id='f1000000-0000-4000-8000-000000000004';
  if public.synthetic_payment_closure_gate('e1000000-0000-4000-8000-000000000004') then raise exception 'Mismatched enrolment must block closure'; end if;
 end $checks$;
-select 'PASS: synthetic M-Pesa pending, verified-unenrolled, disputed, reconciled and mismatched cases' as result;
+
+-- Synthetic post-settlement minimisation and retained-history contract.
+-- Restore the valid enrolment after the deliberate mismatch test above.
+update public.course_enrollments
+set course_id='a1000000-0000-4000-8000-000000000004'
+where payment_id='f1000000-0000-4000-8000-000000000004';
+
+-- Simulate approved identity detachment and remove unnecessary payer/callback fields.
+delete from auth.users where id='d1000000-0000-4000-8000-000000000004';
+update public.payments
+set phone_number=null, raw_callback=null
+where id='f1000000-0000-4000-8000-000000000004';
+
+do $redaction$
+declare p public.payments%rowtype;
+begin
+ select * into p from public.payments
+ where id='f1000000-0000-4000-8000-000000000004';
+ if not found then raise exception 'Settled payment evidence must be retained'; end if;
+ if p.user_id is not null then raise exception 'Auth user link must be detached'; end if;
+ if p.phone_number is not null or p.raw_callback is not null then
+   raise exception 'Payer phone and raw callback payload must be redacted in this synthetic policy';
+ end if;
+ if p.mpesa_receipt is distinct from 'SYNTH004' or p.amount <> 2500 or p.status <> 'verified' then
+   raise exception 'Minimum settled transaction evidence must remain intact';
+ end if;
+ if not exists(select 1 from public.course_enrollments e
+   where e.payment_id=p.id and e.retained_subject_id=p.retained_subject_id
+     and e.course_id=p.course_id) then
+   raise exception 'Reconciled enrolment history must remain intact';
+ end if;
+end $redaction$;
+
+select 'PASS: synthetic M-Pesa closure gates, reconciliation, identity detachment and evidence minimisation' as result;

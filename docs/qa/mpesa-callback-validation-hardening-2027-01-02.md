@@ -51,3 +51,11 @@ No production payment, enrolment, learner, or course record was changed. No Supa
 - Corrected the workflow to run `deno install --node-modules-dir=auto` before `deno check` (commit `38f4495df1246620a2092bef8607016ec9384a48`).
 - The follow-up run was not yet visible in the immediate GitHub run lookup. The Deno type-check is therefore **pending**, not passed.
 - This is a CI dependency setup failure, not evidence of a TypeScript source defect. The source still needs a successful Deno check and runtime integration coverage.
+
+
+### Deno type-check source findings and correction
+
+- Follow-up CI run [53289517686](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53289517686) successfully installed npm dependencies and reached type-checking of both Edge Function entrypoints.
+- It identified three strict-nullability errors in the STK Push function: the response object could be null when reading checkout and merchant request IDs.
+- Corrected the implementation to use the discriminated accepted-response value `classification.checkoutRequestId` and safely read the optional merchant request ID (commit `fb7bed9e1cb1e3bbaf170a4c9d34605569dfa68c`).
+- The correction has been committed; its follow-up CI result has not yet been confirmed. No pass is claimed.

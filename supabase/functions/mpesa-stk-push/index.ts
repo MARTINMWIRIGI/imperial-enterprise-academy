@@ -1,4 +1,5 @@
 import { createClient } from "npm:@supabase/supabase-js@2.121.0";
+import { reserveStkPayment } from "../_shared/stk-payment-reservation.mjs";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "https://academy.imperialenterprise.co.ke",
@@ -79,21 +80,21 @@ Deno.serve(async (req: Request) => {
   }
   // Reserve the payment atomically in Postgres. A read-then-insert check here
   // would allow two concurrent requests to both create a pending payment.
-  const { data: reservation, error: reservationError } = await admin.rpc("create_mpesa_stk_payment", {
+  const reservation = await reserveStkPayment(admin, {
     p_user_id: authData.user.id,
     p_course_id: course.id,
     p_amount_kes: amountKes,
     p_learner_note: bundleCode === "all_courses_2026" ? bundleMarker : "Daraja production STK Push",
     p_mpesa_phone_number: phone,
     p_payment_environment: "production",
-  }).maybeSingle();
-  if (reservationError || !reservation?.payment_id) {
-    return json({ error: "We could not safely reserve your payment request. Please try again shortly." }, 500);
-  }
-  if (reservation.already_pending) {
+  });
+  if (!reservation.ok && reservation.conflict) {
     return json({ error: "You already have a recent pending STK request for this course. Wait for its result before trying again." }, 409);
   }
-  const payment = { id: reservation.payment_id };
+  if (!reservation.ok) {
+    return json({ error: "We could not safely reserve your payment request. Please try again shortly." }, 500);
+  }
+  const payment = { id: reservation.paymentId };
 
   try {
     const basic = btoa(`${consumerKey}:${consumerSecret}`);

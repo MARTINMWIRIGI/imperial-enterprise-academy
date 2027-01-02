@@ -427,3 +427,12 @@ A grouped read-only catalog query resolved an earlier counting error. The 32 dir
 - The current certificate issuance routines and trigger paths assume live `user_id` ownership and active enrolment. They must be updated as one coordinated design with retained-subject mapping, uniqueness rules and RLS; otherwise historical learner closure could break eligibility checks or cause unintended issuance attempts.
 - Edge Function inventory remains two ACTIVE functions: `mpesa-stk-push` v19 (JWT required) and `mpesa-callback` v16 (JWT disabled for the provider webhook). No additional active functions were returned by the project listing.
 - This audit was read-only. No RLS policy, function, grant, trigger, Edge Function, row or schema was changed. Supabase Free remains unchanged; PR #31 remains draft/open/unmerged.
+
+### Retained-subject regression plan — test design milestone
+- Added `docs/qa/account-closure-retained-subject-regression-plan-2027-01-02.md` as a synthetic-only PostgreSQL 16/17 test contract.
+- Defined the active learner A/B, closed learner, admin, finance reviewer, moderator, staff/reviewer, anonymous, service-role and table-owner/SECURITY DEFINER matrix.
+- Specified success and rollback/blocking cases for account closure, including pending/unresolved M-Pesa, verified-but-not-enrolled payments, certificate investigations, mixed staff roles, missing retained-subject mappings and concurrent/replayed closure.
+- Specified certificate verification must be profile-independent and privacy-minimal before closure can be tested as safe.
+- Added field-level synthetic PII marker scans for JSON, free text, payment callback data and external certificate/project artifacts.
+- This is a test design only. No executable account-closure fixture, migration or test has yet been created or run. The next engineering step is to build the isolated fixture from the verified schema contracts, then implement the test scripts in small independently testable stages.
+- No live production changes. Supabase Free remains the target; PR #31 remains draft/unmerged.

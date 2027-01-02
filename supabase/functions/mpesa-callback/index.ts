@@ -48,7 +48,7 @@ export function createMpesaCallbackHandler(deps: {
     .select("id,user_id,course_id,amount_kes,mpesa_phone_number,status,mpesa_receipt_number,mpesa_merchant_request_id,learner_note")
     .eq("mpesa_checkout_request_id", checkoutId).eq("payment_method", "mpesa_stk").maybeSingle();
   if (lookupError) return json({ ResultCode: 1, ResultDesc: "Payment lookup failed" }, 500);
-  if (!payment) return json({ ResultCode: 0, ResultDesc: "No matching payment record" });
+  if (!payment) return json({ ResultCode: 1, ResultDesc: "Payment record not found; callback may be retried" }, 500);
 
   if (resultCode !== 0) {
     if (payment.status === "pending") {

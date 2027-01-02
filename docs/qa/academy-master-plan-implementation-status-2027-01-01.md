@@ -364,3 +364,14 @@ The first dependency-corrected Deno run [53289517686](https://github.com/MARTINM
 - Supabase Free only; no paid branch/project or paid resource created.
 - PR #31 remains draft/unmerged. No production migrations, live Edge Function deployment, learner/payment/enrolment/certificate mutation, or Vercel production deployment was made.
 - No verified restorable production backup is recorded; the previously waived backup step remains an explicit recovery risk.
+
+
+## M-Pesa callback handler test milestone — 2 January 2027
+
+- Exported an injectable callback handler factory while preserving the Deno production entrypoint adapter. The handler's environment, Supabase client creation, outbound fetch and clock can now be controlled in tests.
+- Added actual handler tests for method rejection, missing configuration, malformed JSON, malformed callback shape and unknown checkout references. Unknown checkout test asserts no enrolment table is accessed.
+- An initial test run caught environment reads bypassing the injected getter; fixed before final verification.
+- Final workflow [53290171127](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53290171127) passed: Node tests, **16/16 Deno-native tests**, and type-checking of both actual Edge Function entrypoints.
+- Remaining handler coverage includes successful and failed callback database writes, Safaricom STK Query outcomes, Supabase errors, duplicate/replay receipt handling and enrolment repair after verified payment. This remains test-only and does not establish live webhook authenticity or full production integration.
+
+No live Edge Function deployment, Supabase migration, payment/enrolment/certificate mutation, PR merge or Vercel production deployment was performed. Supabase Free/no-spend remains in force.

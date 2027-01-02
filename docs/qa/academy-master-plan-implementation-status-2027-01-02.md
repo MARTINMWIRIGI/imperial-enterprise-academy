@@ -467,3 +467,25 @@ A grouped read-only catalog query resolved an earlier counting error. The 32 dir
 - Expanded the M-Pesa synthetic contract to also verify post-settlement identity detachment, redaction of payer phone/raw callback JSON, and retention of receipt/amount/status plus the reconciled enrolment. This expanded contract has been committed and its new CI run is pending.
 - These passing tests are isolated synthetic contracts. They do not prove the live schema or deployed Edge Functions have been migrated, and they do not authorise production writes.
 - No production Supabase changes, Auth deletion, deployment or PR merge. Supabase Free remains the target; PR #31 remains draft/unmerged.
+
+
+### Latest verified CI — expanded retained learning records (2 January 2027)
+
+- Expanded M-Pesa reconciliation contract run `53221560720`: passed on PostgreSQL 16 and 17. It verifies pending/disputed/mismatched/verified-but-not-enrolled gates, then synthetic identity detachment, payer-phone and raw callback redaction, and retention of receipt/amount/status plus the reconciled enrolment.
+- Assessment SQL integration run `53221560645`: passed on PostgreSQL 16 and 17, including the review-only grants/RLS matrix, quiz submission and attempt-limit concurrency, certificate eligibility/issuance concurrency, production-shaped certificate checks and assessment-versioning/history safeguards.
+- Added a separate synthetic learning-record fixture/test and PostgreSQL 16/17 workflow:
+  - `scripts/qa/fixtures/account_closure_learning_records_schema.sql`
+  - `scripts/qa/tests/account_closure_learning_records.sql`
+  - `.github/workflows/account-closure-learning-records-test.yml`
+- Corrected the workflow's PostgreSQL matrix image expression before relying on its CI result. The corrected run `53221801402` passed on PostgreSQL 16 and 17.
+- The new learning-record slice verifies learner A/B isolation; preservation of quiz score, selected answers, submission timestamp and answer-bearing attempt snapshot; preservation of AI challenge enrolment, completion metadata and progress; redaction of synthetic AI reflection text; Auth identity detachment; and denial of closed-subject history to the other active learner.
+- This remains a narrow synthetic contract fixture. It does not reproduce all production columns, triggers, RLS policies or frontend paths and is not proof of a production-ready closure implementation.
+
+### Current remaining work and release decision
+
+- Continue synthetic coverage for reader data and weekly missions; portfolio/project submissions and reviews; community posts/replies/reports; staff/reviewer/verifier attribution; closure blocking/rollback/concurrency; storage and external artifacts; and full privileged-role/RLS behavior.
+- Reconcile the complete fixture contract against the exact live schema and all 22 application Auth FK references before drafting executable production DDL.
+- Finance/privacy/legal review of financial and certificate retention fields/periods remains outstanding; no Kenyan statutory retention period is asserted.
+- Independent educator sign-off, authenticated learner/admin browser QA and production recovery/release gates remain outstanding.
+- **NOT READY FOR PRODUCTION.** No production Supabase migration, row update, Auth deletion, grant/RLS/function/trigger change, deployment, alias promotion or merge has occurred. Supabase Free remains the target.
+- PR #31 remains open, draft and unmerged. Latest documented implementation commits are on `academy/course-excellence-phase-1`; latest PR head at this update is `1878a606d5db2245243893e30c80cedeb76545e9`.

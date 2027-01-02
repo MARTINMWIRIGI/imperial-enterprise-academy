@@ -1,11 +1,9 @@
 import { createClient } from "npm:@supabase/supabase-js@2.121.0";
 import { correlateStkQuery, isTerminalVerifiedPayment, canTransitionToVerified, canRepairEnrollment } from "../_shared/mpesa-verification.mjs";
+import { parseCallbackResultCode, validateCallbackPaymentDetails } from "../_shared/mpesa-callback-validation.mjs";
 
 function json(data: unknown, status = 200) {
   return new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json" } });
-}
-function itemValue(items: any[], name: string) {
-  return items?.find((item) => item?.Name === name)?.Value ?? null;
 }
 function timestampUTC() {
   const d = new Date();
@@ -36,8 +34,8 @@ Deno.serve(async (req: Request) => {
   try { payload = await req.json(); } catch { return json({ error: "Invalid callback payload" }, 400); }
   const callback = payload?.Body?.stkCallback;
   const checkoutId = callback?.CheckoutRequestID;
-  const resultCode = Number(callback?.ResultCode);
-  if (!checkoutId || !Number.isInteger(resultCode)) return json({ error: "Invalid callback structure" }, 400);
+  const resultCode = parseCallbackResultCode(callback?.ResultCode);
+  if (!checkoutId || resultCode === null) return json({ error: "Invalid callback structure" }, 400);
 
   const admin = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false } });
   const { data: payment, error: lookupError } = await admin.from("payments")
@@ -72,6 +70,8 @@ Deno.serve(async (req: Request) => {
     }).eq("id", payment.id).neq("status", "verified");
     return json({ ResultCode: 0, ResultDesc: "Callback received for manual review" });
   }
+
+  const { receipt, transactionDate } = callbackDetails;
 
   // A verified payment is terminal. Callback retries may repair missing enrolments,
   // but only after the database confirms the payment is durably verified.

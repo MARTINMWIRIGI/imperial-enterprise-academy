@@ -178,3 +178,133 @@ Deno.test("actual callback handler: acknowledges unknown checkout without changi
   assertEquals(calls[0], "from:payments");
   assertEquals(calls.includes("from:course_enrollments"), false);
 });
+
+
+function fakePaymentClient(options: { enrollmentError?: boolean; paymentUpdateError?: boolean } = {}) {
+  const calls: string[] = [];
+  let lookupCount = 0;
+  const payment = {
+    id: "payment-1", user_id: "learner-1", course_id: "course-1", amount_kes: 500,
+    mpesa_phone_number: "0712345678", status: "pending", mpesa_receipt_number: null,
+    mpesa_merchant_request_id: "mr_123", learner_note: null,
+  };
+  const client = {
+    from(table: string) {
+      calls.push(`from:${table}`);
+      let operation = "select";
+      const builder: Record<string, unknown> = {
+        select(columns: string) { calls.push(`select:${columns}`); return builder; },
+        eq(column: string, value: unknown) { calls.push(`eq:${column}:${value}`); return builder; },
+        neq(column: string, value: unknown) { calls.push(`neq:${column}:${value}`); return builder; },
+        in(column: string, values: unknown[]) { calls.push(`in:${column}:${values.join(",")}`); return builder; },
+        update(values: Record<string, unknown>) { operation = "update"; calls.push(`update:${JSON.stringify(values)}`); return builder; },
+        async maybeSingle() {
+          calls.push(`maybeSingle:${operation}`);
+          if (operation === "update") {
+            if (options.paymentUpdateError) return { data: null, error: { message: "write failed" } };
+            return { data: { id: "payment-1" }, error: null };
+          }
+          lookupCount++;
+          return { data: lookupCount === 1 ? payment : { status: "verified" }, error: null };
+        },
+        async upsert(rows: unknown[], config: unknown) {
+          calls.push(`upsert:${table}:${JSON.stringify(rows)}:${JSON.stringify(config)}`);
+          return { error: options.enrollmentError ? { message: "enrolment write failed" } : null };
+        },
+      };
+      return builder;
+    },
+  };
+  return { client, calls };
+}
+
+function successCallback(checkoutId = "ws_CO_123") {
+  return {
+    Body: { stkCallback: {
+      CheckoutRequestID: checkoutId, MerchantRequestID: "mr_123", ResultCode: 0, ResultDesc: "Success",
+      CallbackMetadata: { Item: [
+        { Name: "Amount", Value: 500 },
+        { Name: "MpesaReceiptNumber", Value: "QAB123XYZ" },
+        { Name: "PhoneNumber", Value: 254712345678 },
+        { Name: "TransactionDate", Value: 20270102123456 },
+      ] },
+    } },
+  };
+}
+
+function successfulDarajaFetch() {
+  const requests: string[] = [];
+  const fetchImpl = (async (input: RequestInfo | URL) => {
+    const url = String(input);
+    requests.push(url);
+    if (url.includes("/oauth/")) return new Response(JSON.stringify({ access_token: "test-token" }), { status: 200 });
+    return new Response(JSON.stringify({
+      ResultCode: "0", CheckoutRequestID: "ws_CO_123", MerchantRequestID: "mr_123",
+    }), { status: 200 });
+  }) as typeof fetch;
+  return { fetchImpl, requests };
+}
+
+Deno.test("actual callback handler: confirms Safaricom IDs, verifies payment and enrols course", async () => {
+  const db = fakePaymentClient();
+  const daraja = successfulDarajaFetch();
+  const handler = createMpesaCallbackHandler({
+    getEnv: callbackEnv(),
+    createAdminClient: (() => db.client) as never,
+    fetchImpl: daraja.fetchImpl,
+    now: () => new Date("2027-01-02T12:34:56Z"),
+  });
+  const response = await handler(new Request("https://edge.test/mpesa-callback", {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(successCallback()),
+  }));
+  assertEquals(response.status, 200);
+  assertEquals(await response.json(), { ResultCode: 0, ResultDesc: "Payment verified and course enrolment activated" });
+  assertEquals(daraja.requests.length, 2);
+  assertEquals(db.calls.some((call) => call.startsWith("update:")), true);
+  assertEquals(db.calls.some((call) => call.startsWith("upsert:course_enrollments:")), true);
+});
+
+Deno.test("actual callback handler: never enrols when Safaricom identifiers mismatch", async () => {
+  const db = fakePaymentClient();
+  const fetchImpl = (async (input: RequestInfo | URL) => String(input).includes("/oauth/")
+    ? new Response(JSON.stringify({ access_token: "test-token" }), { status: 200 })
+    : new Response(JSON.stringify({ ResultCode: "0", CheckoutRequestID: "ws_CO_wrong", MerchantRequestID: "mr_123" }), { status: 200 })) as typeof fetch;
+  const handler = createMpesaCallbackHandler({
+    getEnv: callbackEnv(), createAdminClient: (() => db.client) as never, fetchImpl,
+    now: () => new Date("2027-01-02T12:34:56Z"),
+  });
+  const response = await handler(new Request("https://edge.test/mpesa-callback", {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(successCallback()),
+  }));
+  assertEquals(response.status, 200);
+  assertEquals(await response.json(), { ResultCode: 0, ResultDesc: "Awaiting Safaricom transaction confirmation" });
+  assertEquals(db.calls.some((call) => call.startsWith("upsert:course_enrollments:")), false);
+});
+
+Deno.test("actual callback handler: reports retryable failure if payment verification write fails", async () => {
+  const db = fakePaymentClient({ paymentUpdateError: true });
+  const daraja = successfulDarajaFetch();
+  const handler = createMpesaCallbackHandler({
+    getEnv: callbackEnv(), createAdminClient: (() => db.client) as never, fetchImpl: daraja.fetchImpl,
+    now: () => new Date("2027-01-02T12:34:56Z"),
+  });
+  const response = await handler(new Request("https://edge.test/mpesa-callback", {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(successCallback()),
+  }));
+  assertEquals(response.status, 500);
+  assertEquals(db.calls.some((call) => call.startsWith("upsert:course_enrollments:")), false);
+});
+
+Deno.test("actual callback handler: reports verified payment when enrolment write fails for retry", async () => {
+  const db = fakePaymentClient({ enrollmentError: true });
+  const daraja = successfulDarajaFetch();
+  const handler = createMpesaCallbackHandler({
+    getEnv: callbackEnv(), createAdminClient: (() => db.client) as never, fetchImpl: daraja.fetchImpl,
+    now: () => new Date("2027-01-02T12:34:56Z"),
+  });
+  const response = await handler(new Request("https://edge.test/mpesa-callback", {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(successCallback()),
+  }));
+  assertEquals(response.status, 500);
+  assertEquals(await response.json(), { ResultCode: 1, ResultDesc: "Payment verified; course enrolment needs retry" });
+});

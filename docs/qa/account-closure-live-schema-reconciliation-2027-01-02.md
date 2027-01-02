@@ -249,3 +249,56 @@ Read-only Edge Function retrieval confirmed:
 ### Bundle catalogue reconciliation
 
 A separate read-only lookup confirmed that all seven hard-coded course IDs in the active `mpesa-stk-push` v19 / `mpesa-callback` v16 bundle list currently exist and are published. They map to the current seven published course catalogue entries. The callback's seven-course expectation is therefore grounded in the current catalogue snapshot, not a hypothetical list. Recheck IDs/status immediately before any future migration because course publication and bundle composition can change.
+
+
+## 13. SECURITY DEFINER, certificate issuance and trigger side-effect audit
+
+A read-only catalog inspection enumerated every current public SECURITY DEFINER function, its ACL, and effective EXECUTE access for `anon`, `authenticated` and `service_role`.
+
+### Live function privilege inventory
+
+| Function | Anon | Authenticated | Service role | Required handling |
+|---|---:|---:|---:|---|
+| `check_course_certificate_eligibility_trigger()` | No | No | Yes | Trigger-only internal execution |
+| `enforce_course_certificate_eligibility()` | No | No | Yes | Trigger-only internal execution |
+| `get_certificate_eligibility(uuid,uuid)` | No | Yes | Yes | Verify caller is self or admin; do not trust browser-supplied subject |
+| `handle_new_academy_user()` | No | No | Yes | Auth signup trigger; closure must not invoke profile/role recreation |
+| `has_published_preview_lesson(uuid)` | Yes | Yes | Yes | Public curriculum-preview-only helper; keep output non-sensitive |
+| `issue_course_certificate_if_eligible(uuid,uuid)` | No | No | Yes | Internal issuer; never expose to learner or anon |
+| `issue_course_certificate(uuid,uuid)` | No | Yes | Yes | Function checks caller's admin role; keep server-side admin guard |
+| `submit_course_quiz(uuid,jsonb)` | No | Yes | Yes | Authenticated RPC; enforce active subject/enrolment and attempt constraints |
+| `verify_course_certificate(text)` | Yes | Yes | Yes | Public response currently includes learner name; redesign to privacy-minimal output |
+
+### Certificate issuance defects and closure interaction
+
+1. `check_course_certificate_eligibility_trigger()` runs after INSERT or UPDATE on `lesson_progress`, and after INSERT/UPDATE of project reviews. It calls the automatic issuer using the current Auth UUID.
+2. The automatic issuer `issue_course_certificate_if_eligible(uuid,uuid)` hard-codes exactly nine modules and nine quiz-bearing/passed modules (positions 1–9). The current Academy course structure includes programmes with more modules; this is a legacy assumption and must be reconciled before claiming reliable automatic issuance.
+3. The manual eligibility function `get_certificate_eligibility(uuid,uuid)` counts all course lessons and all published quizzes, checks a latest project review, and allows another learner's ID only when the caller has an admin role. It returns the supplied user ID in its JSON response.
+4. The manual issuer `issue_course_certificate(uuid,uuid)` checks admin role before issuing, then invokes the eligibility function. It has a distinct eligibility contract from the automatic trigger.
+5. The certificate BEFORE INSERT trigger `enforce_course_certificate_eligibility()` independently rechecks enrolment, all lessons, published quiz passes and capstone pass/safety score. It must be reconciled with both issuer paths.
+6. Closure/anonymisation that UPDATEs `lesson_progress` can fire the AFTER UPDATE trigger and invoke automatic issuance. A closure migration must not update these rows through the normal learner-progress trigger path without a tested suppression/guard strategy.
+7. Certificate verification currently joins `certificates` to `profiles` and returns `learner_name`. This conflicts with profile deletion and the approved minimisation policy. Public verification should return only validity, certificate code, course title and issue date (plus a revocation/status field if later implemented), not learner name, email, Auth ID, retained-subject ID or file path.
+8. The current `submit_course_quiz(uuid,jsonb)` SECURITY DEFINER RPC uses `auth.uid()`, checks published quiz and active/completed enrolment, enforces attempt limit, calculates score from private answer keys and inserts the attempt. The retained-subject implementation must resolve ownership server-side, not accept a caller-selected retained subject.
+9. `has_published_preview_lesson(uuid)` is executable by anon and authenticated. Its query only checks published course and preview lesson existence; preserve that limited public preview contract without exposing learner progress.
+
+### Trigger inventory
+
+Current non-internal public triggers found:
+- `certificates`: BEFORE INSERT certificate eligibility enforcement.
+- `lesson_progress`: AFTER INSERT OR UPDATE automatic certificate issuance.
+- `payments`: BEFORE INSERT OR UPDATE OF status/payment_method/M-Pesa result/receipt verification enforcement.
+- `project_reviews`: AFTER INSERT OR UPDATE automatic certificate issuance.
+- `project_submissions`: AFTER INSERT automatic certificate issuance.
+- `quiz_attempts`: AFTER INSERT automatic certificate issuance.
+
+All closure-time writes to these tables must be evaluated for trigger side effects. In particular, avoid firing certificate triggers during identity detachment/redaction, and avoid rewriting payment verification fields while minimising PII.
+
+### Required release gates
+
+- Unify manual and automatic certificate eligibility into one authoritative ruleset, with an explicit course-version/module completion policy rather than a fixed nine-module constant.
+- Test that anonymising learner progress cannot create, duplicate, revoke or mutate a certificate.
+- Ensure closure preserves issued certificate code, course, issue date and verification history.
+- Replace public learner-name verification output with the approved privacy-minimal response and regression-test anon/authenticated callers.
+- Reconcile the three certificate paths (automatic issuer, manual issuer, BEFORE INSERT validator) so they cannot disagree on a learner's eligibility.
+- Review every SECURITY DEFINER function's search_path, caller identity checks, default EXECUTE grants and internal-only usage before migration.
+- Do not change live functions or triggers until the disposable integration suite passes and the user explicitly approves a production change.

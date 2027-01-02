@@ -509,3 +509,14 @@ A grouped read-only catalog query resolved an earlier counting error. The 32 dir
 - Function-body inspection confirms certificate issuance trigger functions still use direct `user_id` ownership. The public certificate verification SECURITY DEFINER function returns `learner_name` by joining profiles and is incompatible with profile removal unless redesigned.
 - The legacy automatic certificate issuer still assumes nine modules/quiz-bearing modules. This is a separate pre-existing course-eligibility issue and must not be changed implicitly by account-closure work.
 - Full findings are in `docs/qa/account-closure-live-schema-reconciliation-2027-01-02.md`. Production grants, policies and functions remain unchanged.
+
+
+### Staff blockers and role/Storage matrix — latest verified 2 January 2027
+
+- Expanded the atomicity fixture with a production-shaped NOT NULL `NO ACTION` reviewer reference and a separate privileged-role record. The synthetic closure preflight now blocks staff reviewer attribution and admin/staff/moderator/finance roles before any identity or retained-subject mutation.
+- Corrected atomicity workflow run [53222994815](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53222994815) passed PostgreSQL 16 and 17, including staff reviewer and mixed-role blockers plus payment blocker, rollback, successful closure, replay and concurrency.
+- Added a separate role and private-Storage matrix. Corrected run [53223133092](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53223133092) passed PostgreSQL 16 and 17: anon, learner A/B, closed subject, admin, finance reviewer, moderator, service role, table owner and private Storage isolation.
+- The first role-matrix attempt [53223119070](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53223119070) failed because the fixture did not create the isolated `storage` schema. The fixture was corrected and the subsequent run passed both PostgreSQL versions; the initial failure is retained as historical CI evidence.
+- Added a full grouped policy migration matrix to `docs/qa/account-closure-live-schema-reconciliation-2027-01-02.md`, covering the 71 current public policies and their retained-subject redesign implications. Added a frontend call-path map for learner, admin, community, challenge, project, payment, quiz and Storage consumers.
+- These remain synthetic tests and static source review. No production grants, RLS policies, Storage objects, Auth identities, data, Edge Functions, deployment or merge were changed.
+- **Release decision remains NOT READY FOR PRODUCTION.** Next gates: full source/call-site review beyond the initial 14 frontend files, live Edge Function/payment callback reconciliation, exact certificate privacy contract, all-command role tests against a production-shaped disposable schema, independent course-owner sign-off and qualified Kenyan privacy/financial review.

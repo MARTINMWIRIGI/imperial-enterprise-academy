@@ -130,3 +130,20 @@ Do not approve the RPC for production until it is exercised against a disposable
 This is a proposal and source-branch integration only. The RPC above has not been executed against the live database and no migration has been applied. The Edge Function has not been deployed. Until the RPC is created in an approved migration and verified in a disposable environment, the review-branch STK source is intentionally not production-ready.
 
 No payments, enrolments, learner records, course IDs, or payment history were modified. Supabase Free remains the required plan.
+
+
+## Verification performed on 2 January 2027
+
+- Live schema inspection was read-only. It confirmed the existing status check and M-Pesa verification trigger, plus unique indexes on CheckoutRequestID and receipt number.
+- An aggregate-only query found zero pending M-Pesa STK payments at the time of inspection; no payment rows or personal details were returned.
+- The Node regression suite contains 14 tests covering callback correlation/state rules and the STK reservation adapter. The current 14-case suite was run locally with Node 22: 14 passed, 0 failed.
+- GitHub Actions run 53283481184 completed successfully for the 14-case M-Pesa unit suite; the subsequent edits only aligned the conflict reason string and its expected test label. The frontend build workflow also completed successfully on the preceding review commit.
+- These tests validate the adapter's handling of mocked RPC responses. They do not prove PostgreSQL advisory-lock concurrency or execute the proposed SQL function.
+
+## Exact release gate still outstanding
+
+1. Create a disposable PostgreSQL test database (or isolated local Supabase stack) with the representative live payments schema, trigger and indexes.
+2. Execute the proposed function only in that disposable environment.
+3. Run two-session concurrency tests and the full permission/rollback/trigger test matrix.
+4. Resolve the ambiguous Daraja response/reconciliation workflow with support/admin operations.
+5. Only after those results, prepare a real Supabase migration through the supported CLI workflow and request explicit approval before any production schema or Edge Function deployment.

@@ -260,3 +260,41 @@ A payment row being marked `verified` is not, by itself, sufficient proof that i
 The callback's JWT is disabled because it is an external webhook, but it uses a service-role client and verifies the checkout identifier against Safaricom before successful activation. The account-closure design must not weaken this path or change/deploy either Edge Function as part of a schema-only migration.
 
 No Edge Function was edited or redeployed. This was source inspection only.
+
+
+## 16. Frontend identity and retained-record consumer inventory — branch source review
+
+The following live frontend components directly consume identity-linked records. This is a source-level inventory, not a runtime test.
+
+| Component | Current identity-linked behaviour | Closure design implication |
+|---|---|---|
+| StudentLearning.tsx | Reads learner reader state, enrolments, lesson progress, payments, profile name and certificates; writes reader state and lesson progress; signs private lesson-resource URLs | Learner history reads must resolve through an active retained subject; closed subjects must not authenticate or regain access. Certificate and payment visibility need separate authorised views. |
+| AIChallenge.tsx | Reads and upserts challenge enrolment, daily work, progress and reflections by user_id | Preserve progress/reflections as retained history while removing direct identity; redact free-text reflections according to approved policy. |
+| CommunityHub.tsx | Inserts posts/replies with user_id; identifies “You” by comparing row user ID with current user | Closed-user content needs neutral attribution and moderation-safe redaction; current author comparison cannot be used after detachment. |
+| LearnerGrowthHub.tsx | Reads/writes portfolio items and weekly missions by user_id | Preserve records against retained subject; redact portfolio free text and adjust upsert conflict targets. |
+| FinalProjectSubmission.tsx | Reads/writes project submissions by user_id and course | Preserve submission/review history, but redact PII-bearing text and external links; keep staff reviewer attribution separate. |
+| ProjectReviewManager.tsx | Admin reads submission user IDs, joins profiles for learner names and writes reviewer_id | Staff reviewer identity must remain auditable; learner name lookup must tolerate deleted profiles and show a neutral label. |
+| AdminChallengeManager.tsx | Admin joins challenge enrolments/progress/reviews to profiles; stores reviewer attribution and free-text review notes | Learner identity joins must be optional after closure; review notes require PII review; staff reviewer attribution is distinct from learner identity. |
+| AdminWorkspace.tsx | Admin reads payment and certificate rows; verifies payments and separately upserts enrolment; manually issues certificates using learner ID | Retain finance/certificate evidence with restricted access; closure must reconcile admin verification/enrolment side effects and prevent issuing to closed subjects. |
+| App.tsx | Auth session resolves profile and user role; admin learner listing joins profiles | Profile and role deletion is expected; admin screens must not assume every historical row has a profile. |
+| EnrollmentManager.tsx | Upserts active enrolment using course_id,user_id | Must be changed to the retained-subject-aware active learner uniqueness strategy if the approved model is implemented. |
+| StkCheckout.tsx | Initiates payment through the authenticated flow | Closure must block pending payment initiation/callback processing; no checkout change is proposed yet. |
+| LearningManager.tsx | Uploads lesson resources to private academy-private storage | These are course resources, not learner-owned artifacts; preserve them and do not delete them during learner closure. |
+| CertificateVerification.tsx | Public certificate verification component | Must expose only minimal verification fields and must not reveal a deleted learner's identity through certificate file URLs or metadata. |
+
+### Storage and file handling
+
+The inspected source references the private academy-private bucket for course lesson resources. This is shared instructional content and is not a learner deletion target. The account-closure design must separately inventory certificate files or learner uploads before release. A prior read-only inventory found zero objects in the inspected private bucket and zero certificate rows at that point; that is only a point-in-time count and is not proof that no external files, signed URLs, public assets or later uploads exist.
+
+### Required frontend changes before any closure feature can ship
+
+1. Introduce a server-authoritative retained-subject identity abstraction; do not let the browser assign or spoof retained subject IDs.
+2. Replace direct user_id ownership assumptions only after the database migration and RLS design are proven together.
+3. Keep profile and staff attribution separate from learner-history ownership.
+4. Make admin joins to profiles optional for historical records; use neutral “Former learner” labels without exposing a reversible mapping.
+5. Update all upsert conflict targets affected by retained-subject keys, including reader data, weekly missions, challenge work/progress and enrolments.
+6. Restrict public certificate verification to certificate code, course, issue/validity status and minimal necessary fields; never return retained subject IDs or personal learner fields.
+7. Keep shared course resources in place. Learner-owned files, if discovered, require an explicit per-file redaction/deletion plan.
+8. Add regression tests for active learner, closed learner, admin, finance reviewer, certificate verifier, anonymous user and service-role access.
+
+No frontend source files were modified in this inventory pass. The review branch contains documentation only for this phase.

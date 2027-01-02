@@ -77,7 +77,54 @@ bundle_pid_b=$!
 wait "$bundle_pid_a"
 wait "$bundle_pid_b"
 
-bundle_a="$(grep -E '^(t|f) /tmp/stk-bundle-a.out | tail -n 1)"
+bundle_a="$(grep -E '^(t|f) | tail -n 1)"
+bundle_b="$(grep -E '^(t|f) | tail -n 1)"
+if [[ "$bundle_a" != "f" || "$bundle_b" != "t" ]]; then
+  echo "Unexpected bundle/single concurrency results: bundle=$bundle_a single=$bundle_b"
+  cat /tmp/stk-bundle-a.out
+  cat /tmp/stk-bundle-b.out
+  exit 1
+fi
+
+bundle_count="$(psql "${common[@]}" -c "SELECT count(*) FROM public.payments WHERE user_id='${bundle_user}' AND payment_method='mpesa_stk' AND status='pending';" | tail -n 1)"
+if [[ "$bundle_count" != "1" ]]; then
+  echo "Expected exactly one pending bundle/single reservation; found $bundle_count"
+  exit 1
+fi
+
+echo "Concurrent bundle/single overlap passed: one bundle insert, one single-course conflict."
+ /tmp/stk-bundle-a.out | tail -n 1)"
+bundle_b="$(grep -E '^(t|f) /tmp/stk-bundle-b.out | tail -n 1)"
+if [[ "$bundle_a" != "f" || "$bundle_b" != "t" ]]; then
+  echo "Unexpected bundle/single concurrency results: bundle=$bundle_a single=$bundle_b"
+  cat /tmp/stk-bundle-a.out
+  cat /tmp/stk-bundle-b.out
+  exit 1
+fi
+
+bundle_count="$(psql "${common[@]}" -c "SELECT count(*) FROM public.payments WHERE user_id='${bundle_user}' AND payment_method='mpesa_stk' AND status='pending';" | tail -n 1)"
+if [[ "$bundle_count" != "1" ]]; then
+  echo "Expected exactly one pending bundle/single reservation; found $bundle_count"
+  exit 1
+fi
+
+echo "Concurrent bundle/single overlap passed: one bundle insert, one single-course conflict."
+ /tmp/stk-bundle-b.out | tail -n 1)"
+if [[ "$bundle_a" != "f" || "$bundle_b" != "t" ]]; then
+  echo "Unexpected bundle/single concurrency results: bundle=$bundle_a single=$bundle_b"
+  cat /tmp/stk-bundle-a.out
+  cat /tmp/stk-bundle-b.out
+  exit 1
+fi
+
+bundle_count="$(psql "${common[@]}" -c "SELECT count(*) FROM public.payments WHERE user_id='${bundle_user}' AND payment_method='mpesa_stk' AND status='pending';" | tail -n 1)"
+if [[ "$bundle_count" != "1" ]]; then
+  echo "Expected exactly one pending bundle/single reservation; found $bundle_count"
+  exit 1
+fi
+
+echo "Concurrent bundle/single overlap passed: one bundle insert, one single-course conflict."
+ /tmp/stk-bundle-a.out | tail -n 1)"
 bundle_b="$(grep -E '^(t|f) /tmp/stk-bundle-b.out | tail -n 1)"
 if [[ "$bundle_a" != "f" || "$bundle_b" != "t" ]]; then
   echo "Unexpected bundle/single concurrency results: bundle=$bundle_a single=$bundle_b"

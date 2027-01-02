@@ -69,3 +69,31 @@ The final run is on branch head `02f29fa95d28b929bbbe18ff7c1e6acbf83de6ba`: http
 The first attempt exposed a test-harness mismatch (the concurrency script still called the old RPC signature) and a shell quoting error. Both were corrected; the successful run above is against the corrected script and current head.
 
 This is still synthetic-schema evidence only. It does not establish compatibility with every live production payment trigger, index, grant, callback behaviour or deployed Edge Function. The RPC remains absent from production. Do not deploy or merge the branch STK function until the production schema compatibility review and the remaining release gates are completed.
+
+
+## Production-schema compatibility pass — read-only comparison
+
+A fresh read-only audit of the live Academy Supabase project (PostgreSQL 17.12) confirmed:
+
+- The proposed reservation RPC does **not** exist in production. Neither the old six-argument nor the new seven-argument signature is installed.
+- All seven hard-coded bundle course IDs exist and are currently published.
+- Current individual course prices total KSh 15,493; the existing bundle price is KSh 8,499.
+- Payment counts at this inspection: 9 rejected and 2 verified STK payments; no pending STK row was present.
+- The live payments table includes the reservation fields, a non-null Auth-user FK with ON DELETE CASCADE, course FK with ON DELETE RESTRICT, verifier FK with ON DELETE SET NULL, status/amount constraints, the two partial unique M-Pesa indexes and the status/user/course indexes.
+- The live verification trigger is BEFORE INSERT OR UPDATE OF status, payment_method, mpesa_result_code, mpesa_receipt_number; its function requires ResultCode 0 and a non-empty receipt before an STK payment can be marked verified.
+- RLS is enabled. The live table has broad table grants to anon/authenticated/service_role, with row access controlled by its policies. The proposed RPC is separately restricted to service_role.
+
+The disposable fixture has now been expanded to mirror the relevant live payments columns, constraints, FK delete actions, indexes, verification trigger, RLS-enabled state and table grants. It uses synthetic Auth users and course rows, including the seven actual bundle course IDs and their current published prices. It does not contain production records or connect to Supabase.
+
+The proposed RPC now also validates the canonical seven-course bundle ID array, verifies all seven are published, enforces the KSh 8,499 bundle amount, and checks an individual course is published and the amount matches its current database price.
+
+## Latest verification
+
+GitHub Actions run **53287019804** completed successfully on PostgreSQL 16 and 17:
+- Synthetic live-shaped schema creation passed.
+- Reservation, null/invalid input, course-price validation, rollback, trigger and service-role privilege assertions passed.
+- Same-course concurrency and bundle-versus-single-course concurrency passed on both PostgreSQL versions.
+
+Run: https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53287019804
+
+This is stronger compatibility evidence, but it is still a synthetic database. It does not replace a staging clone or end-to-end Daraja/callback integration test. The RPC remains absent from production; no migration, Edge Function deployment, merge or production payment change was made.

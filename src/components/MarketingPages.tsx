@@ -176,6 +176,11 @@ export function MarketingPages({ page, courses, onSignup }: Props) {
         ? ['ABOUT THE ACADEMY', 'Practical knowledge should create opportunity.', 'Imperial Enterprise Academy is a learning initiative by Imperial Enterprise Kenya, helping learners and growing businesses build practical AI, digital and business skills.']
         : ['28-DAY AI CHALLENGE', 'Make AI part of your everyday toolkit.', 'Build confidence with AI through manageable lessons, guided practice and real-world use cases.']
 
+  const getHeroTitleParts = (title: string) => {
+    const words = title.trim().split(/\s+/)
+    const accentCount = words.length > 4 ? 2 : 1
+    return { lead: words.slice(0, -accentCount).join(' '), accent: words.slice(-accentCount).join(' ') }
+  }
   const deliveryLabel = (value: string) => value === 'self_paced' ? 'Self-paced learning' : value.replace(/_/g, ' ').replace(/\b\w/g, letter => letter.toUpperCase())
   const selectedCurriculum = selectedCourse ? publicCurriculum[selectedCourse.slug] : undefined
   const selectedLessonCount = selectedCurriculum?.modules.reduce((total, module) => total + module.lessons, 0) ?? 0
@@ -193,15 +198,34 @@ export function MarketingPages({ page, courses, onSignup }: Props) {
     const lessonMinutes = modules.reduce((sum, module) => sum + module.minutes, 0)
     return <main className="min-h-[65vh] bg-[#F1F4FF]">
       <nav aria-label="Breadcrumb" className="mx-auto max-w-7xl px-5 pt-5 text-xs font-semibold text-slate-500 lg:px-8"><a href="/" className="hover:text-[#2859C5]">Home</a><span className="mx-2">/</span><a href="/programmes" className="hover:text-[#2859C5]">Programmes</a><span className="mx-2">/</span><span aria-current="page" className="text-slate-700">{programmeCourse.title}</span></nav>
-      <section className="relative mt-4 overflow-hidden bg-[#101D36] text-white">
-        <div className="absolute inset-0 opacity-25"><img src={getProgrammeImage(programmeCourse.slug)} alt="" className="h-full w-full object-cover"/></div>
-        <div className="absolute inset-0 bg-gradient-to-r from-[#101D36] via-[#101D36]/90 to-[#101D36]/35"/>
-        <div className="relative mx-auto max-w-7xl px-5 py-16 sm:py-20 lg:px-8">
-          <p className="text-xs font-extrabold tracking-[.2em] text-[#AFC9FF]">{programmeCourse.category} · ONLINE LEARNING IN KENYA</p>
-          <h1 className="mt-4 max-w-4xl text-4xl font-black leading-tight sm:text-5xl">{programmeCourse.title}</h1>
-          <p className="mt-5 max-w-3xl text-sm leading-7 text-blue-50/90 sm:text-base">{programmeCourse.description}</p>
-          <div className="mt-6 flex flex-wrap gap-3 text-xs font-bold"><span className="rounded-full border border-white/20 bg-white/10 px-4 py-2">Self-paced learning</span><span className="rounded-full border border-white/20 bg-white/10 px-4 py-2">{programmeCourse.slug === 'chatgpt-mastery-kenyan-small-business-owners' ? 'Price confirmation pending' : programmeCourse.price_kes === 0 ? 'Free' : 'KSh ' + programmeCourse.price_kes.toLocaleString('en-KE')}</span>{modules.length > 0 && <span className="rounded-full border border-white/20 bg-white/10 px-4 py-2">{modules.length} modules · {lessonCount} lessons</span>}</div>
-          <button onClick={onSignup} className="mt-8 inline-flex min-h-12 items-center gap-2 rounded-full bg-[#2859C5] px-6 text-sm font-bold text-white hover:bg-[#3C70E2]">Create an account to get started <ArrowRight size={17}/></button>
+      <section className="academy-hero-v4 relative mt-4 overflow-hidden">
+        <div className="academy-v4-orb academy-v4-orb-one" aria-hidden="true"/>
+        <div className="academy-v4-orb academy-v4-orb-two" aria-hidden="true"/>
+        <div className="academy-v4-inner mx-auto">
+          <div className="academy-v4-copy">
+            <div className="academy-v4-kicker"><span/><span>{programmeCourse.category} · ONLINE LEARNING IN KENYA</span><span className="academy-v4-kicker-line"/></div>
+            <h1>{getHeroTitleParts(programmeCourse.title).lead} <em>{getHeroTitleParts(programmeCourse.title).accent}</em></h1>
+            <p className="academy-v4-intro">{programmeCourse.description}</p>
+            <div className="academy-v4-actions">
+              <button onClick={onSignup} className="academy-v4-primary">Create an account to get started <ArrowRight size={18}/></button>
+              <a href="/programmes" className="academy-v4-secondary">Explore all programmes <BookOpen size={17}/></a>
+            </div>
+            <div className="academy-v4-trust">
+              <span><CheckCircle2 size={16}/> Practical, guided learning</span>
+              <span><CheckCircle2 size={16}/> {modules.length ? modules.length + ' published modules' : 'Learn at your pace'}</span>
+            </div>
+            <div className="academy-v4-scroll-note"><span>01</span><span className="academy-v4-scroll-rule"/><span>YOUR NEXT CHAPTER STARTS HERE</span></div>
+          </div>
+          <div className="academy-v4-visual">
+            <div className="academy-v4-image-wrap">
+              <img src={getProgrammeImage(programmeCourse.slug)} alt={'Learners building skills in ' + programmeCourse.title} loading="eager" decoding="async"/>
+              <div className="academy-v4-image-wash"/>
+              <div className="academy-v4-image-label"><span className="academy-v4-cap"><GraduationCap size={20}/></span><span><strong>Imperial Enterprise Academy</strong><small>Learn. Build. Grow.</small></span></div>
+            </div>
+            <div className="academy-v4-float academy-v4-float-top"><span className="academy-v4-float-icon"><Sparkles size={17}/></span><span><strong>Practical skills</strong><small>Built for real-world use</small></span></div>
+            <div className="academy-v4-float academy-v4-float-bottom"><span className="academy-v4-check"><CheckCircle2 size={17}/></span><span><strong>Learn with purpose</strong><small>Make progress step by step</small></span></div>
+            <span className="academy-v4-image-index">01 <b>/</b> IEA</span>
+          </div>
         </div>
       </section>
       <section className="mx-auto grid max-w-7xl gap-8 px-5 py-12 lg:grid-cols-[minmax(0,1fr)_320px] lg:px-8">
@@ -217,14 +241,34 @@ export function MarketingPages({ page, courses, onSignup }: Props) {
   }
 
   return <main className="min-h-[65vh] bg-[#F1F4FF]">
-    <section className="relative overflow-hidden bg-[#101D36] text-white">
-      <div className="absolute inset-0 opacity-25"><img src={page === '/programmes' ? images.programmes : page === '/how-it-works' ? images.journey : page === '/about' ? images.about : images.challenge} alt="" className="h-full w-full object-cover"/></div>
-      <div className="absolute inset-0 bg-gradient-to-r from-[#101D36] via-[#101D36]/90 to-[#101D36]/35"/>
-      <div className="relative mx-auto max-w-7xl px-5 py-20 sm:py-24 lg:px-8">
-        <p className="text-xs font-extrabold tracking-[0.2em] text-[#9DB7FF]">{intro[0]}</p>
-        <h1 className="mt-4 max-w-3xl text-4xl font-black leading-tight sm:text-5xl">{intro[1]}</h1>
-        <p className="mt-5 max-w-2xl text-sm leading-7 text-blue-50/80 sm:text-base">{intro[2]}</p>
-        <div className="mt-8 flex flex-wrap gap-3"><button onClick={onSignup} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#2859C5] px-6 text-sm font-bold text-white hover:bg-[#3C70E2]">Create a free account <ArrowRight size={17}/></button><a href="/" className="inline-flex min-h-12 items-center rounded-full border border-white/30 px-6 text-sm font-bold text-white hover:bg-white/10">Back to home</a></div>
+    <section className="academy-hero-v4 relative overflow-hidden">
+      <div className="academy-v4-orb academy-v4-orb-one" aria-hidden="true"/>
+      <div className="academy-v4-orb academy-v4-orb-two" aria-hidden="true"/>
+      <div className="academy-v4-inner mx-auto">
+        <div className="academy-v4-copy">
+          <div className="academy-v4-kicker"><span/><span>{intro[0]}</span><span className="academy-v4-kicker-line"/></div>
+          <h1>{getHeroTitleParts(intro[1]).lead} <em>{getHeroTitleParts(intro[1]).accent}</em></h1>
+          <p className="academy-v4-intro">{intro[2]}</p>
+          <div className="academy-v4-actions">
+            <button onClick={onSignup} className="academy-v4-primary">Create a free account <ArrowRight size={18}/></button>
+            <a href="/" className="academy-v4-secondary">Back to home <GraduationCap size={17}/></a>
+          </div>
+          <div className="academy-v4-trust">
+            <span><CheckCircle2 size={16}/> Practical, guided learning</span>
+            <span><CheckCircle2 size={16}/> Learn at your own pace</span>
+          </div>
+          <div className="academy-v4-scroll-note"><span>01</span><span className="academy-v4-scroll-rule"/><span>YOUR NEXT CHAPTER STARTS HERE</span></div>
+        </div>
+        <div className="academy-v4-visual">
+          <div className="academy-v4-image-wrap">
+            <img src={page === '/programmes' ? images.programmes : page === '/how-it-works' ? images.journey : page === '/about' ? images.about : images.challenge} alt="Practical learning at Imperial Enterprise Academy" loading="eager" decoding="async"/>
+            <div className="academy-v4-image-wash"/>
+            <div className="academy-v4-image-label"><span className="academy-v4-cap"><GraduationCap size={20}/></span><span><strong>Imperial Enterprise Academy</strong><small>Learn. Build. Grow.</small></span></div>
+          </div>
+          <div className="academy-v4-float academy-v4-float-top"><span className="academy-v4-float-icon"><Sparkles size={17}/></span><span><strong>Build confidence</strong><small>One useful skill at a time</small></span></div>
+          <div className="academy-v4-float academy-v4-float-bottom"><span className="academy-v4-check"><CheckCircle2 size={17}/></span><span><strong>Learn with purpose</strong><small>Knowledge into opportunity</small></span></div>
+          <span className="academy-v4-image-index">01 <b>/</b> IEA</span>
+        </div>
       </div>
     </section>
 

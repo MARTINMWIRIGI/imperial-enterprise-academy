@@ -129,3 +129,16 @@ The proposed production-shaped draft and tests have since completed successfully
 - Workflow [53224521452](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53224521452): PostgreSQL 16 and 17 both passed expanded role/Storage direct-write restriction checks.
 
 **Interpretation:** the proposal is now disposable-test verified against the production-shaped fixture, not production approved. The live functions and triggers remain unchanged. Before production consideration, the remaining explicit policy decisions must be approved, the SQL must receive independent review, the actual live schema/ACL/trigger snapshot must be refreshed, and a staging/recovery rehearsal must pass. No production application or certificate mutation is authorised by these CI results.
+
+
+## Additional live-schema edge-case review — 2027-01-02
+
+A fresh read-only constraint/column check confirms:
+
+- `project_reviews.submission_id` is the table primary key, so the live schema permits at most one review row per submission. The latest-submission join in the draft therefore cannot select among multiple reviews for the same submission.
+- `project_submissions.submitted_at` and `created_at` are both NOT NULL, with `submitted_at DEFAULT now()`. The draft's descending ordering by `submitted_at`, then `created_at`, then submission ID has no NULLS-FIRST ambiguity on the live schema.
+- All seven currently published courses have at least one published quiz (indeed, one per module), so the draft's vacuous zero-quiz condition does not make any current course eligible incorrectly.
+
+**Recommended product rule for future catalogue safety:** require at least one published assessment for a course to qualify for certification, unless the course owner explicitly designates a formally assessed alternative. The current draft deliberately leaves zero-quiz courses vacuously complete; do not change this behaviour in production until the product owner approves the rule. Add a regression case for a zero-quiz course before any policy change.
+
+No production function, trigger, constraint, table, grant, policy, certificate or learner record was changed during this follow-up.

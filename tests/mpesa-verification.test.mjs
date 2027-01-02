@@ -97,3 +97,43 @@ test("fails closed for an ambiguous reservation response", async () => {
     data: { payment_id: "payment-2", already_pending: null }, error: null,
   }), params), { ok: false, conflict: false, reason: "invalid_reservation_response" });
 });
+
+ 
+import { classifyStkResponse } from "../supabase/functions/_shared/stk-response-classification.mjs";
+
+test("accepts only a complete successful STK response", () => {
+  assert.deepEqual(classifyStkResponse(true, { ResponseCode: "0", CheckoutRequestID: "ws_CO_accepted" }), {
+    kind: "accepted", checkoutRequestId: "ws_CO_accepted",
+  });
+});
+
+test("classifies an explicit non-zero response code as definitive rejection", () => {
+  assert.deepEqual(classifyStkResponse(true, { ResponseCode: "1", ResponseDescription: "Rejected" }), {
+    kind: "definitive_rejection", description: "Rejected",
+  });
+});
+
+test("keeps missing response code pending as ambiguous", () => {
+  assert.equal(classifyStkResponse(true, { ResponseDescription: "No code" }).kind, "ambiguous");
+});
+
+test("keeps successful response without checkout ID pending as ambiguous", () => {
+  assert.equal(classifyStkResponse(true, { ResponseCode: "0" }).kind, "ambiguous");
+});
+
+test("keeps malformed response pending as ambiguous", () => {
+  assert.equal(classifyStkResponse(true, null).kind, "ambiguous");
+  assert.equal(classifyStkResponse(true, "not-json").kind, "ambiguous");
+});
+
+test("keeps non-2xx response pending even when its body resembles rejection", () => {
+  assert.equal(classifyStkResponse(false, { ResponseCode: "1" }).kind, "ambiguous");
+});
+
+test("keeps contradictory response with checkout ID and non-zero code pending", () => {
+  assert.equal(classifyStkResponse(true, { ResponseCode: "1", CheckoutRequestID: "ws_CO_maybe" }).kind, "ambiguous");
+});
+
+test("rejects numeric response code rather than assuming provider contract", () => {
+  assert.equal(classifyStkResponse(true, { ResponseCode: 1 }).kind, "ambiguous");
+});

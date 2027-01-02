@@ -33,3 +33,13 @@ Scope: review branch only; no production deployment or database changes.
 ## Release boundary
 
 No production payment, enrolment, learner, or course record was changed. No Supabase migration or Edge Function was deployed. The atomic STK reservation RPC is still absent from production, so the branch STK Edge Function must not be deployed or merged. PR #31 remains a review-only draft. No paid resources were created.
+
+
+## Deno Edge Function type-check added to CI
+
+- The M-Pesa verification workflow now installs Deno 2.x and runs `deno check` against both `mpesa-callback/index.ts` and `mpesa-stk-push/index.ts`.
+- This checks the actual Edge Function TypeScript/import graph, rather than only testing copied helper logic in Node.
+- Workflow change commit: `c7e2b123455e59caa0ce8c60f5354493639fa450`.
+- CI result for this new step is pending; no type-check pass is claimed yet.
+- A successful type-check still does not constitute runtime integration testing against Supabase/PostgREST or Safaricom. It is an additional compile-time gate only.
+- No Edge Function was deployed and no production data or payment state was changed.

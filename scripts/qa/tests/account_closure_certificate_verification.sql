@@ -27,19 +27,6 @@ begin
  if has_table_privilege(current_user,'public.certificates','SELECT') then raise exception 'Anonymous role can select certificate table'; end if;
 end $anon$;
 reset role;
--- Simulate account identity/profile removal. Certificate verification must continue.
-delete from auth.users where id='a1000000-0000-4000-8000-000000000001';
-do $after_delete$
-declare r jsonb;
-begin
- if exists(select 1 from public.profiles where id='a1000000-0000-4000-8000-000000000001') then raise exception 'Profile was not deleted'; end if;
- if (select user_id from public.certificates where certificate_code='IEA-SYNTH-2027-0001') is not null then raise exception 'Certificate Auth link was not cleared'; end if;
- r:=public.verify_course_certificate('IEA-SYNTH-2027-0001');
- if not coalesce((r->>'valid')::boolean,false) then raise exception 'Certificate verification broke after profile/Auth deletion'; end if;
- if r ? 'learner_name' then raise exception 'Holder identity leaked after closure'; end if;
-end $after_delete$;
-select 'PASS: synthetic certificate verification remains valid after profile/Auth deletion and discloses no learner identity' as result;
-
 -- Active-subject isolation and closed-subject retention.
 set role authenticated;
 select set_config('request.jwt.claim.sub','a1000000-0000-4000-8000-000000000001',false);
@@ -77,4 +64,16 @@ begin
  end if;
 end $closed_subject$;
 reset role;
-select 'PASS: active learner isolation and retained closed-subject progress non-disclosure' as result;
+
+-- Simulate account identity/profile removal. Certificate verification must continue.
+delete from auth.users where id='a1000000-0000-4000-8000-000000000001';
+do $after_delete$
+declare r jsonb;
+begin
+ if exists(select 1 from public.profiles where id='a1000000-0000-4000-8000-000000000001') then raise exception 'Profile was not deleted'; end if;
+ if (select user_id from public.certificates where certificate_code='IEA-SYNTH-2027-0001') is not null then raise exception 'Certificate Auth link was not cleared'; end if;
+ r:=public.verify_course_certificate('IEA-SYNTH-2027-0001');
+ if not coalesce((r->>'valid')::boolean,false) then raise exception 'Certificate verification broke after profile/Auth deletion'; end if;
+ if r ? 'learner_name' then raise exception 'Holder identity leaked after closure'; end if;
+end $after_delete$;
+select 'PASS: synthetic certificate verification remains valid after profile/Auth deletion and discloses no learner identity' as result;

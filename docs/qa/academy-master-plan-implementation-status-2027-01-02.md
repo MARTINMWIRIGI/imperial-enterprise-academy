@@ -436,3 +436,11 @@ A grouped read-only catalog query resolved an earlier counting error. The 32 dir
 - Added field-level synthetic PII marker scans for JSON, free text, payment callback data and external certificate/project artifacts.
 - This is a test design only. No executable account-closure fixture, migration or test has yet been created or run. The next engineering step is to build the isolated fixture from the verified schema contracts, then implement the test scripts in small independently testable stages.
 - No live production changes. Supabase Free remains the target; PR #31 remains draft/unmerged.
+
+### First disposable account-closure test slice — certificate verification
+- Added a dedicated synthetic certificate fixture at `scripts/qa/fixtures/account_closure_certificate_schema.sql`.
+- Added `scripts/qa/tests/account_closure_certificate_verification.sql`, which verifies a synthetic certificate, rejects unknown/invalid codes, tests anonymous RPC-only access, deletes the synthetic Auth identity/profile and confirms the certificate remains verifiable without returning holder identity or internal file path.
+- Added `.github/workflows/account-closure-certificate-test.yml` to execute this isolated test on PostgreSQL 16 and 17.
+- This is a contract test harness, not a production migration or a change to the live certificate RPC. The fixture intentionally models the desired profile-independent public response. It does not yet prove the production function can be safely migrated.
+- CI results for the new workflow must be checked before marking this slice passed. Further role, payment, retained-row and redaction suites remain to be built.
+- No live database changes. Supabase Free remains the target; PR #31 remains draft/unmerged.

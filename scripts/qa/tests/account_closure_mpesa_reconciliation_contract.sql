@@ -54,7 +54,7 @@ insert into public.bundle_course_requirements values
  ('f1000000-0000-4000-8000-000000000005','a1000000-0000-4000-8000-000000000106'),
  ('f1000000-0000-4000-8000-000000000005','a1000000-0000-4000-8000-000000000107');
 create or replace function public.synthetic_payment_closure_gate(p_subject uuid)
-returns boolean language sql stable as $
+returns boolean language sql stable as $payment_gate$
  select not exists(
   select 1 from public.payments p
   where p.retained_subject_id=p_subject
@@ -81,7 +81,7 @@ returns boolean language sql stable as $
     end
    )
  )
-$;
+$payment_gate$;
 do $checks$
 begin
  if public.synthetic_payment_closure_gate('e1000000-0000-4000-8000-000000000001') then raise exception 'Pending M-Pesa payment must block closure'; end if;

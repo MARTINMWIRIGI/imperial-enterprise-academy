@@ -1,0 +1,42 @@
+name: Account closure M-Pesa reconciliation contract
+on:
+  push:
+    branches:
+      - "academy/**"
+    paths:
+      - ".github/workflows/account-closure-mpesa-test.yml"
+      - "scripts/qa/tests/account_closure_mpesa_reconciliation_contract.sql"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mpesa-reconciliation:
+    strategy:
+      fail-fast: false
+      matrix:
+        postgres-version: [16, 17]
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:${{ matrix.postgres-version }}
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: academy_test_password
+          POSTGRES_DB: account_closure_mpesa_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d account_closure_mpesa_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client
+      - name: Run synthetic M-Pesa reconciliation contract tests
+        env:
+          PGPASSWORD: academy_test_password
+        run: psql -h localhost -U postgres -d account_closure_mpesa_test -v ON_ERROR_STOP=1 -f scripts/qa/tests/account_closure_mpesa_reconciliation_contract.sql

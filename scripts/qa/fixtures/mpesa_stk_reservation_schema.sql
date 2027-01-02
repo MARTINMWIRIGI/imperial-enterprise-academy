@@ -74,7 +74,8 @@ DECLARE
 BEGIN
   IF p_user_id IS NULL OR p_course_id IS NULL
      OR p_amount_kes IS NULL OR p_amount_kes <= 0
-     OR p_payment_environment <> 'production'
+     OR p_payment_environment IS DISTINCT FROM 'production'
+     OR p_mpesa_phone_number IS NULL
      OR p_mpesa_phone_number !~ '^254[17][0-9]{8}$' THEN
     RAISE EXCEPTION 'Invalid STK payment reservation parameters';
   END IF;

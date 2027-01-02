@@ -59,6 +59,9 @@ BEGIN
   IF has_function_privilege('anon','public.enforce_mpesa_stk_verification()','EXECUTE') THEN
     RAISE EXCEPTION 'anon can execute trigger helper';
   END IF;
+  IF EXISTS (SELECT 1 FROM aclexplode((SELECT proacl FROM pg_proc WHERE oid='public.enforce_mpesa_stk_verification()'::regprocedure)) a WHERE a.grantee=0 AND a.privilege_type='EXECUTE') THEN
+    RAISE EXCEPTION 'PUBLIC can execute trigger helper';
+  END IF;
   IF NOT has_table_privilege('authenticated','public.profiles','SELECT')
      OR NOT has_table_privilege('authenticated','public.profiles','INSERT')
      OR NOT has_table_privilege('service_role','public.profiles','UPDATE') THEN
@@ -82,12 +85,14 @@ DO $$
 BEGIN
   IF has_table_privilege('anon','public.fresh_postgres_table','SELECT')
      OR has_sequence_privilege('anon','public.fresh_postgres_seq','USAGE')
-     OR has_function_privilege('anon','public.fresh_postgres_fn()','EXECUTE')\n     OR EXISTS (SELECT 1 FROM aclexplode((SELECT proacl FROM pg_proc WHERE oid='public.fresh_postgres_fn()'::regprocedure)) a WHERE a.grantee=0 AND a.privilege_type='EXECUTE') THEN
+     OR has_function_privilege('anon','public.fresh_postgres_fn()','EXECUTE')
+     OR EXISTS (SELECT 1 FROM aclexplode((SELECT proacl FROM pg_proc WHERE oid='public.fresh_postgres_fn()'::regprocedure)) a WHERE a.grantee=0 AND a.privilege_type='EXECUTE') THEN
     RAISE EXCEPTION 'postgres default ACL still grants anon privileges';
   END IF;
   IF has_table_privilege('anon','public.fresh_admin_table','SELECT')
      OR has_sequence_privilege('anon','public.fresh_admin_seq','USAGE')
-     OR has_function_privilege('anon','public.fresh_admin_fn()','EXECUTE')\n     OR EXISTS (SELECT 1 FROM aclexplode((SELECT proacl FROM pg_proc WHERE oid='public.fresh_admin_fn()'::regprocedure)) a WHERE a.grantee=0 AND a.privilege_type='EXECUTE') THEN
+     OR has_function_privilege('anon','public.fresh_admin_fn()','EXECUTE')
+     OR EXISTS (SELECT 1 FROM aclexplode((SELECT proacl FROM pg_proc WHERE oid='public.fresh_admin_fn()'::regprocedure)) a WHERE a.grantee=0 AND a.privilege_type='EXECUTE') THEN
     RAISE EXCEPTION 'supabase_admin default ACL still grants anon privileges';
   END IF;
 END $$;

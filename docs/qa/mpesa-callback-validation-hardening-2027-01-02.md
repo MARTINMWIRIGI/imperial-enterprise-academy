@@ -43,3 +43,11 @@ No production payment, enrolment, learner, or course record was changed. No Supa
 - CI result for this new step is pending; no type-check pass is claimed yet.
 - A successful type-check still does not constitute runtime integration testing against Supabase/PostgREST or Safaricom. It is an additional compile-time gate only.
 - No Edge Function was deployed and no production data or payment state was changed.
+
+
+### Deno check dependency setup correction
+
+- First Deno CI run [53289479196](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53289479196) passed all 29 Node unit tests and installed Deno, but the `deno check` step failed because Deno 2 could not resolve the repository's package.json npm dependency without a generated `node_modules` directory.
+- Corrected the workflow to run `deno install --node-modules-dir=auto` before `deno check` (commit `38f4495df1246620a2092bef8607016ec9384a48`).
+- The follow-up run was not yet visible in the immediate GitHub run lookup. The Deno type-check is therefore **pending**, not passed.
+- This is a CI dependency setup failure, not evidence of a TypeScript source defect. The source still needs a successful Deno check and runtime integration coverage.

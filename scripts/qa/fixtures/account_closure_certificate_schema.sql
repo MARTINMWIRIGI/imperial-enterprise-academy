@@ -10,7 +10,7 @@ grant usage on schema auth to authenticated;
 create table auth.users(id uuid primary key);
 create or replace function auth.uid() returns uuid language sql stable as $$
  select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid
-$;
+$$;
 grant execute on function auth.uid() to authenticated;
 create table public.profiles(id uuid primary key references auth.users(id) on delete cascade, full_name text not null, email text);
 create table public.courses(id uuid primary key, title text not null);

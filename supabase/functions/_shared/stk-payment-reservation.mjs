@@ -8,7 +8,7 @@ export async function reserveStkPayment(admin, parameters) {
     return { ok: false, conflict: false, reason: "reservation_failed" };
   }
   if (data.already_pending === true) {
-    return { ok: false, conflict: true, paymentId: data.payment_id, reason: "recent_pending_payment" };
+    return { ok: false, conflict: true, paymentId: data.payment_id, reason: "pending_payment_requires_reconciliation" };
   }
   if (data.already_pending !== false) {
     return { ok: false, conflict: false, reason: "invalid_reservation_response" };

@@ -44,3 +44,28 @@ This is meaningful PostgreSQL execution and concurrency testing of the proposed 
 The function remains review-only. No migration was applied to Supabase, no production Edge Function was deployed, no payment or enrolment row was changed, and PR #31 remains draft and unmerged.
 
 Before any production migration is considered, independently reconcile the fixture against the complete production schema and triggers, test the real bundle-anchor policy and retry/reconciliation workflow, review the SQL and Edge Function together, and obtain explicit production-change approval. Do not merge or deploy the STK source while production lacks the RPC.
+
+
+## Bundle reservation overlap remediation and verification
+
+The reservation contract has now been extended in branch source to accept the complete reservation scope:
+
+- Single-course purchase supplies one course UUID.
+- All-courses bundle supplies all seven server-defined course UUIDs while retaining the first course as the payment-row anchor.
+- The synthetic RPC validates a non-null, unique scope of 1–7 course IDs, requires the anchor to be the first entry, and requires exactly seven IDs for the trusted bundle marker.
+- It acquires advisory transaction locks for every course in sorted UUID order, preventing lock-order deadlocks.
+- Pending STK checks now reject a single-course request that overlaps a pending bundle and reject a bundle that overlaps a pending single-course payment.
+
+Regression tests now cover both bundle/single orderings, the existing same-course concurrency case, and a concurrent bundle-versus-single overlap.
+
+GitHub Actions run **53286686895** completed successfully:
+- PostgreSQL 16 schema, validation, rollback, privilege and acceptance tests: passed.
+- PostgreSQL 16 same-course and bundle/single concurrency tests: passed.
+- PostgreSQL 17 schema, validation, rollback, privilege and acceptance tests: passed.
+- PostgreSQL 17 same-course and bundle/single concurrency tests: passed.
+
+The final run is on branch head `02f29fa95d28b929bbbe18ff7c1e6acbf83de6ba`: https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53286686895
+
+The first attempt exposed a test-harness mismatch (the concurrency script still called the old RPC signature) and a shell quoting error. Both were corrected; the successful run above is against the corrected script and current head.
+
+This is still synthetic-schema evidence only. It does not establish compatibility with every live production payment trigger, index, grant, callback behaviour or deployed Edge Function. The RPC remains absent from production. Do not deploy or merge the branch STK function until the production schema compatibility review and the remaining release gates are completed.

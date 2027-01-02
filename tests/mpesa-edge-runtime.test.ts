@@ -154,3 +154,27 @@ Deno.test("actual callback handler: rejects malformed JSON and malformed callbac
   assertEquals(malformedShape.status, 400);
   assertEquals(await malformedShape.json(), { error: "Invalid callback structure" });
 });
+
+
+Deno.test("actual callback handler: acknowledges unknown checkout without changing course access", async () => {
+  const calls: string[] = [];
+  const query = {
+    select(_columns: string) { calls.push("select"); return this; },
+    eq(column: string, value: string) { calls.push(`eq:${column}:${value}`); return this; },
+    async maybeSingle() { calls.push("maybeSingle"); return { data: null, error: null }; },
+  };
+  const handler = createMpesaCallbackHandler({
+    getEnv: callbackEnv(),
+    createAdminClient: (() => ({ from(table: string) { calls.push(`from:${table}`); return query; } })) as never,
+    fetchImpl: (() => { throw new Error("Safaricom must not be called for an unknown payment"); }) as never,
+    now: () => new Date("2027-01-02T00:00:00Z"),
+  });
+  const response = await handler(new Request("https://edge.test/mpesa-callback", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ Body: { stkCallback: { CheckoutRequestID: "ws_CO_unknown", ResultCode: 0 } } }),
+  }));
+  assertEquals(response.status, 200);
+  assertEquals(await response.json(), { ResultCode: 0, ResultDesc: "No matching payment record" });
+  assertEquals(calls[0], "from:payments");
+  assertEquals(calls.includes("from:course_enrollments"), false);
+});

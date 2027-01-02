@@ -375,3 +375,14 @@ The first dependency-corrected Deno run [53289517686](https://github.com/MARTINM
 - Remaining handler coverage includes successful and failed callback database writes, Safaricom STK Query outcomes, Supabase errors, duplicate/replay receipt handling and enrolment repair after verified payment. This remains test-only and does not establish live webhook authenticity or full production integration.
 
 No live Edge Function deployment, Supabase migration, payment/enrolment/certificate mutation, PR merge or Vercel production deployment was performed. Supabase Free/no-spend remains in force.
+
+
+## Expanded M-Pesa callback handler regression — 2 January 2027
+
+- Extended the handler-level Deno tests to cover successful callback verification and enrolment, failed callback rejection, amount mismatch/manual-review routing, verified retry/enrolment repair, Safaricom identifier mismatch, payment update failure and enrolment write failure.
+- Workflow [53290471268](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53290471268) passed: **23 Deno-native tests, 0 failures**, Node helper tests passed, and both actual Edge Function entrypoints passed type-checking.
+- Callback timestamps now use the injected clock consistently.
+- PostgreSQL callback persistence and concurrency tests separately passed at [53290354627](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53290354627).
+- Scope remains synthetic: the handler tests use fake Supabase and Safaricom dependencies. Live PostgREST, production Safaricom, webhook authenticity and production security-policy behaviour remain unverified.
+
+No production Edge Function, database migration, payment, enrolment or certificate mutation was performed.

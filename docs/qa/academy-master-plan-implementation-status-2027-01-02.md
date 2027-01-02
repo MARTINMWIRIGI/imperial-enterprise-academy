@@ -547,3 +547,9 @@ A grouped read-only catalog query resolved an earlier counting error. The 32 dir
 - Confirmed lesson-progress UPDATE fires an automatic certificate-issuance trigger. Account-closure redaction must avoid accidental issuance.
 - Added the function ACL inventory, trigger list, side-effect risks and release gates to the live-schema reconciliation document; added ten disposable regression cases to the account-closure test plan.
 - No production function, trigger, ACL, RLS policy or data was changed.
+
+
+### Direct-write restriction regression added — 2 January 2027
+
+- Expanded the synthetic role/Storage matrix to assert no direct INSERT/UPDATE/DELETE privileges for anon, authenticated, admin, finance reviewer, moderator or service_role on retained-history and private Storage fixture tables. A narrowly scoped server-side closure path remains a separate design gate.
+- This is fixture-only privilege testing. It does not revoke or change live Supabase grants. CI run 53224521452 is pending.

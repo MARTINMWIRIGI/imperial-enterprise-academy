@@ -538,3 +538,12 @@ A grouped read-only catalog query resolved an earlier counting error. The 32 dir
 - The latest assessment-bank static validation on the same branch update, run [53223714228](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53223714228), passed.
 - The last changed SQL contract suites have separately passed on both PostgreSQL 16 and 17: atomicity/staff blockers run `53222994815`, role/Storage matrix run `53223133092`, M-Pesa single/bundle reconciliation run `53223612197`. Assessment SQL integration and static checks on the M-Pesa test commit also passed (`53223612217`, `53223612233`).
 - All current work remains documentation, synthetic test fixtures and read-only audits. No live production migration, RLS/grant/function/trigger update, Edge Function redeployment, Auth deletion, learner-data write, Storage change, deployment or merge has occurred.
+
+
+### SECURITY DEFINER and certificate trigger audit — 2 January 2027
+
+- Read-only catalog inspection identified nine public SECURITY DEFINER functions and checked their effective EXECUTE privileges for anon, authenticated and service_role.
+- Confirmed public certificate verification currently exposes `learner_name`; automatic certificate issuance assumes exactly nine modules; manual eligibility counts all modules/quizzes; and a separate BEFORE INSERT validator independently checks eligibility. These three paths can disagree.
+- Confirmed lesson-progress UPDATE fires an automatic certificate-issuance trigger. Account-closure redaction must avoid accidental issuance.
+- Added the function ACL inventory, trigger list, side-effect risks and release gates to the live-schema reconciliation document; added ten disposable regression cases to the account-closure test plan.
+- No production function, trigger, ACL, RLS policy or data was changed.

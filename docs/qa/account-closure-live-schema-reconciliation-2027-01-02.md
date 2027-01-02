@@ -136,3 +136,35 @@ Selected SECURITY DEFINER function-body findings:
 - The inspected SECURITY DEFINER routines set `search_path` explicitly (mostly `public`; the Auth profile trigger uses an empty search path). Keep schema qualification and a controlled path, and review every EXECUTE grant after any migration.
 
 These findings increase the priority of a dedicated least-privilege regression suite and function-level role tests. They do not authorize a production grant change.
+
+
+## 10. Frontend ownership and attribution call-path reconciliation
+
+A read-only source inspection of the current branch mapped the following direct browser dependencies. These are the first consumer set to migrate together with the database contract; changing only table columns/RLS would break these screens or leave identity joins in place.
+
+| Frontend file | Live access pattern | Closure migration consequence |
+|---|---|---|
+| `src/components/StudentLearning.tsx` | Reads reader data, enrolments, lesson progress, certificates, payments, profile; writes reader data and lesson progress; calls `get_certificate_eligibility`; signs URLs from `academy-private` | Must resolve active subject server-side; certificates/payments need subject-aware RLS; remove profile dependency for closed subjects; Storage signed-URL request must reject closed subjects |
+| `src/components/AIChallenge.tsx` | Reads challenge enrolment/progress/daily work by `user_id`; upserts daily work and progress on `user_id,day_id`; updates completion | All ownership filters and conflict targets need retained-subject redesign; reflection must be redacted |
+| `src/components/AdminChallengeManager.tsx` | Admin loads enrolments/progress/reviews and profiles; joins by `user_id`; upserts review with learner `user_id` and staff `reviewed_by` | Must display pseudonymous retained learners without profile join; keep staff reviewer reference distinct and auditable |
+| `src/components/AdminWorkspace.tsx` | Loads payments/sessions/certificates; verifies payment then separately upserts course enrolment; sets `verified_by`; issues certificates by user UUID | Payment verification + enrolment currently span separate browser calls; closure must wait for reconciliation; staff verifier remains separate; certificate admin flow needs active-user/subject validation |
+| `src/components/CertificateVerification.tsx` | Calls public `verify_course_certificate` RPC | Update output contract/UI together; no holder PII by default |
+| `src/components/CommunityHub.tsx` | Loads posts/replies/reports; creates posts/replies/reports with user UUID; displays “You” by comparing raw `user_id` | Preserve safe thread state while replacing author identity with neutral label; redact free text; moderator/report scope must remain separate |
+| `src/components/FinalProjectSubmission.tsx` | Reads own submission/review and creates submission using `user_id` | Preserve safe project/assessment metadata, redact personal content/URLs; closed users cannot retrieve feedback |
+| `src/components/LearnerGrowthHub.tsx` | Reads/writes portfolio items and weekly missions by `user_id`; conflict target user/week | Subject-aware uniqueness; redact title/skill/outcome when identifying; retain week/completion metadata |
+| `src/components/ProjectReviewManager.tsx` | Loads submissions, joins profiles by learner UUID, reads reviews, upserts review with `reviewer_id` | Replace profile join with neutral retained-subject label; reviewer is staff identity and must not be anonymised as a learner |
+| `src/components/EnrollmentManager.tsx` | Upserts course enrolment on `course_id,user_id` | Conflict target and ownership resolution need active-subject-aware replacement |
+| `src/components/QuizPlayer.tsx` | Loads quiz/questions and submits quiz attempts; current branch includes review feedback flow | Submission must remain server-derived; historical attempts/snapshots stay immutable; closed learner cannot request feedback |
+| `src/components/StkCheckout.tsx` | Creates payment through the current checkout invocation path | Confirm Edge Function contract and pending payment lifecycle before closure; do not clear payer identity while a callback is unresolved |
+| `src/components/LearningManager.tsx` | Admin edits course/module/lesson metadata and uploads to `academy-private`; writes lesson `resource_path` | Course-owned lesson files are not learner artifacts; preserve them and keep admin-only upload policy |
+| `src/App.tsx` | Loads profiles/roles, performs admin course management, reads answer-key presence and updates profile | Admin role/profile handling is separate from learner closure; answer-key table grants/policies require independent least-privilege validation |
+
+### Specific cross-system blockers from the call paths
+
+1. `AdminWorkspace.tsx` marks a payment verified and then separately upserts enrolment. A failure between these operations can leave a verified payment without its expected enrolment. Closure must block until the reconciliation is repaired; the current synthetic contract already tests this state but the live browser/Edge flow still needs a transactional or idempotent reconciliation design.
+2. Several admin screens join learner records to `profiles` by Auth UUID. These joins must be replaced with a deliberately neutral retained-subject label; do not retain the full profile just to keep admin screens rendering.
+3. Learner upserts depend on current unique constraints (`user_id,day_id`, `user_id,lesson_id`, `user_id,week_start`, `course_id,user_id`, and `user_id`). Migration and frontend conflict targets must be released together.
+4. `StudentLearning.tsx` creates signed URLs from the private bucket. A subject-aware database policy alone does not prove Storage object authorization; test the signed URL creation and expiry path after closure.
+5. The public certificate verification component must be updated with the RPC to avoid expecting or displaying `learner_name`.
+
+This source review is a static call-path inventory, not browser QA. It does not prove every dynamic branch, Edge Function or external integration has been inspected. No frontend source code was changed in this step.

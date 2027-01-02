@@ -131,7 +131,7 @@ BEGIN
     '00000000-0000-0000-0000-000000000006',
     'f5693bc8-5d80-4e6b-82c1-99d85d27be4b',
     ARRAY['f5693bc8-5d80-4e6b-82c1-99d85d27be4b']::uuid[],
-    299, 'single overlaps bundle', '254712345678', 'production'
+    1999, 'single overlaps bundle', '254712345678', 'production'
   );
   IF NOT r.already_pending THEN RAISE EXCEPTION 'single overlapping pending bundle was not blocked'; END IF;
 
@@ -140,7 +140,7 @@ BEGIN
     '00000000-0000-0000-0000-000000000007',
     '2d3e4037-3021-4709-9e1e-f398ac632311',
     ARRAY['2d3e4037-3021-4709-9e1e-f398ac632311']::uuid[],
-    299, 'single before bundle', '254712345678', 'production'
+    2999, 'single before bundle', '254712345678', 'production'
   );
   IF r.already_pending THEN RAISE EXCEPTION 'new single reservation was incorrectly blocked'; END IF;
   SELECT * INTO r FROM public.create_mpesa_stk_payment(

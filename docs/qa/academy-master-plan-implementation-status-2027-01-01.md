@@ -386,3 +386,19 @@ No live Edge Function deployment, Supabase migration, payment/enrolment/certific
 - Scope remains synthetic: the handler tests use fake Supabase and Safaricom dependencies. Live PostgREST, production Safaricom, webhook authenticity and production security-policy behaviour remain unverified.
 
 No production Edge Function, database migration, payment, enrolment or certificate mutation was performed.
+
+
+## Account-closure consolidated regression workflow added — 2 January 2027
+
+Added `.github/workflows/account-closure-master-regression.yml` to execute all six existing synthetic account-closure regression families in isolated PostgreSQL databases on PostgreSQL 16 and 17:
+
+1. atomic closure, blockers, rollback, replay protection and concurrent requests;
+2. certificate privacy and post-closure verification continuity;
+3. content redaction and staff attribution;
+4. quiz and AI challenge history retention;
+5. M-Pesa single-course and all-course bundle reconciliation gates;
+6. learner/admin/finance/moderator/service-role and private Storage isolation.
+
+Workflow [53290558591](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53290558591) has been created and is running/queued on PostgreSQL 17 and 16. Results are not yet available, so no pass is claimed. All schemas and data in this workflow are synthetic disposable fixtures; this is not production account-closure implementation or schema parity certification.
+
+No production account, Auth identity, learner history, payment, certificate, storage object or database was changed.

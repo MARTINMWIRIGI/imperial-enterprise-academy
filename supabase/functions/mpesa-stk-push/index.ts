@@ -59,8 +59,10 @@ Deno.serve(async (req: Request) => {
   let course: { id: string; title: string; price_kes: number; status: string } | null = null;
   let amountKes = 0;
   const bundleMarker = "ACADEMY_ALL_COURSES_BUNDLE_V1";
+  let reservationCourseIds: string[] = [];
   if (bundleCode === "all_courses_2026") {
     const bundleCourseIds = ["55d9d3fe-4ddd-4efa-a729-5f035f79c1ae","498546fc-e547-4f7c-8539-1731cc520b93","cb46031f-65f1-49bb-9927-1d0b40503b80","2d3e4037-3021-4709-9e1e-f398ac632311","f5693bc8-5d80-4e6b-82c1-99d85d27be4b","2c9685c8-c49a-4241-9d94-67d7aabb7eff","40809cc7-84bd-42c5-85ef-574f672f9384"];
+    reservationCourseIds = bundleCourseIds;
     const { data: bundleCourses, error: bundleError } = await admin.from("courses")
       .select("id,title,price_kes,status").in("id", bundleCourseIds).eq("status", "published");
     if (bundleError || !bundleCourses || bundleCourses.length !== 7 || bundleCourses.some((item) => !Number.isInteger(item.price_kes) || item.price_kes <= 0)) {
@@ -78,12 +80,14 @@ Deno.serve(async (req: Request) => {
     }
     course = singleCourse;
     amountKes = singleCourse.price_kes;
+    reservationCourseIds = [singleCourse.id];
   }
   // Reserve the payment atomically in Postgres. A read-then-insert check here
   // would allow two concurrent requests to both create a pending payment.
   const reservation = await reserveStkPayment(admin, {
     p_user_id: authData.user.id,
     p_course_id: course.id,
+    p_reservation_course_ids: reservationCourseIds,
     p_amount_kes: amountKes,
     p_learner_note: bundleCode === "all_courses_2026" ? bundleMarker : "Daraja production STK Push",
     p_mpesa_phone_number: phone,

@@ -69,6 +69,34 @@ BEGIN
     IF SQLERRM = 'null user unexpectedly accepted' THEN RAISE; END IF;
   END;
 
+  BEGIN
+    PERFORM * FROM public.create_mpesa_stk_payment(
+      '00000000-0000-0000-0000-000000000003',
+      '10000000-0000-0000-0000-000000000003', 299, 'null phone', NULL, 'production'
+    );
+    RAISE EXCEPTION 'null phone unexpectedly accepted';
+  EXCEPTION WHEN raise_exception THEN
+    IF SQLERRM = 'null phone unexpectedly accepted' THEN RAISE; END IF;
+  END;
+  BEGIN
+    PERFORM * FROM public.create_mpesa_stk_payment(
+      '00000000-0000-0000-0000-000000000003',
+      '10000000-0000-0000-0000-000000000003', 299, 'null environment', '254712345678', NULL
+    );
+    RAISE EXCEPTION 'null environment unexpectedly accepted';
+  EXCEPTION WHEN raise_exception THEN
+    IF SQLERRM = 'null environment unexpectedly accepted' THEN RAISE; END IF;
+  END;
+  BEGIN
+    PERFORM * FROM public.create_mpesa_stk_payment(
+      '00000000-0000-0000-0000-000000000003',
+      NULL, 299, 'null course', '254712345678', 'production'
+    );
+    RAISE EXCEPTION 'null course unexpectedly accepted';
+  EXCEPTION WHEN raise_exception THEN
+    IF SQLERRM = 'null course unexpectedly accepted' THEN RAISE; END IF;
+  END;
+
   -- A trigger failure rolls back the insert; no partial row remains.
   CREATE FUNCTION public.reject_test_reservation()
   RETURNS trigger LANGUAGE plpgsql AS $trigger$

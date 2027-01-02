@@ -207,3 +207,40 @@ The live catalog contains 71 public policies across 27 RLS-enabled tables. The c
 - The current preview path depends on `has_published_preview_lesson(uuid)`, a SECURITY DEFINER helper executable by anon/authenticated. Preserve only the intended public curriculum preview, not learner identity or progress.
 - The current `payments` INSERT policy is a direct browser path for pending rows, while the AdminWorkspace UI separately verifies payment and upserts enrolment. The actual M-Pesa Edge Function path and the browser/admin path must be reconciled before closure design.
 - Test each command separately. A SELECT-only test does not prove INSERT/UPDATE/DELETE safety.
+
+
+## 12. Live M-Pesa Edge Function and payment-state reconciliation
+
+Read-only Edge Function retrieval confirmed:
+- `mpesa-stk-push` is ACTIVE version 19, JWT verification enabled.
+- `mpesa-callback` is ACTIVE version 16, JWT verification disabled for the Safaricom webhook.
+- The live payment table has `user_id` NOT NULL CASCADE, `course_id` NOT NULL, `amount_kes`, `status`, `learner_note`, `admin_note`, `verified_at`, nullable `verified_by`, payer phone, checkout/merchant IDs, receipt, result code/description, transaction date, raw callback JSON and environment.
+
+### Observed callback sequence
+
+1. STK Push validates the bearer token by calling Auth `getUser`, derives the payer's Auth UUID server-side, validates Kenyan phone, checks a published course or all-course bundle, creates a pending payment row, calls Safaricom and then saves the CheckoutRequestID.
+2. The public callback looks up the payment by CheckoutRequestID and `payment_method='mpesa_stk'`. Non-zero callback results mark a pending payment rejected and store the callback payload.
+3. Successful callback metadata is checked for receipt, exact amount and normalized payer phone against the pending payment.
+4. If metadata mismatches, the callback stores the raw payload and a manual-review description without marking the payment verified.
+5. Before granting access, the callback performs a Safaricom STK query for the CheckoutRequestID. If Safaricom confirmation is unavailable/non-successful, it leaves the payment unresolved and returns an acknowledgement or retryable error.
+6. On confirmed success, it updates the payment to `verified` and stores receipt/result/transaction date/raw callback payload. It then separately upserts one or seven course enrolments. If the upsert fails, the payment remains verified and the callback returns an error intended to cause retry. A repeated callback can re-run the enrolment upsert.
+
+### Closure-critical consequences
+
+- **There is no explicit `enrolment_reconciled` field in the live payments table.** The closure service must derive reconciliation by checking the expected course-enrolment rows for the payment, not infer it from `status='verified'`.
+- The payment update and enrolment upsert are separate network/database operations, not one SQL transaction. A verified-but-not-enrolled state is a real possible intermediate state and must block closure until the expected enrolments exist.
+- The all-course bundle is encoded in `learner_note='ACADEMY_ALL_COURSES_BUNDLE_V1'`; the callback uses this marker to determine that seven enrolments are expected. Do not redact/clear this marker before callback completion and enrolment reconciliation. If it is considered an unnecessary note later, replace it with a structured non-PII transaction-kind field before removing it.
+- Bundle handling uses a fixed list of seven course UUIDs and a fixed bundle amount. Reconcile these IDs and bundle definition against the current published course catalogue before any migration; do not assume a bundle is a single-course enrolment.
+- Raw callback JSON and `mpesa_phone_number` are PII-bearing fields. Redact only after the payment is fully settled/reconciled and after the finance retention allow-list is approved. Receipt, amount, course, payment status and transaction timestamp may be legitimate evidence, subject to qualified review.
+- The database trigger `enforce_mpesa_stk_verification()` checks that an STK payment marked verified has `mpesa_result_code=0` and a nonblank receipt. It does not itself validate amount, phone or enrolment; those checks reside in the Edge Function and must be covered by integration tests.
+- Callback `verify_jwt=false` is expected for the provider webhook. Do not turn JWT verification on without changing Safaricom's callback integration. The callback's protection relies on matching a pending checkout request and confirming the transaction with Safaricom before verification; preserve that verification gate.
+- The current browser admin payment path also separately updates payment status and upserts enrolment. Reconcile this manual/admin path with the callback's retry contract so a closure check sees a consistent expected-enrolment set.
+
+### Required tests before implementation
+
+1. Model single-course and seven-course bundle payments separately, including callback retry after payment verification but before enrolment upsert.
+2. Assert that closure blocks while CheckoutRequestID exists and payment remains pending/manual-review/unresolved.
+3. Assert that closure blocks verified payments missing any expected bundle enrolment.
+4. Assert that callback retry after closure has begun cannot recreate enrolments or reattach identity; closure must not begin until callback lifecycle is quiescent.
+5. Assert that the bundle classification marker survives until reconciliation; later redaction must preserve an approved structured transaction type.
+6. Test duplicate callback delivery, amount/phone/receipt mismatch, Safaricom query timeout/non-success and callback arriving after manual payment review.

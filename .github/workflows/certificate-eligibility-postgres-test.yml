@@ -1,0 +1,67 @@
+name: Certificate eligibility PostgreSQL integration tests
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/certificate-eligibility-postgres-test.yml"
+      - "supabase/review/certificate-eligibility-unification-draft.sql"
+      - "scripts/qa/fixtures/certificate_production_schema.sql"
+      - "scripts/qa/tests/certificate_production_migration.sql"
+      - "scripts/qa/tests/certificate_production_concurrency.sh"
+  push:
+    branches:
+      - "academy/**"
+    paths:
+      - ".github/workflows/certificate-eligibility-postgres-test.yml"
+      - "supabase/review/certificate-eligibility-unification-draft.sql"
+      - "scripts/qa/fixtures/certificate_production_schema.sql"
+      - "scripts/qa/tests/certificate_production_migration.sql"
+      - "scripts/qa/tests/certificate_production_concurrency.sh"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  certificate-eligibility:
+    name: PostgreSQL ${{ matrix.postgres-version }} certificate contract
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        postgres-version: [16, 17]
+    services:
+      postgres:
+        image: postgres:${{ matrix.postgres-version }}
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: academy_test_password
+          POSTGRES_DB: certificate_eligibility_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d certificate_eligibility_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      PGHOST: localhost
+      PGPORT: 5432
+      PGUSER: postgres
+      PGPASSWORD: academy_test_password
+      PGDATABASE: certificate_eligibility_test
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client
+      - name: Build production-shaped disposable schema
+        run: psql -v ON_ERROR_STOP=1 -f scripts/qa/fixtures/certificate_production_schema.sql
+      - name: Apply review-only certificate SQL draft to disposable database
+        run: psql -v ON_ERROR_STOP=1 -f supabase/review/certificate-eligibility-unification-draft.sql
+      - name: Test 7, 9 and 10 module structures, trigger issuance, manual idempotency and eligibility rules
+        run: psql -v ON_ERROR_STOP=1 -f scripts/qa/tests/certificate_production_migration.sql
+      - name: Test concurrent certificate issuance
+        run: bash scripts/qa/tests/certificate_production_concurrency.sh

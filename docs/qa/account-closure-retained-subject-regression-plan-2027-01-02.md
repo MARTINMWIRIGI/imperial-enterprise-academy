@@ -184,3 +184,10 @@ Add disposable PostgreSQL tests for the following behaviours:
 ### 6H. Retained-history direct-write privilege contract
 
 The role matrix now also asserts that anon, authenticated learners, admin, finance reviewer, moderator and service_role do not receive direct INSERT/UPDATE/DELETE table privileges on the synthetic retained-subject, academic, finance, community or private Storage records. Any future closure/anonymisation operation must be exposed only through a narrowly scoped, reviewed server-side workflow rather than direct client writes. This fixture intentionally models a read-only contract; production grants must be reconciled separately with legitimate active learner workflows and service operations.
+
+
+### Content deletion/cascade protection added — 2 January 2027
+
+- Fresh read-only FK inventory mapped all 22 application references to `auth.users` and 18 public-to-public relationships, including cascade chains that can destroy learner history independently of account closure.
+- Added a synthetic content archive contract that blocks hard deletion of courses, modules, lessons, quizzes, questions, challenge days and community posts while retained evidence exists; archive-state updates preserve enrolments, certificates, progress, attempts, reviews, payments, sessions and moderation records.
+- New PostgreSQL 16/17 workflow [53224923498](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53224923498) is queued at this update. No live FK, content record or deletion policy has been changed.

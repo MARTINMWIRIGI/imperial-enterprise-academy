@@ -10,6 +10,7 @@ on:
       - "supabase/functions/mpesa-callback/index.ts"
       - "supabase/functions/mpesa-stk-push/index.ts"
       - "tests/mpesa-verification.test.mjs"
+      - "tests/mpesa-edge-runtime.test.ts"
       - ".github/workflows/mpesa-verification-tests.yml"
   push:
     branches:
@@ -45,5 +46,7 @@ jobs:
           deno-version: v2.x
       - name: Install package.json dependencies for Deno Node compatibility
         run: deno install --node-modules-dir=auto
+      - name: Run M-Pesa validation tests under Deno
+        run: deno test --allow-read tests/mpesa-edge-runtime.test.ts
       - name: Type-check M-Pesa Edge Functions
         run: deno check supabase/functions/mpesa-callback/index.ts supabase/functions/mpesa-stk-push/index.ts

@@ -16,9 +16,11 @@ Scope: review branch only; no production deployment or database changes.
 
 ## Verification
 
-- A local Node.js smoke test of the callback validation logic passed 9 assertions, including null/missing result codes, a valid callback, amount mismatch, invalid stored phone and missing receipt.
-- GitHub Actions run discovery for the latest commit did not return a workflow run. The latest combined commit status reports only a failed Vercel status pointing to the existing build-rate-limit/upgrade page; it does not show a result for the M-Pesa unit-test workflow.
-- Therefore the new branch unit suite and TypeScript build are **not yet CI-verified**. The smoke test is not a substitute for the repository's full test workflow or Deno/Supabase Edge Runtime integration.
+- A local Node.js validation suite passed 9/9 focused cases against the helper source, covering result-code parsing, missing/invalid metadata, exact amount, receipt validation and Kenyan phone normalisation.
+- During continuation, source inspection found and corrected an incomplete integration: the callback still referenced the removed metadata parser and an undefined variable. The callback now consumes the validator's discriminated result and routes failures to manual review.
+- The non-success callback path now checks whether the conditional pending-to-rejected update actually persisted; database errors or unexpected state changes return a retryable HTTP 500 rather than silently acknowledging an unrecorded failure.
+- GitHub Actions run discovery for the latest commits did not return a workflow run. The combined commit status reports only a failed Vercel status pointing to the existing build-rate-limit/upgrade page; it does not show a result for the M-Pesa unit-test workflow.
+- Therefore the repository's full branch unit suite, TypeScript build and Deno/Supabase Edge Runtime integration are **not yet CI-verified**. The local helper tests do not substitute for those checks.
 
 ## Remaining callback integration gates
 

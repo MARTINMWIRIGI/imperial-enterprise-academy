@@ -575,3 +575,14 @@ PR #31 remains open, draft and unmerged. Latest checked branch head before this 
 - Confirmed the main identity dependencies in StudentLearning, AIChallenge, AdminChallengeManager, AdminWorkspace, QuizPlayer, CommunityHub, FinalProjectSubmission, ProjectReviewManager, LearnerGrowthHub, LearningManager, EnrollmentManager, StkCheckout and CertificateVerification.
 - Recorded two cross-cutting risks: lesson-progress redaction can invoke the live certificate trigger; and curriculum deletion/cascades must not destroy retained assessment or progress history.
 - The review is static source inspection, not browser E2E. Runtime policy tests and the complete migration design remain release gates.
+
+## 2027-01-02 continuation — frontend and privileged-function inventory
+
+- Inspected all 26 TypeScript/TSX/JavaScript/JSX source files in the branch tree for direct Supabase table/RPC/Auth/Storage calls and explicit learner/staff identity references.
+- Added `docs/qa/account-closure-frontend-and-privileged-function-inventory-2027-01-02.md` with a file-by-file dependency matrix, limitations, SECURITY DEFINER function grants, six public trigger dependencies, certificate rule mismatch and migration release gates.
+- Confirmed source dependencies in StudentLearning, AIChallenge, AdminChallengeManager, AdminWorkspace, AssessmentManager, QuizPlayer, CertificateVerification, EnrollmentManager, FinalProjectSubmission, ProjectReviewManager, CommunityHub, LearnerGrowthHub, LearningManager and StkCheckout. The remaining inspected files had no direct matching data-access calls in the scan; indirect/prop-driven dependencies remain to be checked.
+- Re-read live SECURITY DEFINER grants. Public verification and preview helpers are anon-callable; eligibility, manual issuance and quiz submission are authenticated-callable and must retain tested internal authorization. Trigger helpers are not browser-callable under their current grants.
+- Identified a certificate eligibility inconsistency: automatic issuance assumes exactly nine modules at positions 1–9, while the eligibility RPC counts all lessons and published quizzes; the certificate insert trigger enforces its own rules. A canonical course/version-specific eligibility contract is now an explicit release gate.
+- Latest documentation commit: `725c7c3757f749546e16b05cb46185c23a93fba9`.
+- GitHub reported no workflow runs associated with this documentation-only commit at the time of inspection. This is not a new application build or migration test.
+- PR #31 remains open, draft and unmerged. No production database, Auth, Storage, payment, Edge Function, or deployment changes were performed. Supabase Free remains the target.

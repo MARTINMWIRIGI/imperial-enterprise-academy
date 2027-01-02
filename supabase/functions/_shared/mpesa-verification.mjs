@@ -23,3 +23,8 @@ export function correlateStkQuery(expected, queryData) {
 export function isTerminalVerifiedPayment(status) {
   return status === "verified";
 }
+
+export function canTransitionToVerified(status) {
+  // A confirmed success callback may arrive after an earlier timeout/failure callback.
+  return status === "pending" || status === "rejected";
+}

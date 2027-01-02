@@ -106,18 +106,31 @@ BEGIN
     IF SQLERRM = 'null course unexpectedly accepted' THEN RAISE; END IF;
   END;
 
+  -- Single-course reservations must match the current published course price.
+  BEGIN
+    PERFORM * FROM public.create_mpesa_stk_payment(
+      '00000000-0000-0000-0000-000000000003',
+      '10000000-0000-0000-0000-000000000003',
+      ARRAY['10000000-0000-0000-0000-000000000003']::uuid[],
+      298, 'wrong course price', '254712345678', 'production'
+    );
+    RAISE EXCEPTION 'incorrect course price unexpectedly accepted';
+  EXCEPTION WHEN raise_exception THEN
+    IF SQLERRM = 'incorrect course price unexpectedly accepted' THEN RAISE; END IF;
+  END;
+
   -- Bundle reservation blocks every included single-course reservation.
   SELECT * INTO r FROM public.create_mpesa_stk_payment(
     '00000000-0000-0000-0000-000000000006',
-    '20000000-0000-0000-0000-000000000001',
-    ARRAY['20000000-0000-0000-0000-000000000001','20000000-0000-0000-0000-000000000002','20000000-0000-0000-0000-000000000003','20000000-0000-0000-0000-000000000004','20000000-0000-0000-0000-000000000005','20000000-0000-0000-0000-000000000006','20000000-0000-0000-0000-000000000007']::uuid[],
+    '55d9d3fe-4ddd-4efa-a729-5f035f79c1ae',
+    ARRAY['55d9d3fe-4ddd-4efa-a729-5f035f79c1ae','498546fc-e547-4f7c-8539-1731cc520b93','cb46031f-65f1-49bb-9927-1d0b40503b80','2d3e4037-3021-4709-9e1e-f398ac632311','f5693bc8-5d80-4e6b-82c1-99d85d27be4b','2c9685c8-c49a-4241-9d94-67d7aabb7eff','40809cc7-84bd-42c5-85ef-574f672f9384']::uuid[],
     8499, 'ACADEMY_ALL_COURSES_BUNDLE_V1', '254712345678', 'production'
   );
   IF r.already_pending THEN RAISE EXCEPTION 'new bundle reservation was incorrectly blocked'; END IF;
   SELECT * INTO r FROM public.create_mpesa_stk_payment(
     '00000000-0000-0000-0000-000000000006',
-    '20000000-0000-0000-0000-000000000005',
-    ARRAY['20000000-0000-0000-0000-000000000005']::uuid[],
+    'f5693bc8-5d80-4e6b-82c1-99d85d27be4b',
+    ARRAY['f5693bc8-5d80-4e6b-82c1-99d85d27be4b']::uuid[],
     299, 'single overlaps bundle', '254712345678', 'production'
   );
   IF NOT r.already_pending THEN RAISE EXCEPTION 'single overlapping pending bundle was not blocked'; END IF;
@@ -125,15 +138,15 @@ BEGIN
   -- A pending single course blocks a bundle that includes it.
   SELECT * INTO r FROM public.create_mpesa_stk_payment(
     '00000000-0000-0000-0000-000000000007',
-    '20000000-0000-0000-0000-000000000004',
-    ARRAY['20000000-0000-0000-0000-000000000004']::uuid[],
+    '2d3e4037-3021-4709-9e1e-f398ac632311',
+    ARRAY['2d3e4037-3021-4709-9e1e-f398ac632311']::uuid[],
     299, 'single before bundle', '254712345678', 'production'
   );
   IF r.already_pending THEN RAISE EXCEPTION 'new single reservation was incorrectly blocked'; END IF;
   SELECT * INTO r FROM public.create_mpesa_stk_payment(
     '00000000-0000-0000-0000-000000000007',
-    '20000000-0000-0000-0000-000000000001',
-    ARRAY['20000000-0000-0000-0000-000000000001','20000000-0000-0000-0000-000000000002','20000000-0000-0000-0000-000000000003','20000000-0000-0000-0000-000000000004','20000000-0000-0000-0000-000000000005','20000000-0000-0000-0000-000000000006','20000000-0000-0000-0000-000000000007']::uuid[],
+    '55d9d3fe-4ddd-4efa-a729-5f035f79c1ae',
+    ARRAY['55d9d3fe-4ddd-4efa-a729-5f035f79c1ae','498546fc-e547-4f7c-8539-1731cc520b93','cb46031f-65f1-49bb-9927-1d0b40503b80','2d3e4037-3021-4709-9e1e-f398ac632311','f5693bc8-5d80-4e6b-82c1-99d85d27be4b','2c9685c8-c49a-4241-9d94-67d7aabb7eff','40809cc7-84bd-42c5-85ef-574f672f9384']::uuid[],
     8499, 'ACADEMY_ALL_COURSES_BUNDLE_V1', '254712345678', 'production'
   );
   IF NOT r.already_pending THEN RAISE EXCEPTION 'bundle overlapping pending single course was not blocked'; END IF;

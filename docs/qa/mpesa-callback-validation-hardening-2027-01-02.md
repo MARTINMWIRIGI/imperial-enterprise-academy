@@ -1,0 +1,33 @@
+# M-Pesa callback validation hardening
+
+Date: 2 January 2027  
+Branch: `academy/course-excellence-phase-1`  
+Scope: review branch only; no production deployment or database changes.
+
+## Changes
+
+- Added `supabase/functions/_shared/mpesa-callback-validation.mjs` with pure validation for callback result codes and payment metadata.
+- Callback result codes are accepted only as non-negative safe integers or digit-only strings. Missing and null values no longer coerce to a successful zero result.
+- Callback metadata must contain a positive whole-number amount equal to the reserved payment amount, a non-empty receipt, and a valid Kenyan phone number matching the stored payment phone after normalisation.
+- Missing, malformed, fractional, zero, mismatched amount, receipt or phone values fail closed into the existing manual-review path; they do not mark a payment verified or grant enrolment.
+- Integrated the helper into `supabase/functions/mpesa-callback/index.ts`.
+- Added unit cases to `tests/mpesa-verification.test.mjs` for malformed result codes, missing metadata, receipt, invalid amount and phone mismatches.
+- Added the helper path to both push and pull-request filters in `.github/workflows/mpesa-verification-tests.yml`.
+
+## Verification
+
+- A local Node.js smoke test of the callback validation logic passed 9 assertions, including null/missing result codes, a valid callback, amount mismatch, invalid stored phone and missing receipt.
+- GitHub Actions run discovery for the latest commit did not return a workflow run. The latest combined commit status reports only a failed Vercel status pointing to the existing build-rate-limit/upgrade page; it does not show a result for the M-Pesa unit-test workflow.
+- Therefore the new branch unit suite and TypeScript build are **not yet CI-verified**. The smoke test is not a substitute for the repository's full test workflow or Deno/Supabase Edge Runtime integration.
+
+## Remaining callback integration gates
+
+- Run the full `node --test tests/mpesa-verification.test.mjs` workflow on the branch and resolve any TypeScript/Deno import issues.
+- Test the callback against disposable Postgres with payment state transitions, receipt uniqueness, callback replay, concurrent callbacks, and enrolment upsert failure/repair.
+- Exercise Safaricom STK Query correlation for both CheckoutRequestID and MerchantRequestID using mocked provider responses.
+- Verify duplicate callbacks cannot overwrite a verified receipt or create duplicate enrolments.
+- Independently review callback authentication/replay controls and callback payload retention/access.
+
+## Release boundary
+
+No production payment, enrolment, learner, or course record was changed. No Supabase migration or Edge Function was deployed. The atomic STK reservation RPC is still absent from production, so the branch STK Edge Function must not be deployed or merged. PR #31 remains a review-only draft. No paid resources were created.

@@ -450,3 +450,12 @@ A grouped read-only catalog query resolved an earlier counting error. The 32 dir
 - Added policy coverage for active learner A/B isolation and retained progress after synthetic Auth identity deletion. The closed subject's rows remain in the database but are not visible to another learner.
 - These are contract-level synthetic tests only. They do not yet implement the complete closure RPC, payment gate, redaction engine, all-table mapping, storage changes or production RLS migration.
 - New certificate workflow and assessment regression workflows were still running/queued at the latest status check. No pass is claimed until both PostgreSQL matrix jobs complete.
+
+
+
+### Account-closure synthetic regression expansion — 2027-01-02
+- The first certificate/retained-progress CI attempt exposed a fixture RLS permission defect: learner SELECT on progress evaluated a retained-subject policy subquery without the required restricted subject-table grant. This is a test-harness defect, not evidence of a production database defect.
+- Corrected the synthetic fixture with `auth.uid()` schema/function permissions and a self-only active retained-subject SELECT policy. The corrected PostgreSQL 16/17 CI rerun is pending; the earlier failed run remains recorded and must not be described as a pass.
+- Added a synthetic M-Pesa closure reconciliation contract test covering pending payment, verified payment without matching enrolment, disputed payment, fully reconciled payment, and mismatched course/enrolment. It models the intended closure gate only; it does not implement or change the live M-Pesa callback or production closure RPC.
+- Added a PostgreSQL 16/17 workflow for that payment contract. Its run status is not yet confirmed.
+- No Supabase production writes, migrations, Auth deletion, payment changes, deployment, or PR merge were performed.

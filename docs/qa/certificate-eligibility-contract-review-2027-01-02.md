@@ -142,3 +142,16 @@ A fresh read-only constraint/column check confirms:
 **Recommended product rule for future catalogue safety:** require at least one published assessment for a course to qualify for certification, unless the course owner explicitly designates a formally assessed alternative. The current draft deliberately leaves zero-quiz courses vacuously complete; do not change this behaviour in production until the product owner approves the rule. Add a regression case for a zero-quiz course before any policy change.
 
 No production function, trigger, constraint, table, grant, policy, certificate or learner record was changed during this follow-up.
+
+
+## PostgreSQL 16/17 workflow wired and verified — 2 January 2027
+
+A dedicated GitHub Actions workflow is now committed at `.github/workflows/certificate-eligibility-postgres-test.yml`. It applies the review-only SQL draft only to disposable PostgreSQL service containers, then runs the production-shaped trigger/RPC test and simultaneous issuance race test.
+
+- Workflow [53289915764](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53289915764) completed successfully on both PostgreSQL 16 and 17.
+- Both versions built the production-shaped fixture, applied `supabase/review/certificate-eligibility-unification-draft.sql`, passed 7/9/10-module automatic trigger issuance, manual idempotency, learner eligibility read, latest-failed-capstone rejection and insert-guard tests, and passed the two-session concurrent issuance test.
+- The workflow is now path-triggered on relevant SQL, fixture, test and workflow changes, with manual dispatch also enabled.
+
+**What this establishes:** the proposed SQL compiles and behaves as expected against the production-shaped disposable fixture on two PostgreSQL major versions, including trigger and concurrency paths.
+
+**What it does not establish:** parity with every live production table constraint, RLS policy, grant, trigger, function owner, or application call path; it is not a staging rehearsal or production validation. The SQL remains in `supabase/review/` and has not been applied to Supabase. The product-owner decision on whether at least one published assessment must be required remains open, as does independent SQL review and the account-erasure retention design.

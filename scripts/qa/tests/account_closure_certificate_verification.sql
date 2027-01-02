@@ -77,3 +77,19 @@ begin
  if r ? 'learner_name' then raise exception 'Holder identity leaked after closure'; end if;
 end $after_delete$;
 select 'PASS: synthetic certificate verification remains valid after profile/Auth deletion and discloses no learner identity' as result;
+
+-- Closure redaction runs under an explicit transaction-local guard and must not invoke auto-issuance.
+do $closure_trigger_guard$
+declare before_count integer;
+begin
+ select count(*) into before_count from public.synthetic_certificate_issue_events;
+ perform set_config('academy.account_closure','on',true);
+ update public.lesson_progress
+ set lesson_ref='[redacted]'
+ where retained_subject_id='c1000000-0000-4000-8000-000000000001';
+ if (select count(*) from public.synthetic_certificate_issue_events)<>before_count then
+   raise exception 'Closure redaction unexpectedly invoked automatic certificate issuance';
+ end if;
+ perform set_config('academy.account_closure','off',true);
+end
+$closure_trigger_guard$;

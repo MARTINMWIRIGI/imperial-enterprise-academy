@@ -1,5 +1,6 @@
 import { createClient } from "npm:@supabase/supabase-js@2.121.0";
 import { reserveStkPayment } from "../_shared/stk-payment-reservation.mjs";
+import { classifyStkResponse } from "../_shared/stk-response-classification.mjs";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "https://academy.imperialenterprise.co.ke",
@@ -89,7 +90,7 @@ Deno.serve(async (req: Request) => {
     p_payment_environment: "production",
   });
   if (!reservation.ok && reservation.conflict) {
-    return json({ error: "You already have a recent pending STK request for this course. Wait for its result before trying again." }, 409);
+    return json({ error: "You already have an unresolved pending STK request for this course. Please contact Academy support to reconcile it before trying again." }, 409);
   }
   if (!reservation.ok) {
     return json({ error: "We could not safely reserve your payment request. Please try again shortly." }, 500);
@@ -120,13 +121,28 @@ Deno.serve(async (req: Request) => {
         TransactionDesc: bundleCode === "all_courses_2026" ? "Academy All Courses Bundle" : "Academy Course",
       }),
     });
-    const stkData = await stkResponse.json();
-    if (!stkResponse.ok || stkData.ResponseCode !== "0" || !stkData.CheckoutRequestID) {
+    let stkData: Record<string, unknown> | null = null;
+    try {
+      const parsed = await stkResponse.json();
+      if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) stkData = parsed as Record<string, unknown>;
+    } catch {
+      // A malformed response after submission is ambiguous: Safaricom may have accepted it.
+    }
+    const classification = classifyStkResponse(stkResponse.ok, stkData);
+    if (classification.kind === "definitive_rejection") {
       await admin.from("payments").update({
-        status: "rejected", mpesa_result_desc: String(stkData.errorMessage ?? stkData.ResponseDescription ?? "Safaricom could not start the payment prompt.").slice(0,1000),
-        admin_note: "Daraja production rejected the STK request.", updated_at: new Date().toISOString(),
-      }).eq("id", payment.id);
-      return json({ error: stkData.errorMessage ?? stkData.ResponseDescription ?? "Safaricom could not start the payment prompt." }, 502);
+        status: "rejected", mpesa_result_desc: classification.description,
+        admin_note: "Safaricom returned an explicit non-zero STK ResponseCode; no prompt was accepted.", updated_at: new Date().toISOString(),
+      }).eq("id", payment.id).eq("status", "pending");
+      return json({ error: classification.description }, 502);
+    }
+    if (classification.kind !== "accepted") {
+      await admin.from("payments").update({
+        mpesa_result_desc: classification.description,
+        admin_note: "STK submission response was incomplete or ambiguous. Support reconciliation is required before retry.",
+        updated_at: new Date().toISOString(),
+      }).eq("id", payment.id).eq("status", "pending");
+      return json({ error: "We could not confirm whether Safaricom received your request. Please do not retry yet; contact Academy support for a payment check." }, 503);
     }
     const { error: updateError } = await admin.from("payments").update({
       mpesa_checkout_request_id: stkData.CheckoutRequestID,

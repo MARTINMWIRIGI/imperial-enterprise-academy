@@ -68,3 +68,15 @@ No production payment, enrolment, learner, or course record was changed. No Supa
 - Added a `deno test` step to the M-Pesa workflow. Test source commit: `6249f71aff63bf594d23a00d0026e645099529a7`; workflow commit: `4a26cf138961586cb91e97a5edf511015c4bc657`.
 - The Deno-native suite is not yet confirmed by a completed CI run. It tests the real shared modules under Deno, but does not invoke the full `Deno.serve` handler or external Supabase/Safaricom services. Full handler integration remains outstanding.
 - No production Edge Function deployment or database/payment/enrolment change was made.
+
+
+## Callback handler testability and first handler-level Deno tests — 2 January 2027
+
+- Refactored the callback entrypoint to export `createMpesaCallbackHandler` with injected environment lookup, Supabase client factory, fetch implementation and clock. The deployed entrypoint still starts the same handler with Deno runtime dependencies under `import.meta.main`; no production behaviour was intentionally changed.
+- Added Deno tests against the actual handler for non-POST rejection, missing configuration, malformed JSON, malformed callback structure, and unknown CheckoutRequestID. The unknown-checkout case asserts that no course-enrolment table is touched.
+- Initial handler test run exposed direct `Deno.env.get` calls left inside the factory, bypassing the injected environment and requiring ambient environment permission. Routed all configuration reads through the injected getter; this is fixed in the current branch.
+- Final M-Pesa verification workflow [53290171127](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53290171127) passed: Node helper suite passed; Deno-native suite **16 passed, 0 failed**; Deno type-check passed for both actual Edge Function entrypoints.
+
+### Scope of handler coverage
+
+This is now real handler-level execution for early request/configuration/unknown-payment branches, in addition to imported shared-module tests. It is **not yet full callback integration coverage**: success/failure database update branches, Safaricom STK Query, Supabase PostgREST errors, duplicate/replay handling at the handler boundary, receipt conflicts and enrolment-upsert failure/repair still need injected-client/fetch tests. It does not establish webhook authenticity or production RLS/ACL correctness. No production Edge Function or database changes were made.

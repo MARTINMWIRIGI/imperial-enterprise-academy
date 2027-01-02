@@ -146,3 +146,15 @@ The synthetic atomicity fixture now includes:
 - explicit preflight blockers for staff reviewer attribution and admin/staff/moderator/finance roles.
 
 Assertions require that both cases fail before subject state, Auth identity or staff attribution changes. Learner account closure is not staff offboarding. The fixture models the policy contract; it does not reproduce or modify the production reviewer table, role table, or Auth identities.
+
+
+## 6E. Synthetic role and private Storage isolation
+
+A separate PostgreSQL 16/17 fixture now exercises:
+- anon, learner A, learner B, closed subject, admin, finance reviewer, moderator, service role and table-owner execution;
+- active-subject learner isolation for retained academic rows;
+- separate finance-only and moderator-only visibility;
+- private `academy-private` object visibility for the active learner only, with closed-subject denial;
+- explicit admin reporting access and service-role/table-owner bypass behaviour.
+
+The fixture intentionally grants table SELECT to anon while leaving RLS policies role-scoped, demonstrating that table grants and row policies are separate controls. It is synthetic policy-contract coverage and does not modify production grants, policies, Storage or objects.

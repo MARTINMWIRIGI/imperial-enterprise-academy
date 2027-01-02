@@ -41,3 +41,17 @@ Extend the reservation contract so the server supplies the complete reservation 
 ## Release boundary
 
 This finding is from branch-source inspection. No production database or payment rows were changed. No production RPC or Edge Function was deployed. The proposed RPC is not present in production, so the branch STK Edge Function must not be deployed or merged yet. Keep Supabase Free; use only ephemeral PostgreSQL 16/17 GitHub Actions tests. No paid resources are required for the proposed remediation.
+
+
+## Remediation progress — 2 January 2027
+
+The branch implementation now passes the bundle/single reservation overlap checks in a disposable PostgreSQL environment.
+
+- The STK Edge Function sends the full seven-course reservation scope for the all-courses bundle and a one-course scope for an individual course.
+- The proposed RPC validates the reservation scope, acquires all learner/course advisory locks in sorted order and rejects any pending payment whose course scope overlaps.
+- Regression cases verify bundle-first then single, single-first then bundle, and a concurrent bundle-versus-single race.
+- GitHub Actions run **53286686895** passed on PostgreSQL 16 and PostgreSQL 17, including both concurrency scenarios: https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53286686895
+
+The test run initially caught an outdated RPC call in the concurrency script and a shell parsing defect. Those test-harness defects were fixed before the successful run; they were not hidden or counted as passes.
+
+**Remaining release blockers:** compare the complete synthetic fixture against production payment schema/triggers/indexes/ACLs; validate the real bundle IDs and pricing against production course data; test the full Edge Function and callback integration against disposable fixtures; complete the manual reconciliation workflow; independently review SQL and Deno code. No production RPC, migration, Edge Function, payment, enrolment or learner record has been changed. PR #31 remains draft/unmerged. Supabase Free is retained and no paid resource was created.

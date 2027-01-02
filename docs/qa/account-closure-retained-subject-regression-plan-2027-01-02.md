@@ -136,3 +136,13 @@ The fixture models a serialized subject close using a row lock, a payment/enrolm
 - two concurrent requests serialize, with exactly one success and the other rejected after observing the closed state.
 
 The workflow runs against PostgreSQL 16 and 17. Results are pending at the time of this plan update. This is a synthetic transaction contract only; it is not the production closure RPC or a concurrency guarantee for the live schema.
+
+
+## 6D. Staff attribution and mixed-role blockers
+
+The synthetic atomicity fixture now includes:
+- a NOT NULL `NO ACTION` staff-reviewer FK matching the production `project_reviews.reviewer_id` deletion behaviour;
+- a distinct privileged-role record for an admin identity;
+- explicit preflight blockers for staff reviewer attribution and admin/staff/moderator/finance roles.
+
+Assertions require that both cases fail before subject state, Auth identity or staff attribution changes. Learner account closure is not staff offboarding. The fixture models the policy contract; it does not reproduce or modify the production reviewer table, role table, or Auth identities.

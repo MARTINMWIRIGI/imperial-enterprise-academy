@@ -23,6 +23,6 @@ GitHub Actions runs this disposable fixture on PostgreSQL 16 and 17 using the re
 
 ## Verification results
 - Push run [53288507520](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53288507520): PostgreSQL 16 and 17 jobs both passed.
-- Pull-request run [53288513931](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53288513931): PostgreSQL 16 passed; PostgreSQL 17 completed schema creation and invariant tests successfully and was finishing container cleanup at the last check.
+- Pull-request run [53288513931](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53288513931): PostgreSQL 16 and 17 both passed, including schema creation, invariant tests and cleanup.
 - The same PR head also reports successful Academy frontend build (run 53288514254), assessment-bank static checks (53288513930), M-Pesa STK PostgreSQL tests (53288513939), and M-Pesa verification unit tests (53288513913).
 - Vercel still reports the Free deployment-rate-limit failure; this does not invalidate the GitHub Actions results, but no fresh Vercel preview is available from that check.

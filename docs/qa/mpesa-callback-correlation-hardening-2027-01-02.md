@@ -13,15 +13,15 @@ Branch: `academy/course-excellence-phase-1`
   - require the STK Query `MerchantRequestID` to match the stored merchant ID when present;
   - reject a non-zero result code or missing/mismatched identifiers before payment verification;
   - treat an already verified payment as terminal, while still allowing the idempotent enrolment upsert to repair a prior partial failure;
-  - constrain the pending-to-verified update to rows still in `pending`, then re-check state if a concurrent callback won the transition.
+  - constrain the verified transition to rows still `pending` or `rejected` (so a late, independently confirmed success can recover from an earlier failure callback), then re-check state if a concurrent callback won the transition.
 
 ## Isolated test result
 
 Executed with Node.js 22 using `node --test tests/mpesa-verification.test.mjs` in a clean temporary directory containing the exact helper and test contents:
 
-- 7 tests passed
+- 8 tests passed
 - 0 failed
-- Coverage: exact match, wrong checkout ID, missing checkout ID, wrong merchant ID, non-zero/absent query result, missing query response, and terminal verified-state predicate.
+- Coverage: exact match, wrong checkout ID, missing checkout ID, wrong merchant ID, non-zero/absent query result, missing query response, and terminal verified-state predicate, and permitted late-success transitions from pending/rejected only.
 
 ## Important limitations
 

@@ -43,3 +43,57 @@ test("allows enrolment repair only after durable verified state", () => {
     assert.equal(canRepairEnrollment(status), false, `status ${status} must not grant enrolment`);
   }
 });
+
+import { reserveStkPayment } from "../supabase/functions/_shared/stk-payment-reservation.mjs";
+
+
+const params = {
+  p_user_id: "user-1",
+  p_course_id: "course-1",
+  p_amount_kes: 299,
+  p_learner_note: "Daraja production STK Push",
+  p_mpesa_phone_number: "254712345678",
+  p_payment_environment: "production",
+};
+
+function mockAdmin(result) {
+  return {
+    rpc(name, received) {
+      assert.equal(name, "create_mpesa_stk_payment");
+      assert.deepEqual(received, params);
+      return { maybeSingle: async () => result };
+    },
+  };
+}
+
+test("returns a newly reserved payment ID", async () => {
+  assert.deepEqual(await reserveStkPayment(mockAdmin({
+    data: { payment_id: "payment-1", already_pending: false }, error: null,
+  }), params), { ok: true, paymentId: "payment-1" });
+});
+
+test("reports a recent pending request as a conflict", async () => {
+  assert.deepEqual(await reserveStkPayment(mockAdmin({
+    data: { payment_id: "existing-payment", already_pending: true }, error: null,
+  }), params), {
+    ok: false, conflict: true, paymentId: "existing-payment", reason: "recent_pending_payment",
+  });
+});
+
+test("fails closed when the RPC returns an error", async () => {
+  assert.deepEqual(await reserveStkPayment(mockAdmin({
+    data: null, error: { message: "database unavailable" },
+  }), params), { ok: false, conflict: false, reason: "reservation_failed" });
+});
+
+test("fails closed when the RPC returns no payment ID", async () => {
+  assert.deepEqual(await reserveStkPayment(mockAdmin({
+    data: { already_pending: false }, error: null,
+  }), params), { ok: false, conflict: false, reason: "reservation_failed" });
+});
+
+test("fails closed for an ambiguous reservation response", async () => {
+  assert.deepEqual(await reserveStkPayment(mockAdmin({
+    data: { payment_id: "payment-2", already_pending: null }, error: null,
+  }), params), { ok: false, conflict: false, reason: "invalid_reservation_response" });
+});

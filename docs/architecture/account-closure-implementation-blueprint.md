@@ -236,3 +236,27 @@ The shared certificate trigger function derives learner/course identity from the
 - A read-only count found zero project submission rows with a nonblank `output_link` at the time of inspection. This does not rule out external files in other columns or external systems.
 
 No production schema, row, function, trigger, policy, grant, account or storage object was changed by this audit.
+
+
+## 15. Deployed M-Pesa Edge Function lifecycle — read-only review
+
+The connected project currently lists two ACTIVE Edge Functions:
+- `mpesa-stk-push`, version 19, JWT verification enabled.
+- `mpesa-callback`, version 16, JWT verification disabled (the Safaricom callback endpoint).
+
+Source inspection confirmed:
+1. STK Push validates the bearer token using Supabase Auth, obtains the authenticated user ID, creates a pending `payments` row containing `user_id`, `course_id`, amount and payer phone, then calls Safaricom.
+2. A Safaricom initiation failure updates the payment to rejected. A successful initiation stores checkout and merchant request identifiers.
+3. Callback locates the payment by checkout request ID and reads `user_id`, `course_id`, amount, stored phone and status.
+4. A non-success callback changes a pending payment to rejected and stores callback JSON.
+5. A successful callback checks receipt, amount and phone. Mismatches are left for manual review and do not activate access.
+6. Before granting access, the callback independently queries Safaricom's STK status. If confirmation is unavailable or unsuccessful, it does not activate enrolment.
+7. On verified callback, the function updates payment status and evidence, then upserts active course enrolment using `payment.user_id`. Callback retries can repeat the enrolment upsert.
+
+### Closure-specific consequence
+
+A payment row being marked `verified` is not, by itself, sufficient proof that its enrolment side effect completed: the function updates the payment first and enrolment second, and returns an error if the second step fails. The closure gate must reconcile both the payment and the expected enrolment/bundle rows before detaching `payment.user_id`. It must also block any pending callback, mismatch/manual-review state, Safaricom confirmation uncertainty, or verified-but-not-enrolled state. The current callback depends on `payment.user_id`; clearing that field before all callback/retry processing is complete can prevent the expected enrolment from being created.
+
+The callback's JWT is disabled because it is an external webhook, but it uses a service-role client and verifies the checkout identifier against Safaricom before successful activation. The account-closure design must not weaken this path or change/deploy either Edge Function as part of a schema-only migration.
+
+No Edge Function was edited or redeployed. This was source inspection only.

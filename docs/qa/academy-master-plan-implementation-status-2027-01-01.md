@@ -327,3 +327,8 @@ The M-Pesa verification workflow now installs Deno 2.x and runs `deno check` on 
 The production-shaped certificate eligibility draft and PostgreSQL 16/17 regression suite already exist on the review branch. They cover 7-, 9- and 10-module course shapes, the shared eligibility/issuance path, latest capstone review and safety threshold, manual/automatic issuance idempotency, access grants and concurrent issuance. These are disposable tests only; the live certificate functions remain unchanged. Policy approval and independent review are still required before any production migration.
 
 No production database or Edge Function changes, deployments, certificate mutations, learner-record changes, merge or release occurred. Supabase Free/no-spend requirements remain in force.
+
+
+## Deno CI follow-up — strict-nullability defect fixed
+
+The first dependency-corrected Deno run [53289517686](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53289517686) installed npm dependencies and type-checked both Edge Function entrypoints. It then found three strict-nullability errors in STK Push response handling. The source now uses the accepted response classification's narrowed checkout ID and safely handles the optional merchant request ID (commit `fb7bed9e1cb1e3bbaf170a4c9d34605569dfa68c`). Follow-up CI is not yet verified. The 29 Node unit tests passed in the preceding run; the Deno check remains a release gate.

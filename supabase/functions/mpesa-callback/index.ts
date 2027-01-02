@@ -10,17 +10,24 @@ function timestampUTC() {
   return d.getUTCFullYear().toString() + String(d.getUTCMonth()+1).padStart(2,"0") + String(d.getUTCDate()).padStart(2,"0")
     + String(d.getUTCHours()).padStart(2,"0") + String(d.getUTCMinutes()).padStart(2,"0") + String(d.getUTCSeconds()).padStart(2,"0");
 }
-async function getDarajaToken(key: string, secret: string) {
-  const response = await fetch("https://api.safaricom.co.ke/oauth/v1/generate?grant_type=client_credentials", {
+async function getDarajaToken(key: string, secret: string, fetchImpl: typeof fetch) {
+  const response = await fetchImpl("https://api.safaricom.co.ke/oauth/v1/generate?grant_type=client_credentials", {
     headers: { Authorization: "Basic " + btoa(key + ":" + secret) },
   });
   const data = await response.json();
   if (!response.ok || !data.access_token) throw new Error("Daraja authentication failed");
   return data.access_token as string;
 }
-Deno.serve(async (req: Request) => {
+export function createMpesaCallbackHandler(deps: {
+  getEnv: (name: string) => string | undefined;
+  createAdminClient: typeof createClient;
+  fetchImpl: typeof fetch;
+  now: () => Date;
+}) {
+  const { getEnv, createAdminClient, fetchImpl, now } = deps;
+  return async (req: Request): Promise<Response> => {
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
-  const supabaseUrl = Deno.env.get("SUPABASE_URL");
+  const supabaseUrl = getEnv("SUPABASE_URL");
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
   const consumerKey = Deno.env.get("DARAJA_CONSUMER_KEY");
   const consumerSecret = Deno.env.get("DARAJA_CONSUMER_SECRET");
@@ -37,7 +44,7 @@ Deno.serve(async (req: Request) => {
   const resultCode = parseCallbackResultCode(callback?.ResultCode);
   if (!checkoutId || resultCode === null) return json({ error: "Invalid callback structure" }, 400);
 
-  const admin = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false } });
+  const admin = createAdminClient(supabaseUrl, serviceKey, { auth: { persistSession: false } });
   const { data: payment, error: lookupError } = await admin.from("payments")
     .select("id,user_id,course_id,amount_kes,mpesa_phone_number,status,mpesa_receipt_number,mpesa_merchant_request_id,learner_note")
     .eq("mpesa_checkout_request_id", checkoutId).eq("payment_method", "mpesa_stk").maybeSingle();
@@ -49,7 +56,7 @@ Deno.serve(async (req: Request) => {
       const { data: rejectedPayment, error: rejectionError } = await admin.from("payments").update({
         status: "rejected", mpesa_result_code: resultCode,
         mpesa_result_desc: String(callback?.ResultDesc ?? "Payment was not completed").slice(0,1000),
-        mpesa_callback_payload: payload, updated_at: new Date().toISOString(),
+        mpesa_callback_payload: payload, updated_at: now().toISOString(),
       }).eq("id", payment.id).eq("status", "pending").select("id").maybeSingle();
       if (rejectionError) return json({ ResultCode: 1, ResultDesc: "Could not record failed payment callback" }, 500);
       if (!rejectedPayment) {
@@ -81,10 +88,10 @@ Deno.serve(async (req: Request) => {
   if (canTransitionToVerified(payment.status) && !isTerminalVerifiedPayment(payment.status)) {
     // Confirm both transaction identifiers against Safaricom before granting access.
     try {
-      const accessToken = await getDarajaToken(consumerKey, consumerSecret);
+      const accessToken = await getDarajaToken(consumerKey, consumerSecret, fetchImpl);
       const timestamp = timestampUTC();
       const password = btoa(`${shortcode}${passkey}${timestamp}`);
-      const queryResponse = await fetch("https://api.safaricom.co.ke/mpesa/stkpushquery/v1/query", {
+      const queryResponse = await fetchImpl("https://api.safaricom.co.ke/mpesa/stkpushquery/v1/query", {
         method: "POST",
         headers: { Authorization: `Bearer ${accessToken}`, "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -135,4 +142,14 @@ Deno.serve(async (req: Request) => {
   const { error: enrollmentError } = await admin.from("course_enrollments").upsert(enrollmentRows, { onConflict: "course_id,user_id" });
   if (enrollmentError) return json({ ResultCode: 1, ResultDesc: "Payment verified; course enrolment needs retry" }, 500);
   return json({ ResultCode: 0, ResultDesc: "Payment verified and course enrolment activated" });
-});
+  };
+}
+
+if (import.meta.main) {
+  Deno.serve(createMpesaCallbackHandler({
+    getEnv: (name) => Deno.env.get(name),
+    createAdminClient: createClient,
+    fetchImpl: fetch,
+    now: () => new Date(),
+  }));
+}

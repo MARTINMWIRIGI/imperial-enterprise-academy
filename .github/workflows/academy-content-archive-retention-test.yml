@@ -1,0 +1,47 @@
+name: Academy content archive retention contract
+on:
+  push:
+    branches:
+      - "academy/**"
+    paths:
+      - ".github/workflows/academy-content-archive-retention-test.yml"
+      - "scripts/qa/fixtures/academy_content_archive_schema.sql"
+      - "scripts/qa/tests/academy_content_archive_retention.sql"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  content-archive:
+    strategy:
+      fail-fast: false
+      matrix:
+        postgres-version: [16, 17]
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:${{ matrix.postgres-version }}
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: academy_test_password
+          POSTGRES_DB: academy_content_archive_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d academy_content_archive_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client
+      - name: Build synthetic content archive schema
+        env:
+          PGPASSWORD: academy_test_password
+        run: psql -h localhost -U postgres -d academy_content_archive_test -v ON_ERROR_STOP=1 -f scripts/qa/fixtures/academy_content_archive_schema.sql
+      - name: Verify hard-delete blockers and archive retention
+        env:
+          PGPASSWORD: academy_test_password
+        run: psql -h localhost -U postgres -d academy_content_archive_test -v ON_ERROR_STOP=1 -f scripts/qa/tests/academy_content_archive_retention.sql

@@ -1,0 +1,33 @@
+name: M-Pesa verification unit tests
+
+on:
+  pull_request:
+    paths:
+      - "supabase/functions/_shared/mpesa-verification.mjs"
+      - "supabase/functions/mpesa-callback/index.ts"
+      - "tests/mpesa-verification.test.mjs"
+      - ".github/workflows/mpesa-verification-tests.yml"
+  push:
+    branches:
+      - "academy/course-excellence-phase-1"
+    paths:
+      - "supabase/functions/_shared/mpesa-verification.mjs"
+      - "supabase/functions/mpesa-callback/index.ts"
+      - "tests/mpesa-verification.test.mjs"
+      - ".github/workflows/mpesa-verification-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run isolated M-Pesa verification tests
+        run: node --test tests/mpesa-verification.test.mjs

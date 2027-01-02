@@ -416,3 +416,32 @@ Workflow [53290558591](https://github.com/MARTINMWIRIGI/imperial-enterprise-acad
 - learner/admin/finance/moderator/service-role and private Storage isolation.
 
 All steps passed on PG16 and PG17. This verifies the existing synthetic fixtures and contracts across those database versions. It does not prove compatibility with the full live production schema, policies, grants, triggers, Storage provider, or a production retained-subject migration. No production account closure, Auth deletion, SQL migration or data mutation was performed.
+
+
+## Live production readiness inspection — 2 January 2027
+
+Read-only inspection of the connected Academy Supabase project and Vercel production deployment is now documented. No production data, SQL, Edge Function, payment, certificate, Storage object or deployment was changed.
+
+### Confirmed live findings
+
+- Supabase organisation is on the **Free** plan; project is PostgreSQL 17.12 and healthy.
+- All 27 public application tables have RLS enabled and 71 policies exist. Anonymous read probe returned seven published courses and zero rows for profiles, payments, certificates, enrolments and quiz attempts.
+- However, explicit anonymous table grants and default privileges are too broad: anonymous DML/TRUNCATE grants exist on 26 public tables; default privileges for postgres and supabase_admin in public also grant broad privileges to anon. RLS blocks the read probes, but TRUNCATE is not governed by RLS. Least-privilege remediation needs a reviewed migration and fresh-object default-privilege tests.
+- Public security warnings remain: 2 anon-executable SECURITY DEFINER functions, 5 authenticated-executable SECURITY DEFINER functions, leaked-password protection disabled, and multiple permissive policies on 19 tables. Do not revoke function grants without a complete caller matrix.
+- Live account-closure relationships include 22 public foreign keys to auth.users: 18 CASCADE, 3 SET NULL, 1 NO ACTION. The retention design is not production-safe until a durable retained learner subject and controlled anonymisation are implemented.
+- Seven live courses have module counts 7, 7, 10, 7, 7, 9 and 7, with published quizzes in each module. Automatic certificate issuance still hard-codes exactly nine modules; manual and trigger eligibility rules differ. This remains a release blocker.
+- Live M-Pesa functions are still STK Push v19 and callback v16. Their deployed source is older than the hardened PR branch; the STK reservation RPC is absent in production. Do not deploy the new STK function before its SQL and migration are reviewed and tested.
+- Live payment summary at inspection: 2 verified and 9 rejected STK records; no pending records. No live Daraja test was initiated. No recent M-Pesa Edge Function invocation was present in the inspected recent Edge log window.
+- Vercel production remains READY on main at 7d3017103fa41a908a4b648bff6dcdfd4c87d3da; no runtime errors were reported in the inspected 24-hour window. This is not authenticated learner/admin E2E verification.
+- Free plan has no automatic daily backups or PITR. No restorable off-site backup was verified.
+
+### Added evidence documents
+
+- docs/release/academy-live-production-readiness-audit-2027-01-02.md
+- docs/review/independent-educator-review-packet-2027-01-02.md
+- docs/operations/academy-free-backup-and-restore-runbook-2027-01-02.md
+- docs/qa/live-learner-admin-and-daraja-acceptance-plan-2027-01-02.md
+
+### Gate status
+
+Synthetic regression work is passing, but **production release remains BLOCKED**. Still required: least-privilege grant/default-ACL correction and role tests; full live-schema/migration parity; certificate contract correction; controlled Daraja verification; real restorable Free-plan backup; independent educator sign-off; dedicated learner/admin E2E; final release go/no-go. No PR merge, production migration, Edge Function deployment or Vercel production deploy is authorised by this status report.

@@ -336,3 +336,25 @@ A column-level `information_schema.columns` inventory was captured for the learn
 | `quiz_attempts` | `answers` JSONB, score, pass state, total and submitted timestamp are assessment evidence. Preserve through retained subject; feedback RPC must deny closed/deleted identities. |
 
 This inventory is a schema classification, not a review of individual user values. No personal row content was queried or copied. Before implementation, validate the exact JSON shapes and external link destinations using synthetic fixtures only. The payments callback payload and any free-text notes require a minimal-evidence decision with finance/legal review; do not retain raw payload by default merely because it is convenient.
+
+## 19. RLS and privileged-function follow-up — 2 January 2027
+
+A further read-only inspection of the connected Supabase project found:
+
+- RLS is enabled on all 21 inspected application tables in the learner/finance/certificate/moderation/assessment set, including `quiz_answer_keys`; none has FORCE ROW LEVEL SECURITY. Table-owner, service-role and SECURITY DEFINER paths therefore require explicit verification rather than relying on the presence of RLS alone.
+- Existing learner policies are predominantly keyed directly to `auth.uid()`. Retained records cannot simply have their Auth foreign keys cleared and expect current learner policies to keep working. The retained-subject model must be introduced into every applicable SELECT/INSERT/UPDATE policy and every RPC, with active-state checks and no browser-supplied subject identifier.
+- Community policies require a distinct content-attribution rule: approved content may be visible to authenticated users, while author-specific and report-specific operations currently use direct Auth IDs. Closure must neutralise author attribution and redact PII-bearing content without weakening moderation.
+- `public.verify_course_certificate(text)` is SECURITY DEFINER and executable by anon/authenticated. It currently joins certificates to profiles and returns `learner_name`. A profile deletion would prevent verification; preserving the profile solely to support that join would undermine the approved minimisation policy. Redesign it to verify against retained certificate metadata and define whether holder name is omitted, pseudonymised or separately disclosed. Test anonymous verification and unknown/closed-holder codes.
+- Certificate eligibility and issuance functions/triggers currently resolve enrolment, lesson progress, quiz attempts and project submissions through live `user_id`. They must be updated together with retained-subject ownership and uniqueness rules. Do not allow closure to trigger certificate issuance or silently invalidate an already-issued certificate.
+- SECURITY DEFINER routines include certificate eligibility/issuance, quiz submission, preview checks and Auth profile creation. Several use `search_path=public`; inspected object references were schema-qualified, but EXECUTE grants and call paths still need complete least-privilege review. No retained-data RPC should expose another learner's closed records.
+- Edge Function listing returned two ACTIVE functions only: `mpesa-stk-push` v19 (JWT required) and `mpesa-callback` v16 (JWT disabled for the provider webhook). The callback settlement/reconciliation gate documented above remains mandatory.
+
+### Required next design/test work
+
+1. Produce a policy-by-policy migration matrix for each table: current predicate, proposed active-subject predicate, admin/finance/moderator exception, and anon/service-role behaviour.
+2. Redesign public certificate verification first, with an explicit privacy output contract and synthetic certificates; test that deleting a profile does not break verification.
+3. Enumerate every SECURITY DEFINER routine and its effective EXECUTE grants, including functions not named for account/quiz/certificate/payment; inspect triggers separately from API-callable functions.
+4. Build disposable role tests for active learner, closed learner, different learner, admin, finance reviewer, moderator, anon and service role, including attempts to supply another retained-subject UUID.
+5. Re-run certificate issuance and quiz submission regressions after retained-subject ownership is introduced.
+
+This section records findings and required work only. It adds no executable DDL and does not authorise production changes.

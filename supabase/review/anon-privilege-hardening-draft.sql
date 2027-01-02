@@ -2,6 +2,12 @@
 -- Do not apply to production until the application/API caller audit and PG16/17
 -- regression workflow pass, and the release owner explicitly approves.
 -- Scope: role anon only. Authenticated/service_role privileges are untouched.
+--
+-- Important limitation: PostgreSQL's global default PUBLIC EXECUTE grant is
+-- inherited by anon and cannot be removed with a schema-scoped default ACL.
+-- The production connection cannot currently alter all owner-level defaults.
+-- This draft removes direct anon grants only; it does NOT claim to prevent
+-- anon execution of every future function while PUBLIC EXECUTE remains.
 
 BEGIN;
 
@@ -20,28 +26,28 @@ GRANT EXECUTE ON FUNCTION public.has_published_preview_lesson(uuid) TO anon;
 GRANT EXECUTE ON FUNCTION public.verify_course_certificate(text) TO anon;
 
 -- Prevent future objects created by either observed owner from inheriting
--- anonymous privileges. These statements affect future objects only.
+-- direct anonymous privileges. The global PUBLIC function default is separate.
 ALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA public
   REVOKE ALL ON TABLES FROM anon;
 ALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA public
   REVOKE ALL ON SEQUENCES FROM anon;
 ALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA public
-  REVOKE EXECUTE ON FUNCTIONS FROM anon, PUBLIC;
+  REVOKE EXECUTE ON FUNCTIONS FROM anon;
 
 ALTER DEFAULT PRIVILEGES FOR ROLE supabase_admin IN SCHEMA public
   REVOKE ALL ON TABLES FROM anon;
 ALTER DEFAULT PRIVILEGES FOR ROLE supabase_admin IN SCHEMA public
   REVOKE ALL ON SEQUENCES FROM anon;
 ALTER DEFAULT PRIVILEGES FOR ROLE supabase_admin IN SCHEMA public
-  REVOKE EXECUTE ON FUNCTIONS FROM anon, PUBLIC;
+  REVOKE EXECUTE ON FUNCTIONS FROM anon;
 
 COMMIT;
 
 -- Post-apply assertions to run in a controlled disposable database:
 -- 1) anon has SELECT on public.courses and no other table privilege.
 -- 2) anon has no sequence privileges.
--- 3) anon can execute exactly the two allowlisted RPCs (among Academy-owned
---    public functions) and cannot execute enforce_mpesa_stk_verification().
+-- 3) direct anon EXECUTE grants are removed except the two allowlisted RPCs;
+--    separately account for inherited PUBLIC EXECUTE on new functions.
 -- 4) authenticated/service_role ACLs are unchanged.
 -- 5) newly created tables, sequences and functions under postgres and
---    supabase_admin do not grant anon privileges by default.
+--    supabase_admin do not receive direct anon grants.

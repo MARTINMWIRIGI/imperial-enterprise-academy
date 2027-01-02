@@ -8,7 +8,7 @@ Status: **Review-only; not applied to production**
 
 A fresh read-only query against the live PostgreSQL 17.12 project found anonymous privileges on 26 of 27 public application tables. The grants included DML, TRUNCATE and other table privileges; RLS does not govern TRUNCATE. The only intended anonymous table read identified in the current application design is SELECT on the published course catalogue.
 
-The live default ACLs for both `postgres` and `supabase_admin` also grant anonymous privileges on future tables, sequences and functions. A separate function ACL query found anonymous EXECUTE on the two intended public read helpers and on `enforce_mpesa_stk_verification()`, a trigger helper that should not be directly callable as RPC.
+The live default ACLs for both `postgres` and `supabase_admin` also grant anonymous privileges on future tables, sequences and functions. A further check found 1 of the 10 public functions inherited EXECUTE through PUBLIC; the regression now checks that route as well. A separate function ACL query found anonymous EXECUTE on the two intended public read helpers and on `enforce_mpesa_stk_verification()`, a trigger helper that should not be directly callable as RPC.
 
 Supabase Security Advisor currently reports two anonymous SECURITY DEFINER RPCs:
 - `public.has_published_preview_lesson(uuid)`
@@ -22,7 +22,7 @@ See `supabase/review/anon-privilege-hardening-draft.sql`. It:
 - Revokes anonymous privileges on all existing public tables, sequences and functions.
 - Restores only SELECT on `public.courses`.
 - Restores EXECUTE only on the two public read helpers.
-- Removes future anonymous default privileges for objects created by `postgres` and `supabase_admin`.
+- Removes future anonymous default privileges for objects created by `postgres` and `supabase_admin`, including PostgreSQL's default PUBLIC function EXECUTE path.
 - Does not alter authenticated or service_role grants.
 
 ## Required validation before production

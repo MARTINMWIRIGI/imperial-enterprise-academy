@@ -567,3 +567,11 @@ A grouped read-only catalog query resolved an earlier counting error. The 32 dir
 ### Current release gate
 
 PR #31 remains open, draft and unmerged. Latest checked branch head before this status update: `dec06a343c5e75dd08285b93512461ed323798a6`. The next work is a complete frontend call-path audit, retained-subject migration design across all 22 application Auth references, closure-specific RLS/Storage and trigger integration, and independent review of the proposed certificate and retention policy. Production release remains blocked.
+
+
+### Full frontend source audit completed — 2 January 2027
+
+- Inspected all 26 current TypeScript/TSX/JS source files for Supabase table access, RPC calls, Auth identity use and Storage operations. Added a component-by-component dependency map and closure requirements to the live-schema reconciliation document.
+- Confirmed the main identity dependencies in StudentLearning, AIChallenge, AdminChallengeManager, AdminWorkspace, QuizPlayer, CommunityHub, FinalProjectSubmission, ProjectReviewManager, LearnerGrowthHub, LearningManager, EnrollmentManager, StkCheckout and CertificateVerification.
+- Recorded two cross-cutting risks: lesson-progress redaction can invoke the live certificate trigger; and curriculum deletion/cascades must not destroy retained assessment or progress history.
+- The review is static source inspection, not browser E2E. Runtime policy tests and the complete migration design remain release gates.

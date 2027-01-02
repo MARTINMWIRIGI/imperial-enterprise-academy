@@ -12,7 +12,8 @@ create table public.payments(
  mpesa_receipt text,
  amount numeric(12,2) not null,
  phone_number text,
- raw_callback jsonb
+ raw_callback jsonb,
+ learner_note text not null default ''
 );
 create table public.course_enrollments(
  id uuid primary key default gen_random_uuid(),
@@ -26,36 +27,61 @@ insert into auth.users values
  ('d1000000-0000-4000-8000-000000000001'),
  ('d1000000-0000-4000-8000-000000000002'),
  ('d1000000-0000-4000-8000-000000000003'),
- ('d1000000-0000-4000-8000-000000000004');
+ ('d1000000-0000-4000-8000-000000000004'),
+ ('d1000000-0000-4000-8000-000000000005');
 insert into public.retained_subjects values
  ('e1000000-0000-4000-8000-000000000001','d1000000-0000-4000-8000-000000000001','active'),
  ('e1000000-0000-4000-8000-000000000002','d1000000-0000-4000-8000-000000000002','active'),
  ('e1000000-0000-4000-8000-000000000003','d1000000-0000-4000-8000-000000000003','active'),
- ('e1000000-0000-4000-8000-000000000004','d1000000-0000-4000-8000-000000000004','active');
+ ('e1000000-0000-4000-8000-000000000004','d1000000-0000-4000-8000-000000000004','active'),
+ ('e1000000-0000-4000-8000-000000000005','d1000000-0000-4000-8000-000000000005','active');
 insert into public.payments(id,user_id,retained_subject_id,course_id,status,mpesa_receipt,amount,phone_number,raw_callback) values
  ('f1000000-0000-4000-8000-000000000001','d1000000-0000-4000-8000-000000000001','e1000000-0000-4000-8000-000000000001','a1000000-0000-4000-8000-000000000001','pending',null,2500,'254700000001','{"phone":"254700000001"}'),
  ('f1000000-0000-4000-8000-000000000002','d1000000-0000-4000-8000-000000000002','e1000000-0000-4000-8000-000000000002','a1000000-0000-4000-8000-000000000002','verified','SYNTH002',2500,'254700000002','{"phone":"254700000002"}'),
  ('f1000000-0000-4000-8000-000000000003','d1000000-0000-4000-8000-000000000003','e1000000-0000-4000-8000-000000000003','a1000000-0000-4000-8000-000000000003','disputed','SYNTH003',2500,'254700000003','{"phone":"254700000003"}'),
- ('f1000000-0000-4000-8000-000000000004','d1000000-0000-4000-8000-000000000004','e1000000-0000-4000-8000-000000000004','a1000000-0000-4000-8000-000000000004','verified','SYNTH004',2500,'254700000004','{"phone":"254700000004"}');
+ ('f1000000-0000-4000-8000-000000000004','d1000000-0000-4000-8000-000000000004','e1000000-0000-4000-8000-000000000004','a1000000-0000-4000-8000-000000000004','verified','SYNTH004',2500,'254700000004','{"phone":"254700000004"}'),
+ ('f1000000-0000-4000-8000-000000000005','d1000000-0000-4000-8000-000000000005','e1000000-0000-4000-8000-000000000005','a1000000-0000-4000-8000-000000000101','verified','SYNTH005',8499,'254700000005','{"phone":"254700000005"}');
+update public.payments set learner_note='ACADEMY_ALL_COURSES_BUNDLE_V1' where id='f1000000-0000-4000-8000-000000000005';
 insert into public.course_enrollments(user_id,retained_subject_id,course_id,payment_id)
 values ('d1000000-0000-4000-8000-000000000004','e1000000-0000-4000-8000-000000000004','a1000000-0000-4000-8000-000000000004','f1000000-0000-4000-8000-000000000004');
+create table public.bundle_course_requirements(payment_id uuid not null references public.payments(id),course_id uuid not null,primary key(payment_id,course_id));
+insert into public.bundle_course_requirements values
+ ('f1000000-0000-4000-8000-000000000005','a1000000-0000-4000-8000-000000000101'),
+ ('f1000000-0000-4000-8000-000000000005','a1000000-0000-4000-8000-000000000102'),
+ ('f1000000-0000-4000-8000-000000000005','a1000000-0000-4000-8000-000000000103'),
+ ('f1000000-0000-4000-8000-000000000005','a1000000-0000-4000-8000-000000000104'),
+ ('f1000000-0000-4000-8000-000000000005','a1000000-0000-4000-8000-000000000105'),
+ ('f1000000-0000-4000-8000-000000000005','a1000000-0000-4000-8000-000000000106'),
+ ('f1000000-0000-4000-8000-000000000005','a1000000-0000-4000-8000-000000000107');
 create or replace function public.synthetic_payment_closure_gate(p_subject uuid)
-returns boolean language sql stable as $$
+returns boolean language sql stable as $
  select not exists(
   select 1 from public.payments p
   where p.retained_subject_id=p_subject
    and (
     p.status is distinct from 'verified'
     or p.mpesa_receipt is null
-    or not exists(
+    or case when p.learner_note='ACADEMY_ALL_COURSES_BUNDLE_V1' then
+      exists(
+       select 1 from public.bundle_course_requirements r
+       where r.payment_id=p.id
+        and not exists(
+         select 1 from public.course_enrollments e
+         where e.retained_subject_id=p.retained_subject_id
+          and e.course_id=r.course_id
+          and e.payment_id=p.id
+        )
+      )
+     else not exists(
       select 1 from public.course_enrollments e
       where e.retained_subject_id=p.retained_subject_id
        and e.course_id=p.course_id
        and e.payment_id=p.id
-    )
+     )
+    end
    )
  )
-$$;
+$;
 do $checks$
 begin
  if public.synthetic_payment_closure_gate('e1000000-0000-4000-8000-000000000001') then raise exception 'Pending M-Pesa payment must block closure'; end if;
@@ -67,6 +93,47 @@ begin
  where payment_id='f1000000-0000-4000-8000-000000000004';
  if public.synthetic_payment_closure_gate('e1000000-0000-4000-8000-000000000004') then raise exception 'Mismatched enrolment must block closure'; end if;
 end $checks$;
+
+
+-- A verified bundle is not reconciled until all seven expected enrolments exist.
+do $bundle_gate$
+begin
+ if public.synthetic_payment_closure_gate('e1000000-0000-4000-8000-000000000005') then
+   raise exception 'Verified bundle with missing expected enrolment must block closure';
+ end if;
+ insert into public.course_enrollments(user_id,retained_subject_id,course_id,payment_id)
+ values ('d1000000-0000-4000-8000-000000000005','e1000000-0000-4000-8000-000000000005','a1000000-0000-4000-8000-000000000101','f1000000-0000-4000-8000-000000000005'),
+ ('d1000000-0000-4000-8000-000000000005','e1000000-0000-4000-8000-000000000005','a1000000-0000-4000-8000-000000000102','f1000000-0000-4000-8000-000000000005'),
+ ('d1000000-0000-4000-8000-000000000005','e1000000-0000-4000-8000-000000000005','a1000000-0000-4000-8000-000000000103','f1000000-0000-4000-8000-000000000005'),
+ ('d1000000-0000-4000-8000-000000000005','e1000000-0000-4000-8000-000000000005','a1000000-0000-4000-8000-000000000104','f1000000-0000-4000-8000-000000000005'),
+ ('d1000000-0000-4000-8000-000000000005','e1000000-0000-4000-8000-000000000005','a1000000-0000-4000-8000-000000000105','f1000000-0000-4000-8000-000000000005'),
+ ('d1000000-0000-4000-8000-000000000005','e1000000-0000-4000-8000-000000000005','a1000000-0000-4000-8000-000000000106','f1000000-0000-4000-8000-000000000005');
+ if public.synthetic_payment_closure_gate('e1000000-0000-4000-8000-000000000005') then
+   raise exception 'Bundle closure passed with one enrolment missing';
+ end if;
+ insert into public.course_enrollments(user_id,retained_subject_id,course_id,payment_id)
+ values ('d1000000-0000-4000-8000-000000000005','e1000000-0000-4000-8000-000000000005','a1000000-0000-4000-8000-000000000107','f1000000-0000-4000-8000-000000000005');
+ if not public.synthetic_payment_closure_gate('e1000000-0000-4000-8000-000000000005') then
+   raise exception 'Fully reconciled seven-course bundle should pass closure gate';
+ end if;
+end $bundle_gate$;
+
+-- Detach the bundle learner only after all seven enrolments reconcile; preserve the transaction-kind marker.
+delete from auth.users where id='d1000000-0000-4000-8000-000000000005';
+update public.payments set phone_number=null,raw_callback=null where id='f1000000-0000-4000-8000-000000000005';
+do $bundle_retention$
+begin
+ if not exists(select 1 from public.payments where id='f1000000-0000-4000-8000-000000000005'
+   and user_id is null and status='verified' and mpesa_receipt='SYNTH005'
+   and amount=8499 and learner_note='ACADEMY_ALL_COURSES_BUNDLE_V1'
+   and phone_number is null and raw_callback is null) then
+   raise exception 'Bundle transaction marker or minimum evidence was not preserved';
+ end if;
+ if (select count(*) from public.course_enrollments where payment_id='f1000000-0000-4000-8000-000000000005')<>7 then
+   raise exception 'Seven-course bundle enrolment history was not retained';
+ end if;
+end
+$bundle_retention$;
 
 -- Synthetic post-settlement minimisation and retained-history contract.
 -- Restore the valid enrolment after the deliberate mismatch test above.

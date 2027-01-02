@@ -2,6 +2,7 @@ import { assertEquals } from "jsr:@std/assert@1";
 import { parseCallbackResultCode, validateCallbackPaymentDetails } from "../supabase/functions/_shared/mpesa-callback-validation.mjs";
 import { correlateStkQuery, canTransitionToVerified, canRepairEnrollment } from "../supabase/functions/_shared/mpesa-verification.mjs";
 import { classifyStkResponse } from "../supabase/functions/_shared/stk-response-classification.mjs";
+import { createMpesaCallbackHandler } from "../supabase/functions/mpesa-callback/index.ts";
 
 Deno.test("Deno Edge runtime: accepts valid callback result codes", () => {
   assertEquals(parseCallbackResultCode(0), 0);
@@ -96,4 +97,60 @@ Deno.test("Deno Edge runtime: enrolment repair requires verified payment", () =>
   assertEquals(canRepairEnrollment("verified"), true);
   assertEquals(canRepairEnrollment("pending"), false);
   assertEquals(canRepairEnrollment("rejected"), false);
+});
+
+
+const callbackEnv = (overrides: Record<string, string> = {}) => {
+  const values: Record<string, string> = {
+    SUPABASE_URL: "https://academy-test.supabase.co",
+    SUPABASE_SERVICE_ROLE_KEY: "test-service-role-key",
+    DARAJA_CONSUMER_KEY: "test-consumer-key",
+    DARAJA_CONSUMER_SECRET: "test-consumer-secret",
+    DARAJA_BUSINESS_SHORT_CODE: "123456",
+    DARAJA_PASSKEY: "test-passkey",
+    DARAJA_PARTY_B: "123456",
+    ...overrides,
+  };
+  return (name: string) => values[name];
+};
+
+Deno.test("actual callback handler: rejects non-POST requests without touching dependencies", async () => {
+  const handler = createMpesaCallbackHandler({
+    getEnv: callbackEnv(),
+    createAdminClient: (() => { throw new Error("database must not be touched"); }) as never,
+    fetchImpl: fetch,
+    now: () => new Date("2027-01-02T00:00:00Z"),
+  });
+  const response = await handler(new Request("https://edge.test/mpesa-callback", { method: "GET" }));
+  assertEquals(response.status, 405);
+  assertEquals(await response.json(), { error: "Method not allowed" });
+});
+
+Deno.test("actual callback handler: rejects missing server configuration", async () => {
+  const handler = createMpesaCallbackHandler({
+    getEnv: () => undefined,
+    createAdminClient: (() => { throw new Error("database must not be touched"); }) as never,
+    fetchImpl: fetch,
+    now: () => new Date("2027-01-02T00:00:00Z"),
+  });
+  const response = await handler(new Request("https://edge.test/mpesa-callback", { method: "POST", body: "{}" }));
+  assertEquals(response.status, 500);
+  assertEquals(await response.json(), { error: "Server configuration error" });
+});
+
+Deno.test("actual callback handler: rejects malformed JSON and malformed callback structures", async () => {
+  const handler = createMpesaCallbackHandler({
+    getEnv: callbackEnv(),
+    createAdminClient: (() => { throw new Error("database must not be touched"); }) as never,
+    fetchImpl: fetch,
+    now: () => new Date("2027-01-02T00:00:00Z"),
+  });
+  const malformedJson = await handler(new Request("https://edge.test/mpesa-callback", { method: "POST", body: "{" }));
+  assertEquals(malformedJson.status, 400);
+  assertEquals(await malformedJson.json(), { error: "Invalid callback payload" });
+  const malformedShape = await handler(new Request("https://edge.test/mpesa-callback", {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ Body: { stkCallback: { CheckoutRequestID: "ws_CO_1", ResultCode: null } } }),
+  }));
+  assertEquals(malformedShape.status, 400);
+  assertEquals(await malformedShape.json(), { error: "Invalid callback structure" });
 });

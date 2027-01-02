@@ -26,3 +26,12 @@ GitHub Actions runs this disposable fixture on PostgreSQL 16 and 17 using the re
 - Pull-request run [53288513931](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53288513931): PostgreSQL 16 and 17 both passed, including schema creation, invariant tests and cleanup.
 - The same PR head also reports successful Academy frontend build (run 53288514254), assessment-bank static checks (53288513930), M-Pesa STK PostgreSQL tests (53288513939), and M-Pesa verification unit tests (53288513913).
 - Vercel still reports the Free deployment-rate-limit failure; this does not invalidate the GitHub Actions results, but no fresh Vercel preview is available from that check.
+
+
+## Concurrent callback regression added
+- Added `scripts/qa/tests/mpesa_callback_concurrency.sh`, which opens two independent PostgreSQL sessions racing conditional pending-to-verified updates for the same checkout with different receipts.
+- The test asserts exactly one terminal receipt wins and the final payment remains verified.
+- Added this race test to the PostgreSQL 16/17 GitHub Actions workflow.
+- Latest workflow commit: `0dc5f430f1797dd3558fbe5b324cc0c251c38e82`.
+- A run lookup immediately after the push returned no associated push or pull-request workflow run yet. Therefore this new concurrency test is **pending CI verification**, not reported as passed.
+- This remains a disposable database model. It does not execute the real Supabase callback handler or prove webhook authenticity, external STK Query behaviour, bundle enrolment or production concurrency.

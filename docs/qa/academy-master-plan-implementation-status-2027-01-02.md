@@ -410,3 +410,10 @@ A grouped read-only catalog query resolved an earlier counting error. The 32 dir
 - Inspected four storage.objects policies: enrolled learners' SELECT access is tied to lesson resource path plus active/completed course enrolment; authenticated INSERT/UPDATE/DELETE require the admin role in user_roles.
 - If course_enrollments ownership is migrated to retained subjects, the lesson-resource storage SELECT policy must be updated to use the server-authoritative active subject. Do not broaden access. Shared course assets must remain intact.
 - No bucket, object or storage policy was changed. Zero objects is a point-in-time count only.
+
+
+### Retained-table column classification — read-only schema snapshot
+- Captured column metadata for 19 learner, finance, certificate and moderation tables without reading individual personal values.
+- Flagged payments payer phone, callback JSON, result description and free-text notes for redaction/minimisation review; certificate file_path for file-level identity checks; reader JSON notes/bookmarks, portfolio fields, challenge reflections, project submission/review text and community moderation details for content-level redaction.
+- Confirmed project_reviews.reviewer_id is staff attribution and must not be erased as part of learner closure. AI challenge certificate review has separate learner user_id and staff reviewed_by fields.
+- Updated the architecture blueprint with table-by-table handling. Exact JSON shapes and external link destinations still require synthetic fixture validation and finance/legal review. No personal row values were queried; no production data or schema changed.

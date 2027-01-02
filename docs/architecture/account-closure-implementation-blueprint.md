@@ -358,3 +358,17 @@ A further read-only inspection of the connected Supabase project found:
 5. Re-run certificate issuance and quiz submission regressions after retained-subject ownership is introduced.
 
 This section records findings and required work only. It adds no executable DDL and does not authorise production changes.
+
+
+## 20. Full catalog reconciliation correction — 2 January 2027
+
+The earlier section 19 was a scoped inspection of 21 learner/finance/certificate/moderation/assessment tables, not the complete public schema. A subsequent read-only catalog query covered all 27 public tables and supersedes the earlier scoped count:
+
+- 27/27 public tables have RLS enabled; 0/27 have FORCE RLS.
+- 71 public RLS policies exist.
+- 22 application FK columns directly reference `auth.users`: 18 NOT NULL CASCADE, three nullable SET NULL and one NOT NULL NO ACTION.
+- The direct application references include learner-owned data, staff reviewers/verifiers/creators, profiles and roles. They must not be bulk-converted as one class.
+- `project_reviews.reviewer_id` is the single NOT NULL NO ACTION blocker for deletion of a referenced staff reviewer. `live_sessions.created_by`, `payments.verified_by`, and `ai_challenge_certificate_reviews.reviewed_by` are nullable SET NULL references.
+- The exact table/column inventory, current unique keys, trigger list, SECURITY DEFINER EXECUTE grants and Storage object policy are recorded in `docs/qa/account-closure-live-schema-reconciliation-2027-01-02.md`.
+
+The earlier statement that 19/21 tables had been inspected should be read as the then-current scoped sample, not the full schema. This addendum is authoritative for the full public catalog snapshot. No production changes were made.

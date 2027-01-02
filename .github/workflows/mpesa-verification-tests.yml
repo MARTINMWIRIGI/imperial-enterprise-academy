@@ -16,6 +16,7 @@ on:
       - "academy/course-excellence-phase-1"
     paths:
       - "supabase/functions/_shared/mpesa-verification.mjs"
+      - "supabase/functions/_shared/mpesa-callback-validation.mjs"
       - "supabase/functions/_shared/stk-payment-reservation.mjs"
       - "supabase/functions/_shared/stk-response-classification.mjs"
       - "supabase/functions/mpesa-callback/index.ts"

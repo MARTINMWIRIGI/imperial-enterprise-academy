@@ -298,3 +298,20 @@ The inspected source references the private academy-private bucket for course le
 8. Add regression tests for active learner, closed learner, admin, finance reviewer, certificate verifier, anonymous user and service-role access.
 
 No frontend source files were modified in this inventory pass. The review branch contains documentation only for this phase.
+
+
+## 17. Storage bucket and object-policy inventory — live read-only check
+
+The current project has one bucket, `academy-private`, configured as private. A fresh aggregate query returned zero objects in that bucket at the time of inspection.
+
+Four policies on `storage.objects` were inspected:
+- SELECT: enrolled learners may download a lesson resource only when the object path matches the lesson resource path and an active/completed course enrolment exists for `auth.uid()`.
+- INSERT, UPDATE and DELETE: authenticated users must have an `admin` role in `public.user_roles` and the object must belong to `academy-private`.
+
+Closure implications:
+1. Removing a learner's `user_roles` row must not affect their historical enrolment or payment records, but it will remove admin capabilities if the account is staff; staff closure therefore remains blocked pending reassignment and explicit staff offboarding review.
+2. The learner download policy is directly coupled to `course_enrollments.user_id`. If enrolments are moved to retained-subject ownership, the storage policy must be redesigned to check the authenticated active subject through a server-authoritative mapping/RPC. Do not broaden storage access to all authenticated users.
+3. Shared course lesson files are not learner-owned assets and must remain available to other eligible learners. The zero-object count is a snapshot, not proof that external file systems or future uploads contain no personal information.
+4. Any certificate file or learner-upload bucket introduced later must be added to the storage inventory and closure workflow before release.
+
+No storage objects, bucket settings, or policies were modified.

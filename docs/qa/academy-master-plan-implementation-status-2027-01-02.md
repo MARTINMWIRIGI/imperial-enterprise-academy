@@ -489,3 +489,15 @@ A grouped read-only catalog query resolved an earlier counting error. The 32 dir
 - Independent educator sign-off, authenticated learner/admin browser QA and production recovery/release gates remain outstanding.
 - **NOT READY FOR PRODUCTION.** No production Supabase migration, row update, Auth deletion, grant/RLS/function/trigger change, deployment, alias promotion or merge has occurred. Supabase Free remains the target.
 - PR #31 remains open, draft and unmerged. Latest documented implementation commits are on `academy/course-excellence-phase-1`; latest PR head at this update is `1878a606d5db2245243893e30c80cedeb76545e9`.
+
+
+### Live-schema reconciliation and atomicity CI update — 2 January 2027
+
+- Atomicity/concurrency workflow run [53222421928](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53222421928) completed successfully on PostgreSQL 16 and 17. Both jobs passed blocker, injected-failure rollback, successful closure/redaction, replay rejection and concurrent-request tests.
+- A fresh read-only catalog reconciliation found 27/27 public tables with RLS enabled, 0/27 with FORCE RLS, and 71 public policies. It confirmed 22 application FK columns referencing `auth.users`: 18 NOT NULL CASCADE, three nullable SET NULL and one NOT NULL NO ACTION. The 10 additional direct Auth references are Supabase-managed.
+- Exact application FK inventory, uniqueness constraints, trigger interactions, SECURITY DEFINER grants, and private Storage policy contract are recorded in `docs/qa/account-closure-live-schema-reconciliation-2027-01-02.md`.
+- Important blockers confirmed: learner enrolments, lesson progress, quiz attempts, certificates, payments and several content records currently CASCADE on Auth deletion; `project_reviews.reviewer_id` is a NOT NULL NO ACTION staff reference; mixed-role/access rows need separate offboarding; course-content cascades can independently destroy retained history.
+- The live Storage download policy is enrolment/lesson-path based and must be migrated narrowly if ownership changes. The private bucket must not be made public.
+- This reconciliation supersedes earlier partial table-count statements in prior notes; the fresh catalog query covers all 27 public tables. No learner personal values were queried.
+- Synthetic CI success does not establish production readiness. No production SQL, data changes, Auth deletion, grants/RLS/functions/triggers, Storage changes, Edge Function changes, deployment or merge occurred. Supabase Free remains the target; PR #31 remains draft/open/unmerged.
+- **Release decision: NOT READY FOR PRODUCTION.** Outstanding work includes exact frontend read/write mapping, policy-by-policy role tests, full function-body/search_path review, storage/artifact reconciliation, callback settlement tests against the actual Edge Function contract, independent educator review and qualified Kenyan privacy/financial retention review.

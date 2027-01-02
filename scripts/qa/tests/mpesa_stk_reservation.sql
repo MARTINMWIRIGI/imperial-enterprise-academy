@@ -7,7 +7,8 @@ BEGIN
   -- First reservation is created.
   SELECT * INTO r FROM public.create_mpesa_stk_payment(
     '00000000-0000-0000-0000-000000000001',
-    '10000000-0000-0000-0000-000000000001', 299, 'test', '254712345678', 'production'
+    '10000000-0000-0000-0000-000000000001',
+    ARRAY['10000000-0000-0000-0000-000000000001']::uuid[], 299, 'test', '254712345678', 'production'
   );
   IF r.already_pending OR r.payment_id IS NULL THEN RAISE EXCEPTION 'first reservation was not created'; END IF;
   v_id := r.payment_id;
@@ -16,19 +17,22 @@ BEGIN
   UPDATE public.payments SET submitted_at = now() - interval '30 days' WHERE id = v_id;
   SELECT * INTO r FROM public.create_mpesa_stk_payment(
     '00000000-0000-0000-0000-000000000001',
-    '10000000-0000-0000-0000-000000000001', 299, 'retry', '254712345678', 'production'
+    '10000000-0000-0000-0000-000000000001',
+    ARRAY['10000000-0000-0000-0000-000000000001']::uuid[], 299, 'retry', '254712345678', 'production'
   );
   IF NOT r.already_pending OR r.payment_id <> v_id THEN RAISE EXCEPTION 'stale pending request was not blocked'; END IF;
 
   -- Different user and different course can each reserve independently.
   SELECT * INTO r FROM public.create_mpesa_stk_payment(
     '00000000-0000-0000-0000-000000000002',
-    '10000000-0000-0000-0000-000000000001', 299, 'other user', '254712345678', 'production'
+    '10000000-0000-0000-0000-000000000001',
+    ARRAY['10000000-0000-0000-0000-000000000001']::uuid[], 299, 'other user', '254712345678', 'production'
   );
   IF r.already_pending THEN RAISE EXCEPTION 'different user was incorrectly blocked'; END IF;
   SELECT * INTO r FROM public.create_mpesa_stk_payment(
     '00000000-0000-0000-0000-000000000001',
-    '10000000-0000-0000-0000-000000000002', 299, 'other course', '254712345678', 'production'
+    '10000000-0000-0000-0000-000000000002',
+    ARRAY['10000000-0000-0000-0000-000000000002']::uuid[], 299, 'other course', '254712345678', 'production'
   );
   IF r.already_pending THEN RAISE EXCEPTION 'different course was incorrectly blocked'; END IF;
 
@@ -36,7 +40,8 @@ BEGIN
   BEGIN
     PERFORM * FROM public.create_mpesa_stk_payment(
       '00000000-0000-0000-0000-000000000003',
-      '10000000-0000-0000-0000-000000000003', 0, 'bad amount', '254712345678', 'production'
+      '10000000-0000-0000-0000-000000000003',
+    ARRAY['10000000-0000-0000-0000-000000000003']::uuid[], 0, 'bad amount', '254712345678', 'production'
     );
     RAISE EXCEPTION 'zero amount unexpectedly accepted';
   EXCEPTION WHEN raise_exception THEN
@@ -45,7 +50,8 @@ BEGIN
   BEGIN
     PERFORM * FROM public.create_mpesa_stk_payment(
       '00000000-0000-0000-0000-000000000003',
-      '10000000-0000-0000-0000-000000000003', 299, 'bad phone', '0712345678', 'production'
+      '10000000-0000-0000-0000-000000000003',
+    ARRAY['10000000-0000-0000-0000-000000000003']::uuid[], 299, 'bad phone', '0712345678', 'production'
     );
     RAISE EXCEPTION 'invalid phone unexpectedly accepted';
   EXCEPTION WHEN raise_exception THEN
@@ -54,7 +60,8 @@ BEGIN
   BEGIN
     PERFORM * FROM public.create_mpesa_stk_payment(
       '00000000-0000-0000-0000-000000000003',
-      '10000000-0000-0000-0000-000000000003', 299, 'bad environment', '254712345678', 'sandbox'
+      '10000000-0000-0000-0000-000000000003',
+    ARRAY['10000000-0000-0000-0000-000000000003']::uuid[], 299, 'bad environment', '254712345678', 'sandbox'
     );
     RAISE EXCEPTION 'non-production environment unexpectedly accepted';
   EXCEPTION WHEN raise_exception THEN
@@ -72,7 +79,8 @@ BEGIN
   BEGIN
     PERFORM * FROM public.create_mpesa_stk_payment(
       '00000000-0000-0000-0000-000000000003',
-      '10000000-0000-0000-0000-000000000003', 299, 'null phone', NULL, 'production'
+      '10000000-0000-0000-0000-000000000003',
+    ARRAY['10000000-0000-0000-0000-000000000003']::uuid[], 299, 'null phone', NULL, 'production'
     );
     RAISE EXCEPTION 'null phone unexpectedly accepted';
   EXCEPTION WHEN raise_exception THEN
@@ -81,7 +89,8 @@ BEGIN
   BEGIN
     PERFORM * FROM public.create_mpesa_stk_payment(
       '00000000-0000-0000-0000-000000000003',
-      '10000000-0000-0000-0000-000000000003', 299, 'null environment', '254712345678', NULL
+      '10000000-0000-0000-0000-000000000003',
+    ARRAY['10000000-0000-0000-0000-000000000003']::uuid[], 299, 'null environment', '254712345678', NULL
     );
     RAISE EXCEPTION 'null environment unexpectedly accepted';
   EXCEPTION WHEN raise_exception THEN
@@ -97,6 +106,38 @@ BEGIN
     IF SQLERRM = 'null course unexpectedly accepted' THEN RAISE; END IF;
   END;
 
+  -- Bundle reservation blocks every included single-course reservation.
+  SELECT * INTO r FROM public.create_mpesa_stk_payment(
+    '00000000-0000-0000-0000-000000000006',
+    '20000000-0000-0000-0000-000000000001',
+    ARRAY['20000000-0000-0000-0000-000000000001','20000000-0000-0000-0000-000000000002','20000000-0000-0000-0000-000000000003','20000000-0000-0000-0000-000000000004','20000000-0000-0000-0000-000000000005','20000000-0000-0000-0000-000000000006','20000000-0000-0000-0000-000000000007']::uuid[],
+    8499, 'ACADEMY_ALL_COURSES_BUNDLE_V1', '254712345678', 'production'
+  );
+  IF r.already_pending THEN RAISE EXCEPTION 'new bundle reservation was incorrectly blocked'; END IF;
+  SELECT * INTO r FROM public.create_mpesa_stk_payment(
+    '00000000-0000-0000-0000-000000000006',
+    '20000000-0000-0000-0000-000000000005',
+    ARRAY['20000000-0000-0000-0000-000000000005']::uuid[],
+    299, 'single overlaps bundle', '254712345678', 'production'
+  );
+  IF NOT r.already_pending THEN RAISE EXCEPTION 'single overlapping pending bundle was not blocked'; END IF;
+
+  -- A pending single course blocks a bundle that includes it.
+  SELECT * INTO r FROM public.create_mpesa_stk_payment(
+    '00000000-0000-0000-0000-000000000007',
+    '20000000-0000-0000-0000-000000000004',
+    ARRAY['20000000-0000-0000-0000-000000000004']::uuid[],
+    299, 'single before bundle', '254712345678', 'production'
+  );
+  IF r.already_pending THEN RAISE EXCEPTION 'new single reservation was incorrectly blocked'; END IF;
+  SELECT * INTO r FROM public.create_mpesa_stk_payment(
+    '00000000-0000-0000-0000-000000000007',
+    '20000000-0000-0000-0000-000000000001',
+    ARRAY['20000000-0000-0000-0000-000000000001','20000000-0000-0000-0000-000000000002','20000000-0000-0000-0000-000000000003','20000000-0000-0000-0000-000000000004','20000000-0000-0000-0000-000000000005','20000000-0000-0000-0000-000000000006','20000000-0000-0000-0000-000000000007']::uuid[],
+    8499, 'ACADEMY_ALL_COURSES_BUNDLE_V1', '254712345678', 'production'
+  );
+  IF NOT r.already_pending THEN RAISE EXCEPTION 'bundle overlapping pending single course was not blocked'; END IF;
+
   -- A trigger failure rolls back the insert; no partial row remains.
   CREATE FUNCTION public.reject_test_reservation()
   RETURNS trigger LANGUAGE plpgsql AS $trigger$
@@ -110,7 +151,8 @@ BEGIN
   BEGIN
     PERFORM * FROM public.create_mpesa_stk_payment(
       '00000000-0000-0000-0000-000000000004',
-      '10000000-0000-0000-0000-000000000004', 299, 'force-trigger-failure', '254712345678', 'production'
+      '10000000-0000-0000-0000-000000000004',
+    ARRAY['10000000-0000-0000-0000-000000000004']::uuid[], 299, 'force-trigger-failure', '254712345678', 'production'
     );
     RAISE EXCEPTION 'trigger failure was not raised';
   EXCEPTION WHEN raise_exception THEN
@@ -132,13 +174,13 @@ BEGIN
     IF SQLERRM = 'verified payment without receipt unexpectedly accepted' THEN RAISE; END IF;
   END;
 
-  IF has_function_privilege('anon','public.create_mpesa_stk_payment(uuid,uuid,integer,text,text,text)','EXECUTE') THEN
+  IF has_function_privilege('anon','public.create_mpesa_stk_payment(uuid,uuid,uuid[],integer,text,text,text)','EXECUTE') THEN
     RAISE EXCEPTION 'anon unexpectedly has execute privilege';
   END IF;
-  IF has_function_privilege('authenticated','public.create_mpesa_stk_payment(uuid,uuid,integer,text,text,text)','EXECUTE') THEN
+  IF has_function_privilege('authenticated','public.create_mpesa_stk_payment(uuid,uuid,uuid[],integer,text,text,text)','EXECUTE') THEN
     RAISE EXCEPTION 'authenticated unexpectedly has execute privilege';
   END IF;
-  IF NOT has_function_privilege('service_role','public.create_mpesa_stk_payment(uuid,uuid,integer,text,text,text)','EXECUTE') THEN
+  IF NOT has_function_privilege('service_role','public.create_mpesa_stk_payment(uuid,uuid,uuid[],integer,text,text,text)','EXECUTE') THEN
     RAISE EXCEPTION 'service_role is missing execute privilege';
   END IF;
 END

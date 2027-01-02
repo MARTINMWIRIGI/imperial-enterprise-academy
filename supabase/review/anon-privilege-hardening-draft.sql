@@ -11,7 +11,7 @@ GRANT SELECT ON TABLE public.courses TO anon;
 
 -- Anonymous callers must not access sequences or invoke internal trigger helpers.
 REVOKE ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public FROM anon;
-REVOKE EXECUTE ON ALL FUNCTIONS IN SCHEMA public FROM anon;
+REVOKE EXECUTE ON ALL FUNCTIONS IN SCHEMA public FROM anon;\n-- The live trigger helper also inherits EXECUTE through PUBLIC. Remove that path.\nREVOKE EXECUTE ON FUNCTION public.enforce_mpesa_stk_verification() FROM PUBLIC;
 
 -- Explicitly restore only the reviewed public read-only RPCs.
 GRANT EXECUTE ON FUNCTION public.has_published_preview_lesson(uuid) TO anon;
@@ -24,7 +24,7 @@ ALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA public
 ALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA public
   REVOKE ALL ON SEQUENCES FROM anon;
 ALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA public
-  REVOKE EXECUTE ON FUNCTIONS FROM anon;
+  REVOKE EXECUTE ON FUNCTIONS FROM anon, PUBLIC;
 
 ALTER DEFAULT PRIVILEGES FOR ROLE supabase_admin IN SCHEMA public
   REVOKE ALL ON TABLES FROM anon;

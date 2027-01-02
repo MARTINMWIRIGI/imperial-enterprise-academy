@@ -168,3 +168,42 @@ A read-only source inspection of the current branch mapped the following direct 
 5. The public certificate verification component must be updated with the RPC to avoid expecting or displaying `learner_name`.
 
 This source review is a static call-path inventory, not browser QA. It does not prove every dynamic branch, Edge Function or external integration has been inspected. No frontend source code was changed in this step.
+
+
+## 11. Policy-by-policy migration matrix — grouped by live predicate family
+
+The live catalog contains 71 public policies across 27 RLS-enabled tables. The complete current predicate inventory was inspected in read-only catalog queries. The migration contract must account for these specific policy families:
+
+| Table(s) | Current policy behaviour | Required retained-subject replacement |
+|---|---|---|
+| `academy_community_posts`, `academy_community_replies` | Authenticated enrolled learners insert own pending content; authenticated users read approved content plus own pending content; authors delete own pending content; admins moderate | Neutralise closed author attribution; preserve approved thread content only after redaction; preserve pending moderation state as justified; admin/moderator access separated |
+| `academy_community_reports` | Reporter inserts/reads own reports; admins read/update all | Reporter identity detached/redacted; report detail minimised; moderator role gets only moderation scope |
+| `ai_challenge_certificate_reviews` | Learner reads own review; admin manages all; reviewer ID stored separately | Learner subject key and neutral admin display; staff reviewer attribution remains separate |
+| `ai_challenge_daily_work`, `ai_challenge_enrollments`, `ai_challenge_progress` | Learner CRUD own rows by `user_id`; admin reads all progress/enrolments | Active-subject predicates; closed subject invisible; admin reports use retained-subject key |
+| `ai_challenge_days` | Authenticated users read published days; admin manages content | No learner identity change needed; preserve published content |
+| `certificates` | Learner reads own certificates; admin manages all | Active-subject learner read; controlled admin verification; public RPC remains separate and privacy-minimal |
+| `course_enrollments` | Learner reads own; admin manages all | Active subject owns current enrolment; closed history retained but not learner-readable |
+| `course_lessons`, `course_modules`, `course_quizzes`, `quiz_questions` | Admin manages content; enrolled active/completed learners read; preview lesson/module path also exposes limited published curriculum | Preserve content policy; replace enrolment join owner with active retained subject; test preview function and published course path |
+| `courses` | Public reads published; enrolled learners read enrolled courses; admin manages all | Keep public published-course read; subject-aware enrolment policy; do not make private learner data public |
+| `learner_portfolio_items` | Learner inserts/reads/deletes own rows | Retained subject with redacted metadata; no learner access after closure |
+| `learner_reader_data` | Learner inserts/reads/updates own row | Subject-based PK and active-only policy; JSON fields separately redacted |
+| `learner_weekly_missions` | Learner inserts/reads/updates own rows | Subject/week uniqueness and active-only policy |
+| `lesson_progress` | Learner inserts/reads/updates own rows for active/completed enrolment; admin reads all | Subject-based progress ownership; closed subject cannot read/write; prevent redaction updates from invoking certificate triggers |
+| `live_sessions` | Admin manages; enrolled learners read course sessions | Keep creator attribution separate; learner read via active subject enrolment |
+| `payments` | Learner inserts only pending payment matching published course and price; reads own payments; admin manages all | Finance reviewer scope separated from learner; closure waits for callback and enrolment reconciliation; closed subjects cannot read payment data |
+| `profiles` | Learner reads/updates own profile; admin reads all profiles | Remove closed learner profile; admin reporting must not rely on profile joins |
+| `project_reviews` | Learner reads review through own submission; admin manages all | Preserve score evidence with subject key; reviewer is a staff identity and separate blocker |
+| `project_submissions` | Learner inserts only own submission for active/completed enrolment and reads own; admin reads all | Subject ownership and safe-content redaction; closed subject cannot retrieve submission/feedback |
+| `quiz_answer_keys` | Admin-only ALL policy; no learner/anon row policy | Keep key access server/admin-only; never grant retained learner access |
+| `quiz_attempts` | Learner reads own attempts; admin reads all; insertion occurs through RPC | Subject-aware immutable attempt history; review feedback only for active caller's own submitted attempt |
+| `user_roles` | User reads own role; admin checks are embedded in many other policies | Separate role offboarding; current PK permits one role row per user; no implicit assumption of multiple role rows |
+
+### Cross-policy implementation rules
+
+- The retained subject ID must never be accepted from an untrusted browser as the authority for ownership. Resolve it from `auth.uid()` and active state inside a trusted policy helper/RPC.
+- Any policy that joins `course_enrollments` must use the active learner's retained subject and preserve the existing status conditions (`active` or `completed`).
+- Any policy that checks `user_roles.role='admin'` must continue to work for active staff, while learner closure must stop if the same Auth identity has a privileged role.
+- Community policies intentionally expose approved content to authenticated users; content redaction and author neutralisation must not accidentally remove approved thread content or expose pending/reported content.
+- The current preview path depends on `has_published_preview_lesson(uuid)`, a SECURITY DEFINER helper executable by anon/authenticated. Preserve only the intended public curriculum preview, not learner identity or progress.
+- The current `payments` INSERT policy is a direct browser path for pending rows, while the AdminWorkspace UI separately verifies payment and upserts enrolment. The actual M-Pesa Edge Function path and the browser/admin path must be reconciled before closure design.
+- Test each command separately. A SELECT-only test does not prove INSERT/UPDATE/DELETE safety.

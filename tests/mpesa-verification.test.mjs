@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { correlateStkQuery, isTerminalVerifiedPayment } from "../supabase/functions/_shared/mpesa-verification.mjs";
+import { correlateStkQuery, isTerminalVerifiedPayment, canTransitionToVerified } from "../supabase/functions/_shared/mpesa-verification.mjs";
 
 const expected = {
   checkoutRequestId: "ws_CO_123",
@@ -55,4 +55,11 @@ test("does not treat pending or rejected payments as verified", () => {
   assert.equal(isTerminalVerifiedPayment("pending"), false);
   assert.equal(isTerminalVerifiedPayment("rejected"), false);
   assert.equal(isTerminalVerifiedPayment("verified"), true);
+});
+
+test("allows a verified Safaricom success to recover pending or rejected state only", () => {
+  assert.equal(canTransitionToVerified("pending"), true);
+  assert.equal(canTransitionToVerified("rejected"), true);
+  assert.equal(canTransitionToVerified("verified"), false);
+  assert.equal(canTransitionToVerified("cancelled"), false);
 });

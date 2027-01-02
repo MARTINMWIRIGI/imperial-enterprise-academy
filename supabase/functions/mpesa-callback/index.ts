@@ -56,21 +56,15 @@ Deno.serve(async (req: Request) => {
   }
 
   const items = callback?.CallbackMetadata?.Item ?? [];
-  const amount = Number(itemValue(items, "Amount"));
-  const receipt = itemValue(items, "MpesaReceiptNumber");
-  const phone = itemValue(items, "PhoneNumber")?.toString() ?? null;
-  const transactionDate = itemValue(items, "TransactionDate")?.toString() ?? null;
-  const normalizedCallbackPhone = phone?.replace(/\D/g, "") ?? null;
-  const normalizedStoredPhone = payment.mpesa_phone_number?.replace(/\D/g, "") ?? null;
-  if (!receipt || amount !== payment.amount_kes || normalizedCallbackPhone !== normalizedStoredPhone) {
-    await admin.from("payments").update({
-      mpesa_result_code: 0,
-      mpesa_result_desc: "Callback details did not match the pending payment. Manual review required.",
+  const callbackDetails = validateCallbackPaymentDetails(items, payment.amount_kes, payment.mpesa_phone_number);
+  if (!callbackDetails.ok) {
+    const { error: reviewError } = await admin.from("payments").update({
+      mpesa_result_desc: `Callback details failed validation (${callbackDetails.reason}). Manual review required.`,
       mpesa_callback_payload: payload, updated_at: new Date().toISOString(),
     }).eq("id", payment.id).neq("status", "verified");
+    if (reviewError) return json({ ResultCode: 1, ResultDesc: "Could not record callback for manual review" }, 500);
     return json({ ResultCode: 0, ResultDesc: "Callback received for manual review" });
   }
-
   const { receipt, transactionDate } = callbackDetails;
 
   // A verified payment is terminal. Callback retries may repair missing enrolments,

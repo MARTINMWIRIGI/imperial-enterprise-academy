@@ -12,7 +12,7 @@ export function classifyStkResponse(httpOk, payload) {
   if (code === "0" && checkoutId) {
     return { kind: "accepted", checkoutRequestId: checkoutId };
   }
-  if (typeof code === "string" && /^\\d+$/.test(code) && code !== "0" && !checkoutId) {
+  if (typeof code === "string" && /^\d+$/.test(code) && code !== "0" && !checkoutId) {
     const detail = typeof payload.errorMessage === "string" ? payload.errorMessage
       : typeof payload.ResponseDescription === "string" ? payload.ResponseDescription
       : "Safaricom explicitly rejected the STK request.";

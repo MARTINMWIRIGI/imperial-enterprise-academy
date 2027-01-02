@@ -72,11 +72,11 @@ test("returns a newly reserved payment ID", async () => {
   }), params), { ok: true, paymentId: "payment-1" });
 });
 
-test("reports a recent pending request as a conflict", async () => {
+test("reports a unresolved pending request as a conflict", async () => {
   assert.deepEqual(await reserveStkPayment(mockAdmin({
     data: { payment_id: "existing-payment", already_pending: true }, error: null,
   }), params), {
-    ok: false, conflict: true, paymentId: "existing-payment", reason: "recent_pending_payment",
+    ok: false, conflict: true, paymentId: "existing-payment", reason: "pending_payment_requires_reconciliation",
   });
 });
 

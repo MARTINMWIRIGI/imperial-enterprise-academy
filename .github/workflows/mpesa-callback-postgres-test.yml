@@ -52,3 +52,7 @@ jobs:
         env:
           PGPASSWORD: academy_callback_test
         run: psql -h localhost -U postgres -d academy_callback_test -v ON_ERROR_STOP=1 -f scripts/qa/tests/mpesa_callback_persistence.sql
+      - name: Verify concurrent callback state transition
+        env:
+          PGPASSWORD: academy_callback_test
+        run: bash scripts/qa/tests/mpesa_callback_concurrency.sh

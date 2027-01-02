@@ -415,3 +415,10 @@ This creates a second retention hazard independent of account closure: deleting 
 5. Replace profile joins and Auth-dependent RLS/Storage predicates.
 6. Prove every retained row survives synthetic Auth deletion and remains inaccessible to other learners.
 7. Only then may the closure service detach identity and request Auth deletion. No production DDL is authorised by this design document.
+
+
+## 16. Content archive is a separate retention control
+
+The live public FK inventory shows that course/module/lesson/quiz/question deletion can cascade into enrolments, certificates, lesson progress, quiz attempts, answer keys, capstone submissions/reviews and live sessions. AI challenge day deletion can cascade into daily work and progress; community post/reply deletion can cascade into replies and reports. These are not fixed by account-closure subject ownership alone.
+
+The new synthetic contract under `scripts/qa/fixtures/academy_content_archive_schema.sql` and `scripts/qa/tests/academy_content_archive_retention.sql` models RESTRICT relationships for historical content and requires archive-state updates rather than hard deletes when evidence exists. Its CI workflow tests PostgreSQL 16/17. It is a desired safety contract, not a production FK migration. The live frontend currently limits module deletion to empty modules, but backend cascade rules still need a separately reviewed migration and administrative archive workflow.

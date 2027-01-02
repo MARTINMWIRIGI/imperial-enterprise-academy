@@ -395,3 +395,11 @@ A grouped read-only catalog query resolved an earlier counting error. The 32 dir
 - Project submission content fields include problem statement, prompts, output description/link, fact-checking notes and reflection; these are potential PII-bearing free text or external-link surfaces. A read-only count found zero nonblank project_submissions.output_link rows at inspection.
 - Corrected the application Auth FK totals to 18 CASCADE/NOT NULL, three SET NULL/nullable and one NO ACTION/NOT NULL. Earlier 19/2/1 totals were a counting error; the exact grouped catalog output is documented in the architecture blueprint.
 - No live schema, data, functions, triggers, policies, grants, Edge Functions, accounts or storage objects were changed. Supabase Free remains unchanged; PR #31 remains draft and unmerged.
+
+
+### Frontend retained-record consumer inventory — source review
+- Reviewed learner, admin, community, AI challenge, portfolio, project submission/review, checkout, certificate verification, course-resource and application-shell components on the feature branch.
+- Identified direct user_id dependencies and required future changes in StudentLearning, AIChallenge, CommunityHub, LearnerGrowthHub, FinalProjectSubmission, ProjectReviewManager, AdminChallengeManager, AdminWorkspace, App and EnrollmentManager.
+- Identified shared private academy-private lesson resources in LearningManager; these are course assets and must not be deleted as part of learner account closure.
+- CertificateVerification must remain privacy-minimal; admin and learner joins to profiles must tolerate removed profiles. Retained-subject IDs must be server-authoritative, not browser-supplied.
+- This was source inspection only. No frontend application code or live storage objects were changed. Full runtime/RLS role-matrix testing and external file inventory remain release gates.

@@ -43,5 +43,7 @@ jobs:
         uses: denoland/setup-deno@v2
         with:
           deno-version: v2.x
+      - name: Install package.json dependencies for Deno Node compatibility
+        run: deno install --node-modules-dir=auto
       - name: Type-check M-Pesa Edge Functions
         run: deno check supabase/functions/mpesa-callback/index.ts supabase/functions/mpesa-stk-push/index.ts

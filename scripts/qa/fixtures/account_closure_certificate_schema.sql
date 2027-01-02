@@ -94,3 +94,24 @@ using(exists(
  and s.auth_user_id=auth.uid()
  and s.state='active'
 ));
+
+-- Synthetic analogue of the live AFTER UPDATE lesson_progress certificate trigger.
+-- The proposed closure context must suppress issuance side effects during redaction.
+create table public.synthetic_certificate_issue_events(
+ id bigserial primary key,
+ lesson_ref text not null,
+ created_at timestamptz not null default now()
+);
+create or replace function public.synthetic_issue_certificate_after_progress()
+returns trigger language plpgsql as $trigger$
+begin
+ if current_setting('academy.account_closure',true)='on' then
+   return new;
+ end if;
+ insert into public.synthetic_certificate_issue_events(lesson_ref) values(new.lesson_ref);
+ return new;
+end;
+$trigger$;
+create trigger synthetic_progress_certificate_trigger
+after update on public.lesson_progress
+for each row execute function public.synthetic_issue_certificate_after_progress();

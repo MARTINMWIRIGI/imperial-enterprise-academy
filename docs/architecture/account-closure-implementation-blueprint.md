@@ -188,3 +188,51 @@ The three SET NULL columns must not automatically be treated as learner ownershi
 - `live_sessions.created_by` is nullable SET NULL creator attribution; do not convert it to retained learner ownership. Staff offboarding may clear this only under a separate, audited policy.
 - `profiles.id` and `user_roles.user_id` are intentional identity/access records and should be removed with Auth deletion, not retained as learner-history rows.
 - The `auth` schema is managed by Supabase; the closure workflow must call supported Auth deletion and allow Supabase to clean its own auth records.
+
+
+## 14. Follow-up dependency and trigger audit — read-only
+
+A fresh catalog query enumerated all validated foreign keys between application tables in the `public` schema. These are separate from the 32 direct Auth references and must be preserved when anonymising learner records:
+
+| Child reference | Parent reference | Delete action |
+|---|---|---|
+| `academy_community_replies.post_id` | `academy_community_posts.id` | CASCADE |
+| `academy_community_reports.post_id` | `academy_community_posts.id` | CASCADE |
+| `academy_community_reports.reply_id` | `academy_community_replies.id` | CASCADE |
+| `ai_challenge_daily_work.day_id` | `ai_challenge_days.id` | CASCADE |
+| `ai_challenge_progress.day_id` | `ai_challenge_days.id` | CASCADE |
+| `certificates.course_id` | `courses.id` | CASCADE |
+| `course_enrollments.course_id` | `courses.id` | CASCADE |
+| `course_lessons.module_id` | `course_modules.id` | CASCADE |
+| `course_modules.course_id` | `courses.id` | CASCADE |
+| `course_quizzes.module_id` | `course_modules.id` | CASCADE |
+| `lesson_progress.lesson_id` | `course_lessons.id` | CASCADE |
+| `live_sessions.course_id` | `courses.id` | CASCADE |
+| `payments.course_id` | `courses.id` | RESTRICT |
+| `project_reviews.submission_id` | `project_submissions.id` | CASCADE |
+| `project_submissions.course_id` | `courses.id` | CASCADE |
+| `quiz_answer_keys.question_id` | `quiz_questions.id` | CASCADE |
+| `quiz_attempts.quiz_id` | `course_quizzes.id` | CASCADE |
+| `quiz_questions.quiz_id` | `course_quizzes.id` | CASCADE |
+
+All 18 returned constraints were validated. This confirms an additional independent retention risk: deleting or replacing course, module, lesson, quiz, challenge-day, community-parent or project-submission rows can cascade into retained history. Course deletion is also restricted while payment rows reference the course. Content/catalog deletion and versioning therefore require a separate controlled policy; account closure must not delete these parent records.
+
+### Trigger/function behaviour observed
+
+The live non-internal public trigger inventory includes:
+- `certificates`: BEFORE INSERT `enforce_course_certificate_eligibility`, a SECURITY DEFINER function with `search_path = public`. It checks active/completed enrolment, all lesson completions, passed published quizzes and a passed capstone project review with the required safety score.
+- `lesson_progress`: AFTER INSERT OR UPDATE certificate-eligibility trigger.
+- `quiz_attempts`: AFTER INSERT certificate-eligibility trigger.
+- `project_submissions`: AFTER INSERT certificate-eligibility trigger.
+- `project_reviews`: AFTER INSERT OR UPDATE certificate-eligibility trigger.
+- `payments`: BEFORE INSERT OR UPDATE OF payment status/method/result/receipt, enforcing successful Daraja result code and receipt before an STK payment can be marked verified.
+
+The shared certificate trigger function derives learner/course identity from the changed row and invokes the certificate-issuance routine. The routine itself must be included in the next function dependency pass; do not assume anonymisation updates are harmless. In particular, avoid updates to lesson progress, quiz attempts, project submissions or reviews during closure unless the test harness proves no certificate issuance or mutation side effect. The M-Pesa trigger means payment redaction must avoid the protected status/method/result/receipt columns or use a separately reviewed, tested strategy.
+
+### Content and file-field observations
+
+- The live `project_submissions` columns include `problem_statement`, `prompts_used`, `output_description`, `output_link`, `fact_checking_notes` and `reflection`; all are potential free-text or external-link identity surfaces and need field-level redaction decisions.
+- The schema has `certificates.file_path`; the current aggregate certificate row count was zero, so no live file-path values were read. The private bucket had zero objects at the earlier inventory, but external URLs and future generated files remain a release gate.
+- A read-only count found zero project submission rows with a nonblank `output_link` at the time of inspection. This does not rule out external files in other columns or external systems.
+
+No production schema, row, function, trigger, policy, grant, account or storage object was changed by this audit.

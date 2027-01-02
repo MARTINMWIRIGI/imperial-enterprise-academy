@@ -488,7 +488,7 @@ A grouped read-only catalog query resolved an earlier counting error. The 32 dir
 - Finance/privacy/legal review of financial and certificate retention fields/periods remains outstanding; no Kenyan statutory retention period is asserted.
 - Independent educator sign-off, authenticated learner/admin browser QA and production recovery/release gates remain outstanding.
 - **NOT READY FOR PRODUCTION.** No production Supabase migration, row update, Auth deletion, grant/RLS/function/trigger change, deployment, alias promotion or merge has occurred. Supabase Free remains the target.
-- PR #31 remains open, draft and unmerged. Latest documented implementation commits are on `academy/course-excellence-phase-1`; latest PR head at this update is `1878a606d5db2245243893e30c80cedeb76545e9`.
+- PR #31 remains open, draft and unmerged. The current head is always shown on the linked pull request; this status document is updated on `academy/course-excellence-phase-1`.
 
 
 ### Live-schema reconciliation and atomicity CI update — 2 January 2027
@@ -530,3 +530,11 @@ A grouped read-only catalog query resolved an earlier counting error. The 32 dir
 - The expanded synthetic M-Pesa workflow [53223612197](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53223612197) passed PostgreSQL 16 and 17. It verifies pending/disputed/mismatched/verified-but-not-enrolled blockers; all-seven bundle completion; missing bundle enrolment blocking; idempotent duplicate callback upsert; Auth identity detachment; payer phone/raw callback redaction; and preservation of receipt, amount, verified status, bundle marker and seven enrolment records.
 - Two earlier expanded M-Pesa CI attempts failed because the SQL function's dollar-quote delimiter was malformed in the test file. The delimiter was corrected explicitly and the latest complete PG16/17 run passed. Earlier failures remain historical and are not counted as passing evidence.
 - No production payment, callback, Edge Function, Auth, database, Storage or learner data was modified. The payment/callback integration is still not production-ready for account closure because the live flow has no explicit reconciliation flag and the closure gate has not been implemented or tested against the deployed function.
+
+
+### Latest branch validation — 2 January 2027
+
+- The latest frontend build for documentation/source-audit updates, run [53223714243](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53223714243), passed.
+- The latest assessment-bank static validation on the same branch update, run [53223714228](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53223714228), passed.
+- The last changed SQL contract suites have separately passed on both PostgreSQL 16 and 17: atomicity/staff blockers run `53222994815`, role/Storage matrix run `53223133092`, M-Pesa single/bundle reconciliation run `53223612197`. Assessment SQL integration and static checks on the M-Pesa test commit also passed (`53223612217`, `53223612233`).
+- All current work remains documentation, synthetic test fixtures and read-only audits. No live production migration, RLS/grant/function/trigger update, Edge Function redeployment, Auth deletion, learner-data write, Storage change, deployment or merge has occurred.

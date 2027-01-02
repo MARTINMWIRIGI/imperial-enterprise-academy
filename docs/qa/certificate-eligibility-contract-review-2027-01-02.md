@@ -112,3 +112,8 @@ The draft is based on read-only inspection of the actual production definitions,
 - The PostgreSQL workflow now runs these checks on both PostgreSQL 16 and 17 in isolated databases.
 
 No production migration, function replacement, trigger change, ACL change, or certificate mutation has been performed. The next gate is successful execution of the new production-shaped tests on both PostgreSQL versions, followed by an independent review of the SQL and product-policy decisions.
+
+
+### Security-definer search-path hardening in review draft
+
+The shared eligibility and issuance helpers and the preserved public RPC wrappers now pin `search_path = ''` in the review-only SQL draft. All application relations and Auth helper references are schema-qualified. This reduces object-shadowing risk in SECURITY DEFINER functions. The updated draft must pass the PostgreSQL 16/17 production-shaped integration workflow before it can be considered for independent SQL review.

@@ -111,7 +111,10 @@ BEGIN
     AND p.status = 'pending'
     AND (
       p.course_id = ANY(p_reservation_course_ids)
-      OR p.learner_note = 'ACADEMY_ALL_COURSES_BUNDLE_V1'
+      OR (
+        p.learner_note = 'ACADEMY_ALL_COURSES_BUNDLE_V1'
+        AND p_reservation_course_ids && v_expected_bundle_ids
+      )
     )
   ORDER BY p.submitted_at DESC
   LIMIT 1;

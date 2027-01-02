@@ -4,7 +4,7 @@
  */
 export function parseCallbackResultCode(value) {
   if (typeof value === "number" && Number.isSafeInteger(value) && value >= 0) return value;
-  if (typeof value === "string" && /^\\d+$/.test(value.trim())) {
+  if (typeof value === "string" && /^\d+$/.test(value.trim())) {
     const parsed = Number(value.trim());
     if (Number.isSafeInteger(parsed)) return parsed;
   }
@@ -13,8 +13,11 @@ export function parseCallbackResultCode(value) {
 
 function normalizePhone(value) {
   if (typeof value !== "string" && typeof value !== "number") return null;
-  const digits = String(value).replace(/\\D/g, "");
-  return digits.length >= 9 && digits.length <= 12 ? digits : null;
+  const digits = String(value).replace(/\D/g, "");
+  if (/^254[17]\d{8}$/.test(digits)) return digits;
+  if (/^0[17]\d{8}$/.test(digits)) return "254" + digits.slice(1);
+  if (/^[17]\d{8}$/.test(digits)) return "254" + digits;
+  return null;
 }
 
 function itemValue(items, name) {
@@ -24,7 +27,7 @@ function itemValue(items, name) {
 export function validateCallbackPaymentDetails(items, expectedAmount, expectedPhone) {
   const rawAmount = itemValue(items, "Amount");
   const amount = typeof rawAmount === "number" ? rawAmount
-    : typeof rawAmount === "string" && /^\\d+(?:\\.\\d+)?$/.test(rawAmount.trim()) ? Number(rawAmount.trim()) : NaN;
+    : typeof rawAmount === "string" && /^\d+(?:\.\d+)?$/.test(rawAmount.trim()) ? Number(rawAmount.trim()) : NaN;
   const rawReceipt = itemValue(items, "MpesaReceiptNumber");
   const receipt = typeof rawReceipt === "string" ? rawReceipt.trim() : "";
   const phone = normalizePhone(itemValue(items, "PhoneNumber"));

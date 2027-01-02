@@ -318,3 +318,12 @@ The automatic certificate path has an explicit catalogue mismatch: `issue_course
 5. Complete authenticated learner/admin browser QA and preview verification.
 
 No production database writes, Edge Function deployments, migrations, learner/payment/enrolment changes, PR merge or production deployment occurred. Supabase Free and the no-spend requirement remain in force. PR #31 remains open and draft.
+
+
+## Deno Edge Function compile gate added — 2 January 2027
+
+The M-Pesa verification workflow now installs Deno 2.x and runs `deno check` on the actual callback and STK Push Edge Function entrypoints. This adds a compile/import-graph check for the real TypeScript functions, complementing Node helper tests and disposable PostgreSQL state tests. The workflow change is committed as `c7e2b123455e59caa0ce8c60f5354493639fa450`; the documentation update is `ed348f9990bfd138fb363eb032faa5318c31ca7e`. The Deno CI result is pending and must not be described as passed until GitHub Actions completes.
+
+The production-shaped certificate eligibility draft and PostgreSQL 16/17 regression suite already exist on the review branch. They cover 7-, 9- and 10-module course shapes, the shared eligibility/issuance path, latest capstone review and safety threshold, manual/automatic issuance idempotency, access grants and concurrent issuance. These are disposable tests only; the live certificate functions remain unchanged. Policy approval and independent review are still required before any production migration.
+
+No production database or Edge Function changes, deployments, certificate mutations, learner-record changes, merge or release occurred. Supabase Free/no-spend requirements remain in force.

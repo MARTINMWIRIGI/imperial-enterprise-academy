@@ -116,6 +116,15 @@ begin
  if not public.synthetic_payment_closure_gate('e1000000-0000-4000-8000-000000000005') then
    raise exception 'Fully reconciled seven-course bundle should pass closure gate';
  end if;
+ -- Simulate a duplicate successful callback: the upsert must not duplicate any of the seven enrolments.
+ insert into public.course_enrollments(user_id,retained_subject_id,course_id,payment_id)
+ select 'd1000000-0000-4000-8000-000000000005','e1000000-0000-4000-8000-000000000005',r.course_id,'f1000000-0000-4000-8000-000000000005'
+ from public.bundle_course_requirements r
+ where r.payment_id='f1000000-0000-4000-8000-000000000005'
+ on conflict(retained_subject_id,course_id) do update set payment_id=excluded.payment_id;
+ if (select count(*) from public.course_enrollments where payment_id='f1000000-0000-4000-8000-000000000005')<>7 then
+   raise exception 'Duplicate callback created duplicate bundle enrolments';
+ end if;
 end $bundle_gate$;
 
 -- Detach the bundle learner only after all seven enrolments reconcile; preserve the transaction-kind marker.

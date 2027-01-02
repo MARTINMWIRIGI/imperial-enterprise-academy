@@ -39,3 +39,42 @@ begin
  if r ? 'learner_name' then raise exception 'Holder identity leaked after closure'; end if;
 end $after_delete$;
 select 'PASS: synthetic certificate verification remains valid after profile/Auth deletion and discloses no learner identity' as result;
+
+-- Active-subject isolation and closed-subject retention.
+set role authenticated;
+select set_config('request.jwt.claim.sub','a1000000-0000-4000-8000-000000000001',false);
+do $learner_alpha$
+begin
+ if (select count(*) from public.lesson_progress)<>1 then raise exception 'Learner A did not see exactly their own active progress'; end if;
+ if exists(select 1 from public.lesson_progress where lesson_ref='synthetic-lesson-beta') then raise exception 'Learner A can see learner B progress'; end if;
+end $learner_alpha$;
+reset role;
+set role authenticated;
+select set_config('request.jwt.claim.sub','a1000000-0000-4000-8000-000000000002',false);
+do $learner_beta$
+begin
+ if (select count(*) from public.lesson_progress)<>1 then raise exception 'Learner B did not see exactly their own active progress'; end if;
+ if exists(select 1 from public.lesson_progress where lesson_ref='synthetic-lesson-alpha') then raise exception 'Learner B can see learner A progress'; end if;
+end $learner_beta$;
+reset role;
+-- Delete synthetic learner A's Auth identity; retained progress survives but becomes inaccessible.
+delete from auth.users where id='a1000000-0000-4000-8000-000000000001';
+do $retained$
+begin
+ if not exists(select 1 from public.lesson_progress where lesson_ref='synthetic-lesson-alpha' and user_id is null) then
+   raise exception 'Academic progress was not retained and detached from deleted Auth identity';
+ end if;
+ if not exists(select 1 from public.retained_subjects where id='c1000000-0000-4000-8000-000000000001' and auth_user_id is null) then
+   raise exception 'Retained subject still points to deleted Auth identity';
+ end if;
+end $retained$;
+set role authenticated;
+select set_config('request.jwt.claim.sub','a1000000-0000-4000-8000-000000000002',false);
+do $closed_subject$
+begin
+ if exists(select 1 from public.lesson_progress where lesson_ref='synthetic-lesson-alpha') then
+   raise exception 'Another learner can read closed subject history';
+ end if;
+end $closed_subject$;
+reset role;
+select 'PASS: active learner isolation and retained closed-subject progress non-disclosure' as result;

@@ -69,7 +69,7 @@ BEGIN
   END;
   BEGIN
     PERFORM * FROM public.create_mpesa_stk_payment(
-      NULL, '10000000-0000-0000-0000-000000000003', 299, 'null user', '254712345678', 'production'
+      NULL, '10000000-0000-0000-0000-000000000003', ARRAY['10000000-0000-0000-0000-000000000003']::uuid[], 299, 'null user', '254712345678', 'production'
     );
     RAISE EXCEPTION 'null user unexpectedly accepted';
   EXCEPTION WHEN raise_exception THEN
@@ -99,7 +99,7 @@ BEGIN
   BEGIN
     PERFORM * FROM public.create_mpesa_stk_payment(
       '00000000-0000-0000-0000-000000000003',
-      NULL, 299, 'null course', '254712345678', 'production'
+      NULL, ARRAY[NULL]::uuid[], 299, 'null course', '254712345678', 'production'
     );
     RAISE EXCEPTION 'null course unexpectedly accepted';
   EXCEPTION WHEN raise_exception THEN

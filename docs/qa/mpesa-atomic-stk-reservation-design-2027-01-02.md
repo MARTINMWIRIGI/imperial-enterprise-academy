@@ -55,7 +55,6 @@ begin
     and p.course_id = p_course_id
     and p.payment_method = 'mpesa_stk'
     and p.status = 'pending'
-    and p.submitted_at >= pg_catalog.now() - interval '5 minutes'
   order by p.submitted_at desc
   limit 1;
 
@@ -92,13 +91,13 @@ grant execute on function public.create_mpesa_stk_payment(
 - The pending lookup and insert occur while that lock is held, so concurrent invocations cannot both reserve a recent pending payment.
 - A database transaction releases the lock automatically on commit or rollback.
 - The function is intended only for the Edge Function's service-role client. It is not a learner-facing RPC.
-- The existing five-minute rule and current payment status vocabulary are retained. No existing row is rewritten or deleted.
+- The reservation now blocks on any pending STK payment for the same learner/course, not only one created in the last five minutes. This is deliberately fail-closed: stale/ambiguous pending requests require support reconciliation before another prompt is created. No existing row is rewritten or deleted.
 
 ## Important limitation to resolve before production
 
-The five-minute rule does not prove that an older pending request failed. Safaricom may have accepted an STK request while the Edge Function failed to save its CheckoutRequestID. A retry after five minutes can still create another prompt. The current schema has no explicit submission outcome unknown state or idempotency key.
+An STK request can be accepted by Safaricom even when the network response is lost or the Edge Function fails to save its CheckoutRequestID. Automatically rejecting such a row would permit a duplicate prompt. The STK source now distinguishes failures before submission from ambiguous failures after submission: only pre-submission failures are marked rejected; after a submission attempt, the row remains pending with an explicit support-reconciliation note. The RPC therefore blocks on any pending STK row for that learner/course, regardless of age. This is intentionally conservative and can require support to reconcile a genuinely abandoned pending request before the learner can retry. The live payments table currently has no pending STK rows (read-only aggregate check returned zero), so this policy does not strand an existing pending payment at the time of this audit.
 
-Before release, we must choose and test an operational recovery policy for this ambiguous external-call window. The safe immediate behaviour is to avoid automatically treating an unknown Daraja outcome as a confirmed rejection and to direct the learner to support rather than invite blind retries. A later design may add a durable initiation-attempt record/idempotency key and reconciliation process, but that requires a separate schema review.
+A later design may add a durable initiation-attempt record/idempotency key and reconciliation process, but that requires a separate schema review.
 
 The RPC also preserves existing bundle behaviour: the bundle uses the first course as its payment anchor, so the same learner/course lock prevents simultaneous duplicate bundle/single-course reservations against that anchor. Product semantics for buying the anchor course and bundle concurrently should be explicitly decided.
 
@@ -119,12 +118,12 @@ Do not approve the RPC for production until it is exercised against a disposable
 2. Concurrent reservations for different users: both may succeed.
 3. Concurrent reservations for different courses: both may succeed.
 4. Existing pending row inside five minutes: no new row.
-5. Existing pending row older than five minutes: behaviour matches the documented expiry policy; no existing payment evidence is deleted.
+5. Existing pending row of any age: no new STK payment row is created; support reconciliation is required.
 6. Invalid amount, phone, environment, or null identifiers: transaction rejected.
 7. Insert constraint/trigger failure: no partial reservation; lock released.
 8. Caller permissions: service_role can execute; anon/authenticated cannot.
 9. Bundle anchor and single-course interactions: expected conflict behaviour.
-10. Simulate Daraja accepted but CheckoutRequestID persistence failure; ensure support/reconciliation policy prevents unsafe retry messaging.
+10. Simulate Daraja accepted but response/CheckoutRequestID persistence failure; reservation remains pending and retry is blocked until reconciliation.
 
 ## Release boundary
 

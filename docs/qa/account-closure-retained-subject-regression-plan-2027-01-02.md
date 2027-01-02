@@ -179,3 +179,8 @@ Add disposable PostgreSQL tests for the following behaviours:
 8. Closure does not change an existing certificate code, course, issue timestamp or public verification result except removal of disallowed identity fields.
 9. Automatic, manual and BEFORE INSERT certificate eligibility checks produce consistent outcomes for courses with differing module counts, including more than nine modules.
 10. SECURITY DEFINER helper functions are tested as anon, authenticated learner A/B, admin, service role and table owner. Function EXECUTE ACL and table RLS are tested independently.
+
+
+### 6H. Retained-history direct-write privilege contract
+
+The role matrix now also asserts that anon, authenticated learners, admin, finance reviewer, moderator and service_role do not receive direct INSERT/UPDATE/DELETE table privileges on the synthetic retained-subject, academic, finance, community or private Storage records. Any future closure/anonymisation operation must be exposed only through a narrowly scoped, reviewed server-side workflow rather than direct client writes. This fixture intentionally models a read-only contract; production grants must be reconciled separately with legitimate active learner workflows and service operations.

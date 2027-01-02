@@ -1,6 +1,13 @@
 name: Anonymous privilege hardening PostgreSQL regression
 
 on:
+  push:
+    branches:
+      - academy/course-excellence-phase-1
+    paths:
+      - 'supabase/review/anon-privilege-hardening-draft.sql'
+      - 'scripts/qa/tests/anon_privilege_hardening.sql'
+      - '.github/workflows/anon-privilege-hardening-postgres-test.yml'
   pull_request:
     paths:
       - 'supabase/review/anon-privilege-hardening-draft.sql'

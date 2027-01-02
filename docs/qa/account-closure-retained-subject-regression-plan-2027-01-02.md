@@ -163,3 +163,19 @@ The fixture intentionally grants table SELECT to anon while leaving RLS policies
 ## 6F. Live M-Pesa bundle reconciliation contract
 
 The M-Pesa synthetic contract now models the live `ACADEMY_ALL_COURSES_BUNDLE_V1` marker. A verified bundle is not closure-ready until all seven expected course enrolments exist and are linked to the payment. The marker must survive payer/callback PII redaction because the live callback currently uses it to determine the expected seven-course enrolment set. The PostgreSQL 16/17 contract now tests missing-row blocking, duplicate callback upsert idempotency and marker retention after redaction. A future schema may replace it with a structured non-PII transaction-kind field, but only after callback and admin code are migrated together.
+
+
+## 6G. SECURITY DEFINER and certificate-trigger regression contract
+
+Add disposable PostgreSQL tests for the following behaviours:
+
+1. Anon can call the preview helper only for published preview curriculum; no learner or progress data is returned.
+2. Anon can verify a certificate code but receives no learner name, email, Auth UUID, retained-subject UUID or private file path.
+3. Authenticated learner A cannot ask eligibility for learner B; an active admin can perform authorised administrative eligibility checks.
+4. A learner cannot execute the internal automatic issuer directly; only trusted trigger/service execution can reach it.
+5. A learner cannot issue certificates manually; admin issuance still checks all current course completion rules.
+6. Quiz submission binds to `auth.uid()` and an active retained subject, not a client-supplied retained-subject ID; answer keys remain inaccessible.
+7. Closure/redaction UPDATEs to lesson progress do not fire automatic certificate issuance.
+8. Closure does not change an existing certificate code, course, issue timestamp or public verification result except removal of disallowed identity fields.
+9. Automatic, manual and BEFORE INSERT certificate eligibility checks produce consistent outcomes for courses with differing module counts, including more than nine modules.
+10. SECURITY DEFINER helper functions are tested as anon, authenticated learner A/B, admin, service role and table owner. Function EXECUTE ACL and table RLS are tested independently.

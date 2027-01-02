@@ -14,7 +14,7 @@ BEGIN;
 SELECT pg_advisory_xact_lock(pg_catalog.hashtextextended('${user_id}:' || '${course_id}', 0));
 SELECT pg_sleep(2);
 SELECT already_pending FROM public.create_mpesa_stk_payment(
-  '${user_id}', '${course_id}', 299, 'concurrency-a', '254712345678', 'production'
+  '${user_id}', '${course_id}', ARRAY['${course_id}']::uuid[], 299, 'concurrency-a', '254712345678', 'production'
 );
 COMMIT;
 SQL
@@ -23,7 +23,7 @@ pid_a=$!
 sleep 0.4
 psql "${common[@]}" > /tmp/stk-reservation-b.out <<SQL &
 SELECT already_pending FROM public.create_mpesa_stk_payment(
-  '${user_id}', '${course_id}', 299, 'concurrency-b', '254712345678', 'production'
+  '${user_id}', '${course_id}', ARRAY['${course_id}']::uuid[], 299, 'concurrency-b', '254712345678', 'production'
 );
 SQL
 pid_b=$!

@@ -156,7 +156,7 @@ Deno.test("actual callback handler: rejects malformed JSON and malformed callbac
 });
 
 
-Deno.test("actual callback handler: acknowledges unknown checkout without changing course access", async () => {
+Deno.test("actual callback handler: requests retry for unknown checkout without changing course access", async () => {
   const calls: string[] = [];
   const query = {
     select(_columns: string) { calls.push("select"); return this; },
@@ -173,8 +173,8 @@ Deno.test("actual callback handler: acknowledges unknown checkout without changi
     method: "POST", headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ Body: { stkCallback: { CheckoutRequestID: "ws_CO_unknown", ResultCode: 0 } } }),
   }));
-  assertEquals(response.status, 200);
-  assertEquals(await response.json(), { ResultCode: 0, ResultDesc: "No matching payment record" });
+  assertEquals(response.status, 500);
+  assertEquals(await response.json(), { ResultCode: 1, ResultDesc: "Payment record not found; callback may be retried" });
   assertEquals(calls[0], "from:payments");
   assertEquals(calls.includes("from:course_enrollments"), false);
 });

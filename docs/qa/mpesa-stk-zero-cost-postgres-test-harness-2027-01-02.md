@@ -97,3 +97,18 @@ GitHub Actions run **53287019804** completed successfully on PostgreSQL 16 and 1
 Run: https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53287019804
 
 This is stronger compatibility evidence, but it is still a synthetic database. It does not replace a staging clone or end-to-end Daraja/callback integration test. The RPC remains absent from production; no migration, Edge Function deployment, merge or production payment change was made.
+
+
+## Final overlap-scope refinement
+
+The pending-bundle conflict predicate now checks actual reservation-scope overlap rather than blocking every future single-course purchase whenever any bundle is pending. This preserves the intended protection for the seven bundled courses while allowing a newly introduced course outside the bundle to be purchased independently.
+
+The acceptance suite now explicitly verifies:
+- A single course inside a pending bundle is blocked.
+- A pending single course inside the bundle blocks a new bundle reservation.
+- A published future course outside the bundle remains purchasable while the bundle is pending.
+- Concurrent overlapping bundle/single requests still serialize to one reservation.
+
+Latest GitHub Actions run **53287232644** passed on PostgreSQL 16 and 17, including the revised overlap-scope case and both concurrency tests: https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53287232644
+
+The review-only SQL proposal is at `supabase/review/mpesa-stk-atomic-reservation-function-draft.sql`. It is not in the executable migrations directory and must not be applied to production. The live database still does not contain this RPC.

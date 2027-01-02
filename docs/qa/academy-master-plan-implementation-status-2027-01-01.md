@@ -299,3 +299,22 @@ This is a release blocker for certificate-path sign-off. Next work must define o
 
 
 The automatic certificate path has an explicit catalogue mismatch: `issue_course_certificate_if_eligible` requires exactly nine modules and quizzes in positions 1–9, while the current Academy catalogue contains 7-module and 10-module courses. The test harness stubs this function, so prior passing SQL tests do not validate automatic certificate issuance. Treat this as a release blocker; design a course-structure-independent eligibility contract and comprehensive disposable regression tests before any live change.
+
+
+## M-Pesa callback concurrency milestone — 2 January 2027
+
+- Added a two-session PostgreSQL race test for two success callbacks attempting to transition the same pending payment using different receipts.
+- The test asserts exactly one conditional transition wins and the terminal verified receipt is not overwritten.
+- Callback persistence workflow [#53289016309](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53289016309) passed on PostgreSQL 16 and 17, including the new concurrency step.
+- On the same PR head, the Academy frontend build [#53289016282](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53289016282), assessment-bank static checks [#53289016272](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53289016272), M-Pesa verification unit tests [#53289016253](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53289016253), and STK reservation PostgreSQL tests [#53289016422](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53289016422) also passed.
+- This concurrency suite remains a disposable database-state model. It does not invoke the actual Supabase Edge Function or prove Safaricom webhook authenticity, replay protection, external STK Query correlation, callback payload privacy, or bundle-enrolment recovery.
+- The latest checks establish CI success for the tested commit only; they do not resolve the previously identified production-fixture/RLS fidelity gap or certificate eligibility mismatch.
+
+### Remaining release-critical work
+1. Build a real Deno/Supabase Edge Runtime test around the callback handler, including malformed/duplicate/concurrent callbacks, Safaricom query mismatch, receipt conflicts, retry after verified-payment/enrolment failure, and bundle enrolment recovery.
+2. Resolve the production certificate eligibility mismatch: the automatic issuance function assumes nine modules while the catalogue includes seven- and ten-module courses. Unify and test eligibility without changing live certificates.
+3. Complete production-shaped assessment fixture parity for all relevant RLS policies, grants, triggers and dependencies; test learner/admin/anon/service-role behavior.
+4. Finish account-closure retention/anonymisation tests across all Auth-linked tables and verify that preserved academic/payment evidence remains private and usable for legitimate verification.
+5. Complete authenticated learner/admin browser QA and preview verification.
+
+No production database writes, Edge Function deployments, migrations, learner/payment/enrolment changes, PR merge or production deployment occurred. Supabase Free and the no-spend requirement remain in force. PR #31 remains open and draft.

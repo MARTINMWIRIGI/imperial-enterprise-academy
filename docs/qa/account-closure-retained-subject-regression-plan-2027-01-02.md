@@ -95,3 +95,14 @@ Do not write a production-ready migration until every direct Auth FK and depende
 ## 8. Current boundary
 
 This document is a regression design, not a migration or approval to alter production. No live database operation is requested or authorised. Supabase Free remains the target. PR #31 remains draft and unmerged.
+
+## 6A. Implemented synthetic learning-record slice
+
+The first isolated learning-record regression slice is now present in:
+- `scripts/qa/fixtures/account_closure_learning_records_schema.sql`
+- `scripts/qa/tests/account_closure_learning_records.sql`
+- `.github/workflows/account-closure-learning-records-test.yml`
+
+It models synthetic quiz attempts with answer selections, scores, pass state, submission timestamp and immutable attempt snapshot; AI challenge enrolments; daily completion/reflection; and progress. It checks active learner A/B isolation, Auth identity detachment, preservation of academic fields and snapshots, redaction of AI reflection text, and continued denial of closed-subject history to another learner.
+
+This fixture is a deliberately narrow contract test. It does not claim to reproduce every production column, trigger, RLS policy or frontend data path. PostgreSQL 16/17 CI results must pass before this slice is treated as verified. Remaining families (reader/weekly missions, portfolio/projects, community/moderation, staff attribution, rollback and concurrency) remain outstanding.

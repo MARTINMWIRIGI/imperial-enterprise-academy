@@ -75,7 +75,7 @@ Deno.serve(async (req: Request) => {
 
   // A verified payment is terminal. Callback retries still repair missing enrolments below,
   // but must not re-query or overwrite its receipt/verification evidence.
-  if (!isTerminalVerifiedPayment(payment.status)) {
+  if (canTransitionToVerified(payment.status) && !isTerminalVerifiedPayment(payment.status)) {
     // Confirm both transaction identifiers against Safaricom before granting access.
     try {
       const accessToken = await getDarajaToken(consumerKey, consumerSecret);

@@ -1,4 +1,5 @@
 name: Account closure M-Pesa reconciliation contract
+# Includes single-course and all-course bundle reconciliation gates.
 on:
   push:
     branches:

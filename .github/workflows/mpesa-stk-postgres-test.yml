@@ -8,12 +8,14 @@ on:
       - ".github/workflows/mpesa-stk-postgres-test.yml"
       - "scripts/qa/fixtures/mpesa_stk_reservation_schema.sql"
       - "scripts/qa/tests/mpesa_stk_reservation.sql"
+      - "scripts/qa/tests/mpesa_stk_reservation_concurrency.sh"
       - "docs/qa/mpesa-atomic-stk-reservation-design-2027-01-02.md"
   pull_request:
     paths:
       - ".github/workflows/mpesa-stk-postgres-test.yml"
       - "scripts/qa/fixtures/mpesa_stk_reservation_schema.sql"
       - "scripts/qa/tests/mpesa_stk_reservation.sql"
+      - "scripts/qa/tests/mpesa_stk_reservation_concurrency.sh"
   workflow_dispatch:
 
 permissions:
@@ -56,3 +58,7 @@ jobs:
         env:
           PGPASSWORD: academy_test_password
         run: psql -h localhost -U postgres -d mpesa_stk_test -v ON_ERROR_STOP=1 -f scripts/qa/tests/mpesa_stk_reservation.sql
+      - name: Verify concurrent same-learner/course reservations
+        env:
+          PGPASSWORD: academy_test_password
+        run: bash scripts/qa/tests/mpesa_stk_reservation_concurrency.sh

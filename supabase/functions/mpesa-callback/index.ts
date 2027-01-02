@@ -1,5 +1,5 @@
 import { createClient } from "npm:@supabase/supabase-js@2.121.0";
-import { correlateStkQuery, isTerminalVerifiedPayment } from "../_shared/mpesa-verification.mjs";
+import { correlateStkQuery, isTerminalVerifiedPayment, canTransitionToVerified } from "../_shared/mpesa-verification.mjs";
 
 function json(data: unknown, status = 200) {
   return new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json" } });
@@ -111,7 +111,7 @@ Deno.serve(async (req: Request) => {
       mpesa_transaction_date: transactionDate, mpesa_callback_payload: payload,
       verified_at: new Date().toISOString(), updated_at: new Date().toISOString(),
       admin_note: "Automatically verified from Safaricom production callback and STK query.",
-    }).eq("id", payment.id).eq("status", "pending").select("id").maybeSingle();
+    }).eq("id", payment.id).in("status", ["pending", "rejected"]).select("id").maybeSingle();
     if (paymentUpdateError) return json({ ResultCode: 1, ResultDesc: "Payment verification update failed" }, 500);
     if (!updatedPayment) {
       const { data: latestPayment, error: latestError } = await admin.from("payments")

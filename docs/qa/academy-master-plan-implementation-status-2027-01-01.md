@@ -402,3 +402,17 @@ Added `.github/workflows/account-closure-master-regression.yml` to execute all s
 Workflow [53290558591](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53290558591) has been created and is running/queued on PostgreSQL 17 and 16. Results are not yet available, so no pass is claimed. All schemas and data in this workflow are synthetic disposable fixtures; this is not production account-closure implementation or schema parity certification.
 
 No production account, Auth identity, learner history, payment, certificate, storage object or database was changed.
+
+
+### Consolidated account-closure regression results — PASS on PostgreSQL 16 and 17
+
+Workflow [53290558591](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53290558591) completed successfully on both PostgreSQL major versions. Each disposable database ran all six regression families:
+
+- atomic closure blockers, transaction rollback, replay protection and concurrent closure requests;
+- certificate verification privacy and post-closure continuity;
+- content redaction and staff attribution;
+- quiz attempt/snapshot and AI challenge history retention;
+- M-Pesa single-course and seven-course bundle reconciliation gates;
+- learner/admin/finance/moderator/service-role and private Storage isolation.
+
+All steps passed on PG16 and PG17. This verifies the existing synthetic fixtures and contracts across those database versions. It does not prove compatibility with the full live production schema, policies, grants, triggers, Storage provider, or a production retained-subject migration. No production account closure, Auth deletion, SQL migration or data mutation was performed.

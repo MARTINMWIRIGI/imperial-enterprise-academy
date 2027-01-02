@@ -444,3 +444,9 @@ A grouped read-only catalog query resolved an earlier counting error. The 32 dir
 - This is a contract test harness, not a production migration or a change to the live certificate RPC. The fixture intentionally models the desired profile-independent public response. It does not yet prove the production function can be safely migrated.
 - CI results for the new workflow must be checked before marking this slice passed. Further role, payment, retained-row and redaction suites remain to be built.
 - No live database changes. Supabase Free remains the target; PR #31 remains draft/unmerged.
+
+### Synthetic retained-subject access slice added
+- Extended the isolated certificate fixture with opaque retained-subject rows and learner progress records.
+- Added policy coverage for active learner A/B isolation and retained progress after synthetic Auth identity deletion. The closed subject's rows remain in the database but are not visible to another learner.
+- These are contract-level synthetic tests only. They do not yet implement the complete closure RPC, payment gate, redaction engine, all-table mapping, storage changes or production RLS migration.
+- New certificate workflow and assessment regression workflows were still running/queued at the latest status check. No pass is claimed until both PostgreSQL matrix jobs complete.

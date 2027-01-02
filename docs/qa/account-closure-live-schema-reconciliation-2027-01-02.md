@@ -324,3 +324,39 @@ Consequences:
 - ChatGPT Mastery is the only currently published course whose module count matches the legacy constant; that does not prove all other eligibility logic is correct.
 - The manual eligibility RPC and BEFORE INSERT trigger are closer to course-structure-independent checks but still need a shared versioned requirement contract and concurrency tests.
 - The corrected design should derive required lessons/quizzes/capstone from an immutable course-version completion specification, not a hard-coded number or mutable live catalogue alone.
+
+
+## 14. Full frontend source call-path audit
+
+All 26 TypeScript/TSX/JS source files in the current repository tree were inspected for Supabase table, RPC, Auth, and Storage access. The source audit confirms the following migration dependencies:
+
+| Component | Live call path | Closure/migration requirement |
+|---|---|---|
+| `App.tsx` | Session bootstrap; profile and role lookup; admin course/profile management; direct course, module, lesson, quiz and answer-key queries; profile updates; sign-out | Admin data access must remain role-scoped; learner profile joins become optional; preserve course content and assessment IDs; do not broaden learner data visibility. |
+| `StudentLearning.tsx` | Reader data; enrolments; courses; lesson progress; sessions; certificates; payments; profile; curriculum; signed URLs for `academy-private`; eligibility RPC; lesson-progress upsert | Replace user ownership with active retained subject; preserve progress and certificate access; prevent closure from triggering certificate issuance; private resources remain enrollment-gated. |
+| `QuizPlayer.tsx` | Published quizzes/questions; attempt history; `submit_course_quiz`; `get_quiz_attempt_feedback` | Attempts and snapshots remain subject-owned; quiz submission binds to `auth.uid()`; answer keys stay private; feedback only for caller's own submitted attempt. |
+| `AIChallenge.tsx` | Challenge enrolment, progress, daily work and free-text reflections | Migrate ownership; redact reflection text; retain completion and correctness evidence. |
+| `AdminChallengeManager.tsx` | All challenge enrolments/progress; profiles; certificate reviews; reviewer identity and review notes | Staff/admin-only views; redact learner free text; keep reviewer attribution separate from learner identity. |
+| `AdminWorkspace.tsx` | Payments, live sessions, certificates; eligibility and issuance RPCs; direct payment status update then separate enrolment upsert | Closure waits for payment and enrolment reconciliation; preserve finance-only access; certificate functions must be unified. |
+| `StkCheckout.tsx` | Calls `mpesa-stk-push`, polls payment status and invokes `onPaid` | Keep provider callback lifecycle quiescent before closure; do not trust frontend polling as proof of enrolment reconciliation. |
+| `EnrollmentManager.tsx` | Direct course-enrolment upsert on `(course_id,user_id)` | Replace conflict key with active retained-subject key without changing existing enrolment history. |
+| `FinalProjectSubmission.tsx` | Reads latest submission/review; inserts capstone free-text fields and output link | Retain score/assessment evidence; redact learner free text and external identifiers per approved schedule. |
+| `ProjectReviewManager.tsx` | Loads submissions, joins profiles, loads reviews; writes `reviewer_id` and review feedback | Learner display cannot depend on profile after closure; reviewer is staff attribution and a closure blocker; retain scores and rubric evidence. |
+| `CommunityHub.tsx` | Posts, replies, reports; pending/approved moderation; direct author user IDs | Redact personal free text and reporter identifiers; preserve approved content only under moderation policy; keep pending/reported visibility restricted. |
+| `LearnerGrowthHub.tsx` | Portfolio title/skill/outcome; weekly mission; learner-owned delete | Keep non-identifying completion metadata; redact personal portfolio text; use retained-subject uniqueness. |
+| `LearningManager.tsx` | Curriculum CRUD/reorder; uploads to private Storage; lesson `resource_path`; delete empty modules | Maintain private bucket policies and file ownership; course content deletion must not cascade retained learning/assessment history. |
+| `CertificateVerification.tsx` | Public `verify_course_certificate` RPC | Keep privacy-minimal verification and certificate continuity independent of profiles. |
+| `AssessmentManager.tsx` | Quiz CRUD, question edits, versioning and publication RPCs | Keep version history immutable and maintain answer-key separation. |
+
+Other inspected source files with no direct Supabase/Auth/Storage call sites in the searched patterns: `CourseResourceHub.tsx`, `LearnerResourceLibrary.tsx`, `LearningPathFinder.tsx`, `LessonPractice.tsx`, `MarketingPages.tsx`, `PublicFooter.tsx`, `publicCurriculum.ts`, `supabase.ts`, `main.tsx`, `vite-env.d.ts`, and `vite.config.ts`.
+
+### Cross-cutting findings
+
+- Profile joins are used by the admin challenge and project-review screens. They must become optional/neutral for closed learner records; staff reviewer identity must remain a distinct protected reference.
+- Several learner-facing components still send `user_id` directly. Ownership must be resolved server-side from `auth.uid()` and active retained-subject state, never accepted from a caller-supplied retained-subject ID.
+- The learner progress upsert fires the live automatic certificate trigger. Closure-time redaction needs a safe guard or a migration strategy that avoids firing that trigger.
+- `LearningManager` only permits deleting empty modules at the UI layer, but database cascade relationships still need backend protection against direct or future deletes that could destroy retained attempts/progress.
+- The M-Pesa admin UI verifies payment and upserts enrolment in two requests; the Edge Function callback does the same after Safaricom confirmation. Both paths require a reconciliation gate before closure.
+- Admin and moderation screens load learner-linked datasets. The redesigned policies must preserve staff workflows without giving finance reviewers, moderators or ordinary admins unnecessary access to all retained free-text or payment fields.
+
+This is a static source call-path inventory of the repository's 26 current code files. It is not a browser end-to-end test, nor does it replace runtime RLS/role tests against a disposable production-shaped database.

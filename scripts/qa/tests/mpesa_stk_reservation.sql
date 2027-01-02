@@ -134,6 +134,14 @@ BEGIN
     1999, 'single overlaps bundle', '254712345678', 'production'
   );
   IF NOT r.already_pending THEN RAISE EXCEPTION 'single overlapping pending bundle was not blocked'; END IF;
+  -- A newly introduced course outside the bundle scope remains purchasable.
+  SELECT * INTO r FROM public.create_mpesa_stk_payment(
+    '00000000-0000-0000-0000-000000000006',
+    '10000000-0000-0000-0000-000000000006',
+    ARRAY['10000000-0000-0000-0000-000000000006']::uuid[],
+    599, 'future non-overlapping course', '254712345678', 'production'
+  );
+  IF r.already_pending THEN RAISE EXCEPTION 'non-overlapping course was incorrectly blocked by pending bundle'; END IF;
 
   -- A pending single course blocks a bundle that includes it.
   SELECT * INTO r FROM public.create_mpesa_stk_payment(

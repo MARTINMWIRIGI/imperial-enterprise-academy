@@ -118,3 +118,21 @@ A second isolated fixture/test slice has been added:
 It covers reader progress/preferences versus notes/bookmarks, weekly mission completion, portfolio metadata, project submission metadata and external links, project review scores/feedback, community posts/replies/reports, and a separate staff reviewer reference. The contract preserves non-identifying progress, completion, scores, workflow/moderation states and staff attribution while redacting synthetic free-text identifiers and external links. It also checks closed-subject isolation and that a staff reviewer FK blocks staff identity deletion rather than being silently erased.
 
 The PostgreSQL 16/17 workflow is pending verification. This fixture remains a narrow synthetic policy contract, not a complete production schema reproduction or deployable account-closure implementation.
+
+
+## 6C. Synthetic atomicity, rollback and concurrency slice
+
+Added:
+- `scripts/qa/fixtures/account_closure_atomicity_schema.sql`
+- `scripts/qa/tests/account_closure_atomicity.sql`
+- `scripts/qa/tests/account_closure_concurrency.sh`
+- `.github/workflows/account-closure-atomicity-test.yml`
+
+The fixture models a serialized subject close using a row lock, a payment/enrolment reconciliation blocker, redaction and Auth detachment within one database statement. Tests cover:
+- unresolved payment blocks closure without changing subject/payment state;
+- injected failure after redaction rolls back state, Auth identity deletion and redaction;
+- successful closure retains receipt/amount/status while redacting payer details;
+- repeated closure is rejected;
+- two concurrent requests serialize, with exactly one success and the other rejected after observing the closed state.
+
+The workflow runs against PostgreSQL 16 and 17. Results are pending at the time of this plan update. This is a synthetic transaction contract only; it is not the production closure RPC or a concurrency guarantee for the live schema.

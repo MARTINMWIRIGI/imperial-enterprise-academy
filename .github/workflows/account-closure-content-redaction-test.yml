@@ -1,0 +1,47 @@
+name: Account closure content and staff attribution
+on:
+  push:
+    branches:
+      - "academy/**"
+    paths:
+      - ".github/workflows/account-closure-content-redaction-test.yml"
+      - "scripts/qa/fixtures/account_closure_content_schema.sql"
+      - "scripts/qa/tests/account_closure_content_redaction.sql"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  content-redaction:
+    strategy:
+      fail-fast: false
+      matrix:
+        postgres-version: [16, 17]
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:${{ matrix.postgres-version }}
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: academy_test_password
+          POSTGRES_DB: account_closure_content_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d account_closure_content_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client
+      - name: Build synthetic content-retention schema
+        env:
+          PGPASSWORD: academy_test_password
+        run: psql -h localhost -U postgres -d account_closure_content_test -v ON_ERROR_STOP=1 -f scripts/qa/fixtures/account_closure_content_schema.sql
+      - name: Verify content redaction and staff attribution safeguards
+        env:
+          PGPASSWORD: academy_test_password
+        run: psql -h localhost -U postgres -d account_closure_content_test -v ON_ERROR_STOP=1 -f scripts/qa/tests/account_closure_content_redaction.sql

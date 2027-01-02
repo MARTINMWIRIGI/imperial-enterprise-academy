@@ -17,9 +17,41 @@ Work through the activities with a phone or computer. Use fictional or anonymise
 **Phone practice:** Open an AI assistant, ask it to explain a familiar concept in simple language, then ask for a shorter explanation and a Kenyan example. Record what improved and what still needs checking.
 
 ## Module 3 — The IMPACT prompt method
-Use this learner-friendly structure: **Intent** (what you need), **Material** (safe context and inputs), **Perspective** (useful role or viewpoint), **Audience** (who will use it), **Constraints** (limits and what not to assume), **Template** (desired format).
 
-**Before/after exercise:** Improve “Write an advert” by specifying the product, confirmed benefits, target customer, channel, tone, call to action and facts the tool must not invent. Compare the first and revised outputs against accuracy, relevance and clarity.
+Use the six-part IMPACT checklist to prepare a useful prompt:
+
+| Element | Meaning | Ask yourself |
+|---|---|---|
+| **I — Intent** | The result you need | What do I want the AI to help me achieve? |
+| **M — Material** | Safe, relevant context and inputs | What information or examples may it use? |
+| **P — Perspective** | A useful role or viewpoint | What perspective should guide the response? |
+| **A — Audience** | The intended reader or user | Who will use or act on the result? |
+| **C — Constraints** | Boundaries and requirements | What must it do, avoid, limit or never assume? |
+| **T — Template** | The required structure or format | How should the answer be organised? |
+
+**Important:** IMPACT helps you write a clearer brief; it does not guarantee an accurate answer. Do not include confidential information. If a detail is missing, ask the AI to use a placeholder or ask you a question rather than inventing it.
+
+### Worked Kenyan example
+A fictional Nairobi home-baking business wants a WhatsApp Status for a Saturday cupcake offer. The price, delivery area and deadline have not been confirmed.
+
+- **Intent:** Draft three short WhatsApp Status options.
+- **Material:** Use only confirmed cupcake and offer details supplied by the learner.
+- **Perspective:** Write as a friendly, practical small-business copywriter.
+- **Audience:** Existing and prospective local customers.
+- **Constraints:** Under 35 words each; do not invent prices, discounts, stock, delivery promises or deadlines; use placeholders for missing facts.
+- **Template:** Return three numbered options, followed by details the business must confirm.
+
+**Prompt to try:** “Draft three WhatsApp Status options for my Saturday cupcake offer using only these confirmed details: [insert details]. Write for local customers in a friendly, clear tone. Keep each option under 35 words. Do not invent prices, discounts, stock, delivery areas or deadlines. Use placeholders for missing facts and list what I must confirm before publishing.”
+
+### Practice
+Rewrite “Write an advert” using all six IMPACT elements. Run the original and improved prompts. Compare accuracy, relevance and clarity, then improve one instruction.
+
+### After the response: Check → Correct → Improve
+1. **Check** accuracy, completeness, relevance, tone, bias and safety.
+2. **Correct** errors, add missing context and remove unsupported claims.
+3. **Improve** one instruction at a time and compare the revised result.
+
+This review cycle is separate from the IMPACT acronym.
 
 ## Module 4 — AI for everyday life
 **Budget activity:** Give the assistant a fictional weekly food budget, number of people, dietary preferences and ingredients already available. Ask for a meal plan and shopping list. Check quantities, local availability and arithmetic yourself; treat prices as unknown unless you provide verified prices.
@@ -53,16 +85,31 @@ Map one repeatable task: trigger → safe input → AI-assisted step → human r
 
 **Fraud awareness:** Treat urgent requests for money, M-Pesa PINs, OTPs, account recovery codes or remote access as suspicious. Independently contact the person or organisation using a trusted channel. Never use a cloned voice or deepfake to impersonate someone.
 
-## Module 10 — Final practical project
-Build a small portfolio of three AI-assisted tasks. For each include: problem, safe input, prompt, output excerpt, human edits, verification evidence, risks and reflection.
+## Module 10 — Final practical project: three-task AI Skills portfolio
+
+Create a portfolio showing how you used AI safely and thoughtfully for **three different practical tasks**. Choose tasks from everyday life, learning or work, and business or community activity. Use contexts that are relevant to you; do not use sensitive personal or confidential information.
+
+For **each task**, include:
+
+1. **Problem and outcome:** Who needs help, what is the task, and what useful result are you aiming for?
+2. **Baseline:** How would you do this task without AI?
+3. **Safe material:** What information did you provide, and what did you remove or anonymise?
+4. **IMPACT prompt:** Show the full prompt with Intent, Material, Perspective, Audience, Constraints and Template clearly identifiable.
+5. **AI output:** Include the response or a representative excerpt.
+6. **Human review:** Show your edits and explain which decisions you made yourself.
+7. **Verification:** State what you checked, how you checked it and what remains uncertain.
+8. **Safety:** Note relevant privacy, bias, reliability or other risks and how you handled them.
+9. **Reflection:** Explain what improved, what did not and what you would change next time.
+
+### Submission options
+Submit one readable document or slide deck, or an organised folder containing the three task records. If using a phone, readable screenshots with written explanations are acceptable. No paid software is required. Do not submit passwords, PINs, OTPs, identity documents, private customer records or confidential workplace files.
 
 ### Portfolio rubric (100 points)
-- Clear problem and intended user: 15
-- Appropriate tool and safe input: 15
-- Prompt clarity and constraints: 15
-- Quality of output and human improvement: 20
-- Verification and privacy safeguards: 20
-- Reflection and next steps: 15
+- **Problem clarity and intended outcome — 15:** clear task, intended user and useful outcome across the portfolio.
+- **IMPACT prompt quality — 25:** all six elements are appropriate, specific and consistent with the task; missing facts are not invented.
+- **Output usefulness and human improvement — 25:** useful output, thoughtful human edits and sound decisions about what to accept or reject.
+- **Fact-checking and data safety — 20:** credible verification, clear evidence, privacy protection and honest treatment of uncertainty.
+- **Reflection and next steps — 15:** specific learning, limitations and realistic improvements.
 
 ### Final reflection
-What did AI make easier? What did it get wrong? Which checks caught the problems? What will you do differently next time?
+What did AI make easier? What did it get wrong? Which checks caught the problems? What did you change yourself? What will you do differently next time?

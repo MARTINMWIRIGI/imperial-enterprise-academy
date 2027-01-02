@@ -1,0 +1,93 @@
+name: Account closure master regression suite
+
+on:
+  push:
+    branches:
+      - "academy/**"
+    paths:
+      - ".github/workflows/account-closure-master-regression.yml"
+      - ".github/workflows/account-closure-atomicity-test.yml"
+      - ".github/workflows/account-closure-certificate-test.yml"
+      - ".github/workflows/account-closure-content-redaction-test.yml"
+      - ".github/workflows/account-closure-learning-records-test.yml"
+      - ".github/workflows/account-closure-mpesa-test.yml"
+      - ".github/workflows/account-closure-role-matrix-test.yml"
+      - "scripts/qa/fixtures/account_closure_atomicity_schema.sql"
+      - "scripts/qa/tests/account_closure_atomicity.sql"
+      - "scripts/qa/tests/account_closure_concurrency.sh"
+      - "scripts/qa/fixtures/account_closure_certificate_schema.sql"
+      - "scripts/qa/tests/account_closure_certificate_verification.sql"
+      - "scripts/qa/fixtures/account_closure_content_schema.sql"
+      - "scripts/qa/tests/account_closure_content_redaction.sql"
+      - "scripts/qa/fixtures/account_closure_learning_records_schema.sql"
+      - "scripts/qa/tests/account_closure_learning_records.sql"
+      - "scripts/qa/tests/account_closure_mpesa_reconciliation_contract.sql"
+      - "scripts/qa/fixtures/account_closure_role_matrix_schema.sql"
+      - "scripts/qa/tests/account_closure_role_matrix.sql"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  retained-subject-regression:
+    name: PostgreSQL ${{ matrix.postgres-version }} retained-subject regression
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        postgres-version: [16, 17]
+    services:
+      postgres:
+        image: postgres:${{ matrix.postgres-version }}
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: academy_test_password
+          POSTGRES_DB: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      PGHOST: localhost
+      PGPORT: 5432
+      PGUSER: postgres
+      PGPASSWORD: academy_test_password
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client
+      - name: Create isolated databases for each regression family
+        run: |
+          for db in account_closure_atomicity_test account_closure_certificate_test account_closure_content_test account_closure_learning_records_test account_closure_mpesa_test account_closure_role_matrix_test; do
+            createdb "$db"
+          done
+      - name: Test atomic closure, rollback, blockers and concurrent requests
+        run: |
+          psql -v ON_ERROR_STOP=1 -d account_closure_atomicity_test -f scripts/qa/fixtures/account_closure_atomicity_schema.sql
+          psql -v ON_ERROR_STOP=1 -d account_closure_atomicity_test -f scripts/qa/tests/account_closure_atomicity.sql
+          bash scripts/qa/tests/account_closure_concurrency.sh
+      - name: Test certificate privacy and post-closure continuity
+        run: |
+          psql -v ON_ERROR_STOP=1 -d account_closure_certificate_test -f scripts/qa/fixtures/account_closure_certificate_schema.sql
+          psql -v ON_ERROR_STOP=1 -d account_closure_certificate_test -f scripts/qa/tests/account_closure_certificate_verification.sql
+      - name: Test content redaction and staff attribution
+        run: |
+          psql -v ON_ERROR_STOP=1 -d account_closure_content_test -f scripts/qa/fixtures/account_closure_content_schema.sql
+          psql -v ON_ERROR_STOP=1 -d account_closure_content_test -f scripts/qa/tests/account_closure_content_redaction.sql
+      - name: Test quiz and AI challenge learning-record retention
+        run: |
+          psql -v ON_ERROR_STOP=1 -d account_closure_learning_records_test -f scripts/qa/fixtures/account_closure_learning_records_schema.sql
+          psql -v ON_ERROR_STOP=1 -d account_closure_learning_records_test -f scripts/qa/tests/account_closure_learning_records.sql
+      - name: Test M-Pesa single-course and bundle reconciliation gates
+        run: psql -v ON_ERROR_STOP=1 -d account_closure_mpesa_test -f scripts/qa/tests/account_closure_mpesa_reconciliation_contract.sql
+      - name: Test learner, admin, finance, moderator, service-role and private Storage isolation
+        run: |
+          psql -v ON_ERROR_STOP=1 -d account_closure_role_matrix_test -f scripts/qa/fixtures/account_closure_role_matrix_schema.sql
+          psql -v ON_ERROR_STOP=1 -d account_closure_role_matrix_test -f scripts/qa/tests/account_closure_role_matrix.sql

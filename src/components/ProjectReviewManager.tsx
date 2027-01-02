@@ -76,6 +76,54 @@ export function ProjectReviewManager() {
   }
 
   const active = items.find(item => item.id === selected) || null
+  const isProductivityCourse = active?.course_title.toLowerCase().includes('productivity') ?? false
+  const isEntrepreneursCourse = active?.course_title.toLowerCase().includes('entrepreneurs') ?? false
+  const isMarketingCourse = active?.course_title.toLowerCase().includes('marketing') ?? false
+  const isChatGPTMasteryCourse = active?.course_title.toLowerCase().includes('chatgpt mastery') ?? false
+  const isPromptEngineeringCourse = active?.course_title.toLowerCase().includes('prompt engineering') ?? false
+  const productivityRubricRows = [
+    ['problem_score','Workflow clarity and baseline',15],
+    ['prompt_score','Prompt quality and practical fit',25],
+    ['usefulness_score','Output usefulness and implementation',25],
+    ['safety_score','Verification, privacy and approvals',20],
+    ['reflection_score','Measurement and reflection',15],
+  ] as const
+  const entrepreneurRubricRows = [
+    ['problem_score','Problem evidence and fit',15],
+    ['prompt_score','Workflow and pilot design',25],
+    ['usefulness_score','Adoption roadmap and implementation',25],
+    ['safety_score','Cost, risk, privacy and human controls',20],
+    ['reflection_score','Measurement and go/no-go decision',15],
+  ] as const
+  const marketingRubricRows = [
+    ['problem_score','Audience insight and campaign objective',15],
+    ['prompt_score','Prompt quality and channel adaptation',25],
+    ['usefulness_score','Content pack usefulness and accuracy',25],
+    ['safety_score','Ethical, privacy and measurement controls',20],
+    ['reflection_score','Evidence-based improvement and reflection',15],
+  ] as const
+  const chatgptRubricRows = [
+    ['problem_score','Business task fit and outcome',15],
+    ['prompt_score','Prompt library design and testing',25],
+    ['usefulness_score','Business workflow and customer usefulness',25],
+    ['safety_score','Privacy, accuracy and human approval',20],
+    ['reflection_score','Documentation and 30-day adoption',15],
+  ] as const
+  const promptEngineeringRubricRows = [
+    ['problem_score','Task definition and success criteria',15],
+    ['prompt_score','Prompt structure, context and constraints',25],
+    ['usefulness_score','Testing, refinement and output evaluation',25],
+    ['safety_score','Safety and documentation',20],
+    ['reflection_score','Reflection and limitations',15],
+  ] as const
+  const standardRubricRows = [
+    ['problem_score','Problem clarity',15],
+    ['prompt_score','Prompt quality',25],
+    ['usefulness_score','Output usefulness',25],
+    ['safety_score','Fact-checking and data safety',20],
+    ['reflection_score','Reflection and next steps',15],
+  ] as const
+  const rubricRows = isProductivityCourse ? productivityRubricRows : isEntrepreneursCourse ? entrepreneurRubricRows : isMarketingCourse ? marketingRubricRows : isChatGPTMasteryCourse ? chatgptRubricRows : isPromptEngineeringCourse ? promptEngineeringRubricRows : standardRubricRows
   const pending = items.filter(item => !item.review).length
 
   return <section className="space-y-5">
@@ -107,11 +155,7 @@ export function ProjectReviewManager() {
           </div>
           <form onSubmit={save} className="mt-5 space-y-3 border-t border-slate-100 pt-5">
             <p className="text-xs font-black text-slate-950">Score the rubric</p>
-            {([
-              ['problem_score','Problem clarity',15],['prompt_score','Prompt quality',25],
-              ['usefulness_score','Output usefulness',25],['safety_score','Fact-checking and data safety',20],
-              ['reflection_score','Reflection and next steps',15],
-            ] as const).map(([key,label,max]) => <label key={key} className="flex items-center justify-between gap-3 text-xs font-bold text-slate-700">{label}<span className="flex items-center gap-2"><input type="number" min="0" max={max} required value={scores[key]} onChange={event=>setScores(current=>({...current,[key]:Number(event.target.value)}))} className="w-20 rounded-lg border border-slate-200 px-2 py-2 text-right"/><span className="text-slate-400">/ {max}</span></span></label>)}
+            {rubricRows.map(([key,label,max]) => <label key={key} className="flex items-center justify-between gap-3 text-xs font-bold text-slate-700">{label}<span className="flex items-center gap-2"><input type="number" min="0" max={max} required value={scores[key]} onChange={event=>setScores(current=>({...current,[key]:Number(event.target.value)}))} className="w-20 rounded-lg border border-slate-200 px-2 py-2 text-right"/><span className="text-slate-400">/ {max}</span></span></label>)}
             <label className="block text-xs font-bold text-slate-700">Feedback<textarea required minLength={10} value={scores.feedback} onChange={event=>setScores(current=>({...current,feedback:event.target.value}))} className="mt-2 min-h-24 w-full rounded-xl border border-slate-200 p-3 text-sm font-normal" placeholder="Explain strengths, improvements and the next step."/></label>
             <div className="rounded-xl bg-sky-50 p-3 text-xs"><p className="font-black text-slate-950">Calculated total: {scores.problem_score+scores.prompt_score+scores.usefulness_score+scores.safety_score+scores.reflection_score}/100</p><p className="mt-1 text-slate-600">Pass requires at least 60 overall and 12/20 for safety.</p></div>
             <button disabled={saving} className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-slate-950 text-xs font-black text-white disabled:opacity-50"><CheckCircle2 size={15}/>{saving?'Saving assessment…':'Save assessment'}</button>

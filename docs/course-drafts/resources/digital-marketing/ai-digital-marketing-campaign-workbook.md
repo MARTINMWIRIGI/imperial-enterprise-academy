@@ -19,14 +19,28 @@ Use this structure: customer problem → useful offer → verified reason to tru
 - Website: explain the offer, who it helps, process, evidence, FAQs and contact route.
 - Search listing: accurate business details, categories and service descriptions; never add misleading locations or keywords.
 
-## 5. Seven-day calendar
-Day 1: explain the customer problem.
-Day 2: answer a common question.
-Day 3: show how the service or product works.
-Day 4: share a practical tip.
-Day 5: explain a verified differentiator.
-Day 6: address an objection honestly.
-Day 7: invite an enquiry and review results.
+## 5. Fourteen-day campaign calendar
+Plan a realistic two-week publishing rhythm. Each entry should have a channel, topic, format, CTA, owner and planned date.
+
+**Week 1**
+- Day 1: explain the customer problem.
+- Day 2: answer a common customer question.
+- Day 3: show how the product or service works.
+- Day 4: share a practical tip.
+- Day 5: explain one verified differentiator.
+- Day 6: address an objection honestly.
+- Day 7: invite an enquiry and review early signals.
+
+**Week 2**
+- Day 8: answer a second high-value question.
+- Day 9: share a useful demonstration or process.
+- Day 10: explain a relevant use case without inventing results.
+- Day 11: share a genuine proof point with permission.
+- Day 12: address a common concern or misconception.
+- Day 13: provide a clear offer reminder using confirmed terms.
+- Day 14: invite the next step and review campaign results.
+
+Adapt the format and wording to the channel. Do not publish every item on every channel by default; use a realistic schedule for the business.
 
 ## 6. Measure and improve
 Track impressions/reach, clicks, calls, WhatsApp enquiries, qualified leads, sales and cost where available. Compare like with like. If engagement is high but enquiries are low, inspect offer clarity, audience fit, landing experience and call to action before increasing spend.
@@ -34,8 +48,22 @@ Track impressions/reach, clicks, calls, WhatsApp enquiries, qualified leads, sal
 ## 7. AI quality and rights checks
 Check factual claims, grammar, tone, image licensing, brand consistency, accessibility and disclosure where required. Do not fabricate customer reviews or impersonate customers.
 
-### Campaign submission
-Provide the brief, audience, objective, seven-day calendar, three sample assets, CTA, tracking plan and a short review after the campaign.
+### Capstone — 14-day SME campaign pack
+Submit:
+1. Campaign brief and customer insight.
+2. One measurable business objective and baseline where available.
+3. Three to five customer-led content themes.
+4. A 14-day calendar with channel, topic, format, CTA, owner and date.
+5. Five channel-adapted sample assets: WhatsApp, Instagram, Facebook, Google Business Profile and SMS.
+6. Prompt records, human edits and a fact-check checklist.
+7. Rights, privacy, accessibility and working contact/landing-route checks.
+8. A tracking plan or post-campaign scorecard. Separate actual results from assumptions and forecasts.
 
-### Rubric (100)
-Audience and insight 15; objective and measurement 15; message accuracy 15; channel adaptation 15; content usefulness 15; ethical/privacy checks 10; evidence-based improvement 15.
+Do not invent testimonials, reviews, certifications, stock, discounts, guarantees, results or scarcity. A seven-day mini-calendar may be used as practice, but the capstone is a 14-day campaign.
+
+### Rubric (100 points)
+- Audience insight and campaign objective — 15
+- Prompt quality and channel adaptation — 25
+- Content pack usefulness and accuracy — 25
+- Ethical, privacy and measurement controls — 20
+- Evidence-based improvement and reflection — 15

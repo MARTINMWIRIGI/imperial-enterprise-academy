@@ -1,0 +1,162 @@
+name: Assessment SQL PostgreSQL integration tests
+
+concurrency:
+  group: assessment-sql-postgres-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: true
+
+on:
+  push:
+    branches:
+      - "academy/**"
+    paths:
+      - '.github/workflows/assessment-sql-postgres-test.yml'
+      - '.github/workflows/assessment-sql-static-check.yml'
+      - 'supabase/review/**/*.sql'
+      - 'scripts/qa/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  assessment-sql-postgres:
+    name: PostgreSQL ${{ matrix.postgres-version }} integration
+    strategy:
+      fail-fast: false
+      matrix:
+        postgres-version: [16, 17]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:${{ matrix.postgres-version }}
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: academy_test_password
+          POSTGRES_DB: academy_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d academy_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client
+      - name: Build synthetic legacy Academy schema
+        env:
+          PGPASSWORD: academy_test_password
+        run: psql -h localhost -U postgres -d academy_test -v ON_ERROR_STOP=1 -f scripts/qa/fixtures/assessment_schema.sql
+      - name: Create isolated least-privilege grants database
+        env:
+          PGPASSWORD: academy_test_password
+        run: |
+          createdb -h localhost -U postgres least_privilege_test
+          psql -h localhost -U postgres -d least_privilege_test -v ON_ERROR_STOP=1 -f scripts/qa/fixtures/least_privilege_grants_schema.sql
+      - name: Apply review-only least-privilege grants draft
+        env:
+          PGPASSWORD: academy_test_password
+        run: psql -h localhost -U postgres -d least_privilege_test -v ON_ERROR_STOP=1 -f supabase/review/least-privilege-grants-draft.sql
+      - name: Verify least-privilege grants and future defaults
+        env:
+          PGPASSWORD: academy_test_password
+        run: psql -h localhost -U postgres -d least_privilege_test -v ON_ERROR_STOP=1 -f scripts/qa/tests/least_privilege_grants.sql
+      - name: Verify production-shaped course module preview RLS
+        env:
+          PGPASSWORD: academy_test_password
+        run: psql -h localhost -U postgres -d academy_test -v ON_ERROR_STOP=1 -f scripts/qa/tests/course_module_preview_rls.sql
+      - name: Apply least-privilege assessment ACLs before role RLS regression
+        env:
+          PGPASSWORD: academy_test_password
+        run: psql -h localhost -U postgres -d academy_test -v ON_ERROR_STOP=1 -f scripts/qa/tests/least_privilege_assessment_acl.sql
+      - name: Verify anonymous, learner and administrator effective RLS access
+        env:
+          PGPASSWORD: academy_test_password
+        run: psql -h localhost -U postgres -d academy_test -v ON_ERROR_STOP=1 -f scripts/qa/tests/assessment_role_rls.sql
+      - name: Create isolated quiz RPC regression database
+        env:
+          PGPASSWORD: academy_test_password
+        run: |
+          createdb -h localhost -U postgres quiz_rpc_test
+          psql -h localhost -U postgres -d quiz_rpc_test -v ON_ERROR_STOP=1 -f scripts/qa/fixtures/assessment_schema.sql
+      - name: Verify exact production quiz submission RPC behavior
+        env:
+          PGPASSWORD: academy_test_password
+        run: psql -h localhost -U postgres -d quiz_rpc_test -v ON_ERROR_STOP=1 -f scripts/qa/tests/submit_course_quiz_regression.sql
+      - name: Create isolated quiz concurrency database
+        env:
+          PGPASSWORD: academy_test_password
+        run: |
+          createdb -h localhost -U postgres quiz_concurrency_test
+          psql -h localhost -U postgres -d quiz_concurrency_test -v ON_ERROR_STOP=1 -f scripts/qa/fixtures/assessment_schema.sql
+      - name: Verify concurrent quiz submissions respect attempt limits
+        env:
+          PGPASSWORD: academy_test_password
+          PGHOST: localhost
+          PGUSER: postgres
+          PGDATABASE: quiz_concurrency_test
+        run: bash scripts/qa/tests/submit_course_quiz_concurrency.sh
+      - name: Create isolated certificate eligibility database
+        env:
+          PGPASSWORD: academy_test_password
+        run: |
+          createdb -h localhost -U postgres certificate_eligibility_test
+          psql -h localhost -U postgres -d certificate_eligibility_test -v ON_ERROR_STOP=1 -f scripts/qa/fixtures/certificate_eligibility_contract.sql
+      - name: Verify structure-independent certificate eligibility contract
+        env:
+          PGPASSWORD: academy_test_password
+        run: psql -h localhost -U postgres -d certificate_eligibility_test -v ON_ERROR_STOP=1 -f scripts/qa/tests/certificate_eligibility_contract.sql
+      - name: Create isolated certificate concurrency database
+        env:
+          PGPASSWORD: academy_test_password
+        run: |
+          createdb -h localhost -U postgres certificate_concurrency_test
+          psql -h localhost -U postgres -d certificate_concurrency_test -v ON_ERROR_STOP=1 -f scripts/qa/fixtures/certificate_eligibility_contract.sql
+      - name: Verify concurrent certificate issuance prevents duplicates
+        env:
+          PGPASSWORD: academy_test_password
+          PGHOST: localhost
+          PGUSER: postgres
+          PGDATABASE: certificate_concurrency_test
+        run: bash scripts/qa/tests/certificate_issuance_concurrency.sh
+      - name: Create production-shaped certificate migration test database
+        env:
+          PGPASSWORD: academy_test_password
+        run: |
+          createdb -h localhost -U postgres certificate_production_test
+          psql -h localhost -U postgres -d certificate_production_test -v ON_ERROR_STOP=1 -f scripts/qa/fixtures/certificate_production_schema.sql
+      - name: Apply unified certificate migration to disposable schema
+        env:
+          PGPASSWORD: academy_test_password
+        run: psql -h localhost -U postgres -d certificate_production_test -v ON_ERROR_STOP=1 -f supabase/review/certificate-eligibility-unification-draft.sql
+      - name: Verify production-shaped certificate RPCs, triggers and guard
+        env:
+          PGPASSWORD: academy_test_password
+        run: psql -h localhost -U postgres -d certificate_production_test -v ON_ERROR_STOP=1 -f scripts/qa/tests/certificate_production_migration.sql
+      - name: Create production-shaped certificate concurrency database
+        env:
+          PGPASSWORD: academy_test_password
+        run: |
+          createdb -h localhost -U postgres certificate_production_concurrency_test
+          psql -h localhost -U postgres -d certificate_production_concurrency_test -v ON_ERROR_STOP=1 -f scripts/qa/fixtures/certificate_production_schema.sql
+          psql -h localhost -U postgres -d certificate_production_concurrency_test -v ON_ERROR_STOP=1 -f supabase/review/certificate-eligibility-unification-draft.sql
+      - name: Verify production-shaped concurrent certificate issuance
+        env:
+          PGPASSWORD: academy_test_password
+          PGHOST: localhost
+          PGUSER: postgres
+          PGDATABASE: certificate_production_concurrency_test
+        run: bash scripts/qa/tests/certificate_production_concurrency.sh
+      - name: Apply review-only migration to disposable PostgreSQL
+        env:
+          PGPASSWORD: academy_test_password
+        run: psql -h localhost -U postgres -d academy_test -v ON_ERROR_STOP=1 -f supabase/review/assessment-versioning-migration-draft.sql
+      - name: Verify assessment versioning and history safeguards
+        env:
+          PGPASSWORD: academy_test_password
+        run: psql -h localhost -U postgres -d academy_test -v ON_ERROR_STOP=1 -f scripts/qa/tests/assessment_versioning_smoke.sql

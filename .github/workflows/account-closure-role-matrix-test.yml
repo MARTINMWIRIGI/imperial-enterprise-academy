@@ -1,0 +1,47 @@
+name: Account closure role and storage matrix
+on:
+  push:
+    branches:
+      - "academy/**"
+    paths:
+      - ".github/workflows/account-closure-role-matrix-test.yml"
+      - "scripts/qa/fixtures/account_closure_role_matrix_schema.sql"
+      - "scripts/qa/tests/account_closure_role_matrix.sql"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  role-matrix:
+    strategy:
+      fail-fast: false
+      matrix:
+        postgres-version: [16, 17]
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:${{ matrix.postgres-version }}
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: academy_test_password
+          POSTGRES_DB: account_closure_role_matrix_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d account_closure_role_matrix_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client
+      - name: Build synthetic role and Storage fixture
+        env:
+          PGPASSWORD: academy_test_password
+        run: psql -h localhost -U postgres -d account_closure_role_matrix_test -v ON_ERROR_STOP=1 -f scripts/qa/fixtures/account_closure_role_matrix_schema.sql
+      - name: Test role matrix and private Storage isolation
+        env:
+          PGPASSWORD: academy_test_password
+        run: psql -h localhost -U postgres -d account_closure_role_matrix_test -v ON_ERROR_STOP=1 -f scripts/qa/tests/account_closure_role_matrix.sql

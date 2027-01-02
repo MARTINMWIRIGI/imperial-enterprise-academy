@@ -35,7 +35,11 @@ Create five saved prompts: customer enquiry, product description, social content
 - Is the result saved in the correct business system?
 
 ## Capstone — Small-business ChatGPT playbook
-Submit five tested prompts, one before/after example, a customer response workflow, a privacy rule sheet and a 30-day adoption plan.
+Submit five tested prompts, one before/after example, a customer response workflow, a privacy rule sheet and a 30-day adoption plan. For each prompt, record its purpose, safe required inputs, prohibited data, expected output, test result, human review and when not to use it.
 
-### Capstone rubric (100)
-Task fit 15; prompt design 20; accuracy and fact-checking 20; customer usefulness 15; privacy and human approval 20; documentation 10.
+### Capstone rubric (100 points)
+- Business task fit and outcome — 15
+- Prompt library design and testing — 25
+- Business workflow and customer usefulness — 25
+- Privacy, accuracy and human approval — 20
+- Documentation and 30-day adoption — 15

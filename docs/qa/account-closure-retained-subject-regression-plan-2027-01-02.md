@@ -191,3 +191,10 @@ The role matrix now also asserts that anon, authenticated learners, admin, finan
 - Fresh read-only FK inventory mapped all 22 application references to `auth.users` and 18 public-to-public relationships, including cascade chains that can destroy learner history independently of account closure.
 - Added a synthetic content archive contract that blocks hard deletion of courses, modules, lessons, quizzes, questions, challenge days and community posts while retained evidence exists; archive-state updates preserve enrolments, certificates, progress, attempts, reviews, payments, sessions and moderation records.
 - New PostgreSQL 16/17 workflow [53224923498](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53224923498) is queued at this update. No live FK, content record or deletion policy has been changed.
+
+
+## Consolidated CI execution — 2 January 2027
+
+The master workflow `.github/workflows/account-closure-master-regression.yml` executed the six regression families in isolated databases. GitHub Actions run [53290558591](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53290558591) completed successfully on both PostgreSQL 16 and PostgreSQL 17.
+
+This confirms the synthetic test contract for atomicity/concurrency, certificate privacy, content redaction/staff attribution, learning-record retention, M-Pesa reconciliation and role/Storage isolation. It does not validate full production schema parity or authorise a migration. The production retained-subject design remains review-only.

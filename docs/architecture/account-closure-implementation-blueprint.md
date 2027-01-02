@@ -315,3 +315,24 @@ Closure implications:
 4. Any certificate file or learner-upload bucket introduced later must be added to the storage inventory and closure workflow before release.
 
 No storage objects, bucket settings, or policies were modified.
+
+
+## 18. Retained-table column classification — read-only schema snapshot
+
+A column-level `information_schema.columns` inventory was captured for the learner-owned, finance, certificate and moderation tables. This makes the approved policy more precise:
+
+| Table | Fields requiring preservation or review |
+|---|---|
+| `payments` | Preserve amount, course, payment method, status, submission/verification timestamps, receipt/reference and required transaction evidence. Review/redact `mpesa_phone_number`, `mpesa_callback_payload`, `mpesa_result_desc`, `learner_note` and `admin_note` for direct identifiers or unnecessary free text. Preserve checkout/merchant IDs only for a documented reconciliation/audit purpose and restrict access. |
+| `certificates` | Preserve course, certificate code and issue timestamp. `file_path` is nullable and must be reviewed/sanitised or removed if it resolves to a document containing the learner's identity. |
+| `learner_reader_data` | `reading_progress`, `bookmarks` and `notes` are JSONB. Notes/bookmark labels may contain personal text; do not treat JSON as automatically non-identifying. |
+| `learner_portfolio_items` | `title`, `skill` and `outcome` are free text and may include names, contact details, employer/client information or external references. |
+| `ai_challenge_daily_work` | `reflection` is free text and requires redaction review. |
+| `project_submissions` | `problem_statement`, `prompts_used`, `output_description`, `output_link`, `fact_checking_notes` and `reflection` may contain personal or third-party information. |
+| `project_reviews` | `reviewer_id` is staff attribution and must not be nulled by learner closure. `feedback` may contain personal references and requires content review. Scores/pass state and review timestamp are academic evidence. |
+| `academy_community_posts` / `academy_community_replies` | `body` is public/community free text; redact or replace identity-bearing content while preserving moderation state and thread structure where legitimate. |
+| `academy_community_reports` | `reporter_id` identifies the reporter; `reason` and `details` may include sensitive free text. Preserve only the minimum moderation evidence required and restrict access. |
+| `ai_challenge_certificate_reviews` | Learner `user_id` is distinct from staff `reviewed_by`; `review_notes` may contain PII. Retain staff attribution and redact learner identity/content as required. |
+| `quiz_attempts` | `answers` JSONB, score, pass state, total and submitted timestamp are assessment evidence. Preserve through retained subject; feedback RPC must deny closed/deleted identities. |
+
+This inventory is a schema classification, not a review of individual user values. No personal row content was queried or copied. Before implementation, validate the exact JSON shapes and external link destinations using synthetic fixtures only. The payments callback payload and any free-text notes require a minimal-evidence decision with finance/legal review; do not retain raw payload by default merely because it is convenient.

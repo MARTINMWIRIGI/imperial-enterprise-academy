@@ -403,3 +403,10 @@ A grouped read-only catalog query resolved an earlier counting error. The 32 dir
 - Identified shared private academy-private lesson resources in LearningManager; these are course assets and must not be deleted as part of learner account closure.
 - CertificateVerification must remain privacy-minimal; admin and learner joins to profiles must tolerate removed profiles. Retained-subject IDs must be server-authoritative, not browser-supplied.
 - This was source inspection only. No frontend application code or live storage objects were changed. Full runtime/RLS role-matrix testing and external file inventory remain release gates.
+
+
+### Storage policy audit — live read-only check
+- Confirmed the project currently has one private storage bucket, academy-private, with zero objects at the time of the latest count.
+- Inspected four storage.objects policies: enrolled learners' SELECT access is tied to lesson resource path plus active/completed course enrolment; authenticated INSERT/UPDATE/DELETE require the admin role in user_roles.
+- If course_enrollments ownership is migrated to retained subjects, the lesson-resource storage SELECT policy must be updated to use the server-authoritative active subject. Do not broaden access. Shared course assets must remain intact.
+- No bucket, object or storage policy was changed. Zero objects is a point-in-time count only.

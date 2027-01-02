@@ -302,3 +302,25 @@ All closure-time writes to these tables must be evaluated for trigger side effec
 - Reconcile the three certificate paths (automatic issuer, manual issuer, BEFORE INSERT validator) so they cannot disagree on a learner's eligibility.
 - Review every SECURITY DEFINER function's search_path, caller identity checks, default EXECUTE grants and internal-only usage before migration.
 - Do not change live functions or triggers until the disposable integration suite passes and the user explicitly approves a production change.
+
+
+### Live published-course module-count evidence
+
+A read-only aggregate of the seven currently published courses confirms the legacy automatic issuer's fixed nine-module rule is not compatible with the current catalogue:
+
+| Published course | Modules | Lessons | Published quiz modules |
+|---|---:|---:|---:|
+| AI for Entrepreneurs and SMEs | 7 | 21 | 7 |
+| AI for Productivity and Professional Work | 7 | 21 | 7 |
+| AI Skills for Everyday Life, Work & Business | 10 | 45 | 10 |
+| AI-Powered Digital Marketing for Small Businesses | 7 | 21 | 7 |
+| Build Websites with AI: From Idea to Launch | 7 | 21 | 7 |
+| ChatGPT Mastery for Kenyan Small Business Owners | 9 | 18 | 9 |
+| Prompt Engineering Masterclass | 7 | 21 | 7 |
+
+Consequences:
+- For six of the seven published courses, the automatic issuer's requirement `module_count = 9` means it will not issue a certificate even if the learner completed the programme's actual published requirements.
+- For AI Skills, it checks positions 1–9 and expects exactly nine modules, while the published course has ten modules. It can fail to recognise the actual tenth module and its assessment as part of the required completion contract.
+- ChatGPT Mastery is the only currently published course whose module count matches the legacy constant; that does not prove all other eligibility logic is correct.
+- The manual eligibility RPC and BEFORE INSERT trigger are closer to course-structure-independent checks but still need a shared versioned requirement contract and concurrency tests.
+- The corrected design should derive required lessons/quizzes/capstone from an immutable course-version completion specification, not a hard-coded number or mutable live catalogue alone.

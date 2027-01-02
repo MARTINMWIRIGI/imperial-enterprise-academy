@@ -138,3 +138,11 @@ A reviewer packet and sign-off template are being prepared. This gate cannot be 
 ## Final disposition
 
 The live inspection materially improves the evidence base, but also exposes release blockers that the synthetic suites could not reveal. **Do not merge PR #31 or deploy its Edge Functions/SQL yet.** Keep Supabase Free and production data unchanged until the gates above are closed.
+
+## 9. Additional privilege-default inspection
+
+A follow-up catalogue check confirmed that the anonymous grants are not limited to the current tables: default privileges for both `postgres` and `supabase_admin` in the `public` schema also include broad `anon` grants on new tables, functions and sequences. This can silently reintroduce excessive access when future objects are created.
+
+The anonymous role can execute three currently visible public functions: the two intentional public read helpers described above and the M-Pesa verification trigger function. PostgreSQL trigger functions cannot be called as ordinary RPC functions, but their explicit execution grant is unnecessary.
+
+**Required remediation design:** remove anonymous default DML/table/sequence grants and review function execution grants for each function owner; preserve only explicitly approved public course/preview/certificate verification calls. Check both `postgres` and `supabase_admin` default ACLs. Test fresh-table and fresh-function defaults in a disposable PostgreSQL fixture before preparing a migration. Do not apply these changes to production as part of this audit.

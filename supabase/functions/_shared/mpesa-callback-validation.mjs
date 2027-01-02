@@ -24,6 +24,9 @@ function itemValue(items, name) {
   return Array.isArray(items) ? items.find((item) => item?.Name === name)?.Value ?? null : null;
 }
 
+/**
+ * @returns {{ ok: false, reason: string } | { ok: true, amount: number, receipt: string, phone: string, transactionDate: string | null }}
+ */
 export function validateCallbackPaymentDetails(items, expectedAmount, expectedPhone) {
   const rawAmount = itemValue(items, "Amount");
   const amount = typeof rawAmount === "number" ? rawAmount

@@ -1,0 +1,116 @@
+# Live account-closure schema reconciliation — 2 January 2027
+
+**Status:** Read-only production-schema audit; design evidence only.  
+**Project:** Imperial Enterprise Academy Supabase, PostgreSQL 17.12, Supabase Free.  
+**Branch / PR:** `academy/course-excellence-phase-1`, PR #31 (draft/open/unmerged at last verification).  
+**Safety:** No production DDL, DML, grant, policy, function, trigger, Storage or Auth operation was performed. No individual learner values were queried.
+
+## 1. Executive findings
+
+The fresh catalog audit reconciles and corrects earlier partial counts:
+
+- **27/27 public application tables** have RLS enabled.
+- **0/27** have FORCE ROW LEVEL SECURITY enabled.
+- There are **71 public RLS policies**.
+- There are **22 public foreign-key columns directly referencing `auth.users`**: 18 NOT NULL `ON DELETE CASCADE`, three nullable `ON DELETE SET NULL`, and one NOT NULL `NO ACTION`.
+- Supabase-managed Auth schema adds 10 direct references, making 32 direct references in total in this catalog snapshot.
+- The 22 app references are listed below. Do not infer that every cascade reference is learner ownership: staff attribution and profile/role records require distinct treatment.
+- Existing content/course foreign keys can cascade retained history when course/module/lesson/quiz parent records are deleted. Account closure must not be confused with course-content deletion.
+- Certificate issuance triggers are attached to learner progress, quiz attempts, project submissions and project reviews. Closure/redaction updates must not accidentally satisfy or invoke issuance logic.
+- The `academy-private` Storage bucket is private. Its current object policies permit admin management and enrolled-learner download of a lesson resource whose object path matches the lesson's `resource_path`. The previously inspected bucket contained zero objects; that count must be rechecked immediately before any future artifact operation.
+- The current public `verify_course_certificate(text)` SECURITY DEFINER function is executable by anon and authenticated. The existing contract must be replaced/reviewed so public verification does not depend on a profile join or expose holder identity.
+
+## 2. Direct Auth foreign-key inventory
+
+| Table | Column | Nullability | On Auth delete | Interpretation / next action |
+|---|---|---|---|---|
+| `academy_community_posts` | `user_id` | NOT NULL | CASCADE | Author identity must be detached; body redaction and thread retention are separate |
+| `academy_community_replies` | `user_id` | NOT NULL | CASCADE | Same; preserve thread relationships without author identity |
+| `academy_community_reports` | `reporter_id` | NOT NULL | CASCADE | Reporter is distinct from moderator; redact reporter details |
+| `ai_challenge_certificate_reviews` | `user_id` | NOT NULL | CASCADE | Learner review record must be retained subject to review-note redaction |
+| `ai_challenge_certificate_reviews` | `reviewed_by` | nullable | SET NULL | Staff reviewer attribution is separate; define reassignment/audit rules |
+| `ai_challenge_daily_work` | `user_id` | NOT NULL | CASCADE | Preserve completion; redact reflection |
+| `ai_challenge_enrollments` | `user_id` | NOT NULL | CASCADE | Preserve start/completion metadata |
+| `ai_challenge_progress` | `user_id` | NOT NULL | CASCADE | Preserve answer index/correctness/completion as policy allows |
+| `certificates` | `user_id` | NOT NULL | CASCADE | Critical: certificate history currently cascades with Auth; retain subject conversion required |
+| `course_enrollments` | `user_id` | NOT NULL | CASCADE | Critical: enrolment history currently cascades with Auth |
+| `learner_portfolio_items` | `user_id` | NOT NULL | CASCADE | Redact free text/links before retaining safe metadata |
+| `learner_reader_data` | `user_id` | NOT NULL | CASCADE | Preserve progress/preferences; review JSON bookmarks and notes |
+| `learner_weekly_missions` | `user_id` | NOT NULL | CASCADE | Preserve week/completion history |
+| `lesson_progress` | `user_id` | NOT NULL | CASCADE | Critical academic progress; convert ownership before Auth deletion |
+| `live_sessions` | `created_by` | nullable | SET NULL | Staff/creator attribution; do not treat as learner ownership |
+| `payments` | `user_id` | NOT NULL | CASCADE | Critical financial evidence currently cascades; reconcile/redact and retain approved evidence first |
+| `payments` | `verified_by` | nullable | SET NULL | Staff verifier attribution; keep distinct from payer identity |
+| `profiles` | `id` | NOT NULL | CASCADE | Profile is direct identity and may be removed under approved closure policy |
+| `project_reviews` | `reviewer_id` | NOT NULL | NO ACTION | **Hard blocker for staff Auth deletion** until reviewer is reassigned or policy explicitly resolves it |
+| `project_submissions` | `user_id` | NOT NULL | CASCADE | Preserve safe course/submission metadata; redact personal text and external links |
+| `quiz_attempts` | `user_id` | NOT NULL | CASCADE | Critical assessment history; preserve score, selected answers and version snapshot |
+| `user_roles` | `user_id` | NOT NULL | CASCADE | Role rows disappear with Auth; mixed staff/admin roles require separate offboarding and must block learner-only closure |
+
+The CASCADE count includes `profiles` and `user_roles`, which are expected identity/access records, as well as retained academic/financial/content records that must be converted before identity deletion. The three SET NULL references are `reviewed_by`, `created_by` and `verified_by`. The single NO ACTION reference is `project_reviews.reviewer_id`.
+
+## 3. Uniqueness and primary-key constraints that need a retained-subject design
+
+The live catalog confirms these constraints:
+
+| Table | Current constraint | Design consequence |
+|---|---|---|
+| `learner_reader_data` | PK (`user_id`) | Replace with retained-subject key; preserve one settings/progress row per subject |
+| `learner_weekly_missions` | PK (`user_id`, `week_start`) | Replace with subject/week uniqueness |
+| `course_enrollments` | UNIQUE (`course_id`, `user_id`) | Support active Auth ownership and retained history without duplicate enrolments |
+| `lesson_progress` | UNIQUE (`user_id`, `lesson_id`) | Replace with subject/lesson uniqueness; guard certificate triggers |
+| `ai_challenge_certificate_reviews` | UNIQUE (`user_id`) | Subject-based uniqueness; preserve distinct reviewer identity |
+| `ai_challenge_enrollments` | UNIQUE (`user_id`) | Subject-based uniqueness |
+| `ai_challenge_daily_work` | UNIQUE (`user_id`, `day_id`) | Subject/day uniqueness |
+| `ai_challenge_progress` | UNIQUE (`user_id`, `day_id`) | Subject/day uniqueness |
+| `certificates` | UNIQUE (`user_id`, `course_id`) and UNIQUE (`certificate_code`) | Subject/course uniqueness; certificate code remains globally unique |
+
+Other relevant structural constraints: `project_reviews` has PK (`submission_id`), so reviewer attribution cannot be made into a second review row without an intentional model change. `user_roles` has PK (`user_id`), so current schema permits only one role row per user; staff/admin/moderator/finance role separation must be modelled explicitly rather than assumed to be multiple independent rows.
+
+## 4. RLS and privileged execution findings
+
+- All 27 public tables have RLS enabled, but none force RLS. Table owners and privileged execution paths therefore require separate tests; ordinary learner RLS tests are insufficient.
+- Current learner policies commonly compare owner columns directly with `auth.uid()`. The retained-subject design requires coordinated changes across all affected SELECT/INSERT/UPDATE/DELETE predicates, not merely nullable foreign keys.
+- Admin policies commonly consult `user_roles`; deleting a mixed-role user's row must not silently remove unresolved staff attribution or access responsibilities.
+- Public certificate verification is a SECURITY DEFINER function with EXECUTE for PUBLIC/anon/authenticated. Review function body, `search_path`, output shape, malformed-code behaviour and profile dependency before changing its contract.
+- Other SECURITY DEFINER functions requiring dedicated tests include `get_certificate_eligibility`, `issue_course_certificate`, `submit_course_quiz`, `has_published_preview_lesson`, and trigger functions. Trigger-only functions should not be directly callable by API roles.
+- The catalog currently grants anon/authenticated/service_role execution on the public certificate verification function; authenticated/service_role on quiz submission and certificate issuance/eligibility functions. The exact grants must be rechecked after any proposed migration.
+- Test anon, active learner A/B, closed subject, admin, finance reviewer, moderator, staff reviewer, service role, table owner and SECURITY DEFINER execution separately.
+
+## 5. Trigger and cascade interactions
+
+Live triggers include:
+- `lesson_progress` INSERT/UPDATE → certificate eligibility trigger;
+- `quiz_attempts` INSERT → certificate eligibility trigger;
+- `project_submissions` INSERT → certificate eligibility trigger;
+- `project_reviews` INSERT/UPDATE → certificate eligibility trigger;
+- `certificates` INSERT → eligibility enforcement;
+- `payments` INSERT/UPDATE → M-Pesa verification enforcement.
+
+The course content hierarchy has cascading dependencies from courses to modules, lessons/quizzes and dependent records. In particular, `certificates.course_id`, `course_enrollments.course_id`, `lesson_progress.lesson_id`, quiz attempts through quiz IDs, and project submissions/reviews must be protected against unrelated course-content deletion. `payments.course_id` is RESTRICT, so financial evidence can also prevent course deletion. Retention of learner rows alone is not sufficient if parent curriculum records can later be deleted.
+
+## 6. Storage policy contract
+
+The private `academy-private` bucket has:
+- SELECT for enrolled learners only when the first folder segment maps to a lesson ID, the enrolment is active/completed, and the object's name matches that lesson's `resource_path`;
+- INSERT/UPDATE/DELETE for authenticated admins via `user_roles`.
+
+If an ownership model changes, update this policy only with a matching subject-aware predicate and test that closed learners cannot download objects. Do not broaden the bucket to public. For learner-owned artifacts, inventory object paths and references before redaction/deletion; course-owned lesson resources should remain available. The prior zero-object observation is not a guarantee of current state.
+
+## 7. Required next engineering work
+
+1. Build a machine-readable mapping of all 27 tables, all 71 policies, constraints, indexes, triggers and function definitions/grants. Reconcile the frontend's actual table reads/writes against it.
+2. Explicitly classify every direct Auth FK as learner owner, staff actor, verifier, reviewer, profile or access role; do not bulk-convert all 22.
+3. Reconcile the existing synthetic tests against live names/columns/constraints. In particular, add a test proving the NO ACTION reviewer reference blocks staff deletion, and separate learner closure from staff offboarding.
+4. Add role-level RLS tests including owner/SECURITY DEFINER bypass paths and Storage object download denial for closed subjects.
+5. Resolve the M-Pesa callback-to-enrolment reconciliation contract and certificate public-verification privacy contract.
+6. Obtain qualified Kenyan privacy/financial retention review before setting retention periods or production allow-lists.
+7. Only after those gates, prepare a reviewable migration and a production rollout/rollback plan. No production action is authorised by this audit.
+
+## 8. CI evidence
+
+The synthetic atomicity/concurrency workflow passed both PostgreSQL 16 and PostgreSQL 17:
+- Workflow: [Account closure atomicity and concurrency](https://github.com/MARTINMWIRIGI/imperial-enterprise-academy/actions/runs/53222421928)
+- Tests: blocker, rollback after injected failure, successful closure/redaction, replay rejection and two-session concurrent closure.
+
+This validates the isolated test contract only. It does not certify the live schema or authorize deployment.

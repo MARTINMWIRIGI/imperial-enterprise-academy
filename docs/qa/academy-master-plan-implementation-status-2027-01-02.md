@@ -609,3 +609,11 @@ PR #31 remains open, draft and unmerged. Latest checked branch head before this 
 - The combined commit status still contains a failing Vercel check whose target indicates a deployment build-rate limit/upgrade requirement. This is a deployment-provider status failure, not a TypeScript/Vite build failure; no fresh Vercel preview was produced by this check.
 - The production-shaped certificate/assessment integration workflow `53224521471` passed on PostgreSQL 16 and 17, including the review-only migration and concurrency tests. The role/Storage matrix `53224521452` and certificate privacy/continuity workflow `53224346835` also passed on both versions.
 - Release decision remains **hold**: PR is still draft, Vercel preview for the latest source is not confirmed, authenticated learner/admin end-to-end QA is incomplete, independent SQL review and explicit production approval are outstanding. No merge, deployment, promotion or production database change was made.
+
+
+### Certificate edge-case and PR recheck — 2 January 2027
+
+- Live schema check confirms one review row per project submission (`project_reviews.submission_id` is the primary key) and non-null `submitted_at`/`created_at` timestamps. The proposed latest-capstone ordering is deterministic against the current schema.
+- All seven currently published courses have at least one published quiz (one per module). The draft's zero-published-quiz behaviour does not affect the current catalogue, but a future-course policy decision remains: recommended default is to require at least one published assessment or an explicitly approved alternative assessment.
+- PR #31 was rechecked after the latest branch updates: open, draft, unmerged; GitHub reported mergeable=true. Latest source commit before this documentation update had successful frontend build and assessment static workflows. Vercel status still fails because of the deployment build-rate limit; no latest-source preview is confirmed.
+- Latest certificate review note records the schema edge-case findings. This remains documentation/review only. No live database or production changes were performed.

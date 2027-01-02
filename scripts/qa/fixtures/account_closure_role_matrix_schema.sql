@@ -9,6 +9,7 @@ begin
  if not exists(select 1 from pg_roles where rolname='service_role') then create role service_role nologin bypassrls; end if;
 end $roles$;
 create schema if not exists auth;
+create schema if not exists storage;
 create or replace function auth.uid() returns uuid language sql stable as
 $$ select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid $$;
 grant usage on schema auth to anon,authenticated,academy_admin,finance_reviewer,moderator,service_role;

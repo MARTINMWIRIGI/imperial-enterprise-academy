@@ -5,8 +5,7 @@ import { parseCallbackResultCode, validateCallbackPaymentDetails } from "../_sha
 function json(data: unknown, status = 200) {
   return new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json" } });
 }
-function timestampUTC() {
-  const d = new Date();
+function timestampUTC(d: Date) {
   return d.getUTCFullYear().toString() + String(d.getUTCMonth()+1).padStart(2,"0") + String(d.getUTCDate()).padStart(2,"0")
     + String(d.getUTCHours()).padStart(2,"0") + String(d.getUTCMinutes()).padStart(2,"0") + String(d.getUTCSeconds()).padStart(2,"0");
 }
@@ -75,7 +74,7 @@ export function createMpesaCallbackHandler(deps: {
   if (!callbackDetails.ok) {
     const { error: reviewError } = await admin.from("payments").update({
       mpesa_result_desc: `Callback details failed validation (${callbackDetails.reason}). Manual review required.`,
-      mpesa_callback_payload: payload, updated_at: new Date().toISOString(),
+      mpesa_callback_payload: payload, updated_at: now().toISOString(),
     }).eq("id", payment.id).neq("status", "verified");
     if (reviewError) return json({ ResultCode: 1, ResultDesc: "Could not record callback for manual review" }, 500);
     return json({ ResultCode: 0, ResultDesc: "Callback received for manual review" });
@@ -89,7 +88,7 @@ export function createMpesaCallbackHandler(deps: {
     // Confirm both transaction identifiers against Safaricom before granting access.
     try {
       const accessToken = await getDarajaToken(consumerKey, consumerSecret, fetchImpl);
-      const timestamp = timestampUTC();
+      const timestamp = timestampUTC(now());
       const password = btoa(`${shortcode}${passkey}${timestamp}`);
       const queryResponse = await fetchImpl("https://api.safaricom.co.ke/mpesa/stkpushquery/v1/query", {
         method: "POST",

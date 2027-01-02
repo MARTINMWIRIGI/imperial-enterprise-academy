@@ -37,6 +37,7 @@ INSERT INTO public.courses(id, price_kes, status) VALUES
  ('10000000-0000-0000-0000-000000000003', 299, 'published'),
  ('10000000-0000-0000-0000-000000000004', 299, 'published'),
  ('10000000-0000-0000-0000-000000000005', 299, 'published'),
+ ('10000000-0000-0000-0000-000000000006', 599, 'published'),
  ('10000000-0000-0000-0000-000000000099', 299, 'published'),
  ('55d9d3fe-4ddd-4efa-a729-5f035f79c1ae', 2499, 'published'),
  ('498546fc-e547-4f7c-8539-1731cc520b93', 2499, 'published'),
@@ -187,7 +188,10 @@ BEGIN
     AND p.status = 'pending'
     AND (
       p.course_id = ANY(p_reservation_course_ids)
-      OR p.learner_note = 'ACADEMY_ALL_COURSES_BUNDLE_V1'
+      OR (
+        p.learner_note = 'ACADEMY_ALL_COURSES_BUNDLE_V1'
+        AND p_reservation_course_ids && v_expected_bundle_ids
+      )
     )
   ORDER BY p.submitted_at DESC
   LIMIT 1;

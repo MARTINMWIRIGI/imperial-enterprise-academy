@@ -459,3 +459,11 @@ A grouped read-only catalog query resolved an earlier counting error. The 32 dir
 - Added a synthetic M-Pesa closure reconciliation contract test covering pending payment, verified payment without matching enrolment, disputed payment, fully reconciled payment, and mismatched course/enrolment. It models the intended closure gate only; it does not implement or change the live M-Pesa callback or production closure RPC.
 - Added a PostgreSQL 16/17 workflow for that payment contract. Its run status is not yet confirmed.
 - No Supabase production writes, migrations, Auth deletion, payment changes, deployment, or PR merge were performed.
+
+
+### Verified account-closure synthetic regression results — 2027-01-02
+- Corrected certificate privacy/retained-progress workflow run `53221391074` passed on PostgreSQL 16 and 17. The earlier failed attempt remains historical; the corrected run is the passing evidence.
+- M-Pesa reconciliation workflow run `53221093446` passed on PostgreSQL 16 and 17 for the initial closure-gate cases.
+- Expanded the M-Pesa synthetic contract to also verify post-settlement identity detachment, redaction of payer phone/raw callback JSON, and retention of receipt/amount/status plus the reconciled enrolment. This expanded contract has been committed and its new CI run is pending.
+- These passing tests are isolated synthetic contracts. They do not prove the live schema or deployed Edge Functions have been migrated, and they do not authorise production writes.
+- No production Supabase changes, Auth deletion, deployment or PR merge. Supabase Free remains the target; PR #31 remains draft/unmerged.

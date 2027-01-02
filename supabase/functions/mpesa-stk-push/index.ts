@@ -149,12 +149,12 @@ Deno.serve(async (req: Request) => {
       return json({ error: "We could not confirm whether Safaricom received your request. Please do not retry yet; contact Academy support for a payment check." }, 503);
     }
     const { error: updateError } = await admin.from("payments").update({
-      mpesa_checkout_request_id: stkData.CheckoutRequestID,
-      mpesa_merchant_request_id: stkData.MerchantRequestID ?? null,
+      mpesa_checkout_request_id: classification.checkoutRequestId,
+      mpesa_merchant_request_id: typeof stkData?.MerchantRequestID === "string" ? stkData.MerchantRequestID : null,
       learner_note: bundleCode === "all_courses_2026" ? bundleMarker : "Daraja production STK Push initiated", updated_at: new Date().toISOString(),
     }).eq("id", payment.id);
     if (updateError) return json({ error: "Safaricom accepted the request, but its reference could not be saved. Contact support before retrying." }, 500);
-    return json({ ok: true, payment_id: payment.id, checkout_request_id: stkData.CheckoutRequestID,
+    return json({ ok: true, payment_id: payment.id, checkout_request_id: classification.checkoutRequestId,
       message: "Safaricom accepted your payment prompt. Check your phone and enter your M-Pesa PIN to complete payment." });
   } catch (_error) {
     if (stkSubmissionAttempted) {

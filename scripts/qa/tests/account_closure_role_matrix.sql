@@ -98,3 +98,21 @@ begin
 end
 $owner$;
 select 'PASS: anon, learner A/B, closed subject, admin, finance, moderator, service role, owner and private Storage isolation' as result;
+
+-- The closure retention contract is read-isolated and immutable to client-facing roles.
+-- Service role is privileged but this fixture deliberately grants it read-only access too;
+-- the production closure RPC/service path must be separately allow-listed and audited.
+do $write_privileges$
+declare r text; t text; p text;
+begin
+ foreach r in array array['anon','authenticated','academy_admin','finance_reviewer','moderator','service_role'] loop
+  foreach t in array array['public.subjects','public.academic_records','public.finance_records','public.community_records','storage.objects'] loop
+   foreach p in array array['INSERT','UPDATE','DELETE'] loop
+    if has_table_privilege(r,t,p) then
+     raise exception 'Role % unexpectedly has direct % privilege on retained table %',r,p,t;
+    end if;
+   end loop;
+  end loop;
+ end loop;
+end
+$write_privileges$;

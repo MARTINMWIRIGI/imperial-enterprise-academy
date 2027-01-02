@@ -96,6 +96,7 @@ Deno.serve(async (req: Request) => {
   }
   const payment = { id: reservation.paymentId };
 
+  let stkSubmissionAttempted = false;
   try {
     const basic = btoa(`${consumerKey}:${consumerSecret}`);
     const tokenResponse = await fetch("https://api.safaricom.co.ke/oauth/v1/generate?grant_type=client_credentials", {
@@ -107,6 +108,7 @@ Deno.serve(async (req: Request) => {
     const timestamp = timestampUTC();
     const password = btoa(`${shortcode}${passkey}${timestamp}`);
     const callbackUrl = `${supabaseUrl}/functions/v1/mpesa-callback`;
+    stkSubmissionAttempted = true;
     const stkResponse = await fetch("https://api.safaricom.co.ke/mpesa/stkpush/v1/processrequest", {
       method: "POST",
       headers: { Authorization: `Bearer ${tokenData.access_token}`, "Content-Type": "application/json" },
@@ -135,10 +137,21 @@ Deno.serve(async (req: Request) => {
     return json({ ok: true, payment_id: payment.id, checkout_request_id: stkData.CheckoutRequestID,
       message: "Safaricom accepted your payment prompt. Check your phone and enter your M-Pesa PIN to complete payment." });
   } catch (_error) {
+    if (stkSubmissionAttempted) {
+      // A network/parse failure after sending the STK request has an ambiguous
+      // external outcome. Keep the reservation pending so a retry cannot create
+      // a second prompt until support reconciles it with Safaricom.
+      await admin.from("payments").update({
+        mpesa_result_desc: "STK submission outcome is unknown. Support reconciliation required before retry.",
+        admin_note: "Daraja STK submission was attempted but no definitive response was received. Do not retry until reconciled.",
+        updated_at: new Date().toISOString(),
+      }).eq("id", payment.id).eq("status", "pending");
+      return json({ error: "We could not confirm whether Safaricom received your request. Please do not retry yet; contact Academy support for a payment check." }, 503);
+    }
     await admin.from("payments").update({
-      status: "rejected", mpesa_result_desc: "Unable to reach Safaricom production service.",
-      admin_note: "Daraja production request failed.", updated_at: new Date().toISOString(),
-    }).eq("id", payment.id);
-    return json({ error: "We could not reach Safaricom. Please try again shortly." }, 502);
+      status: "rejected", mpesa_result_desc: "Unable to authenticate or prepare Safaricom production request.",
+      admin_note: "Daraja request failed before STK submission was attempted.", updated_at: new Date().toISOString(),
+    }).eq("id", payment.id).eq("status", "pending");
+    return json({ error: "We could not prepare the Safaricom request. Please try again shortly." }, 502);
   }
 });

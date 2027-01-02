@@ -106,3 +106,15 @@ The first isolated learning-record regression slice is now present in:
 It models synthetic quiz attempts with answer selections, scores, pass state, submission timestamp and immutable attempt snapshot; AI challenge enrolments; daily completion/reflection; and progress. It checks active learner A/B isolation, Auth identity detachment, preservation of academic fields and snapshots, redaction of AI reflection text, and continued denial of closed-subject history to another learner.
 
 This fixture is a deliberately narrow contract test. It does not claim to reproduce every production column, trigger, RLS policy or frontend data path. PostgreSQL 16/17 CI results must pass before this slice is treated as verified. Remaining families (reader/weekly missions, portfolio/projects, community/moderation, staff attribution, rollback and concurrency) remain outstanding.
+
+
+## 6B. Synthetic content redaction and staff-attribution slice
+
+A second isolated fixture/test slice has been added:
+- `scripts/qa/fixtures/account_closure_content_schema.sql`
+- `scripts/qa/tests/account_closure_content_redaction.sql`
+- `.github/workflows/account-closure-content-redaction-test.yml`
+
+It covers reader progress/preferences versus notes/bookmarks, weekly mission completion, portfolio metadata, project submission metadata and external links, project review scores/feedback, community posts/replies/reports, and a separate staff reviewer reference. The contract preserves non-identifying progress, completion, scores, workflow/moderation states and staff attribution while redacting synthetic free-text identifiers and external links. It also checks closed-subject isolation and that a staff reviewer FK blocks staff identity deletion rather than being silently erased.
+
+The PostgreSQL 16/17 workflow is pending verification. This fixture remains a narrow synthetic policy contract, not a complete production schema reproduction or deployable account-closure implementation.

@@ -28,12 +28,12 @@ export function createMpesaCallbackHandler(deps: {
   return async (req: Request): Promise<Response> => {
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
   const supabaseUrl = getEnv("SUPABASE_URL");
-  const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-  const consumerKey = Deno.env.get("DARAJA_CONSUMER_KEY");
-  const consumerSecret = Deno.env.get("DARAJA_CONSUMER_SECRET");
-  const shortcode = Deno.env.get("DARAJA_BUSINESS_SHORT_CODE");
-  const passkey = Deno.env.get("DARAJA_PASSKEY");
-  const partyB = Deno.env.get("DARAJA_PARTY_B");
+  const serviceKey = getEnv("SUPABASE_SERVICE_ROLE_KEY");
+  const consumerKey = getEnv("DARAJA_CONSUMER_KEY");
+  const consumerSecret = getEnv("DARAJA_CONSUMER_SECRET");
+  const shortcode = getEnv("DARAJA_BUSINESS_SHORT_CODE");
+  const passkey = getEnv("DARAJA_PASSKEY");
+  const partyB = getEnv("DARAJA_PARTY_B");
   if (!supabaseUrl || !serviceKey || !consumerKey || !consumerSecret || !shortcode || !passkey || !partyB) {
     return json({ error: "Server configuration error" }, 500);
   }

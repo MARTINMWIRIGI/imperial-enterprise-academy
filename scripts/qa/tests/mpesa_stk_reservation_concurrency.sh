@@ -81,7 +81,7 @@ bundle_pid_a=$!
 sleep 0.4
 psql "${common[@]}" > /tmp/stk-bundle-b.out <<SQL &
 SELECT already_pending FROM public.create_mpesa_stk_payment(
-  '${bundle_user}', '${overlap}', ARRAY['${overlap}']::uuid[], 299,
+  '${bundle_user}', '${overlap}', ARRAY['${overlap}']::uuid[], 1999,
   'single-overlaps-bundle', '254712345678', 'production'
 );
 SQL
